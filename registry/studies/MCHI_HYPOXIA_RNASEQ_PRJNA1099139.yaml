@@ -1,0 +1,45 @@
+study_id: MCHI_HYPOXIA_RNASEQ_PRJNA1099139
+doi: "10.3390/genes15060658"
+accessions:
+  bioproject: "PRJNA1099139"
+citation: "Montúfar-Romero M, Valenzuela-Muñoz V, Valenzuela-Miranda D, Gallardo-Escárate C. Hypoxia in the blue mussel Mytilus chilensis induces a transcriptome shift associated with endoplasmic reticulum stress, metabolism, and immune response. Genes (Basel). 2024;15(6):658."
+species: "Mytilus chilensis"
+strain_population_family: "Farmed adult mussels (6.3 +/- 0.5 cm) from Puerto Montt, Chile, collected April 2022 and acclimated 38 days"
+genome_assembly: null
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "10 days at 2.0 mg/L dissolved oxygen (hypoxia), 12.5 C, 34.5 ppt; the deposited gill library for this condition is not yet identified among gills_g1-g5"
+control_condition: "Normoxia, 7.2 mg/L dissolved oxygen; deposited library not yet identified among gills_g1-g5"
+stressor_class: "hypoxia"
+exposure:
+  intensity: "2.0 mg/L dissolved oxygen (nitrogen bubbling) against 7.2 mg/L"
+  duration: "10 days hypoxia; the design continues with reoxygenation (6 mg/L) and a second hypoxia period, sampled at 10, 20, 40, 50 and 60 days"
+  timing: "chronic, tide-informed exposure in a recirculating system"
+phenotype: "hypoxia_tolerance"
+phenotype_direction: "No tolerance phenotype is measured; AREE would record the gill transcriptional response to hypoxia relative to normoxia"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 2
+biological_replication: "SRA holds one library per condition per tissue (gills_g1-g5, gland_g1-g5, muscle_g1-g5; 15 in all), although the paper describes three replicate pools of 9 mussels per group and three tanks per treatment. The deposited libraries are probably the replicate pools merged, so the primary gill contrast is 1 v 1 with no within-group replication."
+platform: "Illumina, 2 x 101 bp paired-end (Macrogen); SRA metadata wrongly lists Helicos HeliScope"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered_blocked_unresolved_sample_labels"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1099139"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1099139"
+    - "https://doi.org/10.3390/genes15060658"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "Blocking issue: the g1-g5 labels are not explained in SRA, BioSample or the paper. Five deposited groups per tissue match control plus four hypoxia/reoxygenation periods (hypoxia 10 d, reoxygenation 20 d, reoxygenation 40 d, hypoxia 50 d), but the order is unknown. The mapping must come from the authors (or a strong biological check such as hypoxia-marker induction) before any contrast is run."
+  - "With one library per condition, no within-group variance can be estimated and no AREE effect size with a standard error can be produced; this record documents the dataset and is not expected to reach harmonization unless replicate-level FASTQs are released."
+  - "M. chilensis has no assembly in INSDC or RefSeq; the authors used an unpublished 'M. chilensis genome V1'. Within the M. edulis species complex, M. edulis (GCF_963676685.1) or M. galloprovincialis (GCF_965363235.1) from config/references.yaml are plausible cross-mapping references with existing ortholog maps to Magallana gigas."
+  - "A companion BioProject (PRJNA1240298) holds 16S microbiome amplicons from the same hypoxia trial and is not RNA-seq."
+  - "Read counts (21-27 million read pairs, about 200 bases per spot) show the runs are paired-end Illumina despite the Helicos instrument label."

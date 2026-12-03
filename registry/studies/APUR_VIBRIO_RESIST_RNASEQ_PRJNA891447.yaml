@@ -1,0 +1,45 @@
+study_id: APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447
+doi: "10.3389/fimmu.2023.1150280"
+accessions:
+  bioproject: "PRJNA891447"
+citation: "Jeria E, Oyanedel D, Rojas R, Farlora R, Lira G, Mercado A, Muñoz K, Destoumieux-Garzón D, Brokordt K, Schmitt P. Resistance of Argopecten purpuratus scallop larvae to vibriosis is associated with the front-loading of immune genes and enhanced antimicrobial response. Front Immunol. 2023;14:1150280."
+species: "Argopecten purpuratus"
+strain_population_family: "Four full-sibling larval families from a nested paternal half-sibling cross (7 sires x 21 dams) of 16-month-old cultured broodstock from Tongoy Bay, Coquimbo, Chile, produced at the Universidad Católica del Norte hatchery (LCCM-UCN). Resistant families F10 and F12 share a sire; susceptible families F8 and F9 share a sire."
+genome_assembly: null
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "whole_larva"
+life_stage: "larva"
+experimental_treatment: "Larvae of the two most resistant families (F10, F12; 23.1% and 17.5% affected at 24 h after V. bivalvicida VPAP30 challenge), sampled uninfected at time 0 (library labels F10_T0, F12_T0)"
+control_condition: "Larvae of the two most susceptible families (F8, F9; 84.5% and 61.6% affected at 24 h), sampled uninfected at time 0 (library labels F8_T0, F9_T0)"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "Family phenotype from Vibrio bivalvicida VPAP30 at about 1e5 cfu/mL (the dose that affected 50% of multiparental larvae), 100 larvae/well in triplicate, 18 C; libraries in the primary contrast are uninfected"
+  duration: "Phenotype scored at 24 h; RNA sampled at 0 h (primary contrast) and 8 h post-infection"
+  timing: "Late veliger larvae, 21 days post-fertilization (180-200 um), reared at 17 C"
+phenotype: "disease_resistance"
+phenotype_direction: "Lower percentage of affected larvae 24 h after V. bivalvicida challenge is favorable; the primary contrast records constitutive (front-loaded) expression in resistant relative to susceptible families before infection"
+phenotype_units: "percent affected larvae at 24 h"
+resilience_classification: "resilience_associated"
+sample_size: 11
+biological_replication: "11 uninfected larval libraries, each a pool of about 15,000 larvae from one 1 L flask: 6 resistant (F10 and F12, 3 flasks each) and 5 susceptible (F9 x 3, F8 x 2; F8_T0_1 is not in SRA although the paper reports 24 libraries). Flasks are replicates within a family; the independent units of the resistance contrast are 2 families per class, and each class comes from a single sire, so resistance is confounded with sire and family background. The 12 infected (T8) libraries and one V. bivalvicida library are deposited but not in the primary contrast."
+platform: "Illumina NovaSeq 6000, 2 x 150 bp paired-end"
+data_availability:
+  raw: true
+  processed: true
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA891447"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA891447"
+    - "https://doi.org/10.3389/fimmu.2023.1150280"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "First non-C. gigas study for AREE. A. purpuratus has no assembly in INSDC or RefSeq: the authors mapped to a draft genome (PRJNA418203, reads only) and then to a de novo tissue transcriptome (Flores-Herrera et al. 2019, Fish Shellfish Immunol 89:505-515). A reference and an ortholog map to Magallana gigas (for example via Argopecten irradians or a de novo assembly) must be added to config/references.yaml before reanalysis."
+  - "Resistance is a family-level phenotype measured on separate wells of the same families, not on the sequenced larvae. With two families per class from one sire each, genotype, sire and family environment (one 250 L rearing tank per family) are confounded with resistance; the contrast is suggestive of front-loading, not proof that these genes confer resistance."
+  - "Library F8_T0_1 is missing from SRA (23 larval libraries deposited against 24 reported), leaving 5 susceptible libraries at time 0."
+  - "A second record could test the infection response (T8 versus T0, blocking on family) or the family-by-infection interaction; it would share the T0 libraries with this record and belong to the same dependence group."
+  - "Group labels come from SRA library names (F<family>_T<hours>_<replicate>) and the family phenotypes from Figure 1 of the publication; the sample BioSample (SAMN31328117) is shared by all larval runs and carries no group attributes."
