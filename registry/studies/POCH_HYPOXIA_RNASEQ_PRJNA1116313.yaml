@@ -1,0 +1,45 @@
+study_id: POCH_HYPOXIA_RNASEQ_PRJNA1116313
+doi: null
+accessions:
+  bioproject: "PRJNA1116313"
+  sra: "SRP509839"
+citation: "University of Georgia. Differential gene expression patterns among wasting Pisaster ochraceus individuals following organic matter enrichment (TagSeq of tube feet). NCBI BioProject PRJNA1116313; registered 2024, public 2025. No linked publication identified. Samples come from the organic-matter enrichment experiment of Aquino CA, Besemer RM, DeRito CM, Kocian J, Porter IR, Raimondi PT, Rede JE, Schiebelhut LM, Sparks JP, Wares JP, Hewson I. Evidence That Microorganisms at the Animal-Water Interface Drive Sea Star Wasting Disease. Front Microbiol. 2020;11:610009 (doi:10.3389/fmicb.2020.610009)."
+species: "Pisaster ochraceus"
+strain_population_family: "Wild ochre sea stars collected at the Bodega Bay jetty, California, July 2019, acclimated 7 days in Bodega Marine Laboratory sea tables (Hewson laboratory)"
+genome_assembly: "GCA_010994315.2"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "tube_feet"
+life_stage: "adult"
+experimental_treatment: "Organic matter amendment of the holding water, which lowers dissolved oxygen at the animal-water interface and induced wasting (group labels not yet resolved)"
+control_condition: "Unamended holding water (group labels not yet resolved)"
+stressor_class: "hypoxia"
+exposure:
+  intensity: "Organic matter enrichment (amount and resulting dissolved oxygen to be taken from Aquino et al. 2020)"
+  duration: "15 days, tube feet sampled repeatedly (days 0, 4, 8, 10, 12, 14, 15 in run labels)"
+  timing: "Repeated non-invasive sampling of the same individuals through disease onset"
+phenotype: "hypoxia_tolerance"
+phenotype_direction: "Remaining free of wasting under organic-matter enrichment is favorable"
+phenotype_units: "wasting onset (day) or health status at sampling"
+resilience_classification: "stress_response"
+sample_size: 89
+biological_replication: "89 TagSeq libraries of tube feet from numbered individual stars sampled on several days (run label <star>.<day>_S<n>, e.g. 1.0, 1.4, 1.8, 1.15). The number of stars per arm, their treatment and their wasting status are not in the BioSamples or run metadata; individual must be a random effect once labels are known."
+platform: "Illumina NovaSeq 6000, TagSeq (3' tag), single-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered_blocked_unresolved_sample_labels"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1116313"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1116313"
+    - "https://doi.org/10.3389/fmicb.2020.610009"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "Blocked: treatment (amended v control) and health status per star and day are not deposited. They may be recoverable from the supplement of Aquino et al. 2020 by star number, or must be requested from the submitters (University of Georgia; samples from the Hewson laboratory, Cornell)."
+  - "No publication of this TagSeq dataset has been found; the BioProject description reports differential expression accompanying the progression of wasting."
+  - "Organic matter enrichment is a proxy for hypoxia; oxygen at the animal surface was inferred, not measured on these animals, and microbial activity is a co-varying factor."
+  - "TagSeq gives about one read per transcript; quantification must skip length correction, as for CGIG_HEAT_RNASEQ_PRJNA913164. The P. ochraceus reference GCA_010994315.2 has no RefSeq annotation."

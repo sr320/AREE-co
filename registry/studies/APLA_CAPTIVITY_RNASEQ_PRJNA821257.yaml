@@ -1,0 +1,45 @@
+study_id: APLA_CAPTIVITY_RNASEQ_PRJNA821257
+doi: "10.1111/mec.16947"
+accessions:
+  bioproject: "PRJNA821257"
+  pmid: "37009965"
+citation: "Morin M, Jönsson M, Wang CK, Craik DJ, Degnan SM, Degnan BM. Captivity induces a sweeping and sustained genomic response in a starfish. Mol Ecol. 2023;32(13):3541-3556."
+species: "Acanthaster planci"
+strain_population_family: "Adult crown-of-thorns starfish (Pacific lineage, often called Acanthaster cf. solaris) from Davies Reef and Lynch's Reef, central Great Barrier Reef, Australia, December 2019; captive animals held in aquaria at The University of Queensland"
+genome_assembly: "GCF_054643075.1"
+annotation_version: "GCF_054643075.1-RS_2026_08"
+assay_type: "rnaseq"
+tissue: "coelomocytes"
+life_stage: "adult"
+experimental_treatment: "Coelomocytes from starfish translocated to and held in aquaria (BioSample isolation_source 'Aquarium'), sampled at days 0, 15 and 30, fed or unfed"
+control_condition: "Coelomocytes sampled from wild starfish on the reef (BioSample isolation_source 'Great Barrier Reef')"
+stressor_class: "handling_or_transport_stress"
+exposure:
+  intensity: "Collection, transport and captivity in aquaria; half of captive animals unfed"
+  duration: "Up to 30 days in captivity (sampled at days 0, 15 and 30)"
+  timing: "Chronic; the publication reports no reversion toward the wild state by day 30"
+phenotype: "metabolic_resilience"
+phenotype_direction: "Expression closer to the wild state is taken as less stressed; captivity raised oxidative-stress and energy-metabolism genes and lowered cell-signalling genes"
+phenotype_units: null
+resilience_classification: "environmental_exposure"
+sample_size: 42
+biological_replication: "42 coelomocyte libraries: 18 from 13 wild individuals (BioSample isolate; some wild individuals have more than one library) and 24 from 8 captive individuals sampled at days 0, 15 and 30 (4 fed, 4 unfed). Captive animals are the independent units of the captivity contrast and were sampled repeatedly, so individual must be a random effect; tank allocation is not in the metadata. A further 133 libraries from seven external and internal tissues of wild animals (gonads, papulae, radial nerve cord, skin, spines, sensory tentacles, tube feet) are deposited but not in this contrast."
+platform: "Illumina HiSeq 4000"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA821257"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA821257"
+    - "https://doi.org/10.1111/mec.16947"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "The publication reports 13 wild and 8 captive coelomocyte transcriptomes; BioSamples give 18 wild coelomocyte libraries for 13 isolates, so duplicate or technical libraries must be identified from the paper's supplement and collapsed. The full text is not open access in PMC."
+  - "Captivity bundles translocation, handling, artificial water quality and, for unfed animals, food limitation. Day 0 captive samples were taken after transport, so no captive time point is free of handling stress. A fed-versus-unfed record would share the captive libraries with this one."
+  - "Wild and captive animals were sampled at different places and partly different dates, so site and date are confounded with captivity."
+  - "GCF_054643075.1 (COTS_SCS) is a South China Sea assembly; Great Barrier Reef animals belong to the same Pacific lineage, but the older GCF_001949145.1 (OKI-Apl_1.0, Okinawa) is the assembly the authors' group has used. An ortholog map to the bivalve set must be added before reanalysis."

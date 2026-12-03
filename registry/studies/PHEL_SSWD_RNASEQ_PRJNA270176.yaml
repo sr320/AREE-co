@@ -1,0 +1,48 @@
+study_id: PHEL_SSWD_RNASEQ_PRJNA270176
+doi: "10.1371/journal.pone.0133053"
+accessions:
+  bioproject: "PRJNA270176"
+  sra: "SRP051104"
+  pmid: "26176852"
+  pmcid: "PMC4503460"
+citation: "Fuess LE, Eisenlord ME, Closek CJ, Tracy AM, Mauntz R, Gignoux-Wolfsohn S, Moritsch MM, Yoshioka R, Burge CA, Harvell CD, Friedman CS, Hewson I, Hershberger PK, Roberts SB. Up in Arms: Immune and Nervous System Response to Sea Star Wasting Disease. PLoS One. 2015;10(7):e0133053."
+species: "Pycnopodia helianthoides"
+strain_population_family: "Wild-collected sunflower sea stars (radius about 16 cm) from four Washington sites with no reported wasting at collection in 2014: Friday Harbor Laboratories, Langley (South Whidbey), Port Hadlock Marina and Dabob Bay"
+genome_assembly: "GCA_032158295.1"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "coelomocytes"
+life_stage: "adult"
+experimental_treatment: "Injected with the 0.22 um (virus-sized) fraction of tissue homogenate from three P. helianthoides with wasting signs (run labels 'Treated FHL', 'Treated L', 'Treated PH')"
+control_condition: "Injected with the same 0.22 um fraction after boiling 7 min (run labels 'Control FHL', 'Control DB', 'Control PH')"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "Virus-sized (0.22 um filtered) homogenate of tube feet, dermis and coelomic fluid from three wasting donors, injected into the coelom, aboral arm dermis and arm base; dose not quantified"
+  duration: "9 days post-injection, when all three treated stars showed small lesions"
+  timing: "Acute challenge at about 9.5 C, 30-31 psu, individual 37.8 L flow-through tanks at USGS Marrowstone Marine Field Station; acclimation 3 days to 2.5 months depending on collection site"
+phenotype: "immune_responsiveness"
+phenotype_direction: "All treated stars developed early lesions; the record captures the coelomocyte response at first visible disease, not variation in survival"
+phenotype_units: "presence of wasting lesions"
+resilience_classification: "disease_associated"
+sample_size: 6
+biological_replication: "6 coelomocyte libraries, one sea star each: 3 treated (Friday Harbor, Langley, Port Hadlock) and 3 heat-killed controls (Friday Harbor, Dabob Bay, Port Hadlock). Each star had its own tank. Collection site, and so acclimation time, is only partly balanced across arms (Langley only treated, Dabob Bay only control). SRA holds 7 runs; 'Treated FHL' was sequenced twice and should be collapsed to one library."
+platform: "Illumina HiSeq 2000, paired-end"
+data_availability:
+  raw: true
+  processed: true
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA270176"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA270176"
+    - "https://doi.org/10.1371/journal.pone.0133053"
+    - "https://doi.org/10.6084/m9.figshare.1441384"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "Very small (3 v 3) with collection site and acclimation time partly confounded with treatment."
+  - "The 0.22 um filtrate was used because a densovirus was then the candidate agent; Vibrio pectenicida, later shown to cause wasting in this species (Prentice et al. 2025), would be removed by this filter, so what caused disease in the treated stars is unresolved. The contrast should not be pooled with whole-homogenate challenges (PHEL_SSWD_RNASEQ_PRJNA1440140) without that caveat."
+  - "The P. helianthoides reference (GCA_032158295.1) has no RefSeq annotation; the original analysis used a de novo transcriptome (figshare 1441384). A reference entry and ortholog map must be added before reanalysis."
+  - "The donor homogenates differ from those used in PRJNA1440140, but both studies are from the same group and facility; they are independent BioProjects with separate animals."

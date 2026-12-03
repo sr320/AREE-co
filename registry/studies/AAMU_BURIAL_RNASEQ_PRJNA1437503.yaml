@@ -1,0 +1,43 @@
+study_id: AAMU_BURIAL_RNASEQ_PRJNA1437503
+doi: null
+accessions:
+  bioproject: "PRJNA1437503"
+  sra: "SRP683865"
+citation: "Zhejiang Sci-Tech University. Transcriptomic response study of Asterias amurensis to sediment burial. NCBI BioProject PRJNA1437503; registered 2026. No linked publication identified; the design appears to follow Dong H et al. Int J Mol Sci. 2025;26(11):5208 (doi:10.3390/ijms26115208) for Patiria pectinifera."
+species: "Asterias amurensis"
+strain_population_family: "Wild northern Pacific sea stars collected off Qingdao, China, October 2024"
+genome_assembly: "GCF_032118995.1"
+annotation_version: "GCF_032118995.1-RS_2025_03"
+assay_type: "rnaseq"
+tissue: "tube_feet"
+life_stage: "not_recorded"
+experimental_treatment: "Sediment burial (library names Asterias_amurensis_burial-1 to -3)"
+control_condition: "No burial (library names Asterias_amurensis_control-1 to -3)"
+stressor_class: "sediment_burial"
+exposure:
+  intensity: "Not deposited (the companion P. pectinifera study used 5 cm of deep-sea sediment)"
+  duration: "Not deposited (24 h in the companion study)"
+  timing: "Acute (assumed from the companion study)"
+phenotype: "survival"
+phenotype_direction: "Survival and maintained function after burial are favorable"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 6
+biological_replication: "6 tube-foot libraries, 3 burial and 3 control (about 20 million read pairs each). Whether each library is one animal or a pooled replicate aquarium is not deposited."
+platform: "Illumina NovaSeq 6000, paired-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437503"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1437503"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "No publication found; burial depth, duration and pooling are inferred from the companion P. pectinifera study (PPEC_BURIAL_RNASEQ_PRJNA1197689) and must be confirmed."
+  - "3 v 3; life stage not recorded."
+  - "A. amurensis has a RefSeq-annotated chromosome assembly (GCF_032118995.1, RS_2025_03), so this is the sea star record closest to reanalysis-ready; it still needs a reference entry and ortholog map in config/references.yaml."
