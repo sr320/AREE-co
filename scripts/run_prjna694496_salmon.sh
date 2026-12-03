@@ -36,7 +36,8 @@ for input_path in "$SAMPLESHEET" "$DESIGN_SHEET" "$GENTROME" "$DECOYS" "$TX2GENE
 done
 
 mkdir -p "$QUANT_DIR" "$QC_DIR" "$RESULTS_DIR"
-if [[ ! -s "$SALMON_INDEX/versionInfo.json" ]]; then
+# Salmon 1.x marks a finished index with versionInfo.json; Salmon 2.x writes info.json instead.
+if [[ ! -s "$SALMON_INDEX/versionInfo.json" && ! -s "$SALMON_INDEX/info.json" ]]; then
   salmon index \
     --transcripts "$GENTROME" \
     --decoys "$DECOYS" \
