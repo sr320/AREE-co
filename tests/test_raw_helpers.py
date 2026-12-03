@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from aree.raw.fastq import (
-    download, download_once, download_runs, load_run_manifest, run_mates, total_fastq_bytes,
+    CorruptDownloadError, download, download_once, download_runs, load_run_manifest, run_mates, total_fastq_bytes,
     write_nfcore_samplesheet,
 )
 from aree.raw.gff import gene_annotations, parse_attributes
@@ -72,6 +72,55 @@ def test_checksum_mismatch_is_never_promoted(server, tmp_path):
     with pytest.raises(ValueError, match="MD5"):
         download_once(url, destination, len(payload), "0" * 32)
     assert not destination.exists()
+
+
+def test_failed_download_leaves_no_partial_file(server, tmp_path):
+    url, payload, _ = server
+    destination = tmp_path / "run_1.fastq.gz"
+    with pytest.raises(CorruptDownloadError):
+        download_once(url, destination, len(payload), "0" * 32)
+    assert not destination.with_suffix(".gz.part").exists()
+
+
+def test_corrupt_completed_partial_is_discarded_and_fetched_again(server, tmp_path, capsys):
+    url, payload, md5 = server
+    destination = tmp_path / "run_1.fastq.gz"
+    # Full size but wrong bytes: the state six PRJNA593309 files were left in.
+    destination.with_suffix(".gz.part").write_bytes(b"X" * len(payload))
+    download(url, destination, len(payload), md5)
+    assert destination.read_bytes() == payload
+    assert "downloading again from the start" in capsys.readouterr().out
+
+
+def test_oversized_partial_is_discarded_and_fetched_again(server, tmp_path):
+    url, payload, md5 = server
+    destination = tmp_path / "run_1.fastq.gz"
+    destination.with_suffix(".gz.part").write_bytes(payload + b"extra")
+    download(url, destination, len(payload), md5)
+    assert destination.read_bytes() == payload
+
+
+def test_a_file_that_keeps_failing_its_checksum_gives_up(server, tmp_path, capsys):
+    url, payload, _ = server
+    destination = tmp_path / "run_1.fastq.gz"
+    with pytest.raises(CorruptDownloadError):
+        download(url, destination, len(payload), "0" * 32, corrupt_retries=2)
+    assert capsys.readouterr().out.count("downloading again from the start") == 2
+    assert not destination.exists()
+    assert not destination.with_suffix(".gz.part").exists()
+
+
+def test_one_failed_file_does_not_stop_the_others(server, tmp_path):
+    url, payload, md5 = server
+
+    def row(run, digest):
+        return {"run_accession": run, "layout": "single", "fastq_1": url,
+                "fastq_1_bytes": str(len(payload)), "fastq_1_md5": digest}
+
+    output = tmp_path / "fastq"
+    with pytest.raises(RuntimeError, match=r"1 of 3 downloads failed:\n.*bad_1\.fastq\.gz"):
+        download_runs([row("good", md5), row("bad", "0" * 32), row("also_good", md5)], output, workers=1)
+    assert sorted(path.name for path in output.iterdir()) == ["also_good_1.fastq.gz", "good_1.fastq.gz"]
 
 
 def test_existing_file_must_match_checksum(tmp_path):

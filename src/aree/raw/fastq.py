@@ -16,6 +16,13 @@ from pathlib import Path
 NETWORK_ERRORS = (socket.timeout, TimeoutError, ConnectionError, urllib.error.URLError, http.client.IncompleteRead)
 
 
+class CorruptDownloadError(ValueError):
+    """A downloaded or partial file failed its size or MD5 check and has been deleted.
+
+    Nothing is left behind, so ``download`` can fetch the file again from the start.
+    """
+
+
 def md5sum(path):
     digest = hashlib.md5()
     with Path(path).open("rb") as handle:
@@ -85,7 +92,9 @@ def download_once(url, destination, expected_bytes, expected_md5, timeout=60):
     """Download url to destination via a ``.part`` file, resuming it when the server allows.
 
     An existing destination or completed ``.part`` file is accepted only if its size and MD5
-    match; nothing is ever promoted to destination without passing both checks.
+    match; nothing is ever promoted to destination without passing both checks. A ``.part``
+    file that fails them is deleted and ``CorruptDownloadError`` raised, so a retry starts
+    clean; an existing destination that fails them is left alone and raises ``ValueError``.
     """
     destination = Path(destination)
     if destination.exists():
@@ -99,9 +108,11 @@ def download_once(url, destination, expected_bytes, expected_md5, timeout=60):
             os.replace(str(partial), str(destination))
             print("verified completed partial {}".format(destination), flush=True)
             return
-        raise ValueError("Completed partial file fails MD5 validation: {}".format(partial))
+        partial.unlink()
+        raise CorruptDownloadError("Completed partial file fails MD5 validation: {}".format(partial))
     if partial.exists() and partial.stat().st_size > expected_bytes:
-        raise ValueError("Partial file is larger than expected: {}".format(partial))
+        partial.unlink()
+        raise CorruptDownloadError("Partial file is larger than expected: {}".format(partial))
 
     offset = partial.stat().st_size if partial.exists() else 0
     request = urllib.request.Request(url)
@@ -116,23 +127,42 @@ def download_once(url, destination, expected_bytes, expected_md5, timeout=60):
         with partial.open("ab" if append else "wb") as target:
             shutil.copyfileobj(source, target, length=1024 * 1024)
     if partial.stat().st_size != expected_bytes or md5sum(partial) != expected_md5:
-        raise ValueError("Downloaded file fails size or MD5 validation: {}".format(partial))
+        partial.unlink()
+        raise CorruptDownloadError("Downloaded file fails size or MD5 validation: {}".format(partial))
     os.replace(str(partial), str(destination))
     print("downloaded and verified {}".format(destination), flush=True)
 
 
-def download(url, destination, expected_bytes, expected_md5, retries=12, timeout=60):
-    """``download_once`` with exponential backoff (capped at 30 s) on network errors."""
-    for attempt in range(retries + 1):
+def download(url, destination, expected_bytes, expected_md5, retries=12, timeout=60, corrupt_retries=2):
+    """``download_once`` with exponential backoff (capped at 30 s) on network errors.
+
+    A file that arrives corrupt has already been deleted, so it is fetched again from the
+    start, up to ``corrupt_retries`` times. That limit is kept separate and small because a
+    file that keeps failing may mean the manifest's MD5 is wrong, and each retry is a full
+    download.
+    """
+    network_failures = corrupt_failures = 0
+    while True:
         try:
             return download_once(url, destination, expected_bytes, expected_md5, timeout=timeout)
-        except NETWORK_ERRORS as error:
-            if attempt == retries:
+        except CorruptDownloadError as error:
+            corrupt_failures += 1
+            if corrupt_failures > corrupt_retries:
                 raise
-            delay = min(2 ** attempt, 30)
+            print(
+                "{} (corrupt attempt {}/{}); downloading again from the start".format(
+                    error, corrupt_failures, corrupt_retries + 1
+                ),
+                flush=True,
+            )
+        except NETWORK_ERRORS as error:
+            if network_failures == retries:
+                raise
+            delay = min(2 ** network_failures, 30)
+            network_failures += 1
             print(
                 "network error for {} (attempt {}/{}): {}; retrying in {}s".format(
-                    destination, attempt + 1, retries + 1, error, delay
+                    destination, network_failures, retries + 1, error, delay
                 ),
                 flush=True,
             )
@@ -144,7 +174,11 @@ def fastq_path(output_dir, run_accession, mate):
 
 
 def download_runs(rows, output_dir, workers=1, retries=12, timeout=60):
-    """Download every mate of every manifest run into output_dir, verifying each file."""
+    """Download every mate of every manifest run into output_dir, verifying each file.
+
+    One file failing does not stop the others: every download is finished or given up on
+    first, and then a single error lists each file that failed.
+    """
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     jobs = [
         (
@@ -156,10 +190,18 @@ def download_runs(rows, output_dir, workers=1, retries=12, timeout=60):
         for row in rows
         for mate in run_mates(row)
     ]
+    failures = []
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        futures = [executor.submit(download, *job, retries=retries, timeout=timeout) for job in jobs]
+        futures = {executor.submit(download, *job, retries=retries, timeout=timeout): job for job in jobs}
         for future in as_completed(futures):
-            future.result()
+            try:
+                future.result()
+            except Exception as error:
+                print("failed {}: {}".format(futures[future][1], error), flush=True)
+                failures.append((futures[future][1], error))
+    if failures:
+        raise RuntimeError("{} of {} downloads failed:\n{}".format(
+            len(failures), len(jobs), "\n".join("  {}: {}".format(path, error) for path, error in failures)))
 
 
 def sample_name(row):
