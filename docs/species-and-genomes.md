@@ -20,7 +20,7 @@ under `data/mappings/`.
 
 ## Versioned Multi-Species Bivalve Reference Catalog & Ortholog Releases
 
-Eight RefSeq bivalve assemblies are cataloged in `config/references.yaml` and fetched/verified via `aree fetch-reference` (and Nextflow module `modules/fetch_reference.nf`):
+Ten RefSeq assemblies (eight bivalves and two sea stars) are cataloged in `config/references.yaml` and fetched/verified via `aree fetch-reference` (and Nextflow module `modules/fetch_reference.nf`):
 
 | Code | Species | Assembly | Annotation Release | TaxID |
 | :--- | :--- | :--- | :--- | :--- |
@@ -32,5 +32,9 @@ Eight RefSeq bivalve assemblies are cataloged in `config/references.yaml` and fe
 | `mtros` | *Mytilus trossulus* | `GCF_036588685.1` | `GCF_036588685.1-RS_2024_02` | 6551 |
 | `mmerc` | *Mercenaria mercenaria* | `GCF_021730395.1` | `GCF_021730395.1-RS_2023_01` | 6596 |
 | `rphil` | *Ruditapes philippinarum* | `GCF_026571515.1` | `GCF_026571515.1-RS_2023_10` | 129788 |
+| `aplan` | *Acanthaster planci* (crown-of-thorns starfish; *A.* cf. *solaris*) | `GCF_054643075.1` | `GCF_054643075.1-RS_2026_08` | 133434 |
+| `aamur` | *Asterias amurensis* | `GCF_032118995.1` | `GCF_032118995.1-RS_2025_03` | 7602 |
+
+The two sea star references support the registered Asteroidea records (`APLA_*`, `AAMU_*`). They are not yet in an ortholog release, so their gene IDs have no mapping to *Magallana gigas*. The other registered sea stars (*Pycnopodia helianthoides* `GCA_032158295.1`, *Pisaster ochraceus* `GCA_010994315.2`, *Patiria pectinifera* `GCA_029964075.1`) have GenBank assemblies without NCBI annotation, so they cannot be cataloged until gene models are available.
 
 OrthoFinder 3.1.5 pairwise ortholog maps (`orthofinder3.1.5_8bivalves_2026-11-26_v1`) linking all seven partner species to *Magallana gigas* GeneIDs live under `data/mappings/orthologs/` (rebuilt by `scripts/build_multispecies_ortholog_maps.py`).
