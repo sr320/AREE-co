@@ -23,9 +23,12 @@ from aree.raw.reference import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_reference_catalog_resolves_all_eight_bivalves():
+def test_reference_catalog_resolves_bivalves_and_sea_stars():
     refs = list_references()
-    assert len(refs) == 8
+    assert len(refs) == 10
+    assert get_reference_spec("aplan")["accession"] == "GCF_054643075.1"
+    assert get_reference_spec("Acanthaster solaris")["accession"] == "GCF_054643075.1"
+    assert get_reference_spec("Asterias amurensis")["species_code"] == "aamur"
     assert get_reference_spec("mgigas")["accession"] == "GCF_963853765.1"
     assert get_reference_spec("Crassostrea gigas")["accession"] == "GCF_963853765.1"
     assert get_reference_spec("crassostrea_virginica")["accession"] == "GCF_053477285.1"

@@ -115,6 +115,55 @@ references:
       genomic_fna:
         filename: GCF_026571515.1_ASM2657151v2_genomic.fna.gz
         url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/026/571/515/GCF_026571515.1_ASM2657151v2/GCF_026571515.1_ASM2657151v2_genomic.fna.gz
+  GCF_032118995.1:
+    accession: GCF_032118995.1
+    species: Asterias amurensis
+    species_code: aamur
+    synonyms:
+    - northern Pacific seastar
+    ncbi_taxid: 7602
+    assembly_id: ASM3211899v1
+    annotation_release: GCF_032118995.1-RS_2025_03
+    source_base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/
+    tx2gene_genes: 18570
+    tx2gene_transcripts: 29072
+    files:
+      rna_fna:
+        filename: GCF_032118995.1_ASM3211899v1_rna.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/GCF_032118995.1_ASM3211899v1_rna.fna.gz
+        md5: 6f5e2c9ea9fcc94370e9bce317430e50
+        sha256: 17889cbca88e725ce8b29f42b86dd12b4220606d261b51d5ae442aef43fdd209
+        bytes: 27452788
+      genomic_gtf:
+        filename: GCF_032118995.1_ASM3211899v1_genomic.gtf.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/GCF_032118995.1_ASM3211899v1_genomic.gtf.gz
+        md5: aee78f2fb390c94bc39393cdc23f2f28
+        sha256: f33fdaab48e484055bfe9dc8c6a981fabbf0180f3a047712084985c2e2fc1dfc
+        bytes: 8760461
+      protein_faa:
+        filename: GCF_032118995.1_ASM3211899v1_protein.faa.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/GCF_032118995.1_ASM3211899v1_protein.faa.gz
+        md5: fcc447d89f00dd3a4260174aa9e2c665
+        sha256: e5d3b089837cc0205215d466f3362a7019c806974dd0794d23f716a52e18ab59
+        bytes: 7154488
+      feature_table_txt:
+        filename: GCF_032118995.1_ASM3211899v1_feature_table.txt.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/GCF_032118995.1_ASM3211899v1_feature_table.txt.gz
+        md5: a382047453b5a3028bb02885f578615d
+        sha256: 580fbbd908de0ed6b926f7d9d0044efd60875aa03389cce7fcb931f4587958c6
+        bytes: 1798259
+      genomic_gff:
+        filename: GCF_032118995.1_ASM3211899v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/GCF_032118995.1_ASM3211899v1_genomic.gff.gz
+        md5: b4940904feee0ec6451a3c6eea83f06e
+        sha256: 7b9395024d7f2713381dba7ade75cad6497d3c07592b0382da5325b2ebac741e
+        bytes: 8496593
+      genomic_fna:
+        filename: GCF_032118995.1_ASM3211899v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/118/995/GCF_032118995.1_ASM3211899v1/GCF_032118995.1_ASM3211899v1_genomic.fna.gz
+        md5: a50a39b184e5748a374c2db71f7b6d39
+        sha256: 8dff26fc31cd30375d7589d9ca8c3ccd45ace68f3b1ed5f48f463d6914297531
+        bytes: 141916595
   GCF_036588685.1:
     accession: GCF_036588685.1
     species: Mytilus trossulus
@@ -191,6 +240,57 @@ references:
       genomic_fna:
         filename: GCF_053477285.1_ASM5347728v1_genomic.fna.gz
         url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/053/477/285/GCF_053477285.1_ASM5347728v1/GCF_053477285.1_ASM5347728v1_genomic.fna.gz
+  GCF_054643075.1:
+    accession: GCF_054643075.1
+    species: Acanthaster planci
+    species_code: aplan
+    synonyms:
+    - Acanthaster cf. solaris
+    - Acanthaster solaris
+    - crown-of-thorns starfish
+    ncbi_taxid: 133434
+    assembly_id: COTS_SCS
+    annotation_release: GCF_054643075.1-RS_2026_08
+    source_base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/
+    tx2gene_genes: 21201
+    tx2gene_transcripts: 46203
+    files:
+      rna_fna:
+        filename: GCF_054643075.1_COTS_SCS_rna.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/GCF_054643075.1_COTS_SCS_rna.fna.gz
+        md5: c0bae979a41e73409d157924914f5657
+        sha256: 481293d1b75bf1832e5bf064f7a457ba12a5d3b1073fff9346d9b4e5a5d366e2
+        bytes: 43868885
+      genomic_gtf:
+        filename: GCF_054643075.1_COTS_SCS_genomic.gtf.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/GCF_054643075.1_COTS_SCS_genomic.gtf.gz
+        md5: 277256f10db34efc4ee696c6a9beaeec
+        sha256: ce01fd0a1e832cbdbbcbd731da73dca4eaf39be8e0b4ba16ab81615e9e888332
+        bytes: 13875867
+      protein_faa:
+        filename: GCF_054643075.1_COTS_SCS_protein.faa.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/GCF_054643075.1_COTS_SCS_protein.faa.gz
+        md5: bd93c27f247695624a85f8d6dbf71a49
+        sha256: f3e827e85ea717023dfef67961d0401bdefabb85ef20ac0e599a208a9e592821
+        bytes: 9902995
+      feature_table_txt:
+        filename: GCF_054643075.1_COTS_SCS_feature_table.txt.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/GCF_054643075.1_COTS_SCS_feature_table.txt.gz
+        md5: d974416055ffd3f48b7768c8cb872bcd
+        sha256: fe00430a8c5a8784927f3ab2db601e1f76231f2271b60c693eaa67dc4678c548
+        bytes: 2503881
+      genomic_gff:
+        filename: GCF_054643075.1_COTS_SCS_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/GCF_054643075.1_COTS_SCS_genomic.gff.gz
+        md5: 3d17c77e00fc18df01b4ac3239944a4a
+        sha256: e9510b97854077e3e8302bf0cbb8a3ea00be4c529ba71aa832b97b38837738d9
+        bytes: 13009095
+      genomic_fna:
+        filename: GCF_054643075.1_COTS_SCS_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/643/075/GCF_054643075.1_COTS_SCS/GCF_054643075.1_COTS_SCS_genomic.fna.gz
+        md5: 007fd920ff2bf52fa2292522c89405a0
+        sha256: fe94a2bc1d93c8de4a103cd9606aae7b663f22d995defd0c998da2cc65bbbdab
+        bytes: 134880170
   GCF_963676685.1:
     accession: GCF_963676685.1
     species: Mytilus edulis

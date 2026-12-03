@@ -40,4 +40,4 @@ provenance:
 limitations:
   - "No publication found; burial depth, duration and pooling are inferred from the companion P. pectinifera study (PPEC_BURIAL_RNASEQ_PRJNA1197689) and must be confirmed."
   - "3 v 3; life stage not recorded."
-  - "A. amurensis has a RefSeq-annotated chromosome assembly (GCF_032118995.1, RS_2025_03), so this is the sea star record closest to reanalysis-ready; it still needs a reference entry and ortholog map in config/references.yaml."
+  - "A. amurensis has a RefSeq-annotated chromosome assembly (GCF_032118995.1, RS_2025_03), cataloged in config/references.yaml as aamur, so this is the sea star record closest to reanalysis-ready; it still has no ortholog map to the bivalve set."
