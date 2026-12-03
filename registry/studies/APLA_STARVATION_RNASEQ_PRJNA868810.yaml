@@ -1,0 +1,43 @@
+study_id: APLA_STARVATION_RNASEQ_PRJNA868810
+doi: null
+accessions:
+  bioproject: "PRJNA868810"
+  sra: "SRP392289"
+citation: "South China Sea Institute of Oceanology, Chinese Academy of Sciences. Transcriptome sequencing data from starved Crown-of-Thorn starfish. NCBI BioProject PRJNA868810; registered 2022. No linked publication identified."
+species: "Acanthaster planci"
+strain_population_family: "Crown-of-thorns starfish from a coral reef (location not provided), collected December 2021"
+genome_assembly: "GCF_054643075.1"
+annotation_version: "GCF_054643075.1-RS_2026_08"
+assay_type: "rnaseq"
+tissue: "stomach"
+life_stage: "not_recorded"
+experimental_treatment: "Starved (BioSample replicate 'S'; libraries S1-S6, assumed starved)"
+control_condition: "Fed (BioSample replicate 'F'; libraries F1-F2, assumed fed)"
+stressor_class: "nutritional_limitation"
+exposure:
+  intensity: "Food deprivation; regime not deposited"
+  duration: "Not deposited"
+  timing: "Not deposited"
+phenotype: "metabolic_resilience"
+phenotype_direction: "Not defined by the submitters; the BioProject aims to describe the response to starvation stress"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 8
+biological_replication: "8 stomach libraries, presumably one starfish each: 6 labelled S and 2 labelled F. With 2 controls the contrast has very little power, and holding conditions are not deposited."
+platform: "Illumina NovaSeq 6000, paired-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA868810"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA868810"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "The reading of 'F' as fed and 'S' as starved is inferred from the BioProject title and is not stated in the metadata; it should be confirmed with the submitters or a publication before analysis. The six S libraries may also be a starvation time series."
+  - "Only 2 control libraries; no publication found; starvation length and life stage are not deposited."
+  - "Same submitting institute as APLA_COLDSTARV_RNASEQ_PRJNA1416491, but different animals and years."

@@ -1,0 +1,46 @@
+study_id: POCH_SSWD_RNASEQ_PRJNA603587
+doi: "10.1111/mec.15386"
+accessions:
+  bioproject: "PRJNA603587"
+  pmid: "32069379"
+citation: "Ruiz-Ramos DV, Schiebelhut LM, Hoff KJ, Wares JP, Dawson MN. An initial comparative genomic autopsy of wasting disease in sea stars. Mol Ecol. 2020;29(6):1087-1102."
+species: "Pisaster ochraceus"
+strain_population_family: "Wild ochre sea stars from two California sites recorded as McClures Beach (CCM) and Lifeboat House (LHM) (48 libraries) and Friday Harbor Laboratory, Washington (2 libraries), spanning four size classes and three colour morphs"
+genome_assembly: "GCA_010994315.2"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "multi_tissue"
+life_stage: "adult"
+experimental_treatment: "Tissue from individuals with wasting signs (BioSample disease status 'Symptomatic')"
+control_condition: "Tissue from individuals without wasting signs (BioSample disease status 'Asymptomatic')"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "Natural field exposure during the wasting epizootic; no experimental inoculation"
+  duration: "Not controlled"
+  timing: "Field-collected; sequencing batch and feeding status recorded per library"
+phenotype: "disease_susceptibility"
+phenotype_direction: "Absence of wasting signs is favorable"
+phenotype_units: "symptomatic or asymptomatic"
+resilience_classification: "disease_associated"
+sample_size: 50
+biological_replication: "50 libraries from 18 individuals (BioSample individual id), three tissues per individual where available: pyloric caecum 15 asymptomatic and 2 symptomatic, tube feet 14 and 3, dermis 14 and 2. Only 7 libraries are symptomatic, from a few individuals, so independent replication of the disease contrast is very small; tissue and individual must be modelled (tissue as fixed effect, individual as random effect), and sequencing batch (Batch_1-Batch_5), size class and feeding status are recorded covariates."
+platform: "Illumina HiSeq 4000, paired-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603587"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA603587"
+    - "https://doi.org/10.1111/mec.15386"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "The disease contrast is badly unbalanced (7 symptomatic v 43 asymptomatic libraries) and symptomatic individuals are few, so the record is suggestive at best. The publication's main design concerns size class and tissue; size-class contrasts are not registered here."
+  - "Disease status is observational: animals were not challenged, and symptomatic animals may differ in feeding status (44 of 50 libraries were 'Not feeding'), size and collection site."
+  - "The publication also integrates temperature-treatment expression data; those libraries are not in this BioProject and are not part of this record."
+  - "The full text is not open access in PMC; design details come from the abstract and BioSample attributes, and per-library metadata should be checked against the publication's supplement before analysis."
+  - "GCA_010994315.2 is this group's own P. ochraceus assembly but is GenBank-only with no RefSeq annotation; the BRAKER annotation from the publication must be obtained and an ortholog map built before reanalysis."

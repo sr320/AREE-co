@@ -1,0 +1,46 @@
+study_id: POCH_HEAT_RNASEQ_PRJNA357374
+doi: "10.7717/peerj.3696"
+accessions:
+  bioproject: "PRJNA357374"
+  pmid: "28828278"
+  pmcid: "PMC5562136"
+citation: "Chandler VK, Wares JP. RNA expression and disease tolerance are associated with a \"keystone mutation\" in the ochre sea star Pisaster ochraceus. PeerJ. 2017;5:e3696."
+species: "Pisaster ochraceus"
+strain_population_family: "Wild ochre sea stars collected at about 0 m tidal height in the Friday Harbor Laboratories marine reserve, San Juan Island, Washington, USA, June 2016; 5 EF1A ins/+ heterozygotes and 5 +/+ homozygotes, all negative for SSaDV by qPCR and without wasting signs"
+genome_assembly: "GCA_010994315.2"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "tube_feet"
+life_stage: "adult"
+experimental_treatment: "Distal tube feet sampled after 8 days at ambient +3 C (BioSample temp 15)"
+control_condition: "Distal tube feet from the same individuals sampled at ambient sea-table temperature before the warming trial (BioSample temp 12)"
+stressor_class: "temperature"
+exposure:
+  intensity: "+3 C above ambient flow-through seawater (about 15 C against 12 C)"
+  duration: "8 days"
+  timing: "Sustained moderate warming; individuals sampled before and after the trial (repeated measures)"
+phenotype: "thermal_tolerance"
+phenotype_direction: "Faster righting under warming is favorable; EF1A ins heterozygotes righted about 1.8 times faster than +/+ homozygotes at both temperatures and are associated with lower wasting mortality in the field"
+phenotype_units: "righting time (s)"
+resilience_classification: "stress_response"
+sample_size: 20
+biological_replication: "20 tube-foot libraries from 10 individuals, each sampled at 12 C and at 15 C (paired, BioSample isolate Po1-Po11, Po4 absent); 5 EF1A ins/+ and 5 +/+ individuals. Individuals were held together in shared flow-through sea tables in Vexar enclosures, so the sea table, not the animal, is the unit of the temperature treatment."
+platform: "Illumina NextSeq 500, 75 bp paired-end, stranded TruSeq"
+data_availability:
+  raw: true
+  processed: true
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA357374"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA357374"
+    - "https://doi.org/10.7717/peerj.3696"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "Temperature is confounded with time in captivity: every individual was sampled first at ambient and then after 8 days at +3 C, with no parallel ambient-held group. The paired contrast (~ individual + temperature) measures warming plus 8 days in sea tables."
+  - "All animals shared one sea-table system, so the temperature treatment has a single replicate unit."
+  - "The EF1A genotype (ins/+ v +/+) is not in the BioSample attributes; it is given in the publication's Table S1. The authors note individual Po5, typed +/+, clusters with ins heterozygotes in expression. A genotype or genotype-by-temperature record would need those labels and would share every library with this record."
+  - "The P. ochraceus reference GCA_010994315.2 (Ruiz-Ramos et al. 2020) is GenBank-only with no RefSeq annotation; the authors' BRAKER gene models or a new annotation and an ortholog map must be added to config/references.yaml before reanalysis. The original analysis used de novo Trinity assemblies."

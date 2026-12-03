@@ -1,0 +1,46 @@
+study_id: POCH_SSWD_RNASEQ_PRJNA934423
+doi: "10.1098/rspb.2023.0347"
+accessions:
+  bioproject: "PRJNA934423"
+  pmid: "37403510"
+  pmcid: "PMC10320347"
+citation: "Pespeni MH, Lloyd MM. Sea stars resist wasting through active immune and collagen systems. Proc Biol Sci. 2023;290(2002):20230347."
+species: "Pisaster ochraceus"
+strain_population_family: "Wild, initially asymptomatic adult ochre sea stars (mean radius 9.7 cm) collected by SCUBA at 5-10 m around Monterey Harbor wharf, California, USA, May and June 2016; shipped overnight to the University of Vermont"
+genome_assembly: "GCA_010994315.2"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "epidermis"
+life_stage: "adult"
+experimental_treatment: "Epidermal biopsies from individuals showing wasting signs at the time of sampling (symptom number 1-5; lesion-edge tissue when lesions were present)"
+control_condition: "Epidermal biopsies from individuals grossly normal at the time of sampling (symptom number 0), including the 8 stars that stayed asymptomatic for the whole experiment"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "No experimental inoculation; wasting developed after field exposure and collection, shipping and holding unfed in artificial seawater at 12 C"
+  duration: "15 days, biopsies every 3 days"
+  timing: "Natural disease progression in the laboratory; 16 of 24 sequenced individuals developed wasting"
+phenotype: "disease_resistance"
+phenotype_direction: "Remaining asymptomatic over the 15-day experiment is favorable; the primary contrast compares samples taken in the wasting state with samples taken in the asymptomatic state"
+phenotype_units: "symptom number (0 asymptomatic to 5 dead)"
+resilience_classification: "disease_associated"
+sample_size: 93
+biological_replication: "93 epidermal biopsy libraries from 24 individuals (isolate Po_03 onward) sampled repeatedly every 3 days: 54 taken while an individual was asymptomatic and 39 while it was wasting. 8 individuals stayed asymptomatic and 16 wasted. Each star was held in its own 6.5 L container in one of two incubators, so individuals are the independent units and individual must be a random effect; incubator is a candidate blocking factor."
+platform: "Illumina HiSeq 2000, paired-end, TruSeq stranded mRNA"
+data_availability:
+  raw: true
+  processed: true
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA934423"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA934423"
+    - "https://doi.org/10.1098/rspb.2023.0347"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "Disease state, symptom number and sampling day are not in the BioSamples (the isolation_source field holds an unevaluated spreadsheet formula); they must come from the publication's supplementary table S1 or the Dryad archive before analysis."
+  - "Disease state changes within individuals over time, so state is partly confounded with time held unfed in artificial seawater. An alternative record could compare day-0 biopsies of stars that later wasted with those that stayed asymptomatic (a predictive, resilience-associated contrast); it would share libraries with this record."
+  - "No inoculation was done; the agent is unknown and exposure in the field is assumed, not measured."
+  - "The P. ochraceus reference GCA_010994315.2 is GenBank-only with no RefSeq annotation; the authors used a 10,004-transcript de novo assembly. A reference entry and ortholog map must be added before reanalysis."

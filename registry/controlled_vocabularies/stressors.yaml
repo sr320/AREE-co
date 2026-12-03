@@ -10,4 +10,5 @@ stressors:
   - pollutant_exposure
   - handling_or_transport_stress
   - multi_stressor_exposure
+  - sediment_burial
 

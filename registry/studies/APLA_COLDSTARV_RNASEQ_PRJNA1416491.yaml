@@ -1,0 +1,43 @@
+study_id: APLA_COLDSTARV_RNASEQ_PRJNA1416491
+doi: null
+accessions:
+  bioproject: "PRJNA1416491"
+  sra: "SRP671147"
+citation: "South China Sea Institute of Oceanology, Chinese Academy of Sciences. Transcriptomic data of crown-of-thorns starfish under food limitation and low temperature stress. NCBI BioProject PRJNA1416491; registered 2026, public 2026. No linked publication identified."
+species: "Acanthaster planci"
+strain_population_family: "Adult crown-of-thorns starfish collected in Hainan, China (South China Sea), April 2023"
+genome_assembly: "GCF_054643075.1"
+annotation_version: "GCF_054643075.1-RS_2026_08"
+assay_type: "rnaseq"
+tissue: "multi_tissue"
+life_stage: "adult"
+experimental_treatment: "Starved at low temperature (run titles 'Low temperature starvation'; library prefixes LD, LS, LT)"
+control_condition: "Starved at normal temperature (run titles 'Normal temperature starvation'; library prefixes ND, NS, NT)"
+stressor_class: "temperature"
+exposure:
+  intensity: "Low against normal holding temperature under food restriction; temperatures not deposited"
+  duration: "Not deposited"
+  timing: "Not deposited"
+phenotype: "thermal_tolerance"
+phenotype_direction: "Not defined by the submitters; the BioProject aims to describe low-temperature adaptation of a tropical species under food restriction, which bears on its spread to cooler waters"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 24
+biological_replication: "24 libraries: 3 tissues (digestive gland D, stomach S, tube feet T) x 2 temperatures x 4 replicates (run titles 'Rep 1-4'). Whether replicate n is the same animal across the three tissues is not stated (BioSample isolates are per library); if so, tissue is a within-animal factor and 8 animals (4 per temperature) are the independent units. Tank allocation is not deposited."
+platform: "Illumina HiSeq 2500, paired-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1416491"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1416491"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "No publication found; temperatures, duration, feeding regime and animal identity across tissues are not deposited. The BioProject title says 'food limitation and low temperature', but both arms are labelled starvation, so the registered contrast is temperature under starvation, not food limitation."
+  - "Cold exposure for a tropical corallivore is a range-limit question rather than an aquaculture stressor; phenotype direction is not defined."
+  - "Per-tissue records may be preferable to one multi-tissue record; they would share animals if replicates are the same individuals."

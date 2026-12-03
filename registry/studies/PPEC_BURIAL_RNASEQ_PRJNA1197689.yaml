@@ -1,0 +1,46 @@
+study_id: PPEC_BURIAL_RNASEQ_PRJNA1197689
+doi: "10.3390/ijms26115208"
+accessions:
+  bioproject: "PRJNA1197689"
+  pmid: "40508018"
+  pmcid: "PMC12154441"
+citation: "Dong H, Wan L, Wang C, Sun C, Wang X, Xu L. Transcriptomic Responses of Blue Bat Star Patiria pectinifera to Sediment Burial. Int J Mol Sci. 2025;26(11):5208."
+species: "Patiria pectinifera"
+strain_population_family: "Wild blue bat stars collected at 6 m off Qingdao, China, in 2023 and held 5 days in the laboratory before the experiment"
+genome_assembly: "GCA_029964075.1"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "tube_feet"
+life_stage: "not_recorded"
+experimental_treatment: "Buried under 5 cm of deep-sea sediment (East Pacific polymetallic nodule area, sieved to fine and coarse fractions) for 24 h (run titles 'experiment 1-3')"
+control_condition: "Held in the same type of aquarium without sediment (run titles 'control 1-3')"
+stressor_class: "sediment_burial"
+exposure:
+  intensity: "5 cm sediment burial, the median sediment increase expected near marine aggregate dredging and analogous to deep-sea mining plumes"
+  duration: "24 h"
+  timing: "Acute"
+phenotype: "survival"
+phenotype_direction: "Survival and maintained function after burial are favorable; tissue was taken from surviving animals"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 6
+biological_replication: "6 tube-foot libraries, 3 burial and 3 control (SRR31720740-SRR31720745). The publication describes 7 individuals per group with three replicates per group, so each library is probably a replicate aquarium (pooled animals); whether the three replicates are separate aquaria is not stated."
+platform: "Illumina NovaSeq 6000, 150 bp paired-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1197689"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1197689"
+    - "https://doi.org/10.3390/ijms26115208"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "Sediment burial is a new stressor class for AREE (added to the controlled vocabulary with this record); it combines physical smothering, hypoxia and altered feeding, and has no bivalve counterpart in the registry yet."
+  - "3 v 3 with uncertain pooling; tissue was taken only from survivors, so the response is conditioned on survival."
+  - "The P. pectinifera reference GCA_029964075.1 (Ppec_1.0) is GenBank-only with no RefSeq annotation; the authors used a de novo assembly. A reference entry and ortholog map must be added before reanalysis."
+  - "Same burial protocol and group as AAMU_BURIAL_RNASEQ_PRJNA1437503 (Asterias amurensis); the two are separate animals and species."

@@ -1,0 +1,48 @@
+study_id: PHEL_SSWD_RNASEQ_PRJNA1440140
+doi: "10.1002/ece3.74379"
+accessions:
+  bioproject: "PRJNA1440140"
+  pmid: "42780574"
+  pmcid: "PMC13597471"
+citation: "Crandall G, Gehman AM, Davis K, Prentice MB, Harvell D, White SJ, Hershberger P, Roberts S. A Comparison of Juvenile and Adult Sunflower Sea Star Transcriptomic Responses to Challenge With Sea Star Wasting Disease Tissue Homogenates. Ecol Evol. 2026;16(9):e74379."
+species: "Pycnopodia helianthoides"
+strain_population_family: "Wild-collected sunflower sea stars from Washington, USA: adults from Dallas Bank off Protection Island and San Juan Island (2021 and 2022), juveniles (8-14 cm diameter) from Whidbey and Camano Islands (2022); quarantined 2 weeks at USGS Marrowstone Marine Field Station before challenge"
+genome_assembly: "GCA_032158295.1"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "coelomocytes"
+life_stage: "adult"
+experimental_treatment: "Injected with unfiltered raw tissue homogenate from a wasting adult P. helianthoides (BioSample treatment 'exposed'); the inoculum was later shown to contain Vibrio pectenicida"
+control_condition: "Size-paired sea stars injected with heat-killed (boiled 10 min) homogenate from the same wasting donor (BioSample treatment 'control')"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "400 uL homogenate for adults (four 100 uL injections), 200 uL for juveniles (four 50 uL injections); pathogen dose not quantified"
+  duration: "Coelomocytes sampled when the exposed partner autotomized an arm (on average about day 10); trials ran 14 days (2021) and 18 days (2022)"
+  timing: "Acute challenge at about 10.5 C in individual flow-through tanks; each exposed star and its size-matched control sampled on the same day"
+phenotype: "immune_responsiveness"
+phenotype_direction: "Exposed stars developed wasting (arm twisting, autotomy, death); the record captures the coelomocyte response to a lethal wasting challenge, not variation in survival among individuals"
+phenotype_units: "gross disease signs (normal, arm twisting, arm autotomy, dead)"
+resilience_classification: "disease_associated"
+sample_size: 28
+biological_replication: "28 coelomocyte libraries, one sea star each, 14 exposed and 14 control (BioSample treatment attribute). 2021 Adult SSWD Challenge: 8 exposed and 8 control adults. 2022 Age Class SSWD Challenge: 3 exposed and 3 control adults, 3 exposed and 3 control juveniles. Each star was held in its own tank, so animals are the independent units; exposed and control stars were size-paired and sampled in pairs, and the two trials are separate experiments (year is a blocking factor)."
+platform: "Illumina NovaSeq 6000, 150 bp paired-end (Azenta)"
+data_availability:
+  raw: true
+  processed: true
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1440140"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1440140"
+    - "https://doi.org/10.1002/ece3.74379"
+    - "https://doi.org/10.5281/zenodo.14728718"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "First sea star (Asteroidea) record for AREE. The P. helianthoides reference (GCA_032158295.1, Schiebelhut et al. 2024, J Hered) is GenBank-only with no RefSeq annotation; the authors aligned with HISAT2/StringTie and annotated by BLASTx against Swiss-Prot. A reference entry, gene models and an ortholog map to the existing bivalve set must be added to config/references.yaml before reanalysis, and cross-phylum comparison with bivalve records will rest on deep orthology."
+  - "Juveniles and adults are pooled here with trial (2021, 2022) and age class as blocking factors. The publication's focus is the age-class comparison, which has only 3 v 3 per age class; a separate juvenile record would be weakly powered."
+  - "Both trials are part of the experiment set of Prentice et al. 2025 (Nat Ecol Evol, doi:10.1038/s41559-025-02797-2; BioProject PRJNA1195080), whose coelomic-fluid RNA-seq and amplicon data may come from the same animals. Any record built from PRJNA1195080 must share a dependence group with this one."
+  - "The pairing (exposed star and its size-matched control) is recorded in the authors' Data S1 and Zenodo archive, not in the BioSamples (sea_star_ID_number only); it needs to be recovered to model pairs."
+  - "Disease timing differs among exposed stars, so the sampling point is a disease stage (first arm autotomy), not a fixed time since injection."
