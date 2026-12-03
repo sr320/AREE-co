@@ -5,8 +5,8 @@ accessions:
 citation: "Flores-Herrera P, Farlora R, González R, Brokordt K, Schmitt P. De novo assembly, characterization of tissue-specific transcriptomes and identification of immune related genes from the scallop Argopecten purpuratus. Fish Shellfish Immunol. 2019;89:505-515."
 species: "Argopecten purpuratus"
 strain_population_family: "Adult scallops from Tongoy Bay, Coquimbo, Chile, collected 2016"
-genome_assembly: null
-annotation_version: null
+genome_assembly: "GCF_041381155.1"
+annotation_version: "RS_2024_10"
 assay_type: "rnaseq"
 tissue: "hemocytes"
 life_stage: "adult"
@@ -41,5 +41,5 @@ limitations:
   - "The publication is a de novo transcriptome resource that pools the immune conditions for assembly and compares tissues; it does not report an infection contrast. The link between the paper and PRJNA494400 is inferred from matching library counts (18 libraries, three tissues, HiSeq 4000) and authors, not stated in the BioProject."
   - "Two libraries per group per tissue gives very low power; gill and digestive-gland records (the same 2 v 2 design) could be added, but all three tissues may share animals and should be treated as one dependence group."
   - "Exposure details (V. splendidus strain, dose, sampling time for gill and digestive gland) are not in the public metadata and must be taken from the paper before reanalysis; the 24 h timing is inferred from hemocyte labels only."
-  - "A. purpuratus has no assembly in INSDC or RefSeq; a reference and ortholog map must be added before reanalysis (see APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447)."
+  - "A. purpuratus has no assembly in INSDC or RefSeq; AREE cross-maps to A. irradians (GCF_041381155.1, reference code airra), and an ortholog map to Magallana gigas is still needed (see APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447)."
   - "All runs share BioSample SAMN10165638; groups come from SRA library names (NI = not injected, FSW = filtered seawater, Vs = V. splendidus)."

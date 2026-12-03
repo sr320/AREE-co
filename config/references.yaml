@@ -202,6 +202,55 @@ references:
       genomic_fna:
         filename: GCF_036588685.1_PNRI_Mtr1.1.1.hap1_genomic.fna.gz
         url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/036/588/685/GCF_036588685.1_PNRI_Mtr1.1.1.hap1/GCF_036588685.1_PNRI_Mtr1.1.1.hap1_genomic.fna.gz
+  GCF_041381155.1:
+    accession: GCF_041381155.1
+    species: Argopecten irradians
+    species_code: airra
+    synonyms:
+    - bay scallop
+    ncbi_taxid: 31199
+    assembly_id: Ai_NY
+    annotation_release: GCF_041381155.1-RS_2024_10
+    source_base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/
+    tx2gene_genes: 28858
+    tx2gene_transcripts: 46823
+    files:
+      rna_fna:
+        filename: GCF_041381155.1_Ai_NY_rna.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/GCF_041381155.1_Ai_NY_rna.fna.gz
+        md5: 05ebe6f86543f754a5662b3711c71c05
+        sha256: b40a977a386f684432e2f3fd9edd8fed244857fedacecdd4c53ff7c1213073dd
+        bytes: 35511294
+      genomic_gtf:
+        filename: GCF_041381155.1_Ai_NY_genomic.gtf.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/GCF_041381155.1_Ai_NY_genomic.gtf.gz
+        md5: 91d44e920d6bf7f98fe1740445e10ae2
+        sha256: f89bb7b45197b75ca6c94eb8b4cf6ddcc0d06df6f6a8e60771b01a98ff18e074
+        bytes: 12845435
+      protein_faa:
+        filename: GCF_041381155.1_Ai_NY_protein.faa.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/GCF_041381155.1_Ai_NY_protein.faa.gz
+        md5: 7631e845df018ab32b98fd34b7310fe5
+        sha256: 6792e47263e39b734c6d3b332f492b408274b0b4fa48a5547a6749865f506d69
+        bytes: 9580753
+      feature_table_txt:
+        filename: GCF_041381155.1_Ai_NY_feature_table.txt.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/GCF_041381155.1_Ai_NY_feature_table.txt.gz
+        md5: 5d68af838cd8698c0be770c07d27b4ae
+        sha256: 26ca61850850709db2e073244b02cf31b72e31f39362fa6389a58f21591ad3f6
+        bytes: 2824728
+      genomic_gff:
+        filename: GCF_041381155.1_Ai_NY_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/GCF_041381155.1_Ai_NY_genomic.gff.gz
+        md5: dd679507ccb6208ee1fa9087311299b4
+        sha256: 1a8c4c02c8a333f33283160eef669215232d965c0f405318298c5349c61bd712
+        bytes: 12802238
+      genomic_fna:
+        filename: GCF_041381155.1_Ai_NY_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/041/381/155/GCF_041381155.1_Ai_NY/GCF_041381155.1_Ai_NY_genomic.fna.gz
+        md5: d12715c31a0775f726707c2a7dc008dc
+        sha256: e8aa93e2401bf45190aab651c6ef99ddda41b3bc0c16070734dacdf2bb888262
+        bytes: 242811327
   GCF_053477285.1:
     accession: GCF_053477285.1
     species: Crassostrea virginica
