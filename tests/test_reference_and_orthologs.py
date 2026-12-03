@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_reference_catalog_resolves_bivalves_and_sea_stars():
     refs = list_references()
-    assert len(refs) == 10
+    assert len(refs) == 11
     assert get_reference_spec("aplan")["accession"] == "GCF_054643075.1"
     assert get_reference_spec("Acanthaster solaris")["accession"] == "GCF_054643075.1"
     assert get_reference_spec("Asterias amurensis")["species_code"] == "aamur"
