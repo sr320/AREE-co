@@ -1,0 +1,45 @@
+study_id: CCHO_AZAMETHIPHOS_RNASEQ_PRJNA743852
+doi: "10.1016/j.margen.2022.100970"
+accessions:
+  bioproject: "PRJNA743852"
+citation: "Núñez-Acuña G, Fernandez C, Sanhueza-Guevara S, Gallardo-Escárate C. Transcriptome profiling of the early developmental stages in the giant mussel Choromytilus chorus exposed to delousing drugs. Mar Genomics. 2022;65:100970."
+species: "Choromytilus chorus"
+strain_population_family: "Larvae from broodstock collected at Coliumo, Concepción, Chile (36 deg 31' S, 72 deg 57' W), August 2018"
+genome_assembly: null
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "whole_larva"
+life_stage: "larva"
+experimental_treatment: "Trochophore and D larvae exposed to 1000 ppb azamethiphos (library labels AC2T1, AC2T2)"
+control_condition: "Trochophore and D larvae without drug (library labels Ctrl-T1, Ctrl-T2)"
+stressor_class: "pollutant_exposure"
+exposure:
+  intensity: "1000 ppb azamethiphos (salmon-farm delousing organophosphate); 10 ppb azamethiphos and 10 and 1000 ppb deltamethrin also deposited"
+  duration: "Not recorded in the public metadata (to be confirmed from the publication)"
+  timing: "Early development: trochophore (T1) and D larva (T2)"
+phenotype: "larval_viability"
+phenotype_direction: "No viability is reported with the sequencing metadata; AREE would record the transcriptional response of non-target mussel larvae to delousing-drug exposure"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 12
+biological_replication: "12 whole-larva libraries tested as ~ stage + condition: 6 controls and 6 at 1000 ppb azamethiphos, 3 replicates per stage (trochophore, D larva). Each library is a pool of larvae; pool size and whether replicates are separate culture vessels or subsamples of one vessel are not recorded. The full deposit is 30 libraries (control and 4 drug treatments x 2 stages x 3)."
+platform: "Illumina MiSeq, single-end"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA743852"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA743852"
+    - "https://doi.org/10.1016/j.margen.2022.100970"
+  curator: "AREE contributors"
+  curation_date: "2026-12-03"
+limitations:
+  - "C. chorus has no genome assembly or annotation in INSDC or RefSeq. Reanalysis needs a de novo transcriptome or cross-mapping to a Mytilus reference (M. edulis or M. galloprovincialis in config/references.yaml); cross-genus mapping will lose reads and genes, so mapping rate must be reported."
+  - "The paper reports that the largest changes are between developmental stages; stage is blocked in the primary model, but drug-by-stage interactions are not tested in this record."
+  - "Exposure duration, culture volume and larval density are not in the public metadata; the publication is not open access and these must be read from it before reanalysis."
+  - "Further records could cover 10 ppb azamethiphos and both deltamethrin doses; they would share the 6 control libraries and belong to one dependence group (PRJNA743852_controls)."
+  - "Groups come from SRA library names and experiment titles (Ctrl/AC/DC = control/azamethiphos/deltamethrin, 1/2 = 10/1000 ppb, T1/T2 = trochophore/D larva); about 7.5-15.1 million single-end MiSeq reads per library."
