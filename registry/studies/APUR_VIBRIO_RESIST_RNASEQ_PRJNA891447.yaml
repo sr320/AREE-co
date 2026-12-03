@@ -5,8 +5,8 @@ accessions:
 citation: "Jeria E, Oyanedel D, Rojas R, Farlora R, Lira G, Mercado A, Muñoz K, Destoumieux-Garzón D, Brokordt K, Schmitt P. Resistance of Argopecten purpuratus scallop larvae to vibriosis is associated with the front-loading of immune genes and enhanced antimicrobial response. Front Immunol. 2023;14:1150280."
 species: "Argopecten purpuratus"
 strain_population_family: "Four full-sibling larval families from a nested paternal half-sibling cross (7 sires x 21 dams) of 16-month-old cultured broodstock from Tongoy Bay, Coquimbo, Chile, produced at the Universidad Católica del Norte hatchery (LCCM-UCN). Resistant families F10 and F12 share a sire; susceptible families F8 and F9 share a sire."
-genome_assembly: null
-annotation_version: null
+genome_assembly: "GCF_041381155.1"
+annotation_version: "RS_2024_10"
 assay_type: "rnaseq"
 tissue: "whole_larva"
 life_stage: "larva"
@@ -38,7 +38,7 @@ provenance:
   curator: "AREE contributors"
   curation_date: "2026-12-03"
 limitations:
-  - "First non-C. gigas study for AREE. A. purpuratus has no assembly in INSDC or RefSeq: the authors mapped to a draft genome (PRJNA418203, reads only) and then to a de novo tissue transcriptome (Flores-Herrera et al. 2019, Fish Shellfish Immunol 89:505-515). A reference and an ortholog map to Magallana gigas (for example via Argopecten irradians or a de novo assembly) must be added to config/references.yaml before reanalysis."
+  - "A. purpuratus has no assembly in INSDC or RefSeq (the authors mapped to a draft genome, PRJNA418203 reads only, then a de novo tissue transcriptome from Flores-Herrera et al. 2019). AREE cross-maps to the congeneric bay scallop A. irradians (GCF_041381155.1, RS_2024_10; reference code airra): 50.4% of a 500,000-pair subsample of F10_T0_1 maps (53.5-54.9% with relaxed scoring), so most unmapped reads lack an annotated counterpart rather than diverge in sequence. Genes absent from or divergent in A. irradians are not measured, and an ortholog map from airra to Magallana gigas is still needed before cross-species synthesis."
   - "Resistance is a family-level phenotype measured on separate wells of the same families, not on the sequenced larvae. With two families per class from one sire each, genotype, sire and family environment (one 250 L rearing tank per family) are confounded with resistance; the contrast is suggestive of front-loading, not proof that these genes confer resistance."
   - "Library F8_T0_1 is missing from SRA (23 larval libraries deposited against 24 reported), leaving 5 susceptible libraries at time 0."
   - "A second record could test the infection response (T8 versus T0, blocking on family) or the family-by-infection interaction; it would share the T0 libraries with this record and belong to the same dependence group."

@@ -21,9 +21,12 @@ SALMON_INDEX="$REFERENCE_DIR/salmon_index_decoy"
 for executable in salmon fastqc Rscript; do
   command -v "$executable" >/dev/null 2>&1 || { echo "missing required executable: $executable" >&2; exit 1; }
 done
-for input_path in "$SAMPLESHEET" "$DESIGN_SHEET" "$TX2GENE" "$SALMON_INDEX/versionInfo.json"; do
+for input_path in "$SAMPLESHEET" "$DESIGN_SHEET" "$TX2GENE"; do
   [[ -s "$input_path" ]] || { echo "missing required input: $input_path" >&2; exit 1; }
 done
+# Salmon 1.x marks a finished index with versionInfo.json; Salmon 2.x writes info.json instead.
+[[ -s "$SALMON_INDEX/versionInfo.json" || -s "$SALMON_INDEX/info.json" ]] ||
+  { echo "missing required input: Salmon index in $SALMON_INDEX" >&2; exit 1; }
 
 mkdir -p "$QUANT_DIR" "$QC_DIR"
 missing_fastqc=()

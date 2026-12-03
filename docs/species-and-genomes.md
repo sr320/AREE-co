@@ -20,7 +20,7 @@ under `data/mappings/`.
 
 ## Versioned Multi-Species Bivalve Reference Catalog & Ortholog Releases
 
-Ten RefSeq assemblies (eight bivalves and two sea stars) are cataloged in `config/references.yaml` and fetched/verified via `aree fetch-reference` (and Nextflow module `modules/fetch_reference.nf`):
+Eleven RefSeq assemblies (nine bivalves and two sea stars) are cataloged in `config/references.yaml` and fetched/verified via `aree fetch-reference` (and Nextflow module `modules/fetch_reference.nf`):
 
 | Code | Species | Assembly | Annotation Release | TaxID |
 | :--- | :--- | :--- | :--- | :--- |
@@ -32,9 +32,12 @@ Ten RefSeq assemblies (eight bivalves and two sea stars) are cataloged in `confi
 | `mtros` | *Mytilus trossulus* | `GCF_036588685.1` | `GCF_036588685.1-RS_2024_02` | 6551 |
 | `mmerc` | *Mercenaria mercenaria* | `GCF_021730395.1` | `GCF_021730395.1-RS_2023_01` | 6596 |
 | `rphil` | *Ruditapes philippinarum* | `GCF_026571515.1` | `GCF_026571515.1-RS_2023_10` | 129788 |
+| `airra` | *Argopecten irradians* (bay scallop) | `GCF_041381155.1` | `GCF_041381155.1-RS_2024_10` | 31199 |
 | `aplan` | *Acanthaster planci* (crown-of-thorns starfish; *A.* cf. *solaris*) | `GCF_054643075.1` | `GCF_054643075.1-RS_2026_08` | 133434 |
 | `aamur` | *Asterias amurensis* | `GCF_032118995.1` | `GCF_032118995.1-RS_2025_03` | 7602 |
 
 The two sea star references support the registered Asteroidea records (`APLA_*`, `AAMU_*`). They are not yet in an ortholog release, so their gene IDs have no mapping to *Magallana gigas*. The other registered sea stars (*Pycnopodia helianthoides* `GCA_032158295.1`, *Pisaster ochraceus* `GCA_010994315.2`, *Patiria pectinifera* `GCA_029964075.1`) have GenBank assemblies without NCBI annotation, so they cannot be cataloged until gene models are available.
+
+The bay scallop reference is a cross-species stand-in for the Chilean scallop *Argopecten purpuratus* (`APUR_*` records), which has no assembly in INSDC or RefSeq; the two species hybridize. On 500,000 read pairs of PRJNA891447 larval library F10_T0_1, Salmon 2.3.4 maps 50.4% to the *A. irradians* transcriptome (ISR library), rising only to 53.5-54.9% at `--minScoreFraction` 0.5-0.4, so the unmapped fraction is mostly reads without an annotated counterpart (larval gut microalgae, bacteria, rRNA, unannotated transcripts) rather than sequence divergence; 14,614 genes reach TPM >= 1 in that 1% subsample.
 
 OrthoFinder 3.1.5 pairwise ortholog maps (`orthofinder3.1.5_8bivalves_2026-11-26_v1`) linking all seven partner species to *Magallana gigas* GeneIDs live under `data/mappings/orthologs/` (rebuilt by `scripts/build_multispecies_ortholog_maps.py`).
