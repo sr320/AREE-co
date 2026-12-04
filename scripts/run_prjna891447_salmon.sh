@@ -78,3 +78,11 @@ Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$PRIMARY_SHEET"
 Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$PRIMARY_SHEET" "$TX2GENE" "$RESULTS_DIR/resistance_0h_by_family" \
   --reference=susceptible_0h --test=resistant_0h --replicates=0 --min-samples=2 --collapse-by=family \
   "--ma-title=Resistant versus susceptible families before infection (flasks summed per family)"
+# Infection response within each resistance class, blocking on family (12 libraries each).
+for class in resistant susceptible; do
+  Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$ANALYSIS_ROOT/deseq2_samplesheet_infection_${class}.csv" \
+    "$TX2GENE" "$RESULTS_DIR/infection_${class}" --reference="${class}_0h" --test="${class}_8h" --replicates=0 \
+    --covariate=family "--ma-title=V. bivalvicida 8 h versus 0 h, ${class} families"
+done
+# Whether the 8 h response differs by class, with per-family responses as a consistency check.
+Rscript "$SCRIPT_DIR/prjna891447_class_by_infection.R" "$ANALYSIS_ROOT" "$TX2GENE" "$RESULTS_DIR/class_by_infection"
