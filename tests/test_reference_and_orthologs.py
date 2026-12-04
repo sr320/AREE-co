@@ -8,6 +8,7 @@ import yaml
 
 from aree.harmonize.identifiers import load_mapping, map_identifier
 from aree.harmonize.orthologs import (
+    DEFAULT_RELEASE,
     build_all_multispecies_maps,
     build_mgigas_orthogroup_index,
     build_species_to_mgigas_map,
@@ -152,17 +153,23 @@ def test_ortholog_builders_cardinality_and_identifier_lookup(tmp_path):
     summaries = build_all_multispecies_maps(of_dir, all_out, species_codes=["cvirg"])
     assert len(summaries) == 1
     assert (all_out / "release_summary.tsv").exists()
+    assert (all_out / "cvirg_to_mgigas_orthofinder_v2.tsv").exists()
+    assert (all_out / "mgigas_orthogroups_v2.tsv").exists()
 
 
 def test_committed_ortholog_release_integrity():
     ortho_dir = ROOT / "data" / "mappings" / "orthologs"
     summary = pd.read_csv(ortho_dir / "release_summary.tsv", sep="\t")
-    assert set(summary["species_code"]) == {"cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil"}
-    cvirg = pd.read_csv(ortho_dir / "cvirg_to_mgigas_orthofinder_v1.tsv", sep="\t", usecols=[
-        "feature_id_original", "feature_id_standardized", "mapping_confidence", "orthogroup_single_copy_8sp",
-    ])
-    assert cvirg["feature_id_original"].is_unique
-    assert set(cvirg["mapping_confidence"]).issubset({
-        "one-to-one ortholog", "many-to-one ortholog", "one-to-many ortholog", "inferred"
-    })
-    assert (ortho_dir / "mgigas_orthogroups_v1.tsv").exists()
+    assert set(summary["species_code"]) == {"cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil", "aplan", "aamur"}
+    for code in ("cvirg", "aplan", "aamur"):
+        table = pd.read_csv(ortho_dir / "{}_to_mgigas_orthofinder_v2.tsv".format(code), sep="\t", usecols=[
+            "feature_id_original", "feature_id_standardized", "mapping_confidence", "mapping_release",
+            "orthogroup_single_copy_all_species",
+        ])
+        assert table["feature_id_original"].is_unique
+        assert set(table["mapping_confidence"]).issubset({
+            "one-to-one ortholog", "many-to-one ortholog", "one-to-many ortholog", "inferred"
+        })
+        assert set(table["mapping_release"]) == {DEFAULT_RELEASE}
+    assert (ortho_dir / "mgigas_orthogroups_v2.tsv").exists()
+    assert not list(ortho_dir.glob("*_v1.tsv"))

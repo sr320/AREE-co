@@ -1,4 +1,4 @@
-"""Multi-species bivalve OrthoFinder 3.1.5 ortholog mapping builders."""
+"""Multi-species OrthoFinder 3.1.5 ortholog mapping builders anchored on *Magallana gigas*."""
 
 import csv
 from collections import Counter
@@ -6,7 +6,8 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 
-DEFAULT_RELEASE = "orthofinder3.1.5_8bivalves_2026-11-26_v1"
+DEFAULT_RELEASE = "orthofinder3.1.5_8bivalves_2asteroids_2026-12-03_v2"
+RELEASE_VERSION = DEFAULT_RELEASE.rsplit("_", 1)[-1]
 TARGET_SPECIES_CODE = "mgigas"
 TARGET_ASSEMBLY = "GCF_963853765.1"
 
@@ -19,7 +20,10 @@ SPECIES_METADATA = {
     "mtros": ("Mytilus trossulus", "GCF_036588685.1"),
     "mmerc": ("Mercenaria mercenaria", "GCF_021730395.1"),
     "rphil": ("Ruditapes philippinarum", "GCF_026571515.1"),
+    "aplan": ("Acanthaster planci", "GCF_054643075.1"),
+    "aamur": ("Asterias amurensis", "GCF_032118995.1"),
 }
+PARTNER_CODES = [code for code in SPECIES_METADATA if code != TARGET_SPECIES_CODE]
 
 MAPPING_COLUMNS = [
     "feature_id_original",
@@ -31,7 +35,7 @@ MAPPING_COLUMNS = [
     "source_species",
     "source_assembly",
     "target_assembly",
-    "orthogroup_single_copy_8sp",
+    "orthogroup_single_copy_all_species",
     "n_source_genes_in_orthologue",
     "n_mgigas_genes_in_orthologue",
     "candidate_mgigas_gene_ids",
@@ -112,7 +116,7 @@ def build_species_to_mgigas_map(
         n_mg = len(mg_sorted)
         if n_src == 1 and n_mg == 1:
             conf = "one-to-one ortholog"
-            ev = "orthofinder3.1.5_1to1_single_copy_8sp" if is_sc else "orthofinder3.1.5_1to1"
+            ev = "orthofinder3.1.5_1to1_single_copy_all_species" if is_sc else "orthofinder3.1.5_1to1"
         elif n_src > 1 and n_mg == 1:
             conf = "many-to-one ortholog"
             ev = "orthofinder3.1.5_many_to_one"
@@ -134,7 +138,7 @@ def build_species_to_mgigas_map(
             "source_species": species_name,
             "source_assembly": source_assembly,
             "target_assembly": TARGET_ASSEMBLY,
-            "orthogroup_single_copy_8sp": "true" if is_sc else "false",
+            "orthogroup_single_copy_all_species": "true" if is_sc else "false",
             "n_source_genes_in_orthologue": n_src,
             "n_mgigas_genes_in_orthologue": n_mg,
             "candidate_mgigas_gene_ids": ";".join(_format_gene_id(g) for g in mg_sorted),
@@ -166,9 +170,9 @@ def build_mgigas_orthogroup_index(
     single_copy_ogs: Optional[Set[str]] = None,
     output_path: Optional[Path] = None,
 ) -> int:
-    """Build a *Magallana gigas*-anchored orthogroup index TSV across all 8 cataloged bivalves."""
+    """Build a *Magallana gigas*-anchored orthogroup index TSV across all cataloged species."""
     single_copy_ogs = single_copy_ogs or set()
-    partner_codes = ["cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil"]
+    partner_codes = PARTNER_CODES
     all_codes = [TARGET_SPECIES_CODE] + partner_codes
     rows = []
 
@@ -189,7 +193,7 @@ def build_mgigas_orthogroup_index(
                 rec = {
                     "feature_id_standardized": _format_gene_id(mg_gene),
                     "ortholog_reference": og,
-                    "is_single_copy_8sp": is_sc,
+                    "is_single_copy_all_species": is_sc,
                     "species_present_count": species_present,
                     "mgigas_paralogs_in_og": len(mg_genes),
                 }
@@ -200,7 +204,7 @@ def build_mgigas_orthogroup_index(
     fieldnames = [
         "feature_id_standardized",
         "ortholog_reference",
-        "is_single_copy_8sp",
+        "is_single_copy_all_species",
         "species_present_count",
         "mgigas_paralogs_in_og",
     ] + ["{}_genes".format(c) for c in partner_codes]
@@ -221,7 +225,11 @@ def build_all_multispecies_maps(
     release: str = DEFAULT_RELEASE,
     species_codes: Optional[Iterable[str]] = None,
 ) -> List[Dict[str, object]]:
-    """Build pairwise ortholog mapping TSVs, the *M. gigas* orthogroup index, and ``release_summary.tsv``."""
+    """Build pairwise ortholog mapping TSVs, the *M. gigas* orthogroup index, and ``release_summary.tsv``.
+
+    Output file names carry the release's version suffix (the part after its last underscore, e.g. ``v2``).
+    """
+    version = release.rsplit("_", 1)[-1]
     results_dir = Path(results_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -233,16 +241,16 @@ def build_all_multispecies_maps(
     n_index = build_mgigas_orthogroup_index(
         og_path,
         single_copy_ogs=single_copy,
-        output_path=output_dir / "mgigas_orthogroups_v1.tsv",
+        output_path=output_dir / "{}_orthogroups_{}.tsv".format(TARGET_SPECIES_CODE, version),
     )
 
-    codes = list(species_codes) if species_codes is not None else [c for c in SPECIES_METADATA if c != TARGET_SPECIES_CODE]
+    codes = list(species_codes) if species_codes is not None else list(PARTNER_CODES)
     summaries = []
     for code in codes:
         pair_path = results_dir / "Orthologues" / "Orthologues_{}".format(TARGET_SPECIES_CODE) / "{}__{}__{}.tsv".format(
             TARGET_SPECIES_CODE, "v", code
         )
-        out_tsv = output_dir / "{}_to_{}_orthofinder_v1.tsv".format(code, TARGET_SPECIES_CODE)
+        out_tsv = output_dir / "{}_to_{}_orthofinder_{}.tsv".format(code, TARGET_SPECIES_CODE, version)
         summary = build_species_to_mgigas_map(
             pair_path,
             species_code=code,
@@ -250,7 +258,7 @@ def build_all_multispecies_maps(
             output_path=out_tsv,
             release=release,
         )
-        summary["single_copy_8sp_orthogroups"] = len(single_copy)
+        summary["single_copy_all_species_orthogroups"] = len(single_copy)
         summary["mgigas_indexed_genes"] = n_index
         summaries.append(summary)
 
@@ -263,7 +271,7 @@ def build_all_multispecies_maps(
         "many_to_one",
         "one_to_many",
         "many_to_many_inferred",
-        "single_copy_8sp_orthogroups",
+        "single_copy_all_species_orthogroups",
         "mgigas_indexed_genes",
     ]
     with (output_dir / "release_summary.tsv").open("w", newline="", encoding="utf-8") as out:

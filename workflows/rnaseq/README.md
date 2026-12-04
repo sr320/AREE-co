@@ -59,7 +59,7 @@ new studies should use this pipeline.
 
 ## Reference Catalog & Containers
 
-Instead of manually supplying `--transcripts`, `--tx2gene`, and `--gff`, you can pass `--reference_accession` (any of the 8 bivalve RefSeq assemblies in `config/references.yaml`, e.g. `GCF_963853765.1`) to invoke `modules/fetch_reference.nf` inside the workflow (optionally with `--include_genome_decoys true` or `--reference_mirror_dir`). Pass `-profile docker` or `-profile singularity` to execute processes inside the images built from `containers/`.
+Instead of manually supplying `--transcripts`, `--tx2gene`, and `--gff`, you can pass `--reference_accession` (any RefSeq assembly in `config/references.yaml`, e.g. `GCF_963853765.1`) to invoke `modules/fetch_reference.nf` inside the workflow (optionally with `--include_genome_decoys true` or `--reference_mirror_dir`). Pass `-profile docker` or `-profile singularity` to execute processes inside the images built from `containers/`.
 
 ## Outputs (`--outdir`)
 
