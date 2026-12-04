@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 
-DEFAULT_RELEASE = "orthofinder3.1.5_8bivalves_2asteroids_2026-12-03_v2"
+DEFAULT_RELEASE = "orthofinder3.1.5_9bivalves_2asteroids_2026-12-04_v3"
 RELEASE_VERSION = DEFAULT_RELEASE.rsplit("_", 1)[-1]
 TARGET_SPECIES_CODE = "mgigas"
 TARGET_ASSEMBLY = "GCF_963853765.1"
@@ -20,6 +20,7 @@ SPECIES_METADATA = {
     "mtros": ("Mytilus trossulus", "GCF_036588685.1"),
     "mmerc": ("Mercenaria mercenaria", "GCF_021730395.1"),
     "rphil": ("Ruditapes philippinarum", "GCF_026571515.1"),
+    "airra": ("Argopecten irradians", "GCF_041381155.1"),
     "aplan": ("Acanthaster planci", "GCF_054643075.1"),
     "aamur": ("Asterias amurensis", "GCF_032118995.1"),
 }

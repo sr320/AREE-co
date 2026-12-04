@@ -1,10 +1,11 @@
 species_code	species	source_assembly	total_mapped_genes	one_to_one	many_to_one	one_to_many	many_to_many_inferred	single_copy_all_species_orthogroups	mgigas_indexed_genes
-cvirg	Crassostrea virginica	GCF_053477285.1	22504	12363	3843	1167	5131	3491	25412
-medul	Mytilus edulis	GCF_963676685.1	20735	9840	4872	875	5148	3491	25412
-mgall	Mytilus galloprovincialis	GCF_965363235.1	18105	9950	3473	875	3807	3491	25412
-mcali	Mytilus californianus	GCF_021869535.1	17213	9806	3088	866	3453	3491	25412
-mtros	Mytilus trossulus	GCF_036588685.1	20088	9483	5097	898	4610	3491	25412
-mmerc	Mercenaria mercenaria	GCF_021730395.1	20333	8627	5416	749	5541	3491	25412
-rphil	Ruditapes philippinarum	GCF_026571515.1	21974	7769	8031	712	5462	3491	25412
-aplan	Acanthaster planci	GCF_054643075.1	11788	6634	2349	736	2069	3491	25412
-aamur	Asterias amurensis	GCF_032118995.1	10960	7164	1293	815	1688	3491	25412
+cvirg	Crassostrea virginica	GCF_053477285.1	23204	12473	4307	1160	5264	3273	25426
+medul	Mytilus edulis	GCF_963676685.1	20797	9905	4930	833	5129	3273	25426
+mgall	Mytilus galloprovincialis	GCF_965363235.1	18134	10003	3527	813	3791	3273	25426
+mcali	Mytilus californianus	GCF_021869535.1	17194	9876	3010	807	3501	3273	25426
+mtros	Mytilus trossulus	GCF_036588685.1	20303	9557	5182	825	4739	3273	25426
+mmerc	Mercenaria mercenaria	GCF_021730395.1	20020	8689	5252	739	5340	3273	25426
+rphil	Ruditapes philippinarum	GCF_026571515.1	21599	7782	7774	686	5357	3273	25426
+airra	Argopecten irradians	GCF_041381155.1	17254	9906	3276	946	3126	3273	25426
+aplan	Acanthaster planci	GCF_054643075.1	11917	6653	2276	746	2242	3273	25426
+aamur	Asterias amurensis	GCF_032118995.1	11016	7169	1140	819	1888	3273	25426

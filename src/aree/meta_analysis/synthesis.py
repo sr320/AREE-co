@@ -423,7 +423,8 @@ def run_real_synthesis(
     md_parts.extend([
         "## Unpooled Harmonized Contrasts",
         "",
-        "Ten harmonized contrasts are intentionally withheld from cross-study pooling:",
+        "{} harmonized contrasts are intentionally withheld from cross-study pooling:".format(
+            len(config["unpooled_contrasts"])),
         "",
         *("- `{}`: {}".format(item["study_id"], item["reason"]) for item in config["unpooled_contrasts"]),
         "",
