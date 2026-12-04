@@ -72,3 +72,9 @@ python "$SCRIPT_DIR/summarize_salmon_qc.py" --quant-dir "$QUANT_DIR" \
 Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$PRIMARY_SHEET" "$TX2GENE" "$RESULTS_DIR/resistance_0h" \
   --reference=susceptible_0h --test=resistant_0h --replicates=0 \
   "--ma-title=Vibrio-resistant versus susceptible scallop larvae before infection"
+# Flask pools within a family are near-identical (samples separate by family on PC1 and PC2),
+# so the flask-level contrast overstates replication. This run sums each family's flasks and
+# tests 2 resistant against 2 susceptible families, the independent units of the contrast.
+Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$PRIMARY_SHEET" "$TX2GENE" "$RESULTS_DIR/resistance_0h_by_family" \
+  --reference=susceptible_0h --test=resistant_0h --replicates=0 --min-samples=2 --collapse-by=family \
+  "--ma-title=Resistant versus susceptible families before infection (flasks summed per family)"
