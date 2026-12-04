@@ -29,7 +29,7 @@ def load_findings(root, studies):
             summaries.append(dict(study_id=study_id, records=0, tested=0, significant=None,
                                   higher=None, lower=None, status='Not harmonized; see design limitations'))
             continue
-        table = read_tsv(path, usecols=EVIDENCE_COLUMNS)
+        table = read_tsv(path, usecols=lambda column: column in EVIDENCE_COLUMNS or column == 'feature_id_original')
         if not table.study_id.eq(study_id).all() or not table.sample_size.eq(study['sample_size']).all():
             raise ValueError('Study ID or final sample count does not match registry: ' + study_id)
         if table.feature_id_standardized.duplicated().any():
@@ -41,7 +41,12 @@ def load_findings(root, studies):
             if annotation.feature_id_standardized.duplicated().any():
                 raise ValueError('Ambiguous gene annotations: ' + study_id)
             descriptions = annotation.set_index('feature_id_standardized').description
-            table['description'] = table.feature_id_standardized.map(descriptions).fillna('Annotation unavailable')
+            # Ortholog-translated rows carry an M. gigas ID; their annotation is keyed by the source gene.
+            mapped = table.feature_id_standardized.map(descriptions)
+            if 'feature_id_original' in table:
+                mapped = mapped.fillna(table.feature_id_original.map(descriptions))
+            table['description'] = mapped.fillna('Annotation unavailable')
+        table = table.drop(columns=['feature_id_original'], errors='ignore')
         eligible = inference_eligible(table)
         table['inference_status'] = eligible.map({True: 'Study-level association; see design caveats', False: 'Exploratory; tank clustering unmodeled'})
         table['selection_basis'] = 'FDR < 0.05; ordered by adjusted p-value, then absolute effect'

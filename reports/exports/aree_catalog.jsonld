@@ -417,6 +417,40 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447.tsv",
+      "identifier": "APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447",
+      "name": "APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447 \u2014 Argopecten purpuratus ()",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA891447 (; disease_resistance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447.tsv"
+      },
+      "variableMeasured": [
+        "",
+        "disease_resistance",
+        "whole_larva"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APUR_VSPLENDIDUS_RNASEQ_PRJNA494400.tsv",
+      "identifier": "APUR_VSPLENDIDUS_RNASEQ_PRJNA494400",
+      "name": "APUR_VSPLENDIDUS_RNASEQ_PRJNA494400 \u2014 Argopecten purpuratus ()",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA494400 (; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APUR_VSPLENDIDUS_RNASEQ_PRJNA494400.tsv"
+      },
+      "variableMeasured": [
+        "",
+        "immune_responsiveness",
+        "hemocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
@@ -478,9 +512,9 @@
     {
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/tree/main/data/mappings/orthologs",
-      "identifier": "orthofinder3.1.5_8bivalves_2asteroids_2026-12-03_v2",
-      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (8 bivalves, 2 sea stars)",
-      "description": "Pairwise gene ortholog maps from 9 species to Magallana gigas.",
+      "identifier": "orthofinder3.1.5_9bivalves_2asteroids_2026-12-04_v3",
+      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 2 sea stars)",
+      "description": "Pairwise gene ortholog maps from 10 species to Magallana gigas.",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",

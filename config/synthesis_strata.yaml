@@ -112,3 +112,7 @@ unpooled_contrasts:
     reason: "Adult hepatopancreas contrast (metabolic_resilience) with technical resequencing caveats; not biologically comparable to whole-organism OA strata."
   - study_id: CGIG_MULTISTRESS_RNASEQ_PRJNA913164
     reason: "Only one harmonized combined seawater-plus-emersion heatwave contrast."
+  - study_id: APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447
+    reason: "Only harmonized disease-resistance family contrast in Argopecten purpuratus (constitutive expression in uninfected larvae, 2 v 2 families); cross-mapped to A. irradians and translated to M. gigas through the OrthoFinder v3 ortholog map, so it is not pooled with oyster strata."
+  - study_id: APUR_VSPLENDIDUS_RNASEQ_PRJNA494400
+    reason: "Scallop hemocyte V. splendidus response (2 v 2) translated to M. gigas through the OrthoFinder v3 ortholog map; cross-species pooling with the oyster Vibrio stratum has not been reviewed for comparability."

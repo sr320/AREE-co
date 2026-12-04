@@ -159,7 +159,7 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 
 ## Unpooled Harmonized Contrasts
 
-Ten harmonized contrasts are intentionally withheld from cross-study pooling:
+12 harmonized contrasts are intentionally withheld from cross-study pooling:
 
 - `CGIG_THERMOTOL_RNASEQ_PRJNA694496`: Constitutive ambient-temperature comparison between F2 thermotolerance-selected and control larvae; evaluated as a cross-context comparator against acute_heat_response_gill rather than pooled with acute heat shock.
 - `CGIG_PESTO_F0_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194; represents within-project intergenerational contrast rather than independent cross-study replication.
@@ -171,3 +171,5 @@ Ten harmonized contrasts are intentionally withheld from cross-study pooling:
 - `CGIG_HAB_RNASEQ_PRJEB18614`: Only one harmonized harmful-algal-bloom contrast.
 - `CGIG_OA_RNASEQ_PRJNA826964`: Adult hepatopancreas contrast (metabolic_resilience) with technical resequencing caveats; not biologically comparable to whole-organism OA strata.
 - `CGIG_MULTISTRESS_RNASEQ_PRJNA913164`: Only one harmonized combined seawater-plus-emersion heatwave contrast.
+- `APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447`: Only harmonized disease-resistance family contrast in Argopecten purpuratus (constitutive expression in uninfected larvae, 2 v 2 families); cross-mapped to A. irradians and translated to M. gigas through the OrthoFinder v3 ortholog map, so it is not pooled with oyster strata.
+- `APUR_VSPLENDIDUS_RNASEQ_PRJNA494400`: Scallop hemocyte V. splendidus response (2 v 2) translated to M. gigas through the OrthoFinder v3 ortholog map; cross-species pooling with the oyster Vibrio stratum has not been reviewed for comparability.
