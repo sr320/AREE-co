@@ -373,7 +373,7 @@ with tabs[4]:
             },
             {
                 "layer": "Multi-species RefSeq catalog & OrthoFinder maps",
-                "status": "complete (8 bivalve assemblies + 7-species OrthoFinder v1 maps)",
+                "status": "complete (11 RefSeq assemblies + 9-species OrthoFinder v2 maps)",
             },
             {
                 "layer": "Database export targets (SQLite, Parquet, JSON-LD)",

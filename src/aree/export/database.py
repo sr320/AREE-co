@@ -9,6 +9,7 @@ from typing import Dict, List, Optional
 import pandas as pd
 import yaml
 
+from aree.harmonize.orthologs import DEFAULT_RELEASE as ORTHOLOG_RELEASE
 from aree.paths import root_path
 from aree.raw.reference import list_references
 
@@ -129,7 +130,7 @@ CREATE TABLE IF NOT EXISTS ortholog_release_summary (
     many_to_one INTEGER,
     one_to_many INTEGER,
     many_to_many_inferred INTEGER,
-    single_copy_8sp_orthogroups INTEGER,
+    single_copy_all_species_orthogroups INTEGER,
     mgigas_indexed_genes INTEGER
 );
 """
@@ -431,9 +432,9 @@ def export_jsonld_catalog(
         datasets.append({
             "@type": "Dataset",
             "@id": "{}/tree/main/data/mappings/orthologs".format(REPO_URL),
-            "identifier": "orthofinder3.1.5_8bivalves_2026-11-26_v1",
-            "name": "8-Bivalve OrthoFinder 3.1.5 Ortholog Mapping Release",
-            "description": "Pairwise bivalve-to-Magallana gigas gene ortholog maps across {} species.".format(len(ortho_df)),
+            "identifier": ORTHOLOG_RELEASE,
+            "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (8 bivalves, 2 sea stars)",
+            "description": "Pairwise gene ortholog maps from {} species to Magallana gigas.".format(len(ortho_df)),
             "distribution": {
                 "@type": "DataDownload",
                 "encodingFormat": "text/tab-separated-values",
@@ -446,7 +447,7 @@ def export_jsonld_catalog(
         "@type": "DataCatalog",
         "@id": REPO_URL,
         "name": "Aquaculture Resilience Evidence Companion (AREC)",
-        "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering {} real study entries, {} synthesis strata, and {} RefSeq bivalve assemblies.".format(
+        "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering {} real study entries, {} synthesis strata, and {} RefSeq reference assemblies.".format(
             len(studies_df), len(strata_df), len(refs_df)
         ),
         "url": "https://sr320.github.io/AREE-co/",

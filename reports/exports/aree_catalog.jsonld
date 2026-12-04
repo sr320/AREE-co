@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 31 real study entries, 5 synthesis strata, and 8 RefSeq bivalve assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 46 real study entries, 5 synthesis strata, and 11 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -478,9 +478,9 @@
     {
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/tree/main/data/mappings/orthologs",
-      "identifier": "orthofinder3.1.5_8bivalves_2026-11-26_v1",
-      "name": "8-Bivalve OrthoFinder 3.1.5 Ortholog Mapping Release",
-      "description": "Pairwise bivalve-to-Magallana gigas gene ortholog maps across 7 species.",
+      "identifier": "orthofinder3.1.5_8bivalves_2asteroids_2026-12-03_v2",
+      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (8 bivalves, 2 sea stars)",
+      "description": "Pairwise gene ortholog maps from 9 species to Magallana gigas.",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",

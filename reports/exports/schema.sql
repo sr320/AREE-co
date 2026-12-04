@@ -112,6 +112,6 @@ CREATE TABLE IF NOT EXISTS ortholog_release_summary (
     many_to_one INTEGER,
     one_to_many INTEGER,
     many_to_many_inferred INTEGER,
-    single_copy_8sp_orthogroups INTEGER,
+    single_copy_all_species_orthogroups INTEGER,
     mgigas_indexed_genes INTEGER
 );

@@ -1,4 +1,4 @@
-"""Build versioned multi-species bivalve ortholog mapping tables from OrthoFinder outputs."""
+"""Build versioned multi-species ortholog mapping tables (anchored on Magallana gigas) from OrthoFinder outputs."""
 
 import argparse
 from pathlib import Path
@@ -6,9 +6,9 @@ from pathlib import Path
 from aree.harmonize.orthologs import DEFAULT_RELEASE, build_all_multispecies_maps
 
 
-DEFAULT_ORTHOFINDER_DIR = Path(
-    "/Volumes/ugreen-2TB/aree/orthogroups/orthofinder3.1.5_2026-11-26/proteomes/OrthoFinder/Results_Nov26"
-)
+# Results of `orthofinder -f proteomes -t 8 -a 4 -n 10sp` on proteomes staged by
+# scripts/prepare_orthofinder_proteomes.py; pass --orthofinder-dir to point at your copy.
+DEFAULT_ORTHOFINDER_DIR = Path("proteomes/OrthoFinder/Results_10sp")
 
 
 def main():
