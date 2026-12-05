@@ -2,44 +2,47 @@ study_id: APLA_CAPTIVITY_RNASEQ_PRJNA821257
 doi: "10.1111/mec.16947"
 accessions:
   bioproject: "PRJNA821257"
+  sra: "SRP366597"
   pmid: "37009965"
 citation: "Morin M, Jönsson M, Wang CK, Craik DJ, Degnan SM, Degnan BM. Captivity induces a sweeping and sustained genomic response in a starfish. Mol Ecol. 2023;32(13):3541-3556."
 species: "Acanthaster planci"
-strain_population_family: "Adult crown-of-thorns starfish (Pacific lineage, often called Acanthaster cf. solaris) from Davies Reef and Lynch's Reef, central Great Barrier Reef, Australia, December 2019; captive animals held in aquaria at The University of Queensland"
+strain_population_family: "Adult crown-of-thorns starfish (Pacific lineage, often called Acanthaster cf. solaris) from the central Great Barrier Reef, Australia: wild animals sampled on the reef in December 2019; captive animals held in aquaria at The University of Queensland and sampled February-March 2020"
 genome_assembly: "GCF_054643075.1"
 annotation_version: "GCF_054643075.1-RS_2026_08"
 assay_type: "rnaseq"
 tissue: "coelomocytes"
 life_stage: "adult"
-experimental_treatment: "Coelomocytes from starfish translocated to and held in aquaria (BioSample isolation_source 'Aquarium'), sampled at days 0, 15 and 30, fed or unfed"
-control_condition: "Coelomocytes sampled from wild starfish on the reef (BioSample isolation_source 'Great Barrier Reef')"
+experimental_treatment: "Coelomocytes from starfish held in aquaria for 30 days (BioSample isolation_source 'Aquarium'; 4 fed and 4 unfed, pooled)"
+control_condition: "Coelomocytes sampled from wild starfish on the reef in December 2019 (BioSample isolation_source 'Great Barrier Reef')"
 stressor_class: "handling_or_transport_stress"
 exposure:
   intensity: "Collection, transport and captivity in aquaria; half of captive animals unfed"
-  duration: "Up to 30 days in captivity (sampled at days 0, 15 and 30)"
+  duration: "30 days in captivity (day 0 and day 15 samples fitted as supporting contrasts)"
   timing: "Chronic; the publication reports no reversion toward the wild state by day 30"
 phenotype: "metabolic_resilience"
-phenotype_direction: "Expression closer to the wild state is taken as less stressed; captivity raised oxidative-stress and energy-metabolism genes and lowered cell-signalling genes"
+phenotype_direction: "The publication takes expression closer to the wild state as less stressed. In this reanalysis the largest differences are heat-shock genes that are far higher in the wild animals than in captivity, so the wild reference is not an unstressed baseline for those genes"
 phenotype_units: null
 resilience_classification: "environmental_exposure"
-sample_size: 42
-biological_replication: "42 coelomocyte libraries: 18 from 13 wild individuals (BioSample isolate; some wild individuals have more than one library) and 24 from 8 captive individuals sampled at days 0, 15 and 30 (4 fed, 4 unfed). Captive animals are the independent units of the captivity contrast and were sampled repeatedly, so individual must be a random effect; tank allocation is not in the metadata. A further 133 libraries from seven external and internal tissues of wild animals (gonads, papulae, radial nerve cord, skin, spines, sensory tentacles, tube feet) are deposited but not in this contrast."
-platform: "Illumina HiSeq 4000"
+sample_size: 19
+biological_replication: "19 animals analysed: 8 captive animals at day 30 against 11 summer wild animals, one coelomocyte library each. The deposit holds 42 coelomocyte libraries: 13 from wild animals sampled on the reef in December 2019 (the publication's 13 wild transcriptomes), 5 from an August 2019 (winter) wild collection that enters no contrast, and 24 from 8 captive animals sampled at days 0, 15 and 30 (4 fed, 4 unfed). Two summer wild libraries fail QC and are left out. Each animal enters the contrast once; tank allocation is not in the metadata."
+platform: "Illumina HiSeq 4000, CEL-Seq2 3' tag libraries; the deposited reads are the 35 bp cDNA read only"
 data_availability:
   raw: true
-  processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 42 coelomocyte libraries (415,786,820 single-end 35 bp reads) were downloaded from ENA, checked against ENA's size and MD5, and quantified with Salmon 2.3.4 (--noLengthCorrection) against GCF_054643075.1/RS_2026_08; DESeq2 used tag-seq counts without a transcript-length offset. Expressed-SNP allele frequencies at 1,500 single-isoform transcripts show that the captive and wild animals are different individuals: the same captive animal at day 0 and day 30 differs by 0.052-0.091, every captive-wild pair by 0.178-0.309 and every pair of summer wild libraries by 0.167-0.277, so the contrast is unpaired and the 13 wild libraries are 13 animals. Summer wild libraries map at 27.6-36.4% (median 31.6%), captive libraries at 38.2-50.1% (median 45.5%). wild_summer_s0005 and wild_summer_s0010 fall below AREE's outlier rule (median VST correlation below the median minus three robust SDs) in all three captive-day contrasts and are left out. ~ condition (8 v 11): 3737 of 12064 tested genes reach FDR < 0.05 (1352 higher, 2385 lower in captivity). The all-library 8 v 13 fit gives 4326, and log2 fold changes of the two fits correlate 0.956. Supporting fits against the same wild animals give 2862 (day 0) and 2783 (day 15) genes at FDR < 0.05; 1387 are significant at all three days, and day 30 log2 fold changes correlate 0.73 with day 0 and 0.88 with day 15. 6197 genes (1867 significant) translate to M. gigas through the OrthoFinder v3 unique-target map. The largest effects are heat-shock genes far higher in the wild animals (see limitations); superoxide dismutase 2 is modestly higher in captivity (log2 1.26)."
+analysis_status: "raw_reanalysis_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA821257"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA821257"
     - "https://doi.org/10.1111/mec.16947"
   curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  curation_date: "2026-12-05"
 limitations:
-  - "The publication reports 13 wild and 8 captive coelomocyte transcriptomes; BioSamples give 18 wild coelomocyte libraries for 13 isolates, so duplicate or technical libraries must be identified from the paper's supplement and collapsed. The full text is not open access in PMC."
-  - "Captivity bundles translocation, handling, artificial water quality and, for unfed animals, food limitation. Day 0 captive samples were taken after transport, so no captive time point is free of handling stress. A fed-versus-unfed record would share the captive libraries with this one."
-  - "Wild and captive animals were sampled at different places and partly different dates, so site and date are confounded with captivity."
-  - "GCF_054643075.1 (COTS_SCS) is a South China Sea assembly; Great Barrier Reef animals belong to the same Pacific lineage, but the older GCF_001949145.1 (OKI-Apl_1.0, Okinawa) is the assembly the authors' group has used. GCF_054643075.1 is cataloged in config/references.yaml as aplan; an ortholog map to the bivalve set is still needed."
+  - "Wild and captive animals were sampled at different places, seasons and dates (reef in December 2019; aquaria in February-March 2020), and the wild and captive libraries map at clearly different rates (27.6-36.4% against 38.2-50.1%), which suggests separate library or sequencing batches. Captivity is therefore confounded with site, date and batch, and no design term can separate them."
+  - "The strongest differences are heat-shock genes (heat shock 70 kDa protein IV-like, small heat shock proteins, HSP90, DnaJB5) that are 8-13 log2 units higher in the wild animals. Together they make up a median 1.2% of wild summer reads, 0.08% of winter wild reads and about 0.003% of captive reads at every day, including day 0. This looks like a field heat-shock state (December reef temperatures and/or capture and handling before sampling) that captive animals lack, not a captivity response."
+  - "Captivity bundles translocation, handling, artificial water quality and, for unfed animals, food limitation; fed and unfed animals are pooled in the captive arm. Day 0 samples were taken after transport, so no captive time point is free of handling stress."
+  - "CEL-Seq2 3' tag reads without their barcode and UMI read: PCR duplicates cannot be collapsed, and counts are used without transcript-length correction. Only 28-50% of reads map, as expected for 3' tags that fall beyond annotated transcript ends."
+  - "GCF_054643075.1 (COTS_SCS) is a South China Sea assembly; Great Barrier Reef animals belong to the same Pacific lineage. Effects reach M. gigas only through phylum-distant orthology (OrthoFinder v3 one-to-one and unique one-to-many orthologs); genes without such an ortholog stay as unresolved A. planci GeneIDs."
+  - "Effect sizes are unshrunk DESeq2 log2 fold changes; genes expressed in one group only (for example the heat-shock 70 kDa IV-like genes) show very large values."

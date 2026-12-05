@@ -122,3 +122,5 @@ unpooled_contrasts:
     reason: "Crown-of-thorns starfish stomach, low against normal temperature under starvation (3 v 3); same 8 animals as the digestive gland and tube feet records (dependence group PRJNA1416491_animals), so not an independent replicate of them."
   - study_id: APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491
     reason: "Crown-of-thorns starfish tube feet, low against normal temperature under starvation (4 v 4); same 8 animals as the digestive gland and stomach records (dependence group PRJNA1416491_animals), so not an independent replicate of them."
+  - study_id: APLA_CAPTIVITY_RNASEQ_PRJNA821257
+    reason: "Crown-of-thorns starfish coelomocytes, captive day 30 against wild reef animals (8 v 11); captivity is confounded with site, season and library batch, the wild reference carries a strong field heat-shock signature, and effects reach M. gigas only through phylum-distant OrthoFinder v3 orthology. No other harmonized handling or transport contrast exists to pool with."

@@ -159,7 +159,7 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 
 ## Unpooled Harmonized Contrasts
 
-15 harmonized contrasts are intentionally withheld from cross-study pooling:
+16 harmonized contrasts are intentionally withheld from cross-study pooling:
 
 - `CGIG_THERMOTOL_RNASEQ_PRJNA694496`: Constitutive ambient-temperature comparison between F2 thermotolerance-selected and control larvae; evaluated as a cross-context comparator against acute_heat_response_gill rather than pooled with acute heat shock.
 - `CGIG_PESTO_F0_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194; represents within-project intergenerational contrast rather than independent cross-study replication.
@@ -176,3 +176,4 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 - `APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish digestive gland, low against normal temperature under starvation (3 v 4); first echinoderm record, translated to M. gigas through phylum-distant OrthoFinder v3 orthology, and shares its 8 animals with the stomach and tube feet records (dependence group PRJNA1416491_animals). Cold exposure is not comparable with the oyster acute heat stratum.
 - `APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish stomach, low against normal temperature under starvation (3 v 3); same 8 animals as the digestive gland and tube feet records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
 - `APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish tube feet, low against normal temperature under starvation (4 v 4); same 8 animals as the digestive gland and stomach records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
+- `APLA_CAPTIVITY_RNASEQ_PRJNA821257`: Crown-of-thorns starfish coelomocytes, captive day 30 against wild reef animals (8 v 11); captivity is confounded with site, season and library batch, the wild reference carries a strong field heat-shock signature, and effects reach M. gigas only through phylum-distant OrthoFinder v3 orthology. No other harmonized handling or transport contrast exists to pool with.

@@ -451,6 +451,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_CAPTIVITY_RNASEQ_PRJNA821257.tsv",
+      "identifier": "APLA_CAPTIVITY_RNASEQ_PRJNA821257",
+      "name": "APLA_CAPTIVITY_RNASEQ_PRJNA821257 \u2014 Acanthaster planci (handling_or_transport_stress)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA821257 (handling_or_transport_stress; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_CAPTIVITY_RNASEQ_PRJNA821257.tsv"
+      },
+      "variableMeasured": [
+        "handling_or_transport_stress",
+        "metabolic_resilience",
+        "coelomocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491.tsv",
       "identifier": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491",
       "name": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci (temperature)",
