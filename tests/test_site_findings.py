@@ -30,6 +30,7 @@ def test_real_findings_do_not_use_simulated_data_or_global_rankings(findings):
     assert all(not studies[study]['data_availability']['status'].startswith('simulated') for study in evidence.study_id.unique())
     assert 'score' not in selected
     assert 'CGIG_OA_RNASEQ_PRJNA1196326' not in set(evidence.study_id)
+    assert 'AAMU_BURIAL_RNASEQ_PRJNA1437503' not in set(evidence.study_id)
 
 
 def test_significance_counts_and_selection_match_underlying_evidence(findings):

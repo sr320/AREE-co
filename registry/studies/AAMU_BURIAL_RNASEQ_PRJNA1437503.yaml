@@ -23,21 +23,22 @@ phenotype_direction: "Survival and maintained function after burial are favorabl
 phenotype_units: null
 resilience_classification: "stress_response"
 sample_size: 6
-biological_replication: "6 tube-foot libraries, 3 burial and 3 control (about 20 million read pairs each). Whether each library is one animal or a pooled replicate aquarium is not deposited."
+biological_replication: "6 tube-foot libraries, 3 burial and 3 control (about 20 million read pairs each). Expressed-SNP genotypes show that the three libraries of each arm are technical replicates of one RNA sample, and that each sample is a pool of several animals, so the study has one pooled sample per arm (1 v 1)."
 platform: "Illumina NovaSeq 6000, paired-end"
 data_availability:
   raw: true
   processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 123,114,571 read pairs (2 x 150 bp) were staged from NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.3.4 against GCF_032118995.1/RS_2025_03 (unstranded IU). Control libraries map at 63.0-66.5%, burial libraries at 56.5-56.7%. Expressed-SNP allele frequencies at 1,573 sites (scripts/check_replicate_genotypes.py, 4M read pairs per library) show that the three libraries in each arm are one RNA sample: within-arm pairs differ by 0.035 (0.025-0.040) against 0.034 expected from resequencing the same RNA (r = 0.98), while the arms differ by 0.391 against 0.052. Neither arm shows the 0, 0.5 and 1 allele-frequency peaks of one diploid animal, so each arm is a pool of animals. Collapsing to one sample per arm leaves 1 v 1, which DESeq2 cannot test; the 3 v 3 fit, run for descriptive fold changes only, gives 9,014 of 13,505 tested genes at a nominal FDR < 0.05 (4,413 higher, 4,601 lower after burial), inflated by pseudoreplication, and PC1 carries 99.6% of the variance. AREE's VST-correlation outlier rule is not meaningful here (it flags two of the three controls) and no library is left out."
+analysis_status: "raw_reanalysis_complete_not_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437503"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1437503"
   curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  curation_date: "2026-12-05"
 limitations:
   - "No publication found; burial depth, duration and pooling are inferred from the companion P. pectinifera study (PPEC_BURIAL_RNASEQ_PRJNA1197689) and must be confirmed."
   - "3 v 3; life stage not recorded."
-  - "A. amurensis has a RefSeq-annotated chromosome assembly (GCF_032118995.1, RS_2025_03), cataloged in config/references.yaml as aamur, so this is the sea star record closest to reanalysis-ready; it still has no ortholog map to the bivalve set."
+  - "Not harmonized into the evidence base (decision 2026-12-05, following CGIG_OA_RNASEQ_PRJNA1196326). The three libraries per arm are resequencing of one pooled RNA sample, so there is one sample per arm, burial is confounded with whatever else differs between the two pools, and no valid test of the burial effect exists. The 3 v 3 DESeq2 results are kept outside the repository as descriptive fold changes only."
+  - "If the depositors hold the per-animal or per-tank RNA, a replicated resequencing would make the record usable: the reference (GCF_032118995.1, cataloged as aamur), Salmon scripts and the A. amurensis to M. gigas OrthoFinder v3 map are in place."

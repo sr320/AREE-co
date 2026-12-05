@@ -43,4 +43,4 @@ limitations:
   - "Sediment burial is a new stressor class for AREE (added to the controlled vocabulary with this record); it combines physical smothering, hypoxia and altered feeding, and has no bivalve counterpart in the registry yet."
   - "3 v 3 with uncertain pooling; tissue was taken only from survivors, so the response is conditioned on survival."
   - "The P. pectinifera reference GCA_029964075.1 (Ppec_1.0) is GenBank-only with no RefSeq annotation; the authors used a de novo assembly. A reference entry and ortholog map must be added before reanalysis."
-  - "Same burial protocol and group as AAMU_BURIAL_RNASEQ_PRJNA1437503 (Asterias amurensis); the two are separate animals and species."
+  - "Same burial protocol and group as AAMU_BURIAL_RNASEQ_PRJNA1437503 (Asterias amurensis); the two are separate animals and species. In AAMU the three libraries of each arm proved to be resequencing of one pooled RNA sample, so any reanalysis here should run the expressed-SNP replicate check first."
