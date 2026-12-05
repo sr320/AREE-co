@@ -70,6 +70,11 @@ def test_database_exports_sqlite_parquet_and_jsonld(tmp_path):
             "SELECT feature_id_standardized FROM synthesis_meta WHERE stratum_id = 'acute_heat_response_gill' LIMIT 5"
         ).fetchall()
         assert len(top) == 5
+        # Registry entries carry only stressor_class, so stressor falls back to it.
+        blank = conn.execute(
+            "SELECT COUNT(*) FROM studies WHERE stressor IS NULL OR stressor = '' OR stressor != stressor_class"
+        ).fetchone()[0]
+        assert blank == 0
     finally:
         conn.close()
 
@@ -79,6 +84,12 @@ def test_database_exports_sqlite_parquet_and_jsonld(tmp_path):
     payload = json.loads(jsonld_path.read_text())
     assert payload["@context"] == "https://schema.org"
     assert payload["@type"] == "DataCatalog"
+    datasets = [d for d in payload["hasPart"] if str(d.get("identifier", "")).count("_RNASEQ_")]
+    assert datasets
+    for dataset in datasets:
+        assert "()" not in dataset["name"]
+        assert "(;" not in dataset["description"]
+        assert all(dataset["variableMeasured"])
 
     pyarrow = pytest.importorskip("pyarrow")
     assert pyarrow is not None

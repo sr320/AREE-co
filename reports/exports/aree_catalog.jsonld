@@ -11,15 +11,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJNA516762.tsv",
       "identifier": "CGIG_HEAT_RNASEQ_PRJNA516762",
-      "name": "CGIG_HEAT_RNASEQ_PRJNA516762 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA516762 (; thermal_tolerance).",
+      "name": "CGIG_HEAT_RNASEQ_PRJNA516762 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA516762 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJNA516762.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "gill"
       ]
@@ -28,15 +28,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_THERMOTOL_RNASEQ_PRJNA694496.tsv",
       "identifier": "CGIG_THERMOTOL_RNASEQ_PRJNA694496",
-      "name": "CGIG_THERMOTOL_RNASEQ_PRJNA694496 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA694496 (; thermal_tolerance).",
+      "name": "CGIG_THERMOTOL_RNASEQ_PRJNA694496 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA694496 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_THERMOTOL_RNASEQ_PRJNA694496.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "whole_larva"
       ]
@@ -45,15 +45,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_OSHV1_RNASEQ_PRJNA1329250.tsv",
       "identifier": "CGIG_OSHV1_RNASEQ_PRJNA1329250",
-      "name": "CGIG_OSHV1_RNASEQ_PRJNA1329250 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA1329250 (; immune_responsiveness).",
+      "name": "CGIG_OSHV1_RNASEQ_PRJNA1329250 \u2014 Crassostrea gigas (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1329250 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_OSHV1_RNASEQ_PRJNA1329250.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "whole_soft_tissue"
       ]
@@ -62,15 +62,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_OA_RNASEQ_PRJNA826964.tsv",
       "identifier": "CGIG_OA_RNASEQ_PRJNA826964",
-      "name": "CGIG_OA_RNASEQ_PRJNA826964 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA826964 (; metabolic_resilience).",
+      "name": "CGIG_OA_RNASEQ_PRJNA826964 \u2014 Crassostrea gigas (ocean_acidification_pH)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA826964 (ocean_acidification_pH; metabolic_resilience).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_OA_RNASEQ_PRJNA826964.tsv"
       },
       "variableMeasured": [
-        "",
+        "ocean_acidification_pH",
         "metabolic_resilience",
         "hepatopancreas"
       ]
@@ -79,15 +79,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_SALINITY_RNASEQ_PRJNA756710.tsv",
       "identifier": "CGIG_SALINITY_RNASEQ_PRJNA756710",
-      "name": "CGIG_SALINITY_RNASEQ_PRJNA756710 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA756710 (; disease_susceptibility).",
+      "name": "CGIG_SALINITY_RNASEQ_PRJNA756710 \u2014 Crassostrea gigas (salinity)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA756710 (salinity; disease_susceptibility).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_SALINITY_RNASEQ_PRJNA756710.tsv"
       },
       "variableMeasured": [
-        "",
+        "salinity",
         "disease_susceptibility",
         "gill"
       ]
@@ -96,15 +96,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_STARVATION_RNASEQ_PRJEB86618.tsv",
       "identifier": "CGIG_STARVATION_RNASEQ_PRJEB86618",
-      "name": "CGIG_STARVATION_RNASEQ_PRJEB86618 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJEB86618 (; disease_resistance).",
+      "name": "CGIG_STARVATION_RNASEQ_PRJEB86618 \u2014 Crassostrea gigas (nutritional_limitation)",
+      "description": "Harmonized differential molecular association table for BioProject PRJEB86618 (nutritional_limitation; disease_resistance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_STARVATION_RNASEQ_PRJEB86618.tsv"
       },
       "variableMeasured": [
-        "",
+        "nutritional_limitation",
         "disease_resistance",
         "whole_soft_tissue"
       ]
@@ -113,15 +113,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HAB_RNASEQ_PRJEB18614.tsv",
       "identifier": "CGIG_HAB_RNASEQ_PRJEB18614",
-      "name": "CGIG_HAB_RNASEQ_PRJEB18614 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJEB18614 (; metabolic_resilience).",
+      "name": "CGIG_HAB_RNASEQ_PRJEB18614 \u2014 Crassostrea gigas (harmful_algal_bloom_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJEB18614 (harmful_algal_bloom_exposure; metabolic_resilience).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HAB_RNASEQ_PRJEB18614.tsv"
       },
       "variableMeasured": [
-        "",
+        "harmful_algal_bloom_exposure",
         "metabolic_resilience",
         "gill"
       ]
@@ -130,15 +130,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_OA_RNASEQ_PRJNA735889.tsv",
       "identifier": "CGIG_OA_RNASEQ_PRJNA735889",
-      "name": "CGIG_OA_RNASEQ_PRJNA735889 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA735889 (; acidification_tolerance).",
+      "name": "CGIG_OA_RNASEQ_PRJNA735889 \u2014 Crassostrea gigas (ocean_acidification_pH)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA735889 (ocean_acidification_pH; acidification_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_OA_RNASEQ_PRJNA735889.tsv"
       },
       "variableMeasured": [
-        "",
+        "ocean_acidification_pH",
         "acidification_tolerance",
         "whole_organism"
       ]
@@ -147,15 +147,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJEB86646.tsv",
       "identifier": "CGIG_HEAT_RNASEQ_PRJEB86646",
-      "name": "CGIG_HEAT_RNASEQ_PRJEB86646 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJEB86646 (; disease_resistance).",
+      "name": "CGIG_HEAT_RNASEQ_PRJEB86646 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJEB86646 (temperature; disease_resistance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJEB86646.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "disease_resistance",
         "whole_soft_tissue"
       ]
@@ -164,15 +164,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJNA913164.tsv",
       "identifier": "CGIG_HEAT_RNASEQ_PRJNA913164",
-      "name": "CGIG_HEAT_RNASEQ_PRJNA913164 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA913164 (; thermal_tolerance).",
+      "name": "CGIG_HEAT_RNASEQ_PRJNA913164 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA913164 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJNA913164.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "gill"
       ]
@@ -181,15 +181,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_MULTISTRESS_RNASEQ_PRJNA913164.tsv",
       "identifier": "CGIG_MULTISTRESS_RNASEQ_PRJNA913164",
-      "name": "CGIG_MULTISTRESS_RNASEQ_PRJNA913164 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA913164 (; thermal_tolerance).",
+      "name": "CGIG_MULTISTRESS_RNASEQ_PRJNA913164 \u2014 Crassostrea gigas (multi_stressor_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA913164 (multi_stressor_exposure; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_MULTISTRESS_RNASEQ_PRJNA913164.tsv"
       },
       "variableMeasured": [
-        "",
+        "multi_stressor_exposure",
         "thermal_tolerance",
         "gill"
       ]
@@ -198,15 +198,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_OSHV1_RNASEQ_PRJNA593309.tsv",
       "identifier": "CGIG_OSHV1_RNASEQ_PRJNA593309",
-      "name": "CGIG_OSHV1_RNASEQ_PRJNA593309 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA593309 (; immune_responsiveness).",
+      "name": "CGIG_OSHV1_RNASEQ_PRJNA593309 \u2014 Crassostrea gigas (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA593309 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_OSHV1_RNASEQ_PRJNA593309.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "whole_organism"
       ]
@@ -215,15 +215,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJNA593309.tsv",
       "identifier": "CGIG_HEAT_RNASEQ_PRJNA593309",
-      "name": "CGIG_HEAT_RNASEQ_PRJNA593309 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA593309 (; disease_resistance).",
+      "name": "CGIG_HEAT_RNASEQ_PRJNA593309 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA593309 (temperature; disease_resistance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HEAT_RNASEQ_PRJNA593309.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "disease_resistance",
         "whole_organism"
       ]
@@ -232,15 +232,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_TIRELEACHATE_RNASEQ_PRJNA856813.tsv",
       "identifier": "CGIG_TIRELEACHATE_RNASEQ_PRJNA856813",
-      "name": "CGIG_TIRELEACHATE_RNASEQ_PRJNA856813 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA856813 (; metabolic_resilience).",
+      "name": "CGIG_TIRELEACHATE_RNASEQ_PRJNA856813 \u2014 Crassostrea gigas (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA856813 (pollutant_exposure; metabolic_resilience).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_TIRELEACHATE_RNASEQ_PRJNA856813.tsv"
       },
       "variableMeasured": [
-        "",
+        "pollutant_exposure",
         "metabolic_resilience",
         "gill"
       ]
@@ -249,15 +249,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_TIREPARTICLE_RNASEQ_PRJNA856813.tsv",
       "identifier": "CGIG_TIREPARTICLE_RNASEQ_PRJNA856813",
-      "name": "CGIG_TIREPARTICLE_RNASEQ_PRJNA856813 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA856813 (; metabolic_resilience).",
+      "name": "CGIG_TIREPARTICLE_RNASEQ_PRJNA856813 \u2014 Crassostrea gigas (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA856813 (pollutant_exposure; metabolic_resilience).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_TIREPARTICLE_RNASEQ_PRJNA856813.tsv"
       },
       "variableMeasured": [
-        "",
+        "pollutant_exposure",
         "metabolic_resilience",
         "gill"
       ]
@@ -266,15 +266,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_VCRASSOSTREAE_RNASEQ_PRJNA515169.tsv",
       "identifier": "CGIG_VCRASSOSTREAE_RNASEQ_PRJNA515169",
-      "name": "CGIG_VCRASSOSTREAE_RNASEQ_PRJNA515169 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA515169 (; immune_responsiveness).",
+      "name": "CGIG_VCRASSOSTREAE_RNASEQ_PRJNA515169 \u2014 Crassostrea gigas (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA515169 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_VCRASSOSTREAE_RNASEQ_PRJNA515169.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "whole_organism"
       ]
@@ -283,15 +283,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_VTASMANIENSIS_RNASEQ_PRJNA515169.tsv",
       "identifier": "CGIG_VTASMANIENSIS_RNASEQ_PRJNA515169",
-      "name": "CGIG_VTASMANIENSIS_RNASEQ_PRJNA515169 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA515169 (; immune_responsiveness).",
+      "name": "CGIG_VTASMANIENSIS_RNASEQ_PRJNA515169 \u2014 Crassostrea gigas (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA515169 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_VTASMANIENSIS_RNASEQ_PRJNA515169.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "whole_organism"
       ]
@@ -300,15 +300,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HEAT6H_RNASEQ_PRJNA407831.tsv",
       "identifier": "CGIG_HEAT6H_RNASEQ_PRJNA407831",
-      "name": "CGIG_HEAT6H_RNASEQ_PRJNA407831 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA407831 (; thermal_tolerance).",
+      "name": "CGIG_HEAT6H_RNASEQ_PRJNA407831 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA407831 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HEAT6H_RNASEQ_PRJNA407831.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "gill"
       ]
@@ -317,15 +317,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_HEAT24H_RNASEQ_PRJNA407831.tsv",
       "identifier": "CGIG_HEAT24H_RNASEQ_PRJNA407831",
-      "name": "CGIG_HEAT24H_RNASEQ_PRJNA407831 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA407831 (; thermal_tolerance).",
+      "name": "CGIG_HEAT24H_RNASEQ_PRJNA407831 \u2014 Crassostrea gigas (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA407831 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_HEAT24H_RNASEQ_PRJNA407831.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "gill"
       ]
@@ -334,15 +334,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_LARVAL_OA_RNASEQ_PRJNA298285.tsv",
       "identifier": "CGIG_LARVAL_OA_RNASEQ_PRJNA298285",
-      "name": "CGIG_LARVAL_OA_RNASEQ_PRJNA298285 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA298285 (; acidification_tolerance).",
+      "name": "CGIG_LARVAL_OA_RNASEQ_PRJNA298285 \u2014 Crassostrea gigas (ocean_acidification_pH)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA298285 (ocean_acidification_pH; acidification_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_LARVAL_OA_RNASEQ_PRJNA298285.tsv"
       },
       "variableMeasured": [
-        "",
+        "ocean_acidification_pH",
         "acidification_tolerance",
         "whole_organism"
       ]
@@ -351,15 +351,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_PESTO_F0_RNASEQ_PRJEB58194.tsv",
       "identifier": "CGIG_PESTO_F0_RNASEQ_PRJEB58194",
-      "name": "CGIG_PESTO_F0_RNASEQ_PRJEB58194 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJEB58194 (; larval_viability).",
+      "name": "CGIG_PESTO_F0_RNASEQ_PRJEB58194 \u2014 Crassostrea gigas (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJEB58194 (pollutant_exposure; larval_viability).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_PESTO_F0_RNASEQ_PRJEB58194.tsv"
       },
       "variableMeasured": [
-        "",
+        "pollutant_exposure",
         "larval_viability",
         "whole_organism"
       ]
@@ -368,15 +368,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194.tsv",
       "identifier": "CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194",
-      "name": "CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJEB58194 (; larval_viability).",
+      "name": "CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194 \u2014 Crassostrea gigas (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJEB58194 (pollutant_exposure; larval_viability).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194.tsv"
       },
       "variableMeasured": [
-        "",
+        "pollutant_exposure",
         "larval_viability",
         "whole_organism"
       ]
@@ -385,15 +385,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_VIBRIO12H_RNASEQ_PRJNA852380.tsv",
       "identifier": "CGIG_VIBRIO12H_RNASEQ_PRJNA852380",
-      "name": "CGIG_VIBRIO12H_RNASEQ_PRJNA852380 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA852380 (; immune_responsiveness).",
+      "name": "CGIG_VIBRIO12H_RNASEQ_PRJNA852380 \u2014 Crassostrea gigas (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA852380 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_VIBRIO12H_RNASEQ_PRJNA852380.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "digestive_gland"
       ]
@@ -402,15 +402,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CGIG_VIBRIO24H_RNASEQ_PRJNA852380.tsv",
       "identifier": "CGIG_VIBRIO24H_RNASEQ_PRJNA852380",
-      "name": "CGIG_VIBRIO24H_RNASEQ_PRJNA852380 \u2014 Crassostrea gigas ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA852380 (; immune_responsiveness).",
+      "name": "CGIG_VIBRIO24H_RNASEQ_PRJNA852380 \u2014 Crassostrea gigas (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA852380 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CGIG_VIBRIO24H_RNASEQ_PRJNA852380.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "digestive_gland"
       ]
@@ -419,15 +419,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447.tsv",
       "identifier": "APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447",
-      "name": "APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447 \u2014 Argopecten purpuratus ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA891447 (; disease_resistance).",
+      "name": "APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447 \u2014 Argopecten purpuratus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA891447 (pathogen_challenge; disease_resistance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "disease_resistance",
         "whole_larva"
       ]
@@ -436,15 +436,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APUR_VSPLENDIDUS_RNASEQ_PRJNA494400.tsv",
       "identifier": "APUR_VSPLENDIDUS_RNASEQ_PRJNA494400",
-      "name": "APUR_VSPLENDIDUS_RNASEQ_PRJNA494400 \u2014 Argopecten purpuratus ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA494400 (; immune_responsiveness).",
+      "name": "APUR_VSPLENDIDUS_RNASEQ_PRJNA494400 \u2014 Argopecten purpuratus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA494400 (pathogen_challenge; immune_responsiveness).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APUR_VSPLENDIDUS_RNASEQ_PRJNA494400.tsv"
       },
       "variableMeasured": [
-        "",
+        "pathogen_challenge",
         "immune_responsiveness",
         "hemocytes"
       ]
@@ -453,15 +453,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491.tsv",
       "identifier": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491",
-      "name": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (; thermal_tolerance).",
+      "name": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "digestive_gland"
       ]
@@ -470,15 +470,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491.tsv",
       "identifier": "APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491",
-      "name": "APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (; thermal_tolerance).",
+      "name": "APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "stomach"
       ]
@@ -487,15 +487,15 @@
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491.tsv",
       "identifier": "APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491",
-      "name": "APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci ()",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (; thermal_tolerance).",
+      "name": "APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (temperature; thermal_tolerance).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491.tsv"
       },
       "variableMeasured": [
-        "",
+        "temperature",
         "thermal_tolerance",
         "tube_feet"
       ]

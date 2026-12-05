@@ -156,13 +156,15 @@ def _load_studies_df(root: Path, include_simulated: bool = False) -> pd.DataFram
         if yml_path.exists():
             meta = yaml.safe_load(yml_path.read_text(encoding="utf-8")) or {}
         accessions = meta.get("accessions", {})
+        stressor_class = meta.get("stressor_class") or getattr(row, "stressor_class", "") or ""
         rows.append({
             "study_id": sid,
             "bioproject": accessions.get("bioproject", ""),
             "species": getattr(row, "species", meta.get("species", "")),
             "taxonomy_id": str(meta.get("taxonomy_id", "")),
-            "stressor_class": meta.get("stressor_class", getattr(row, "stressor_class", "")),
-            "stressor": getattr(row, "stressor", meta.get("stressor", "")),
+            "stressor_class": stressor_class,
+            # Registry entries record only stressor_class; a study-specific stressor would override it.
+            "stressor": meta.get("stressor") or stressor_class,
             "phenotype": getattr(row, "phenotype", meta.get("phenotype", "")),
             "tissue": getattr(row, "tissue", meta.get("tissue", "")),
             "life_stage": meta.get("life_stage", ""),
