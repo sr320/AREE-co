@@ -40,4 +40,4 @@ provenance:
 limitations:
   - "The reading of 'F' as fed and 'S' as starved is inferred from the BioProject title and is not stated in the metadata; it should be confirmed with the submitters or a publication before analysis. The six S libraries may also be a starvation time series."
   - "Only 2 control libraries; no publication found; starvation length and life stage are not deposited."
-  - "Same submitting institute as APLA_COLDSTARV_RNASEQ_PRJNA1416491, but different animals and years."
+  - "Same submitting institute as the three APLA_COLDSTARV_*_RNASEQ_PRJNA1416491 records, but different animals and years."

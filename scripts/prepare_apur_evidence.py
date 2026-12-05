@@ -8,10 +8,9 @@ other genes stay as unresolved A. irradians IDs.
 """
 
 import argparse
-import csv
-from collections import Counter
 from pathlib import Path
 
+from aree.harmonize.orthologs import write_unique_target_mapping as _write_unique_target_mapping
 from aree.raw.deseq2_evidence import export_deseq2_evidence
 
 
@@ -43,25 +42,9 @@ CONTRASTS = {
 
 ORTHOLOG_MAP = Path("data/mappings/orthologs/airra_to_mgigas_orthofinder_v3.tsv")
 UNIQUE_TARGET_MAP = Path("data/mappings/airra_to_mgigas_orthofinder_v3_unique_targets.tsv")
-# Many-to-one and inferred (M:N) rows send several scallop genes to one oyster gene, which would give a
-# study two effects for one feature. One-to-many rows take the lowest M. gigas GeneID of their
-# orthologue, and in large orthogroups separate scallop genes can land on the same one; those are dropped.
-UNIQUE_TARGET_CONFIDENCE = ("one-to-one ortholog", "one-to-many ortholog")
-
-
 def write_unique_target_mapping(ortholog_map=ORTHOLOG_MAP, output=UNIQUE_TARGET_MAP):
     """Keep the ortholog rows whose M. gigas target no other A. irradians gene shares; return the row count."""
-    with Path(ortholog_map).open(newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
-        fields = reader.fieldnames
-        rows = [row for row in reader if row["mapping_confidence"] in UNIQUE_TARGET_CONFIDENCE]
-    counts = Counter(row["feature_id_standardized"] for row in rows)
-    rows = [row for row in rows if counts[row["feature_id_standardized"]] == 1]
-    with Path(output).open("w", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=fields, delimiter="\t", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-    return len(rows)
+    return _write_unique_target_mapping(ortholog_map, output)
 
 
 def prepare(contrast, results_path, gff_path, processed_path, mapping_path, annotation_path):

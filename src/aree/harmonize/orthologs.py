@@ -281,3 +281,24 @@ def build_all_multispecies_maps(
         writer.writerows(summaries)
 
     return summaries
+
+
+# Many-to-one and inferred (M:N) rows send several source genes to one oyster gene, which would give a
+# study two effects for one feature. One-to-many rows take the lowest M. gigas GeneID of their
+# orthologue, and in large orthogroups separate source genes can land on the same one; those are dropped.
+UNIQUE_TARGET_CONFIDENCE = ("one-to-one ortholog", "one-to-many ortholog")
+
+
+def write_unique_target_mapping(ortholog_map, output):
+    """Keep the ortholog rows whose M. gigas target no other source gene shares; return the row count."""
+    with Path(ortholog_map).open(newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        fields = reader.fieldnames
+        rows = [row for row in reader if row["mapping_confidence"] in UNIQUE_TARGET_CONFIDENCE]
+    counts = Counter(row["feature_id_standardized"] for row in rows)
+    rows = [row for row in rows if counts[row["feature_id_standardized"]] == 1]
+    with Path(output).open("w", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=fields, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return len(rows)
