@@ -18,10 +18,10 @@ def findings():
 
 def test_real_findings_do_not_use_simulated_data_or_global_rankings(findings):
     studies, (evidence, summaries, selected) = findings
-    assert len(evidence) == 553285
-    assert len(summaries) == 46
-    assert len(selected) == 258
-    assert selected.study_id.nunique() == 26
+    assert len(evidence) == 601522
+    assert len(summaries) == 48
+    assert len(selected) == 288
+    assert selected.study_id.nunique() == 29
     # Each study features ten findings, or all of them when fewer reach FDR < 0.05.
     sizes = selected.groupby('study_id').size()
     assert sizes.le(10).all()

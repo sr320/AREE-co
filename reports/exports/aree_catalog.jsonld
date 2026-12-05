@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 46 real study entries, 5 synthesis strata, and 11 RefSeq reference assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 48 real study entries, 5 synthesis strata, and 11 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -447,6 +447,57 @@
         "",
         "immune_responsiveness",
         "hemocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491.tsv",
+      "identifier": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491",
+      "name": "APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci ()",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491.tsv"
+      },
+      "variableMeasured": [
+        "",
+        "thermal_tolerance",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491.tsv",
+      "identifier": "APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491",
+      "name": "APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci ()",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491.tsv"
+      },
+      "variableMeasured": [
+        "",
+        "thermal_tolerance",
+        "stomach"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491.tsv",
+      "identifier": "APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491",
+      "name": "APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491 \u2014 Acanthaster planci ()",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1416491 (; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491.tsv"
+      },
+      "variableMeasured": [
+        "",
+        "thermal_tolerance",
+        "tube_feet"
       ]
     },
     {

@@ -159,7 +159,7 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 
 ## Unpooled Harmonized Contrasts
 
-12 harmonized contrasts are intentionally withheld from cross-study pooling:
+15 harmonized contrasts are intentionally withheld from cross-study pooling:
 
 - `CGIG_THERMOTOL_RNASEQ_PRJNA694496`: Constitutive ambient-temperature comparison between F2 thermotolerance-selected and control larvae; evaluated as a cross-context comparator against acute_heat_response_gill rather than pooled with acute heat shock.
 - `CGIG_PESTO_F0_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194; represents within-project intergenerational contrast rather than independent cross-study replication.
@@ -173,3 +173,6 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 - `CGIG_MULTISTRESS_RNASEQ_PRJNA913164`: Only one harmonized combined seawater-plus-emersion heatwave contrast.
 - `APUR_VIBRIO_RESIST_RNASEQ_PRJNA891447`: Only harmonized disease-resistance family contrast in Argopecten purpuratus (constitutive expression in uninfected larvae, 2 v 2 families); cross-mapped to A. irradians and translated to M. gigas through the OrthoFinder v3 ortholog map, so it is not pooled with oyster strata.
 - `APUR_VSPLENDIDUS_RNASEQ_PRJNA494400`: Scallop hemocyte V. splendidus response (2 v 2) translated to M. gigas through the OrthoFinder v3 ortholog map; cross-species pooling with the oyster Vibrio stratum has not been reviewed for comparability.
+- `APLA_COLDSTARV_DIGESTIVE_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish digestive gland, low against normal temperature under starvation (3 v 4); first echinoderm record, translated to M. gigas through phylum-distant OrthoFinder v3 orthology, and shares its 8 animals with the stomach and tube feet records (dependence group PRJNA1416491_animals). Cold exposure is not comparable with the oyster acute heat stratum.
+- `APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish stomach, low against normal temperature under starvation (3 v 3); same 8 animals as the digestive gland and tube feet records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
+- `APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish tube feet, low against normal temperature under starvation (4 v 4); same 8 animals as the digestive gland and stomach records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
