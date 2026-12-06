@@ -2,11 +2,12 @@ study_id: CCHO_AZAMETHIPHOS_RNASEQ_PRJNA743852
 doi: "10.1016/j.margen.2022.100970"
 accessions:
   bioproject: "PRJNA743852"
+  tsa: "GJJD00000000.1"
 citation: "Núñez-Acuña G, Fernandez C, Sanhueza-Guevara S, Gallardo-Escárate C. Transcriptome profiling of the early developmental stages in the giant mussel Choromytilus chorus exposed to delousing drugs. Mar Genomics. 2022;65:100970."
 species: "Choromytilus chorus"
 strain_population_family: "Larvae from broodstock collected at Coliumo, Concepción, Chile (36 deg 31' S, 72 deg 57' W), August 2018"
-genome_assembly: null
-annotation_version: null
+genome_assembly: "GJJD01.1 (authors' transcriptome shotgun assembly; no genome)"
+annotation_version: "GJJD01.1 contigs grouped by best DIAMOND blastx hit to GCF_963676685.1-RS_2025_02 (data/mappings/ccho_gjjd01_to_medul_diamond_v1.tsv)"
 assay_type: "rnaseq"
 tissue: "whole_larva"
 life_stage: "larva"
@@ -22,23 +23,25 @@ phenotype_direction: "No viability is reported with the sequencing metadata; ARE
 phenotype_units: null
 resilience_classification: "stress_response"
 sample_size: 12
-biological_replication: "12 whole-larva libraries tested as ~ stage + condition: 6 controls and 6 at 1000 ppb azamethiphos, 3 replicates per stage (trochophore, D larva). Each library is a pool of larvae; pool size and whether replicates are separate culture vessels or subsamples of one vessel are not recorded. The full deposit is 30 libraries (control and 4 drug treatments x 2 stages x 3)."
+biological_replication: "12 whole-larva libraries, 6 controls and 6 at 1000 ppb azamethiphos, 3 per stage (trochophore, D larva). Each library is a pool of larvae. Within every condition x stage cell the three libraries vary only at Poisson sampling level, so they are technical replicates or subsamples of one culture: each exposure x stage was done once, giving one unit per cell (2 v 2 across stages, 1 v 1 within a stage). The full deposit is 30 libraries (control and 4 drug treatments x 2 stages x 3)."
 platform: "Illumina MiSeq, single-end"
 data_availability:
   raw: true
   processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 151,552,409 single-end reads (101 bp MiSeq, unstranded U) of the 12 record libraries were downloaded from ENA with matching size and MD5. C. chorus has no genome; reads map at under 2% to the M. edulis RefSeq transcripts, so they were quantified with Salmon 2.3.4 (no decoys, sequence-bias correction) against the authors' TSA GJJD01.1 (98,794 contigs, N50 1,453 bp). Controls map at 59.3% (D larva) and 64.6-64.7% (trochophore), azamethiphos libraries at 73.0-73.8%. scripts/prepare_ccho_tsa_reference.py assigns 29,366 contigs (69.0-80.4% of mapped reads) to 17,741 M. edulis genes by best DIAMOND 2.2.9 blastx hit (--sensitive, e <= 1e-5); 13,477 of those genes are in the v3 M. edulis to M. gigas map (11,638 M. gigas targets). Replicates are not independent: within each condition x stage cell the three mapping rates agree to 0.06 percentage points, VST correlations are 0.950-0.977 within and each replicate correlates identically with every library of another cell, and the between-replicate count variance is Poisson-like (median variance/mean 1.44-1.50, excess dispersion 0.0011-0.0013, BCV 3.3-3.6%, in all four cells; a cell-means DESeq2 model gives median gene-wise dispersion 0.002). Expressed-SNP genotypes were not checked: pools of larvae from one spawn would share allele frequencies whether or not they came from separate vessels. The 6 v 6 stage-blocked fit (~ stage + condition), run for descriptive fold changes only, gives 9,476 of 15,053 tested genes at a nominal FDR < 0.05 (5,348 higher, 4,128 lower with azamethiphos), inflated by pseudoreplication; PC1 carries 92.7% of the variance. No library is left out."
+analysis_status: "raw_reanalysis_complete_not_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA743852"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA743852"
     - "https://doi.org/10.1016/j.margen.2022.100970"
   curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  curation_date: "2026-12-05"
 limitations:
-  - "C. chorus has no genome assembly or annotation in INSDC or RefSeq. Reanalysis needs a de novo transcriptome or cross-mapping to a Mytilus reference (M. edulis or M. galloprovincialis in config/references.yaml); cross-genus mapping will lose reads and genes, so mapping rate must be reported."
+  - "Not harmonized into the evidence base (decision 2026-12-05, following CGIG_OA_RNASEQ_PRJNA1196326 and AAMU_BURIAL_RNASEQ_PRJNA1437503). The three libraries per condition x stage are technical replicates or subsamples of one culture, so azamethiphos is confounded with whatever else differs between the cultures (mapping rates alone differ by 9-14 percentage points between arms) and no valid test of the drug effect exists. The 6 v 6 DESeq2 results are kept outside the repository as descriptive fold changes only."
+  - "C. chorus has no genome assembly or annotation in INSDC or RefSeq. The quantification reference is the authors' TSA; its contigs carry no CDS or gene grouping and are grouped by homology to M. edulis, so 20-31% of mapped reads (contigs with no M. edulis hit, including non-coding RNA) fall outside the gene-level counts, and paralogs collapse onto their best M. edulis match."
+  - "If the depositors hold RNA from replicate culture vessels, a replicated resequencing would make the record usable: the TSA reference, contig-to-gene table, Salmon scripts and the M. edulis to M. gigas OrthoFinder v3 map are in place."
   - "The paper reports that the largest changes are between developmental stages; stage is blocked in the primary model, but drug-by-stage interactions are not tested in this record."
   - "Exposure duration, culture volume and larval density are not in the public metadata; the publication is not open access and these must be read from it before reanalysis."
   - "Further records could cover 10 ppb azamethiphos and both deltamethrin doses; they would share the 6 control libraries and belong to one dependence group (PRJNA743852_controls)."
