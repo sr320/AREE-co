@@ -159,14 +159,14 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 
 ## Unpooled Harmonized Contrasts
 
-16 harmonized contrasts are intentionally withheld from cross-study pooling:
+17 harmonized contrasts are intentionally withheld from cross-study pooling:
 
 - `CGIG_THERMOTOL_RNASEQ_PRJNA694496`: Constitutive ambient-temperature comparison between F2 thermotolerance-selected and control larvae; evaluated as a cross-context comparator against acute_heat_response_gill rather than pooled with acute heat shock.
 - `CGIG_PESTO_F0_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194; represents within-project intergenerational contrast rather than independent cross-study replication.
 - `CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F0_RNASEQ_PRJEB58194; lacks an independent second BioProject.
 - `CGIG_TIRELEACHATE_RNASEQ_PRJNA856813`: Single BioProject and single shared-control dependence group (PRJNA856813_gill_controls) with CGIG_TIREPARTICLE_RNASEQ_PRJNA856813; cannot establish cross-study replication.
 - `CGIG_TIREPARTICLE_RNASEQ_PRJNA856813`: Single BioProject and single shared-control dependence group (PRJNA856813_gill_controls) with CGIG_TIRELEACHATE_RNASEQ_PRJNA856813; cannot establish cross-study replication.
-- `CGIG_STARVATION_RNASEQ_PRJEB86618`: Only one harmonized nutritional-limitation contrast.
+- `CGIG_STARVATION_RNASEQ_PRJEB86618`: Only harmonized oyster nutritional-limitation contrast; the other nutritional-limitation record, APLA_STARVATION_RNASEQ_PRJNA868810 (crown-of-thorns starfish stomach), is phylum-distant and not pooled with it.
 - `CGIG_SALINITY_RNASEQ_PRJNA756710`: Only one harmonized salinity contrast.
 - `CGIG_HAB_RNASEQ_PRJEB18614`: Only one harmonized harmful-algal-bloom contrast.
 - `CGIG_OA_RNASEQ_PRJNA826964`: Adult hepatopancreas contrast (metabolic_resilience) with technical resequencing caveats; not biologically comparable to whole-organism OA strata.
@@ -177,3 +177,4 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 - `APLA_COLDSTARV_STOMACH_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish stomach, low against normal temperature under starvation (3 v 3); same 8 animals as the digestive gland and tube feet records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
 - `APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish tube feet, low against normal temperature under starvation (4 v 4); same 8 animals as the digestive gland and stomach records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
 - `APLA_CAPTIVITY_RNASEQ_PRJNA821257`: Crown-of-thorns starfish coelomocytes, captive day 30 against wild reef animals (8 v 11); captivity is confounded with site, season and library batch, the wild reference carries a strong field heat-shock signature, and effects reach M. gigas only through phylum-distant OrthoFinder v3 orthology. No other harmonized handling or transport contrast exists to pool with.
+- `APLA_STARVATION_RNASEQ_PRJNA868810`: Crown-of-thorns starfish stomach, starved against fed (6 v 2); phylum-distant OrthoFinder v3 orthology, only 2 fed animals and an undeposited starvation regime, so it is not pooled with the oyster nutritional-limitation contrast (CGIG_STARVATION_RNASEQ_PRJEB86618).

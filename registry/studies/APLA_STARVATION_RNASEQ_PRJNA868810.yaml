@@ -5,14 +5,14 @@ accessions:
   sra: "SRP392289"
 citation: "South China Sea Institute of Oceanology, Chinese Academy of Sciences. Transcriptome sequencing data from starved Crown-of-Thorn starfish. NCBI BioProject PRJNA868810; registered 2022. No linked publication identified."
 species: "Acanthaster planci"
-strain_population_family: "Crown-of-thorns starfish from a coral reef (location not provided), collected December 2021"
+strain_population_family: "Crown-of-thorns starfish collected from a coral reef off Hainan, China (BioSample coordinates near 19.3 N 110.5 E), December 2021"
 genome_assembly: "GCF_054643075.1"
 annotation_version: "GCF_054643075.1-RS_2026_08"
 assay_type: "rnaseq"
 tissue: "stomach"
 life_stage: "not_recorded"
-experimental_treatment: "Starved (BioSample replicate 'S'; libraries S1-S6, assumed starved)"
-control_condition: "Fed (BioSample replicate 'F'; libraries F1-F2, assumed fed)"
+experimental_treatment: "Starved (BioSample replicate 'S'; libraries S1-S6)"
+control_condition: "Fed (BioSample replicate 'F'; libraries F1-F2)"
 stressor_class: "nutritional_limitation"
 exposure:
   intensity: "Food deprivation; regime not deposited"
@@ -23,21 +23,23 @@ phenotype_direction: "Not defined by the submitters; the BioProject aims to desc
 phenotype_units: null
 resilience_classification: "stress_response"
 sample_size: 8
-biological_replication: "8 stomach libraries, presumably one starfish each: 6 labelled S and 2 labelled F. With 2 controls the contrast has very little power, and holding conditions are not deposited."
+biological_replication: "8 animals analysed (6 starved v 2 fed), one stomach library each; expressed-SNP genotypes show every library is a different animal, and none is one of the 8 PRJNA1416491 animals. With 2 fed animals the contrast has little power; holding conditions and starvation length are not deposited."
 platform: "Illumina NovaSeq 6000, paired-end"
 data_availability:
   raw: true
-  processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 8 libraries (179,938,082 read pairs, 2 x 150 bp) were quantified with Salmon 2.3.4 against GCF_054643075.1/RS_2026_08 from NCBI .sra archives that match NCBI's size and MD5; mapping rates 81.3-86.0% (median 82.9%, unstranded IU). Expressed-SNP allele frequencies at 2,264 sites show that all 8 libraries are different animals (every pair differs by 0.334-0.374 against 0.039 expected for the same RNA, and each library shows the 0, 0.5 and 1 peaks of one diploid animal); at 1,431 sites shared with the PRJNA1416491 libraries, no animal matches a cold-study animal (closest pair 0.311, against 0.030 for one cold-study animal across tissues). No library falls below AREE's outlier rule (median VST correlation below the median minus three robust SDs; cut-off 0.915), and PC1 (36.7%) separates the fed from the starved animals. ~ condition (6 v 2): 2519 of 16743 tested genes reach FDR < 0.05 (1372 higher, 1147 lower in starved animals). 7195 genes (1162 significant) translate to M. gigas through the OrthoFinder v3 unique-target map. Starved stomachs show higher lysosomal cathepsins (B, D, L, Z), autophagy modulators and lipid-mobilization genes (patatin-like phospholipase 4) and lower cell-proliferation genes (ribonucleotide reductase M2, cyclin B, thymidylate synthase, kinesin-5)."
+analysis_status: "raw_reanalysis_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA868810"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA868810"
   curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  curation_date: "2026-12-05"
 limitations:
-  - "The reading of 'F' as fed and 'S' as starved is inferred from the BioProject title and is not stated in the metadata; it should be confirmed with the submitters or a publication before analysis. The six S libraries may also be a starvation time series."
-  - "Only 2 control libraries; no publication found; starvation length and life stage are not deposited."
-  - "Same submitting institute as the three APLA_COLDSTARV_*_RNASEQ_PRJNA1416491 records, but different animals and years."
+  - "No publication found. The reading of 'F' as fed and 'S' as starved rests on the SRA design description ('starved and fed') and the BioProject title; starvation length, holding conditions, life stage and tank allocation are not deposited, and the six S libraries could be a starvation time series."
+  - "Only 2 fed animals, so the contrast has little power and the fed-arm variance is poorly estimated; effects should be read as provisional."
+  - "BioSample coordinates step by exactly 0.01 degree per sample and are placeholders, not sampling sites."
+  - "Same submitting institute and region as the three APLA_COLDSTARV_*_RNASEQ_PRJNA1416491 records; expressed-SNP genotypes confirm different animals."
+  - "Effects are on the species' own reference and reach M. gigas only through phylum-distant orthology (OrthoFinder v3 one-to-one and unique one-to-many orthologs); genes without such an ortholog stay as unresolved A. planci GeneIDs. Effect sizes are unshrunk DESeq2 log2 fold changes, and genes expressed in one arm only show very large values."

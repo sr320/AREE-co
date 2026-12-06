@@ -519,6 +519,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_STARVATION_RNASEQ_PRJNA868810.tsv",
+      "identifier": "APLA_STARVATION_RNASEQ_PRJNA868810",
+      "name": "APLA_STARVATION_RNASEQ_PRJNA868810 \u2014 Acanthaster planci (nutritional_limitation)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA868810 (nutritional_limitation; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/APLA_STARVATION_RNASEQ_PRJNA868810.tsv"
+      },
+      "variableMeasured": [
+        "nutritional_limitation",
+        "metabolic_resilience",
+        "stomach"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",

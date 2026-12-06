@@ -103,7 +103,7 @@ unpooled_contrasts:
   - study_id: CGIG_TIREPARTICLE_RNASEQ_PRJNA856813
     reason: "Single BioProject and single shared-control dependence group (PRJNA856813_gill_controls) with CGIG_TIRELEACHATE_RNASEQ_PRJNA856813; cannot establish cross-study replication."
   - study_id: CGIG_STARVATION_RNASEQ_PRJEB86618
-    reason: "Only one harmonized nutritional-limitation contrast."
+    reason: "Only harmonized oyster nutritional-limitation contrast; the other nutritional-limitation record, APLA_STARVATION_RNASEQ_PRJNA868810 (crown-of-thorns starfish stomach), is phylum-distant and not pooled with it."
   - study_id: CGIG_SALINITY_RNASEQ_PRJNA756710
     reason: "Only one harmonized salinity contrast."
   - study_id: CGIG_HAB_RNASEQ_PRJEB18614
@@ -124,3 +124,5 @@ unpooled_contrasts:
     reason: "Crown-of-thorns starfish tube feet, low against normal temperature under starvation (4 v 4); same 8 animals as the digestive gland and stomach records (dependence group PRJNA1416491_animals), so not an independent replicate of them."
   - study_id: APLA_CAPTIVITY_RNASEQ_PRJNA821257
     reason: "Crown-of-thorns starfish coelomocytes, captive day 30 against wild reef animals (8 v 11); captivity is confounded with site, season and library batch, the wild reference carries a strong field heat-shock signature, and effects reach M. gigas only through phylum-distant OrthoFinder v3 orthology. No other harmonized handling or transport contrast exists to pool with."
+  - study_id: APLA_STARVATION_RNASEQ_PRJNA868810
+    reason: "Crown-of-thorns starfish stomach, starved against fed (6 v 2); phylum-distant OrthoFinder v3 orthology, only 2 fed animals and an undeposited starvation regime, so it is not pooled with the oyster nutritional-limitation contrast (CGIG_STARVATION_RNASEQ_PRJEB86618)."
