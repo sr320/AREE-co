@@ -22,6 +22,7 @@ ANNOTATION_FIELDS = [
 ]
 REQUIRED_RESULT_COLUMNS = {"feature_id_standardized", "log2FoldChange", "lfcSE", "pvalue", "padj"}
 REFSEQ_RELEASE = "GCF_963853765.1-RS_2024_06"
+REFSEQ_GENE_ID = r"NCBI:GeneID:\d+"
 ANALYSIS_METHOD = "Salmon_1.10.3_tximport_1.30.0_DESeq2_1.42.0_unshrunk_effect"
 
 
@@ -42,12 +43,19 @@ def export_deseq2_evidence(
     quality_flags,
     reference_release=REFSEQ_RELEASE,
     analysis_method=ANALYSIS_METHOD,
+    identifier_pattern=REFSEQ_GENE_ID,
+    annotations=None,
+    mapping_evidence="direct_gene_id_from_versioned_refseq_tx2gene",
 ):
-    """Write the three AREE input tables for one DESeq2 contrast on a versioned RefSeq reference.
+    """Write the three AREE input tables for one DESeq2 contrast on a versioned reference.
 
     ``quality_flags`` are the study-level flags; ``fdr_lt_0.05`` and
     ``deseq2_significance_unavailable`` are added per gene. Every tested GeneID must be present
     in the GFF; otherwise a ValueError names the first missing one.
+
+    A non-RefSeq reference passes its own ``identifier_pattern``, precomputed ``annotations``
+    (keyed by gene ID, with the ANNOTATION_FIELDS) and ``mapping_evidence``; ``gff_path`` is then
+    ignored.
     """
     with results_path.open(newline="") as handle:
         results = list(csv.DictReader(handle, delimiter="\t"))
@@ -55,7 +63,8 @@ def export_deseq2_evidence(
         raise ValueError("Gene results are empty or missing required DESeq2 columns")
     if len({row["feature_id_standardized"] for row in results}) != len(results):
         raise ValueError("Gene results contain duplicate standardized identifiers")
-    annotations = gene_annotations(gff_path, reference_release)
+    if annotations is None:
+        annotations = gene_annotations(gff_path, reference_release)
     for path in (processed_path, mapping_path, annotation_path):
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -71,7 +80,7 @@ def export_deseq2_evidence(
         annotation_writer.writeheader()
         for row in results:
             identifier = row["feature_id_standardized"]
-            if not re.fullmatch(r"NCBI:GeneID:\d+", identifier):
+            if not re.fullmatch(identifier_pattern, identifier):
                 raise ValueError("Unexpected current-reference identifier: {}".format(identifier))
             effect = float(row["log2FoldChange"])
             se = _clean_numeric(row["lfcSE"])
@@ -101,7 +110,7 @@ def export_deseq2_evidence(
                 "ortholog_reference": "",
                 "mapping_confidence": "exact",
                 "mapping_release": reference_release,
-                "mapping_evidence": "direct_gene_id_from_versioned_refseq_tx2gene",
+                "mapping_evidence": mapping_evidence,
             })
             annotation = annotations.get(identifier)
             if annotation is None:

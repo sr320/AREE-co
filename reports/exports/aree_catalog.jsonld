@@ -536,6 +536,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_HEAT_RNASEQ_PRJNA357374.tsv",
+      "identifier": "POCH_HEAT_RNASEQ_PRJNA357374",
+      "name": "POCH_HEAT_RNASEQ_PRJNA357374 \u2014 Pisaster ochraceus (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA357374 (temperature; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_HEAT_RNASEQ_PRJNA357374.tsv"
+      },
+      "variableMeasured": [
+        "temperature",
+        "thermal_tolerance",
+        "tube_feet"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",

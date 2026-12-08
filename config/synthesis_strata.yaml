@@ -126,3 +126,5 @@ unpooled_contrasts:
     reason: "Crown-of-thorns starfish coelomocytes, captive day 30 against wild reef animals (8 v 11); captivity is confounded with site, season and library batch, the wild reference carries a strong field heat-shock signature, and effects reach M. gigas only through phylum-distant OrthoFinder v4 orthology. No other harmonized handling or transport contrast exists to pool with."
   - study_id: APLA_STARVATION_RNASEQ_PRJNA868810
     reason: "Crown-of-thorns starfish stomach, starved against fed (6 v 2); phylum-distant OrthoFinder v4 orthology, only 2 fed animals and an undeposited starvation regime, so it is not pooled with the oyster nutritional-limitation contrast (CGIG_STARVATION_RNASEQ_PRJEB86618)."
+  - study_id: POCH_HEAT_RNASEQ_PRJNA357374
+    reason: "Ochre sea star tube feet, 8 days at +3 C (15 C) against the same animals at 12 C (9 pairs); moderate sustained warming confounded with time in captivity in a single sea-table system, not an acute heat shock, and effects reach M. gigas only through phylum-distant OrthoFinder v4 orthology. Not pooled with the oyster acute_heat_response_gill stratum."

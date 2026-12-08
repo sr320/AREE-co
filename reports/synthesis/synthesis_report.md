@@ -159,7 +159,7 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 
 ## Unpooled Harmonized Contrasts
 
-17 harmonized contrasts are intentionally withheld from cross-study pooling:
+18 harmonized contrasts are intentionally withheld from cross-study pooling:
 
 - `CGIG_THERMOTOL_RNASEQ_PRJNA694496`: Constitutive ambient-temperature comparison between F2 thermotolerance-selected and control larvae; evaluated as a cross-context comparator against acute_heat_response_gill rather than pooled with acute heat shock.
 - `CGIG_PESTO_F0_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194; represents within-project intergenerational contrast rather than independent cross-study replication.
@@ -178,3 +178,4 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 - `APLA_COLDSTARV_TUBEFEET_RNASEQ_PRJNA1416491`: Crown-of-thorns starfish tube feet, low against normal temperature under starvation (4 v 4); same 8 animals as the digestive gland and stomach records (dependence group PRJNA1416491_animals), so not an independent replicate of them.
 - `APLA_CAPTIVITY_RNASEQ_PRJNA821257`: Crown-of-thorns starfish coelomocytes, captive day 30 against wild reef animals (8 v 11); captivity is confounded with site, season and library batch, the wild reference carries a strong field heat-shock signature, and effects reach M. gigas only through phylum-distant OrthoFinder v4 orthology. No other harmonized handling or transport contrast exists to pool with.
 - `APLA_STARVATION_RNASEQ_PRJNA868810`: Crown-of-thorns starfish stomach, starved against fed (6 v 2); phylum-distant OrthoFinder v4 orthology, only 2 fed animals and an undeposited starvation regime, so it is not pooled with the oyster nutritional-limitation contrast (CGIG_STARVATION_RNASEQ_PRJEB86618).
+- `POCH_HEAT_RNASEQ_PRJNA357374`: Ochre sea star tube feet, 8 days at +3 C (15 C) against the same animals at 12 C (9 pairs); moderate sustained warming confounded with time in captivity in a single sea-table system, not an acute heat shock, and effects reach M. gigas only through phylum-distant OrthoFinder v4 orthology. Not pooled with the oyster acute_heat_response_gill stratum.
