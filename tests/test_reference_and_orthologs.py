@@ -153,16 +153,16 @@ def test_ortholog_builders_cardinality_and_identifier_lookup(tmp_path):
     summaries = build_all_multispecies_maps(of_dir, all_out, species_codes=["cvirg"])
     assert len(summaries) == 1
     assert (all_out / "release_summary.tsv").exists()
-    assert (all_out / "cvirg_to_mgigas_orthofinder_v3.tsv").exists()
-    assert (all_out / "mgigas_orthogroups_v3.tsv").exists()
+    assert (all_out / "cvirg_to_mgigas_orthofinder_v4.tsv").exists()
+    assert (all_out / "mgigas_orthogroups_v4.tsv").exists()
 
 
 def test_committed_ortholog_release_integrity():
     ortho_dir = ROOT / "data" / "mappings" / "orthologs"
     summary = pd.read_csv(ortho_dir / "release_summary.tsv", sep="\t")
-    assert set(summary["species_code"]) == {"cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil", "airra", "aplan", "aamur"}
-    for code in ("cvirg", "airra", "aplan", "aamur"):
-        table = pd.read_csv(ortho_dir / "{}_to_mgigas_orthofinder_v3.tsv".format(code), sep="\t", usecols=[
+    assert set(summary["species_code"]) == {"cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil", "airra", "aplan", "aamur", "poch"}
+    for code in ("cvirg", "airra", "aplan", "aamur", "poch"):
+        table = pd.read_csv(ortho_dir / "{}_to_mgigas_orthofinder_v4.tsv".format(code), sep="\t", usecols=[
             "feature_id_original", "feature_id_standardized", "mapping_confidence", "mapping_release",
             "orthogroup_single_copy_all_species",
         ])
@@ -171,5 +171,8 @@ def test_committed_ortholog_release_integrity():
             "one-to-one ortholog", "many-to-one ortholog", "one-to-many ortholog", "inferred"
         })
         assert set(table["mapping_release"]) == {DEFAULT_RELEASE}
-    assert (ortho_dir / "mgigas_orthogroups_v3.tsv").exists()
-    assert not list(ortho_dir.glob("*_v1.tsv")) and not list(ortho_dir.glob("*_v2.tsv"))
+    assert (ortho_dir / "mgigas_orthogroups_v4.tsv").exists()
+    assert not any(list(ortho_dir.glob("*_v{}.tsv".format(old))) for old in (1, 2, 3))
+    poch = pd.read_csv(ortho_dir / "poch_to_mgigas_orthofinder_v4.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
+    assert poch["feature_id_original"].str.match(r"^POCH_M3ND50_g\d+$").all()
+    assert set(poch["source_assembly"]) == {"GCA_010994315.2"}

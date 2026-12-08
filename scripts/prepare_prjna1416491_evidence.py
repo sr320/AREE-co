@@ -6,7 +6,7 @@ Expressed-SNP genotypes show that replicate n is the same animal in digestive gl
 tube feet, so the three records share the dependence group PRJNA1416491_animals.
 
 The processed tables keep A. planci GeneIDs; `aree harmonize --mapping
-data/mappings/aplan_to_mgigas_orthofinder_v3_unique_targets.tsv` translates them to Magallana gigas
+data/mappings/aplan_to_mgigas_orthofinder_v4_unique_targets.tsv` translates them to Magallana gigas
 GeneIDs. That map (written by --write-unique-target-map) keeps only one-to-one and one-to-many
 orthologs whose oyster target no other A. planci gene shares, so each oyster gene carries at most
 one effect per record; other genes stay as unresolved A. planci IDs.
@@ -21,8 +21,8 @@ from aree.harmonize.orthologs import write_unique_target_mapping
 
 ANALYSIS_METHOD = "Salmon_2.3.4_tximport_1.30.0_DESeq2_1.42.1_unshrunk_effect"
 REFERENCE_RELEASE = "GCF_054643075.1-RS_2026_08"
-ORTHOLOG_MAP = Path("data/mappings/orthologs/aplan_to_mgigas_orthofinder_v3.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/aplan_to_mgigas_orthofinder_v3_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/aplan_to_mgigas_orthofinder_v4.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/aplan_to_mgigas_orthofinder_v4_unique_targets.tsv")
 RESULTS_ROOT = "data/raw/APLA_COLDSTARV_RNASEQ_PRJNA1416491/deseq2"
 COMMON_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "starved_both_arms",
                 "temperatures_not_deposited", "dependence_group=PRJNA1416491_animals"]

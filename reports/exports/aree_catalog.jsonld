@@ -597,9 +597,9 @@
     {
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/tree/main/data/mappings/orthologs",
-      "identifier": "orthofinder3.1.5_9bivalves_2asteroids_2026-12-04_v3",
-      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 2 sea stars)",
-      "description": "Pairwise gene ortholog maps from 10 species to Magallana gigas.",
+      "identifier": "orthofinder3.1.5_9bivalves_3asteroids_2026-12-08_v4",
+      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 3 sea stars)",
+      "description": "Pairwise gene ortholog maps from 11 species to Magallana gigas.",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
