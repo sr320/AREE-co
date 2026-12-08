@@ -42,4 +42,4 @@ limitations:
   - "Blocked: treatment (amended v control) and health status per star and day are not deposited. They may be recoverable from the supplement of Aquino et al. 2020 by star number, or must be requested from the submitters (University of Georgia; samples from the Hewson laboratory, Cornell)."
   - "No publication of this TagSeq dataset has been found; the BioProject description reports differential expression accompanying the progression of wasting."
   - "Organic matter enrichment is a proxy for hypoxia; oxygen at the animal surface was inferred, not measured on these animals, and microbial activity is a co-varying factor."
-  - "TagSeq gives about one read per transcript; quantification must skip length correction, as for CGIG_HEAT_RNASEQ_PRJNA913164. The P. ochraceus reference GCA_010994315.2 has no RefSeq annotation."
+  - "TagSeq gives about one read per transcript; quantification must skip length correction, as for CGIG_HEAT_RNASEQ_PRJNA913164. The P. ochraceus reference GCA_010994315.2 has no RefSeq annotation; scripts/prepare_poch_augustus_reference.py builds one from the authors' AUGUSTUS gene models."
