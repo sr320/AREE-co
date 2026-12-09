@@ -27,12 +27,12 @@ longest protein per gene, headed by gene ID, for OrthoFinder), and reference_man
 
 import argparse
 import gzip
-import hashlib
 import json
-from collections import defaultdict
 from pathlib import Path
 
-from aree.raw.reference import _sha256sum, build_gentrome, download_artifact
+from aree.raw.augustus import (  # noqa: F401 (spliced_sequence and translate_model are re-exported for tests)
+    CODING_FEATURES, spliced_sequence, translate_model, write_reference_outputs)
+from aree.raw.reference import _sha256sum, download_artifact
 
 
 ACCESSION = "GCA_010994315.2"
@@ -57,13 +57,6 @@ EXPECTED_TRANSCRIPTS = 23951
 OFFSETS = {"Sc28pcJ_1844": -530}
 EXPECTED_DROPPED_GENES = {"g7660", "g8980"}
 ID_PREFIX = "POCH_M3ND50_"
-CODING_FEATURES = {"CDS", "start_codon", "stop_codon"}
-
-_COMPLEMENT = str.maketrans("ACGTNacgtn", "TGCANtgcan")
-_BASES = "TCAG"
-_AMINO = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
-CODON_TABLE = {a + b + c: _AMINO[16 * i + 4 * j + k]
-               for i, a in enumerate(_BASES) for j, b in enumerate(_BASES) for k, c in enumerate(_BASES)}
 
 
 def read_assembly_report(path):
@@ -79,21 +72,6 @@ def read_assembly_report(path):
                 raise ValueError("duplicate sequence name in assembly report: {}".format(short))
             names[short] = (fields[4], int(fields[8]))
     return names
-
-
-def read_genome(path):
-    seqs, name, chunks = {}, None, []
-    with gzip.open(path, "rt", encoding="utf-8") as handle:
-        for line in handle:
-            if line.startswith(">"):
-                if name is not None:
-                    seqs[name] = "".join(chunks)
-                name, chunks = line[1:].split()[0], []
-            else:
-                chunks.append(line.strip().upper())
-    if name is not None:
-        seqs[name] = "".join(chunks)
-    return seqs
 
 
 def _attributes(text):
@@ -179,39 +157,6 @@ def transcript_models(records):
     return models
 
 
-def _merge(intervals):
-    merged = []
-    for start, end in sorted(intervals):
-        if merged and start <= merged[-1][1] + 1:
-            merged[-1][1] = max(merged[-1][1], end)
-        else:
-            merged.append([start, end])
-    return merged
-
-
-def spliced_sequence(genome_seq, intervals, strand):
-    seq = "".join(genome_seq[start - 1:end] for start, end in _merge(intervals))
-    return seq.translate(_COMPLEMENT)[::-1] if strand == "-" else seq
-
-
-def translate_model(genome_seq, model):
-    """Translate the CDS from the phase of its 5'-most segment; a trailing stop codon is removed."""
-    cds = sorted(model["cds"], key=lambda item: item[0], reverse=model["strand"] == "-")
-    nucleotides = spliced_sequence(genome_seq, [(start, end) for start, end, _ in cds], model["strand"])
-    phase = cds[0][2]
-    protein = "".join(CODON_TABLE.get(nucleotides[i:i + 3], "X") for i in range(phase, len(nucleotides) - 2, 3))
-    return protein[:-1] if protein.endswith("*") else protein
-
-
-def write_fasta(entries, path, width=60):
-    opener = gzip.open if str(path).endswith(".gz") else open
-    with opener(path, "wt", encoding="utf-8") as handle:
-        for name, seq in entries:
-            handle.write(">{}\n".format(name))
-            for i in range(0, len(seq), width):
-                handle.write(seq[i:i + width] + "\n")
-
-
 def _gene_sort_key(gene_id):
     return int(gene_id[len(ID_PREFIX) + 1:])
 
@@ -240,36 +185,11 @@ def build(gff_path, reference_dir, mirror_dir=None):
         for fields in records:
             handle.write("\t".join(fields) + "\n")
 
-    genome = read_genome(genome_path)
     models = transcript_models(records)
     genes = {model["gene"] for model in models.values()}
     if len(genes) != EXPECTED_GENES - len(dropped):
         raise ValueError("expected {} genes after lifting, found {}".format(EXPECTED_GENES - len(dropped), len(genes)))
-
-    transcripts, tx2gene, internal_stops = [], [], 0
-    longest = {}
-    for transcript_id in sorted(models, key=_transcript_sort_key):
-        model = models[transcript_id]
-        if not model["cds"]:
-            raise ValueError("transcript without CDS: {}".format(transcript_id))
-        seq = genome[model["seqid"]]
-        transcripts.append((transcript_id, spliced_sequence(seq, model["intervals"], model["strand"])))
-        tx2gene.append((transcript_id, model["gene"]))
-        protein = translate_model(seq, model)
-        internal_stops += "*" in protein
-        current = longest.get(model["gene"])
-        if current is None or len(protein) > len(current[1]):
-            longest[model["gene"]] = (transcript_id, protein)
-
-    write_fasta(transcripts, reference_dir / "transcripts.fa.gz")
-    with (reference_dir / "tx2gene.tsv").open("w", encoding="utf-8") as handle:
-        handle.write("transcript_id\tgene_id\n")
-        for transcript_id, gene_id in tx2gene:
-            handle.write("{}\t{}\n".format(transcript_id, gene_id))
-    proteins = [(gene, longest[gene][1]) for gene in sorted(longest, key=_gene_sort_key)]
-    write_fasta(proteins, reference_dir / "proteins_longest.fa")
-    build_gentrome(reference_dir / "transcripts.fa.gz", genome_path,
-                   reference_dir / "gentrome.fa.gz", reference_dir / "decoys.txt")
+    outputs = write_reference_outputs(models, genome_path, reference_dir, _gene_sort_key, _transcript_sort_key)
 
     manifest = {
         "accession": ACCESSION,
@@ -280,10 +200,7 @@ def build(gff_path, reference_dir, mirror_dir=None):
         "genome_md5": GENOME["md5"],
         "offsets": {names[name][0]: offset for name, offset in OFFSETS.items()},
         "dropped_genes": sorted(ID_PREFIX + gene for gene in dropped),
-        "genes": len(genes),
-        "transcripts": len(transcripts),
-        "transcripts_with_internal_stop": internal_stops,
-        "proteins_longest_md5": hashlib.md5((reference_dir / "proteins_longest.fa").read_bytes()).hexdigest(),
+        **outputs,
     }
     (reference_dir / "reference_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest

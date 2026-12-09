@@ -31,7 +31,7 @@ Website counts distinguish public BioProjects from registered study contrasts: o
 - An in-browser website query page over all harmonized evidence (DuckDB-WASM reading a build-generated Parquet; requires the `site` extra at build time).
 - Demo report generation.
 - A Streamlit browser for studies, evidence, and candidate cards.
-- Nextflow reanalysis pipelines for RNA-seq (`workflows/rnaseq`, supporting in-pipeline `--reference_accession` fetching), DNA methylation (`workflows/methylation`), proteomics (`workflows/proteomics`), and metabolomics (`workflows/metabolomics`), backed by container definitions in `containers/` and OrthoFinder ortholog releases (9 bivalves, 3 sea stars) in `data/mappings/orthologs/`.
+- Nextflow reanalysis pipelines for RNA-seq (`workflows/rnaseq`, supporting in-pipeline `--reference_accession` fetching), DNA methylation (`workflows/methylation`), proteomics (`workflows/proteomics`), and metabolomics (`workflows/metabolomics`), backed by container definitions in `containers/` and OrthoFinder ortholog releases (9 bivalves, 4 sea stars) in `data/mappings/orthologs/`.
 - Database export CLI (`aree export-db --format sqlite|parquet|jsonld`) and standalone SVG forest plots (`--plots` on `aree build-evidence-cards` plus primary website plots).
 
 Synthetic demo data are clearly labeled as simulated and exercise the analysis and reporting workflow alongside the separately curated real public datasets.

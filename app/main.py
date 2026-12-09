@@ -373,7 +373,7 @@ with tabs[4]:
             },
             {
                 "layer": "Multi-species RefSeq catalog & OrthoFinder maps",
-                "status": "complete (11 RefSeq assemblies + P. ochraceus AUGUSTUS models; 11-species OrthoFinder v4 maps)",
+                "status": "complete (11 RefSeq assemblies + P. ochraceus and P. helianthoides AUGUSTUS models; 12-species OrthoFinder v5 maps)",
             },
             {
                 "layer": "Database export targets (SQLite, Parquet, JSON-LD)",

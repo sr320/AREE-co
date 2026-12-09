@@ -621,6 +621,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1440140.tsv",
+      "identifier": "PHEL_SSWD_RNASEQ_PRJNA1440140",
+      "name": "PHEL_SSWD_RNASEQ_PRJNA1440140 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1440140 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1440140.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "coelomocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
@@ -682,8 +699,8 @@
     {
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/tree/main/data/mappings/orthologs",
-      "identifier": "orthofinder3.1.5_9bivalves_3asteroids_2026-12-08_v4",
-      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 3 sea stars)",
+      "identifier": "orthofinder3.1.5_9bivalves_4asteroids_2026-12-09_v5",
+      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars)",
       "description": "Pairwise gene ortholog maps from 11 species to Magallana gigas.",
       "distribution": {
         "@type": "DataDownload",
