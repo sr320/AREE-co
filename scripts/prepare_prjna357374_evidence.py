@@ -14,43 +14,21 @@ model ID.
 """
 
 import argparse
-import csv
 from pathlib import Path
 
 from aree.harmonize.orthologs import write_unique_target_mapping
 from aree.raw.deseq2_evidence import export_deseq2_evidence
+from aree.raw.poch_augustus import (
+    ANALYSIS_METHOD, GENE_ID_PATTERN, MAPPING_EVIDENCE, ORTHOLOG_MAP, REFERENCE_RELEASE, TX2GENE, UNIQUE_TARGET_MAP,
+    augustus_annotations)
 
 
 STUDY_ID = "POCH_HEAT_RNASEQ_PRJNA357374"
-ANALYSIS_METHOD = "Salmon_2.3.4_tximport_1.30.0_DESeq2_1.42.1_unshrunk_effect"
-REFERENCE_RELEASE = "GCA_010994315.2-AUGUSTUS_doi:10.6071/M3ND50"
-GENE_ID_PATTERN = r"POCH_M3ND50_g\d+"
-MAPPING_EVIDENCE = "direct_gene_id_from_augustus_tx2gene"
 RESULTS = Path("data/raw/POCH_HEAT_RNASEQ_PRJNA357374/deseq2/warming/heat_vs_control_deseq2_all_genes.tsv")
-TX2GENE = Path("data/reference/GCA_010994315.2/tx2gene.tsv")
 SAMPLE_COMPARISON = "warming_15C_8d_vs_ambient_12C_tube_feet"
 QUALITY_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "paired_by_individual",
                  "temperature_confounded_with_time_in_captivity", "single_sea_table_system",
                  "augustus_models_no_utr", "one_outlier_individual_excluded", "tissue=tube_feet"]
-ORTHOLOG_MAP = Path("data/mappings/orthologs/poch_to_mgigas_orthofinder_v4.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/poch_to_mgigas_orthofinder_v4_unique_targets.tsv")
-
-
-def augustus_annotations(tx2gene_path):
-    """One annotation row per AUGUSTUS gene, keyed by its POCH_M3ND50_ ID."""
-    with Path(tx2gene_path).open(newline="") as handle:
-        reader = csv.reader(handle, delimiter="\t")
-        genes = {row[1] for row in reader if row and row[1] != "gene_id"}
-    return {
-        gene: {
-            "feature_id_standardized": gene,
-            "gene_symbol": gene.rsplit("_", 1)[-1],
-            "description": "AUGUSTUS gene model (no functional annotation)",
-            "gene_biotype": "protein_coding",
-            "annotation_release": REFERENCE_RELEASE,
-        }
-        for gene in genes
-    }
 
 
 def prepare(results_path, tx2gene_path, processed_path, mapping_path, annotation_path):

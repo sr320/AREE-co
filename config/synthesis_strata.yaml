@@ -128,3 +128,9 @@ unpooled_contrasts:
     reason: "Crown-of-thorns starfish stomach, starved against fed (6 v 2); phylum-distant OrthoFinder v4 orthology, only 2 fed animals and an undeposited starvation regime, so it is not pooled with the oyster nutritional-limitation contrast (CGIG_STARVATION_RNASEQ_PRJEB86618)."
   - study_id: POCH_HEAT_RNASEQ_PRJNA357374
     reason: "Ochre sea star tube feet, 8 days at +3 C (15 C) against the same animals at 12 C (9 pairs); moderate sustained warming confounded with time in captivity in a single sea-table system, not an acute heat shock, and effects reach M. gigas only through phylum-distant OrthoFinder v4 orthology. Not pooled with the oyster acute_heat_response_gill stratum."
+  - study_id: POCH_SSWD_DERMIS_RNASEQ_PRJNA603587
+    reason: "Ochre sea star dermis, wasting-symptomatic against asymptomatic wild animals (2 v 14); observational field disease status, each symptomatic animal alone in its site and sequencing batch, phylum-distant OrthoFinder v4 orthology, and the same animals as the pyloric caecum and tube feet records (dependence group PRJNA603587_animals). Not pooled with bivalve pathogen-challenge strata."
+  - study_id: POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587
+    reason: "Ochre sea star pyloric caecum, wasting-symptomatic against asymptomatic wild animals (2 v 15); same animals as the dermis and tube feet records (dependence group PRJNA603587_animals), so not an independent replicate of them."
+  - study_id: POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587
+    reason: "Ochre sea star tube feet, wasting-symptomatic against asymptomatic wild animals (3 v 14 libraries, 16 animals); same animals as the dermis and pyloric caecum records (dependence group PRJNA603587_animals), so not an independent replicate of them."

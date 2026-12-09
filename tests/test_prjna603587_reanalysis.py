@@ -37,3 +37,22 @@ def test_every_run_has_a_checksummed_ncbi_archive():
     locations = load_locations(DEFAULT_LOCATIONS)
     assert set(locations) == {row["run_accession"] for row in load_manifest(MANIFEST)}
     assert all(re.fullmatch(r"[0-9a-f]{32}", row["sra_md5"]) and int(row["sra_size"]) > 0 for row in locations.values())
+
+
+def test_tissue_records_share_one_dependence_group():
+    from pathlib import Path
+
+    import yaml
+
+    from scripts.prepare_prjna603587_evidence import CONTRASTS
+
+    assert set(CONTRASTS) == set(TISSUES)
+    sizes = Counter((row["tissue"]) for row in load_manifest(MANIFEST))
+    for tissue, spec in CONTRASTS.items():
+        assert "dependence_group=PRJNA603587_animals" in spec["quality_flags"]
+        assert "tissue={}".format(tissue) in spec["quality_flags"]
+        record = yaml.safe_load(Path("registry/studies/{}.yaml".format(spec["study_id"])).read_text())
+        assert record["tissue"] == tissue and record["sample_size"] == sizes[tissue]
+        assert record["analysis_status"] == "raw_reanalysis_harmonized"
+        assert "PRJNA603587_animals" in record["limitations"][0]
+    assert not Path("registry/studies/POCH_SSWD_RNASEQ_PRJNA603587.yaml").exists()

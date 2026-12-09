@@ -54,8 +54,8 @@ python "$SCRIPT_DIR/summarize_salmon_qc.py" --quant-dir "$QUANT_DIR" \
   --design-sheet "$DESIGN_SHEET" --output "$QUANT_DIR/salmon_qc_summary.tsv"
 # Symptomatic against asymptomatic within each tissue, every library kept (see
 # prepare_prjna603587_fastqs.py). Symptomatic libraries come from only three animals (two in dermis
-# and pyloric caecum, three in tube feet), each confounded with its own site and sequencing batch, so
-# the fits are descriptive. M0D055239A gives one asymptomatic and one symptomatic tube-foot library.
+# and pyloric caecum, three in tube feet), each confounded with its own site and sequencing batch; each
+# tissue is its own AREE record (scripts/prepare_prjna603587_evidence.py). M0D055239A gives one asymptomatic and one symptomatic tube-foot library.
 for tissue in dermis pyloric_caecum tube_feet; do
   Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$ANALYSIS_ROOT/deseq2_samplesheet_${tissue}.csv" \
     "$TX2GENE" "$RESULTS_DIR/${tissue}_wasting" --reference=asymptomatic --test=symptomatic \
