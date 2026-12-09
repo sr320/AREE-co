@@ -159,7 +159,7 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 
 ## Unpooled Harmonized Contrasts
 
-21 harmonized contrasts are intentionally withheld from cross-study pooling:
+22 harmonized contrasts are intentionally withheld from cross-study pooling:
 
 - `CGIG_THERMOTOL_RNASEQ_PRJNA694496`: Constitutive ambient-temperature comparison between F2 thermotolerance-selected and control larvae; evaluated as a cross-context comparator against acute_heat_response_gill rather than pooled with acute heat shock.
 - `CGIG_PESTO_F0_RNASEQ_PRJEB58194`: Same single BioProject (PRJEB58194) and laboratory pesticide mixture as CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194; represents within-project intergenerational contrast rather than independent cross-study replication.
@@ -182,3 +182,4 @@ Consistent with AREC's biological boundaries, constitutive larval expression in 
 - `POCH_SSWD_DERMIS_RNASEQ_PRJNA603587`: Ochre sea star dermis, wasting-symptomatic against asymptomatic wild animals (2 v 14); observational field disease status, each symptomatic animal alone in its site and sequencing batch, phylum-distant OrthoFinder v4 orthology, and the same animals as the pyloric caecum and tube feet records (dependence group PRJNA603587_animals). Not pooled with bivalve pathogen-challenge strata.
 - `POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587`: Ochre sea star pyloric caecum, wasting-symptomatic against asymptomatic wild animals (2 v 15); same animals as the dermis and tube feet records (dependence group PRJNA603587_animals), so not an independent replicate of them.
 - `POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587`: Ochre sea star tube feet, wasting-symptomatic against asymptomatic wild animals (3 v 14 libraries, 16 animals); same animals as the dermis and pyloric caecum records (dependence group PRJNA603587_animals), so not an independent replicate of them.
+- `POCH_SSWD_RNASEQ_PRJNA934423`: Ochre sea star epidermis, wasting against asymptomatic biopsies within stars over 15 days in the laboratory (~ individual + condition, 90 biopsies, 7 stars sampled in both states); natural disease progression without inoculation, state confounded with time unfed in artificial seawater, a weak signal (4 genes at FDR < 0.05) and phylum-distant OrthoFinder v4 orthology. Not pooled with bivalve pathogen-challenge strata or with the PRJNA603587 field records.

@@ -18,15 +18,16 @@ def findings():
 
 def test_real_findings_do_not_use_simulated_data_or_global_rankings(findings):
     studies, (evidence, summaries, selected) = findings
-    assert len(evidence) == 684542
+    assert len(evidence) == 698877
     assert len(summaries) == 50
-    assert len(selected) == 348
-    assert selected.study_id.nunique() == 35
+    assert len(selected) == 352
+    assert selected.study_id.nunique() == 36
     # Each study features ten findings, or all of them when fewer reach FDR < 0.05.
     sizes = selected.groupby('study_id').size()
     assert sizes.le(10).all()
-    assert sizes.drop('CGIG_TIREPARTICLE_RNASEQ_PRJNA856813').eq(10).all()
-    assert sizes['CGIG_TIREPARTICLE_RNASEQ_PRJNA856813'] == 8
+    few = {'CGIG_TIREPARTICLE_RNASEQ_PRJNA856813': 8, 'POCH_SSWD_RNASEQ_PRJNA934423': 4}
+    assert sizes.drop(list(few)).eq(10).all()
+    assert sizes[list(few)].to_dict() == few
     assert all(not studies[study]['data_availability']['status'].startswith('simulated') for study in evidence.study_id.unique())
     assert 'score' not in selected
     assert 'CGIG_OA_RNASEQ_PRJNA1196326' not in set(evidence.study_id)

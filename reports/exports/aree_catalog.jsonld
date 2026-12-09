@@ -604,6 +604,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_RNASEQ_PRJNA934423.tsv",
+      "identifier": "POCH_SSWD_RNASEQ_PRJNA934423",
+      "name": "POCH_SSWD_RNASEQ_PRJNA934423 \u2014 Pisaster ochraceus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA934423 (pathogen_challenge; disease_resistance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_RNASEQ_PRJNA934423.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "disease_resistance",
+        "epidermis"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",

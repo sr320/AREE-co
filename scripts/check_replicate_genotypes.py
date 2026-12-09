@@ -152,6 +152,53 @@ def compare(paths, min_depth=30, min_pooled_minor=0.15, seed=1):
                   f"({rows[:, 0].min():.3f}-{rows[:, 0].max():.3f}) noise {rows[:, 1].mean():.3f} r {rows[:, 2].mean():.2f}")
 
 
+def compare_pairwise(paths, min_depth=10, min_sites=20, min_pooled_minor=0.15, min_libraries=10):
+    """Compare each pair of libraries on the variable sites both cover at min_depth.
+
+    For low-coverage designs where no site reaches min_depth in every library. Sites need a pooled
+    minor-allele frequency of min_pooled_minor and min_depth in at least min_libraries libraries;
+    pairs sharing fewer than min_sites such sites are not compared.
+    """
+    names = [Path(p).name[:-len(".npz")] for p in paths]
+    data = [np.load(p) for p in paths]
+    frequencies, depths = [], []
+    for transcript in data[0].files:
+        stacked = np.stack([d[transcript] for d in data]).astype(float)
+        depth = stacked.sum(2)
+        total = stacked.sum(0)
+        minor = np.argsort(-total, 1)[:, 1]
+        positions = np.arange(stacked.shape[1])
+        pooled_minor = total[positions, minor] / np.maximum(total.sum(1), 1)
+        keep = (pooled_minor >= min_pooled_minor) & ((depth >= min_depth).sum(0) >= min_libraries)
+        if keep.any():
+            frequencies.append(stacked[:, positions, minor][:, keep] / np.maximum(depth[:, keep], 1))
+            depths.append(depth[:, keep])
+    af, covered = np.concatenate(frequencies, 1), np.concatenate(depths, 1) >= min_depth
+    print(f"{af.shape[1]} candidate sites; covered sites per library {covered.sum(1).min()}-{covered.sum(1).max()}")
+
+    def group(name):
+        return name.rsplit("_", 1)[0]
+
+    distance = np.full((len(names), len(names)), np.nan)
+    summary = {"within": [], "between": []}
+    for i, j in itertools.combinations(range(len(names)), 2):
+        shared = covered[i] & covered[j]
+        if shared.sum() >= min_sites:
+            distance[i, j] = distance[j, i] = np.mean(np.abs(af[i, shared] - af[j, shared]))
+            summary["within" if group(names[i]) == group(names[j]) else "between"].append(distance[i, j])
+    print(f"mean |allele-frequency difference| on shared sites (pairs with >= {min_sites} sites):")
+    for kind, values in summary.items():
+        if values:
+            print(f"  {kind:8s} pairs={len(values):4d} {min(values):.3f}-{max(values):.3f} median {np.median(values):.3f}")
+    for i, name in enumerate(names):
+        if np.isnan(distance[i]).all():
+            print(f"  {name}: no pair with >= {min_sites} shared sites")
+            continue
+        nearest = names[int(np.nanargmin(distance[i]))]
+        if group(nearest) != group(name):
+            print(f"  {name}: nearest library {nearest} ({np.nanmin(distance[i]):.3f}) is from another group")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -165,10 +212,14 @@ if __name__ == "__main__":
     piled.add_argument("--output", required=True)
     compared = commands.add_parser("compare")
     compared.add_argument("npz", nargs="+")
+    compared.add_argument("--pairwise", action="store_true",
+                          help="compare pairs on shared covered sites (min depth 10, >= 20 sites)")
     args = parser.parse_args()
     if args.command == "targets":
         select_targets(args.quant_dir, args.tx2gene, args.output)
     elif args.command == "pileup":
         pileup(sys.stdin, args.targets, args.transcripts, args.output)
+    elif args.pairwise:
+        compare_pairwise(args.npz)
     else:
         compare(args.npz)

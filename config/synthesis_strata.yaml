@@ -134,3 +134,5 @@ unpooled_contrasts:
     reason: "Ochre sea star pyloric caecum, wasting-symptomatic against asymptomatic wild animals (2 v 15); same animals as the dermis and tube feet records (dependence group PRJNA603587_animals), so not an independent replicate of them."
   - study_id: POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587
     reason: "Ochre sea star tube feet, wasting-symptomatic against asymptomatic wild animals (3 v 14 libraries, 16 animals); same animals as the dermis and pyloric caecum records (dependence group PRJNA603587_animals), so not an independent replicate of them."
+  - study_id: POCH_SSWD_RNASEQ_PRJNA934423
+    reason: "Ochre sea star epidermis, wasting against asymptomatic biopsies within stars over 15 days in the laboratory (~ individual + condition, 90 biopsies, 7 stars sampled in both states); natural disease progression without inoculation, state confounded with time unfed in artificial seawater, a weak signal (4 genes at FDR < 0.05) and phylum-distant OrthoFinder v4 orthology. Not pooled with bivalve pathogen-challenge strata or with the PRJNA603587 field records."

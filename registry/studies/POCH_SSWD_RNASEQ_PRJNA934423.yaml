@@ -1,46 +1,47 @@
 study_id: POCH_SSWD_RNASEQ_PRJNA934423
-doi: "10.1098/rspb.2023.0347"
+doi: 10.1098/rspb.2023.0347
 accessions:
-  bioproject: "PRJNA934423"
-  pmid: "37403510"
-  pmcid: "PMC10320347"
-citation: "Pespeni MH, Lloyd MM. Sea stars resist wasting through active immune and collagen systems. Proc Biol Sci. 2023;290(2002):20230347."
-species: "Pisaster ochraceus"
-strain_population_family: "Wild, initially asymptomatic adult ochre sea stars (mean radius 9.7 cm) collected by SCUBA at 5-10 m around Monterey Harbor wharf, California, USA, May and June 2016; shipped overnight to the University of Vermont"
-genome_assembly: "GCA_010994315.2"
+  bioproject: PRJNA934423
+  pmid: '37403510'
+  pmcid: PMC10320347
+citation: Pespeni MH, Lloyd MM. Sea stars resist wasting through active immune and collagen systems. Proc Biol Sci. 2023;290(2002):20230347.
+species: Pisaster ochraceus
+strain_population_family: Wild, initially asymptomatic adult ochre sea stars (mean radius 9.7 cm) collected by SCUBA at 5-10 m around Monterey Harbor wharf, California, USA, May and June 2016; shipped overnight to the University of Vermont
+genome_assembly: GCA_010994315.2
 annotation_version: null
-assay_type: "rnaseq"
-tissue: "epidermis"
-life_stage: "adult"
-experimental_treatment: "Epidermal biopsies from individuals showing wasting signs at the time of sampling (symptom number 1-5; lesion-edge tissue when lesions were present)"
-control_condition: "Epidermal biopsies from individuals grossly normal at the time of sampling (symptom number 0), including the 8 stars that stayed asymptomatic for the whole experiment"
-stressor_class: "pathogen_challenge"
+assay_type: rnaseq
+tissue: epidermis
+life_stage: adult
+experimental_treatment: Epidermal biopsies from individuals showing wasting signs at the time of sampling (symptom number 1-5; lesion-edge tissue when lesions were present)
+control_condition: Epidermal biopsies from individuals grossly normal at the time of sampling (symptom number 0), including the 8 stars that stayed asymptomatic for the whole experiment
+stressor_class: pathogen_challenge
 exposure:
-  intensity: "No experimental inoculation; wasting developed after field exposure and collection, shipping and holding unfed in artificial seawater at 12 C"
-  duration: "15 days, biopsies every 3 days"
-  timing: "Natural disease progression in the laboratory; 16 of 24 sequenced individuals developed wasting"
-phenotype: "disease_resistance"
-phenotype_direction: "Remaining asymptomatic over the 15-day experiment is favorable; the primary contrast compares samples taken in the wasting state with samples taken in the asymptomatic state"
-phenotype_units: "symptom number (0 asymptomatic to 5 dead)"
-resilience_classification: "disease_associated"
+  intensity: No experimental inoculation; wasting developed after field exposure and collection, shipping and holding unfed in artificial seawater at 12 C
+  duration: 15 days, biopsies every 3 days
+  timing: Natural disease progression in the laboratory; 16 of 24 sequenced individuals developed wasting
+phenotype: disease_resistance
+phenotype_direction: Remaining asymptomatic over the 15-day experiment is favorable; the primary contrast compares samples taken in the wasting state with samples taken in the asymptomatic state
+phenotype_units: symptom number (0 asymptomatic to 5 dead)
+resilience_classification: disease_associated
 sample_size: 93
-biological_replication: "93 epidermal biopsy libraries from 24 individuals (isolate Po_03 onward) sampled repeatedly every 3 days: 54 taken while an individual was asymptomatic and 39 while it was wasting. 8 individuals stayed asymptomatic and 16 wasted. Each star was held in its own 6.5 L container in one of two incubators, so individuals are the independent units and individual must be a random effect; incubator is a candidate blocking factor."
-platform: "Illumina HiSeq 2000, paired-end, TruSeq stranded mRNA"
+biological_replication: '93 epidermal biopsy libraries from 24 individuals (isolate Po_03 onward) sampled repeatedly every 3 days: 54 taken while an individual was asymptomatic and 39 while it was wasting. 8 individuals stayed asymptomatic and 16 wasted. Each star was held in its own 6.5 L container in one of two incubators, so individuals are the independent units and individual must be a random effect; incubator is a candidate blocking factor.'
+platform: Illumina HiSeq 3000, 2 x 100 bp (SRA reports 101 bp), TruSeq stranded mRNA
 data_availability:
   raw: true
   processed: true
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'All 93 libraries of the BioProject (1,522,484,849 read pairs) were fetched as NCBI .sra archives that match NCBI''s size and MD5 and were quantified with Salmon 2.3.4 against the AUGUSTUS-model reference for GCA_010994315.2 (decoy-aware; the models are coding-only, so many reads fall on decoys). Biopsy state comes from the publication''s Table S1 (symptom number at sampling); Po_10''s 2016-05-20 library is named S in SRA but is asymptomatic in Table S1, and Table S1 is followed. Expressed-SNP allele frequencies (4 million read pairs per library; too shallow for sites covered in every library, so scripts/check_replicate_genotypes.py compare --pairwise compares each pair on the sites both cover at depth >= 10, 1,518 candidate sites) put every library with enough coverage nearest to another biopsy of its own star: same-star pairs differ by 0.063-0.250 (median 0.121) and other pairs by 0.235-0.580 (median 0.377), so the 24 stars are distinct and the repeated biopsies are their own. Po27_517 and Po24_520 have too few covered sites to place. Epidermal libraries map at 1.2-17.7% (median 10.0%), like PRJNA603587 dermis. AREE''s outlier rule (median VST correlation below the median minus three robust SDs, 0.664, in the all-libraries fit) flags Po24_520 (0.613), Po27_517 (0.616) and Po34_618 (0.655), all asymptomatic; they are left out of the primary fit. Po27_517 and Po24_520 have only 10 and 60 thousand fragments on the gene models; the authors also removed 27-5-17 and a ''25-5-20'' (no star 25 was sequenced, so probably 24-5-20). Po22_511 (50 thousand fragments) passes the rule and is kept. ~ individual + condition on 90 libraries (the authors'' model): 4 of 14,324 tested genes reach FDR < 0.05 (1 higher, 3 lower in wasting biopsies) and 5 reach FDR < 0.1 (the authors report 66 of 10,004 de novo transcripts at padj < 0.1); the p-value distribution is close to uniform. Only the 7 stars biopsied in both states (Po_08, 09, 15, 19, 20, 37, 38) inform the contrast; a fit on their 33 libraries alone gives 6 genes, and the all-libraries fit gives 6. Wasting biopsies sit lower on PC1 (19.5% of variance) but overlap the asymptomatic ones. 6,781 genes (1 significant, protein unc-79 homolog, higher in wasting) translate to M. gigas through the OrthoFinder v4 unique-target map. HIF-1 alpha-like trends higher in wasting (Wald z 1.6), as the authors report, but the 7 translated collagen orthologs lean higher in wasting (median z 0.60), against the authors'' collagen enrichment in asymptomatic biopsies. Among the 1,282 genes significant in PRJNA603587 dermis, 64% change in the same direction here (Spearman 0.25 for log2 fold changes).'
+analysis_status: raw_reanalysis_harmonized
 provenance:
   source_links:
-    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA934423"
-    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA934423"
-    - "https://doi.org/10.1098/rspb.2023.0347"
-  curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA934423
+  - https://www.ebi.ac.uk/ena/browser/view/PRJNA934423
+  - https://doi.org/10.1098/rspb.2023.0347
+  curator: AREE contributors
+  curation_date: '2026-12-09'
 limitations:
-  - "Disease state, symptom number and sampling day are not in the BioSamples (the isolation_source field holds an unevaluated spreadsheet formula); they must come from the publication's supplementary table S1 or the Dryad archive before analysis."
-  - "Disease state changes within individuals over time, so state is partly confounded with time held unfed in artificial seawater. An alternative record could compare day-0 biopsies of stars that later wasted with those that stayed asymptomatic (a predictive, resilience-associated contrast); it would share libraries with this record."
-  - "No inoculation was done; the agent is unknown and exposure in the field is assumed, not measured."
-  - "The P. ochraceus reference GCA_010994315.2 is GenBank-only with no RefSeq annotation. scripts/prepare_poch_augustus_reference.py builds the reference from the authors' AUGUSTUS gene models (Dryad doi:10.6071/M3ND50; 21,775 genes after chromosome XII is shifted -530 bp onto v2), with POCH_M3ND50_ gene IDs. The OrthoFinder v4 release maps 11,732 of these genes to M. gigas (data/mappings/orthologs/poch_to_mgigas_orthofinder_v4.tsv). The authors used a 10,004-transcript de novo assembly."
+- Disease state at sampling is taken from the publication's Table S1, because the BioSamples carry no state (isolation_source holds an unevaluated spreadsheet formula); SRA library names encode H/S and disagree with Table S1 only for Po_10 2016-05-20, where Table S1 is followed (data/manifests/POCH_SSWD_RNASEQ_PRJNA934423_runs.tsv, assignment_evidence).
+- The within-star contrast rests on 7 stars biopsied in both states; the 9 stars already wasting at first sampling and the 8 that never wasted contribute only to the dispersion. Libraries vary widely in depth on the gene models, and the signal is weak (4 genes at FDR < 0.05), so the record carries little weight on its own.
+- Disease state changes within individuals over time, so state is partly confounded with time held unfed in artificial seawater. An alternative record could compare day-0 biopsies of stars that later wasted with those that stayed asymptomatic (a predictive, resilience-associated contrast); it would share libraries with this record.
+- No inoculation was done; the agent is unknown and exposure in the field is assumed, not measured.
+- The P. ochraceus reference GCA_010994315.2 is GenBank-only with no RefSeq annotation. scripts/prepare_poch_augustus_reference.py builds the reference from the authors' AUGUSTUS gene models (Dryad doi:10.6071/M3ND50; 21,775 genes after chromosome XII is shifted -530 bp onto v2), with POCH_M3ND50_ gene IDs. The OrthoFinder v4 release maps 11,732 of these genes to M. gigas (data/mappings/orthologs/poch_to_mgigas_orthofinder_v4.tsv). The authors used a 10,004-transcript de novo assembly.
