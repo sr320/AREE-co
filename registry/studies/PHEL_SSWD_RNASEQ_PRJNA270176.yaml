@@ -25,14 +25,14 @@ phenotype_direction: "All treated stars developed early lesions; the record capt
 phenotype_units: "presence of wasting lesions"
 resilience_classification: "disease_associated"
 sample_size: 6
-biological_replication: "6 coelomocyte libraries, one sea star each: 3 treated (Friday Harbor, Langley, Port Hadlock) and 3 heat-killed controls (Friday Harbor, Dabob Bay, Port Hadlock). Each star had its own tank. Collection site, and so acclimation time, is only partly balanced across arms (Langley only treated, Dabob Bay only control). SRA holds 7 runs; 'Treated FHL' was sequenced twice and should be collapsed to one library."
+biological_replication: "6 coelomocyte libraries, one sea star each: 3 treated (Friday Harbor, Langley, Port Hadlock) and 3 heat-killed controls (Friday Harbor, Dabob Bay, Port Hadlock). Each star had its own tank. Collection site, and so acclimation time, is only partly balanced across arms (Langley only treated, Dabob Bay only control). SRA holds 7 runs; 'Treated FHL' was uploaded twice with identical reads (SRR1708165, SRR1708168), and only SRR1708165 is used."
 platform: "Illumina HiSeq 2000, paired-end"
 data_availability:
   raw: true
   processed: true
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 6 coelomocyte libraries (159,174,017 read pairs, 2 x 101 bp) were fetched as NCBI .sra archives that match NCBI's size and MD5 (ENA FASTQ downloads stalled) and quantified with Salmon 2.3.4 against AUGUSTUS gene models on GCA_032158295.1 (scripts/prepare_phel_augustus_reference.py; decoy-aware). SRA's seventh run, SRR1708168, is a second upload of the exposed Friday Harbor library: same BioSample, identical read and base counts and an identical read-sequence MD5, so it is not used. Condition and star come from the BioSample isolates (V_CF<n> virus-sized fraction, HK_CF<n> heat-killed) and agree with the SRA sample aliases. Only 2.4-8.2% of fragments (0.46-6.9 million per library) reach the coding-only models and 27-70% fall on genome decoys; exposed Langley maps poorly overall (2.4% to models, 27% to decoys). Expressed-SNP allele frequencies (4 million read pairs per library; scripts/check_replicate_genotypes.py compare --pairwise --min-libraries 4 on 199 candidate sites, 114-193 covered per library) put every pair of libraries 0.253-0.444 apart (median 0.35), against about 0.04 expected from resequencing one RNA, so the 6 libraries come from 6 distinct stars. AREE's outlier rule (median VST correlation below the median minus three robust SDs, 0.549, in the all-libraries fit) flags exposed Friday Harbor (0.528), the exposed star furthest from the controls on PC1 and alone on PC2; the authors describe it as responding much more strongly than the other two treated stars. It is left out of the primary fit. ~ condition on 5 libraries (2 exposed, 3 control): 791 of 4,799 tested genes reach FDR < 0.05 (386 higher, 405 lower in exposed stars). The all-libraries fit (3 v 3) gives 1,136 of 5,177 (629 higher); 99.4% of primary hits keep their direction and log2 fold changes correlate 0.92; PC1 (70% of variance) separates every exposed star from every control. The authors report 3,773 of 29,476 de novo contigs (CLC alignment, DESeq2). 2,598 genes translate to M. gigas through the OrthoFinder v5 unique-target map, 316 of them significant; the strongest translated responses include ADAMTS1, macrophage migration inhibitory factor, flavin-containing monooxygenase 5 and ATF-3 (higher) and a dopamine transporter (lower). The response closely matches the whole-homogenate challenge PHEL_SSWD_RNASEQ_PRJNA1440140: of the 788 P. helianthoides genes significant here and tested there, 702 are also significant there and 94.9% of those change in the same direction (Spearman 0.69 for log2 fold changes across 4,786 shared genes); of the 316 significant translated genes, 286 are significant there, 99.3% in the same direction. Against the P. ochraceus wasting records (PRJNA603587), 98.6% of 72 genes significant in both agree in direction for dermis and 87.3% of 79 for pyloric caeca."
+analysis_status: "raw_reanalysis_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA270176"
@@ -40,9 +40,10 @@ provenance:
     - "https://doi.org/10.1371/journal.pone.0133053"
     - "https://doi.org/10.6084/m9.figshare.1441384"
   curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  curation_date: "2026-12-10"
 limitations:
-  - "Very small (3 v 3) with collection site and acclimation time partly confounded with treatment."
-  - "The 0.22 um filtrate was used because a densovirus was then the candidate agent; Vibrio pectenicida, later shown to cause wasting in this species (Prentice et al. 2025), would be removed by this filter, so what caused disease in the treated stars is unresolved. The contrast should not be pooled with whole-homogenate challenges (PHEL_SSWD_RNASEQ_PRJNA1440140) without that caveat."
-  - "The P. helianthoides reference (GCA_032158295.1) has no RefSeq annotation; the original analysis used a de novo transcriptome (figshare 1441384). A reference entry and ortholog map must be added before reanalysis."
-  - "The donor homogenates differ from those used in PRJNA1440140, but both studies are from the same group and facility; they are independent BioProjects with separate animals."
+  - "Very small (3 v 3; 2 v 3 in the primary fit after the QC outlier) with collection site and acclimation time (3 days to 2.5 months) partly confounded with treatment: Langley only exposed, Dabob Bay only control. Site is not blocked because a site term would leave one residual degree of freedom."
+  - "The 0.22 um filtrate was used because a densovirus was then the candidate agent; Vibrio pectenicida, later shown to cause wasting in this species (Prentice et al. 2025), would be removed by this filter, so what caused disease in the treated stars is unresolved. The control fraction was boiled as well as filtered, so the contrast isolates whatever live agent passed the filter. The response nonetheless closely matches the whole-homogenate challenge (PHEL_SSWD_RNASEQ_PRJNA1440140)."
+  - "Mapping is low: the 2014 libraries (2 x 101 bp) put only 2.4-8.2% of fragments on the coding-only AUGUSTUS models, so 4,799 genes pass the count filter against 15,110 in PRJNA1440140. Effects reach M. gigas only through phylum-distant OrthoFinder v5 orthology (data/mappings/phel_to_mgigas_orthofinder_v5_unique_targets.tsv)."
+  - "The outlier dropped from the primary fit is the strongest responder, not a failed library; the all-libraries fit is kept beside the primary fit and agrees in direction for 99.4% of primary hits."
+  - "The donor homogenates differ from those used in PRJNA1440140, but both studies are from the same group and facility; they are independent BioProjects with separate animals. Harmonized but not pooled."

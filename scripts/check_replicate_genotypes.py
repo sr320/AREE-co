@@ -214,12 +214,14 @@ if __name__ == "__main__":
     compared.add_argument("npz", nargs="+")
     compared.add_argument("--pairwise", action="store_true",
                           help="compare pairs on shared covered sites (min depth 10, >= 20 sites)")
+    compared.add_argument("--min-libraries", type=int, default=10,
+                          help="with --pairwise, libraries a site must be covered in (default 10)")
     args = parser.parse_args()
     if args.command == "targets":
         select_targets(args.quant_dir, args.tx2gene, args.output)
     elif args.command == "pileup":
         pileup(sys.stdin, args.targets, args.transcripts, args.output)
     elif args.pairwise:
-        compare_pairwise(args.npz)
+        compare_pairwise(args.npz, min_libraries=args.min_libraries)
     else:
         compare(args.npz)
