@@ -655,6 +655,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1195080.tsv",
+      "identifier": "PHEL_SSWD_RNASEQ_PRJNA1195080",
+      "name": "PHEL_SSWD_RNASEQ_PRJNA1195080 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1195080 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1195080.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "coelomic_fluid"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",

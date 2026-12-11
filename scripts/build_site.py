@@ -520,7 +520,19 @@ SSWD_LABELS = {
     "POCH_epidermis": ("Pisaster epidermis (lab)", "POCH_SSWD_RNASEQ_PRJNA934423"),
     "PHEL_homogenate": ("Pycnopodia homogenate", "PHEL_SSWD_RNASEQ_PRJNA1440140"),
     "PHEL_filtrate": ("Pycnopodia 0.22 um filtrate", "PHEL_SSWD_RNASEQ_PRJNA270176"),
+    "PHEL_coelomic": ("Pycnopodia coelomic fluid (Vibrio study)", "PHEL_SSWD_RNASEQ_PRJNA1195080"),
 }
+
+
+def core_replication(core, label="PHEL_coelomic"):
+    """(significant, tested, significant in the core direction) for the replication record."""
+    if "lfc_" + label not in core:
+        return 0, 0, 0
+    lfc, padj = core["lfc_" + label], core["padj_" + label]
+    sign = (core.core_wasting_gene == "core_up").map({True: 1, False: -1})
+    tested = lfc.notna()
+    sig = tested & (padj < 0.05)
+    return int(sig.sum()), int(tested.sum()), int((sig & (lfc * sign > 0)).sum())
 
 
 def sswd_section(out):
@@ -560,9 +572,10 @@ def sswd_section(out):
     n_down = int((core.core_wasting_gene == "core_down").sum())
     return [
         "## Cross-study comparison: sea star wasting (not pooled) {#sea-star-wasting}\n",
-        "Six harmonized records describe sea star wasting in two species: three field tissues from the same "
-        "ochre sea stars (PRJNA603587), laboratory epidermal biopsies (PRJNA934423), and two sunflower sea star "
-        "coelomocyte challenges (PRJNA1440140, whole homogenate; PRJNA270176, 0.22 um filtrate). They are compared "
+        "Seven harmonized records describe sea star wasting in two species: three field tissues from the same "
+        "ochre sea stars (PRJNA603587), laboratory epidermal biopsies (PRJNA934423), two sunflower sea star "
+        "coelomocyte challenges (PRJNA1440140, whole homogenate; PRJNA270176, 0.22 um filtrate) and sunflower sea "
+        "star coelomic fluid from the exposure experiment that identified *Vibrio pectenicida* (PRJNA1195080). They are compared "
         "gene by gene, with *Pisaster* and *Pycnopodia* genes paired directly by DIAMOND reciprocal best hits "
         "rather than through *M. gigas*. Effect sizes are not pooled: species, tissue, how disease arose and "
         "the comparison all differ, and the three PRJNA603587 tissues share animals.\n",
@@ -577,9 +590,11 @@ def sswd_section(out):
         md_table(pd.DataFrame(rows, columns=["Record A", "Record B", "Relation", "Genes tested in both",
                                              "Spearman", "Significant in both", "Same direction"])) + "\n",
         "### Core wasting genes\n",
-        "{:,} genes rise and {:,} fall in both *Pycnopodia* challenges and in at least one *Pisaster* record, "
-        "with no record significant the other way. The ten with the largest median fold change in each "
-        "direction:\n".format(n_up, n_down),
+        "{:,} genes rise and {:,} fall in both *Pycnopodia* coelomocyte challenges and in at least one *Pisaster* "
+        "record, with no record significant the other way. The *Vibrio* study's coelomic fluid, which does not "
+        "define the core, replicates it: {:,} of the {:,} core genes tested there are significant, {:,} in the core "
+        "direction. The ten with the largest median fold change in each direction:\n".format(
+            n_up, n_down, *core_replication(core)),
         md_table(pd.DataFrame(gene_rows, columns=["Direction", "Pisaster gene", "Pycnopodia gene",
                                                   "M. gigas ortholog", "Median log2FC",
                                                   "Significant records"])) + "\n",

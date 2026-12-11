@@ -1,0 +1,47 @@
+study_id: PHEL_SSWD_RNASEQ_PRJNA1195080
+doi: "10.1038/s41559-025-02797-2"
+accessions:
+  bioproject: "PRJNA1195080"
+  pmid: "40760083"
+citation: "Prentice MB, Crandall GA, Chan AM, Davis KM, Hershberger PK, Finke JF, Hodin J, McCracken A, Kellogg CTE, Clemente-Carvalho RBG, Prentice C, Zhong KX, Harvell CD, Suttle CA, Gehman AM. Vibrio pectenicida strain FHCF-3 is a causative agent of sea star wasting disease. Nat Ecol Evol. 2025;9(9):1739-1751."
+species: "Pycnopodia helianthoides"
+strain_population_family: "Sunflower sea stars held at Friday Harbor Laboratories for exposure experiment E2 (August 2022); origin as described by Prentice et al. (2025). Expressed-SNP distances of about 0.2 between some stars (against 0.35 typical) suggest relatives among them."
+genome_assembly: "GCA_032158295.1"
+annotation_version: null
+assay_type: "rnaseq"
+tissue: "coelomic_fluid"
+life_stage: "adult"
+experimental_treatment: "Exposed in experiment E2 of Prentice et al. (2025), whose exposures used material from wasting sunflower sea stars (the E2 inoculum is sequenced as IN-E2-ECF, SRR31632967); coelomic fluid sampled at the first sign of wasting (arm twisting), 3-4 days after exposure"
+control_condition: "Control stars of the same experiment sampled on day 5 (2022-08-22); the control treatment is as described by Prentice et al. (2025) and was not confirmed from the full text here"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "E2 exposure as described by Prentice et al. (2025); dose not taken from the full text here"
+  duration: "3-4 days from exposure to first sign (2022-08-20/21); controls sampled at day 5"
+  timing: "Acute laboratory exposure at Friday Harbor Laboratories in August 2022; both groups also sampled at day 0 (2022-08-17)"
+phenotype: "immune_responsiveness"
+phenotype_direction: "Exposed stars sampled at the first visible sign of wasting; the record captures the coelomic-fluid response at disease onset, not variation in survival"
+phenotype_units: "presence of wasting signs (arm twisting)"
+resilience_classification: "disease_associated"
+sample_size: 11
+biological_replication: "27 coelomic-fluid libraries from 16 stars (the E2 inoculum library is not used). An expressed-SNP genotype check shows that 11 stars were sampled twice: 6 controls at day 0 and day 5 and 5 exposed stars at day 0 and at first sign; 3 exposed and 1 control star have a day-0 library only, and the arm-drop library is from a 16th star. The primary fit compares the 5 exposed stars at first sign with the 6 controls at day 5, so its 11 libraries are 11 different stars."
+platform: "Illumina NovaSeq, paired-end 2 x 151 bp, rRNA-depleted total RNA"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 27 experimental coelomic-fluid libraries (1,732,152,926 read pairs, 2 x 151 bp) were fetched one at a time as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.3.4 against AUGUSTUS gene models on GCA_032158295.1 (scripts/prepare_phel_augustus_reference.py; decoy-aware); the E2 inoculum library (IN-E2-ECF, SRR31632967) is not from an experimental star and is not used. Condition and sampling time come from the BioSample attributes and agree with the SRA library names. The libraries are rRNA-depleted metatranscriptomes: 5.5-11.9% of fragments (3.6-8.2 million per library) reach the coding-only models and 69-84% fall on genome decoys. Expressed-SNP allele frequencies (4 million read pairs per library; scripts/check_replicate_genotypes.py compare --pairwise, 1,910 candidate sites, 846-1,527 covered per library) pair 11 day-0 libraries with a later library of the same star (mean allele-frequency difference 0.062-0.084), with a clear gap to the next closest pairs (0.192-0.205, probably relatives) and a median of 0.354 between other stars. Sample IDs change at every time point, so this pairing is not in the metadata; the manifest's individual column names each star by its day-0 sample. AREE's outlier rule (median VST correlation below the median minus three robust SDs) flags nothing in the primary fit (threshold 0.735, lowest 0.799). ~ condition on 11 libraries (5 exposed stars at first sign, 6 controls at day 5): 6,746 of 14,431 tested genes reach FDR < 0.05 (3,440 higher, 3,306 lower in exposed stars); PC1 holds 71% of variance. Because exposed and control groups were sampled on different days, two paired fits (~ individual + condition) check the contrast within star: the 5 exposed stars from day 0 to first sign change 5,791 of 14,117 genes, and 4,953 of the primary hits also change there, all in the same direction (Spearman 0.92); the same controls change 14 of 12,712 genes from day 0 to day 5 (16 with all 6 paired stars; the rule drops control_day0_PSCF036 at 0.863 against 0.883, with its day-5 partner). At day 0 exposed and control stars differ at 13 of 5,282 genes with all 15 libraries; the day-0 fit is unusually tight (MAD 0.005) and the rule drops 5 libraries, after which 188 of 10,371 differ. 6,040 genes translate to M. gigas through the OrthoFinder v5 unique-target map, 3,205 of them significant (1,626 higher); the strongest translated responses include ADAMTS1, a TNNI3K-like kinase, macrophage migration inhibitory factor, ATF-3, fos-related antigen 1 and flavin-containing monooxygenase 5 (higher) and a RERG-like GTPase and homeobox DBX1 (lower), much as in the 0.22 um filtrate challenge. The response matches the other P. helianthoides challenges: of the 6,490 genes significant here and tested in PHEL_SSWD_RNASEQ_PRJNA1440140, 4,806 are significant there and 96.7% change in the same direction (Spearman 0.61 over 13,283 shared genes); against PHEL_SSWD_RNASEQ_PRJNA270176, 98.8% of 601 agree (Spearman 0.71)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1195080"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1195080"
+    - "https://doi.org/10.1038/s41559-025-02797-2"
+  curator: "AREE contributors"
+  curation_date: "2026-12-11"
+limitations:
+  - "The libraries were made to find the pathogen: rRNA-depleted total RNA from coelomic fluid, where most fragments are bacterial or otherwise off the host gene models. Host reads still give 3.6-8.2 million fragments per library on the AUGUSTUS models, but coelomic fluid of diseased stars also carries Vibrio pectenicida, so a shift in host-read share is part of the signal."
+  - "Exposed stars were sampled at first sign (day 3-4) and controls at day 5, so sampling day differs between groups. The paired fits show the controls barely change over those days (14 genes) while the exposed stars change thousands of genes in the primary direction, so the day difference is unlikely to drive the contrast."
+  - "The E2 inoculum and control treatment are taken from the BioSample metadata and the abstract; the Nature Ecology & Evolution full text could not be read here, so dose and the nature of the control exposure are not recorded."
+  - "The response is very large (47% of tested genes at FDR < 0.05), as in the other P. helianthoides challenges; such a broad shift can include changes in coelomocyte composition as well as regulation within cells."
+  - "Effects reach M. gigas only through phylum-distant OrthoFinder v5 orthology (data/mappings/phel_to_mgigas_orthofinder_v5_unique_targets.tsv)."
+  - "Same group and facility as PHEL_SSWD_RNASEQ_PRJNA1440140 (whose 2022 challenge ran in July 2022) but a separate experiment with separate stars. Harmonized but not pooled."

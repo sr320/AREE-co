@@ -51,6 +51,8 @@ def test_classify_marks_core_genes_and_conflicts():
         "POCH_epidermis": _record(poch_genes, [0.1, 1.5, 0.1], [0.9, 0.01, 0.9]),
         "PHEL_homogenate": _record(["A", "B", "C"], [3, -1, 2], [0.001, 0.01, 0.01]),
         "PHEL_filtrate": _record(["A", "B", "C"], [2, -1, 2], [0.01, 0.01, 0.9]),
+        # The replication record does not define the core, but it may not oppose it.
+        "PHEL_coelomic": _record(["A", "B", "C"], [1, 1, 0.1], [0.01, 0.9, 0.9]),
     }
     m = cmp_mod.classify(cmp_mod.build_matrix(records, rbh)).set_index("poch_gene")
     assert m.loc["a", "core_wasting_gene"] == "core_up"
@@ -59,6 +61,8 @@ def test_classify_marks_core_genes_and_conflicts():
     assert m.loc["b", "cross_species_call"] == "conflict_within_species"
     assert m.loc["b", "core_wasting_gene"] == ""
     assert m.loc["c", "cross_species_call"] == "phel_only"
+    rep = cmp_mod.replication(m.reset_index())
+    assert (rep["core"], rep["tested"], rep["sig"], rep["sig_same"]) == (1, 1, 1, 1)
     # The three PRJNA603587 tissues count as one experiment.
     assert m.loc["b", "n_records_sig_down"] == 4
     assert m.loc["b", "n_experiments_sig_down"] == 3
@@ -70,13 +74,18 @@ def test_committed_sswd_outputs():
     assert not rbh.poch_gene.duplicated().any() and not rbh.phel_gene.duplicated().any()
     out = ROOT / "reports/analysis/sswd_cross_study"
     pw = pd.read_csv(out / "pairwise_concordance.tsv", sep="\t").set_index(["record_a", "record_b"])
-    assert len(pw) == 15
+    assert len(pw) == 21
     phel = pw.loc[("PHEL_homogenate", "PHEL_filtrate")]
     assert (phel.genes_sig_both, phel.sig_both_same_direction) == (519, 499)
     dermis = pw.loc[("POCH_dermis", "PHEL_homogenate")]
     assert (dermis.genes_sig_both, dermis.sig_both_same_direction) == (643, 535)
+    coelomic = pw.loc[("PHEL_homogenate", "PHEL_coelomic")]
+    assert (coelomic.genes_sig_both, coelomic.sig_both_same_direction) == (3476, 3356)
     core = pd.read_csv(out / "core_wasting_genes.tsv", sep="\t")
     assert core.core_wasting_gene.value_counts().to_dict() == {"core_up": 151, "core_down": 47}
+    # The Vibrio study's coelomic fluid does not define the core but replicates it.
+    rep = cmp_mod.replication(core)
+    assert (rep["tested"], rep["sig"], rep["sig_same"]) == (197, 185, 185)
     assert "macrophage migration inhibitory factor homolog" in set(core.mgigas_description)
     report = (ROOT / "reports/synthesis/synthesis_report.md").read_text()
     assert "Sea Star Wasting Records (Not Pooled)" in report

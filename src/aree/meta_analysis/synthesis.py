@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 from typing import Dict, Optional
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -254,6 +255,7 @@ def _sswd_cross_study_section(sswd_dir):
     cross = pw[pw.comparison == "cross_species"]
     agree = cross[cross.genes_sig_both >= 20]
     phel = pw[(pw.record_a == "PHEL_homogenate") & (pw.record_b == "PHEL_filtrate")]
+    phel_cf = pw[(pw.record_a == "PHEL_homogenate") & (pw.record_b == "PHEL_coelomic")]
     n_up = int((core.core_wasting_gene == "core_up").sum())
     n_down = int((core.core_wasting_gene == "core_down").sum())
     named = core[core.mgigas_description.notna()
@@ -263,7 +265,7 @@ def _sswd_cross_study_section(sswd_dir):
     lines = [
         "## Cross-Study Comparison: Sea Star Wasting Records (Not Pooled)",
         "",
-        "The six sea star wasting records are compared gene by gene in `reports/analysis/sswd_cross_study/` "
+        "The seven sea star wasting records are compared gene by gene in `reports/analysis/sswd_cross_study/` "
         "(`scripts/compare_sswd_records.py`), pairing Pisaster ochraceus and Pycnopodia helianthoides genes by "
         "DIAMOND reciprocal best hits rather than through M. gigas. Effect sizes are not pooled.",
         "",
@@ -274,6 +276,12 @@ def _sswd_cross_study_section(sswd_dir):
                      "{:,} of {:,} genes significant in both ({:.1%}) move the same way.".format(
                          r.spearman_lfc_all_tested, int(r.genes_tested_both), int(r.sig_both_same_direction),
                          int(r.genes_sig_both), r.fraction_same_direction))
+    if len(phel_cf):
+        r = phel_cf.iloc[0]
+        lines.append("- Coelomic fluid from the Vibrio pectenicida exposure (PRJNA1195080) agrees with the homogenate "
+                     "challenge: {:,} of {:,} genes significant in both ({:.1%}) move the same way (Spearman {:.2f}).".format(
+                         int(r.sig_both_same_direction), int(r.genes_sig_both), r.fraction_same_direction,
+                         r.spearman_lfc_all_tested))
     for r in agree.itertuples():
         lines.append("- {} against {}: {:,} of {:,} genes significant in both ({:.1%}) share direction "
                      "(Spearman {:.2f}).".format(r.record_a, r.record_b, r.sig_both_same_direction,
@@ -282,16 +290,27 @@ def _sswd_cross_study_section(sswd_dir):
     weak = cross[cross.genes_sig_both < 20]
     if len(weak):
         lines.append("- The Pisaster tube feet and laboratory epidermis records share too few significant genes with "
-                     "either Pycnopodia challenge to judge direction ({} genes at most).".format(
+                     "any Pycnopodia record to judge direction ({} genes at most).".format(
                          int(weak.genes_sig_both.max())))
     lines.extend([
-        "- {:,} genes rise and {:,} fall in both Pycnopodia challenges and at least one Pisaster record, with no "
-        "record against them. Annotated examples up: {}; down: {}.".format(
+        "- {:,} genes rise and {:,} fall in both Pycnopodia coelomocyte challenges and at least one Pisaster record, "
+        "with no record against them. Annotated examples up: {}; down: {}.".format(
             n_up, n_down, ", ".join(top_up.mgigas_description.head(6)),
             ", ".join(top_down.mgigas_description.head(6))),
+        "- {:,} of the {:,} core genes tested in the PRJNA1195080 coelomic fluid reach FDR < 0.05 there, {:,} in the "
+        "core direction.".format(*_core_replication(core)),
         "",
     ])
     return lines
+
+def _core_replication(core, label="PHEL_coelomic"):
+    lfc, padj = core.get("lfc_" + label), core.get("padj_" + label)
+    if lfc is None:
+        return 0, 0, 0
+    sign = np.where(core.core_wasting_gene == "core_up", 1, -1)
+    tested = lfc.notna()
+    sig = tested & (padj < 0.05)
+    return int(sig.sum()), int(tested.sum()), int((sig & (np.sign(lfc) == sign)).sum())
 
 def _cross_context_heat_vs_selection(acute_heat_df, evidence):
     sel = evidence[evidence["study_id"] == "CGIG_THERMOTOL_RNASEQ_PRJNA694496"][
