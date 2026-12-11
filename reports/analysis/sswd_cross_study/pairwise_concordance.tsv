@@ -1,0 +1,16 @@
+record_a	record_b	comparison	genes_tested_both	spearman_lfc_all_tested	genes_sig_either	spearman_lfc_sig_either	genes_sig_both	sig_both_same_direction	fraction_same_direction	binomial_p_same_direction
+POCH_dermis	POCH_pyloric	same_animals	10718	0.426	2370	0.602	382	372	0.974	3.37770032392656e-96
+POCH_dermis	POCH_tubefeet	same_animals	11872	0.301	1326	0.545	7	7	1.0	0.015625
+POCH_dermis	POCH_epidermis	same_species	11753	0.108	1284	0.253	2	2	1.0	0.5
+POCH_dermis	PHEL_homogenate	cross_species	8535	0.295	5575	0.339	643	535	0.832	7.253643137219004e-69
+POCH_dermis	PHEL_filtrate	cross_species	3515	0.398	838	0.514	153	142	0.928	3.536284111166547e-30
+POCH_pyloric	POCH_tubefeet	same_animals	11492	0.384	1670	0.545	7	7	1.0	0.015625
+POCH_pyloric	POCH_epidermis	same_species	11457	0.094	1681	0.197	1	1	1.0	1.0
+POCH_pyloric	PHEL_homogenate	cross_species	8574	0.237	5761	0.255	980	769	0.785	4.1896786477900795e-75
+POCH_pyloric	PHEL_filtrate	cross_species	3470	0.298	1047	0.425	148	131	0.885	5.450537402042403e-23
+POCH_tubefeet	POCH_epidermis	same_species	13019	0.028	36	-0.237	0	0		
+POCH_tubefeet	PHEL_homogenate	cross_species	9223	0.199	5679	0.246	11	5	0.455	0.9999999999999997
+POCH_tubefeet	PHEL_filtrate	cross_species	3553	0.125	550	0.303	2	1	0.5	1.0
+POCH_epidermis	PHEL_homogenate	cross_species	9264	0.067	5718	0.084	1	0	0.0	1.0
+POCH_epidermis	PHEL_filtrate	cross_species	3576	0.109	554	0.262	0	0		
+PHEL_homogenate	PHEL_filtrate	same_species	3617	0.706	2567	0.752	519	499	0.961	6.923965265319289e-121

@@ -238,6 +238,61 @@ def _sensitivity_metrics(primary_df, alt_df, method, rho):
     }
 
 
+
+def _sswd_cross_study_section(sswd_dir):
+    """Markdown for the unpooled sea star wasting comparison, if its outputs exist.
+
+    The tables come from scripts/compare_sswd_records.py; this only summarizes them.
+    """
+    sswd_dir = Path(sswd_dir)
+    pw_path = sswd_dir / "pairwise_concordance.tsv"
+    core_path = sswd_dir / "core_wasting_genes.tsv"
+    if not (pw_path.exists() and core_path.exists()):
+        return []
+    pw = pd.read_csv(pw_path, sep="\t")
+    core = pd.read_csv(core_path, sep="\t")
+    cross = pw[pw.comparison == "cross_species"]
+    agree = cross[cross.genes_sig_both >= 20]
+    phel = pw[(pw.record_a == "PHEL_homogenate") & (pw.record_b == "PHEL_filtrate")]
+    n_up = int((core.core_wasting_gene == "core_up").sum())
+    n_down = int((core.core_wasting_gene == "core_down").sum())
+    named = core[core.mgigas_description.notna()
+                 & ~core.mgigas_description.astype(str).str.startswith("uncharacterized")]
+    top_up = named[named.core_wasting_gene == "core_up"].sort_values("median_lfc", ascending=False)
+    top_down = named[named.core_wasting_gene == "core_down"].sort_values("median_lfc")
+    lines = [
+        "## Cross-Study Comparison: Sea Star Wasting Records (Not Pooled)",
+        "",
+        "The six sea star wasting records are compared gene by gene in `reports/analysis/sswd_cross_study/` "
+        "(`scripts/compare_sswd_records.py`), pairing Pisaster ochraceus and Pycnopodia helianthoides genes by "
+        "DIAMOND reciprocal best hits rather than through M. gigas. Effect sizes are not pooled.",
+        "",
+    ]
+    if len(phel):
+        r = phel.iloc[0]
+        lines.append("- The two Pycnopodia coelomocyte challenges agree: Spearman {:.2f} over {:,} paired genes, and "
+                     "{:,} of {:,} genes significant in both ({:.1%}) move the same way.".format(
+                         r.spearman_lfc_all_tested, int(r.genes_tested_both), int(r.sig_both_same_direction),
+                         int(r.genes_sig_both), r.fraction_same_direction))
+    for r in agree.itertuples():
+        lines.append("- {} against {}: {:,} of {:,} genes significant in both ({:.1%}) share direction "
+                     "(Spearman {:.2f}).".format(r.record_a, r.record_b, r.sig_both_same_direction,
+                                                 r.genes_sig_both, r.fraction_same_direction,
+                                                 r.spearman_lfc_all_tested))
+    weak = cross[cross.genes_sig_both < 20]
+    if len(weak):
+        lines.append("- The Pisaster tube feet and laboratory epidermis records share too few significant genes with "
+                     "either Pycnopodia challenge to judge direction ({} genes at most).".format(
+                         int(weak.genes_sig_both.max())))
+    lines.extend([
+        "- {:,} genes rise and {:,} fall in both Pycnopodia challenges and at least one Pisaster record, with no "
+        "record against them. Annotated examples up: {}; down: {}.".format(
+            n_up, n_down, ", ".join(top_up.mgigas_description.head(6)),
+            ", ".join(top_down.mgigas_description.head(6))),
+        "",
+    ])
+    return lines
+
 def _cross_context_heat_vs_selection(acute_heat_df, evidence):
     sel = evidence[evidence["study_id"] == "CGIG_THERMOTOL_RNASEQ_PRJNA694496"][
         ["feature_id_standardized", "effect_size", "standard_error", "adjusted_p_value"]
@@ -419,6 +474,8 @@ def run_real_synthesis(
             ),
             "",
         ])
+
+    md_parts.extend(_sswd_cross_study_section(Path(reports_dir).parent / "analysis" / "sswd_cross_study"))
 
     md_parts.extend([
         "## Unpooled Harmonized Contrasts",

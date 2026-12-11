@@ -157,6 +157,18 @@ Two independent whole-organism ocean acidification BioProjects unlocked by tank-
 
 Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across 17,283 common genes: Pearson $r = 0.1034$, Spearman $\rho = 0.1313$; 182 genes reach FDR < 0.05 in both (128 same direction, 54 opposite direction).
 
+## Cross-Study Comparison: Sea Star Wasting Records (Not Pooled)
+
+The six sea star wasting records are compared gene by gene in `reports/analysis/sswd_cross_study/` (`scripts/compare_sswd_records.py`), pairing Pisaster ochraceus and Pycnopodia helianthoides genes by DIAMOND reciprocal best hits rather than through M. gigas. Effect sizes are not pooled.
+
+- The two Pycnopodia coelomocyte challenges agree: Spearman 0.71 over 3,617 paired genes, and 499 of 519 genes significant in both (96.1%) move the same way.
+- POCH_dermis against PHEL_homogenate: 535 of 643 genes significant in both (83.2%) share direction (Spearman 0.29).
+- POCH_dermis against PHEL_filtrate: 142 of 153 genes significant in both (92.8%) share direction (Spearman 0.40).
+- POCH_pyloric against PHEL_homogenate: 769 of 980 genes significant in both (78.5%) share direction (Spearman 0.24).
+- POCH_pyloric against PHEL_filtrate: 131 of 148 genes significant in both (88.5%) share direction (Spearman 0.30).
+- The Pisaster tube feet and laboratory epidermis records share too few significant genes with either Pycnopodia challenge to judge direction (11 genes at most).
+- 151 genes rise and 47 fall in both Pycnopodia challenges and at least one Pisaster record, with no record against them. Annotated examples up: A disintegrin and metalloproteinase with thrombospondin motifs 1, fatty acid synthase, macrophage migration inhibitory factor homolog, transcription factor ETV7, inter-alpha-trypsin inhibitor heavy chain H4, synapse differentiation-inducing gene protein 1; down: serine racemase, ectonucleotide pyrophosphatase/phosphodiesterase family member 5, WW domain-containing oxidoreductase, metalloproteinase inhibitor 3, metalloproteinase inhibitor 3-like, xylose isomerase.
+
 ## Unpooled Harmonized Contrasts
 
 24 harmonized contrasts are intentionally withheld from cross-study pooling:
