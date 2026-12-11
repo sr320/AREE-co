@@ -23,7 +23,7 @@ phenotype_direction: "Remaining free of wasting under organic-matter enrichment 
 phenotype_units: "wasting onset (day) or health status at sampling"
 resilience_classification: "stress_response"
 sample_size: 89
-biological_replication: "89 TagSeq libraries of tube feet from numbered individual stars sampled on several days (run label <star>.<day>_S<n>, e.g. 1.0, 1.4, 1.8, 1.15). The number of stars per arm, their treatment and their wasting status are not in the BioSamples or run metadata; individual must be a random effect once labels are known."
+biological_replication: "89 TagSeq libraries of tube feet from 20 numbered stars (1-20) sampled on days 0-15 (run label <star>.<day>_S<n>, e.g. 1.0, 1.4, 1.8, 1.15; 2-8 libraries per star; star 15 has no day-0 library). Aquino et al. (2020) held these 20 stars as 5 per treatment in 4 sea tables: unamended control, peptone (about 300 mg per star daily), Dunaliella tertiolecta culture (45 mL daily) and coastal particulate organic matter (6 mL daily). Which star was in which table, and its wasting status on each sampling day, are not in the BioSamples, run metadata, the paper or its supplement; individual must be a random effect once labels are known."
 platform: "Illumina NovaSeq 6000, TagSeq (3' tag), single-end"
 data_availability:
   raw: true
@@ -39,7 +39,8 @@ provenance:
   curator: "AREE contributors"
   curation_date: "2026-12-03"
 limitations:
-  - "Blocked: treatment (amended v control) and health status per star and day are not deposited. They may be recoverable from the supplement of Aquino et al. 2020 by star number, or must be requested from the submitters (University of Georgia; samples from the Hewson laboratory, Cornell)."
+  - "Blocked: treatment and health status per star and day are not deposited. Checked 2026-12-11 without success: all 89 BioSamples (attributes are isolate, source, date, location and tissue only), the BioProject, the Aquino et al. 2020 full text (PMC7815596) and its only supplement (Data_Sheet_1.pdf, PMC open-data copy, MD5 313277df9e5c33f0fcceddd2d952fcc9; Tables S1-S6 cover the 2018 Santa Cruz flow experiment, model parameters, CT specimens, isotopes and respiration, with no per-star OM assignments), ENA samples for the species, and GitHub. The BioProject abstract matches the TagSeq chapter of Paige Duffin's University of Georgia PhD dissertation (Wares laboratory, 2024; cited as 'Beast under burden'), which reports a wasting trajectory (152 genes) and orange v purple colour-morph differences (73 genes); neither the dissertation text nor a sample sheet was found online. The labels must come from the submitters (J. P. Wares or P. Duffin, University of Georgia; samples from I. Hewson, Cornell)."
+  - "The submitters analysed wasting state and colour morph, not organic-matter treatment, so the most useful labels are health status (asymptomatic, lesioned) per library and colour morph per star; treatment per star is a secondary covariate."
   - "No publication of this TagSeq dataset has been found; the BioProject description reports differential expression accompanying the progression of wasting."
   - "Organic matter enrichment is a proxy for hypoxia; oxygen at the animal surface was inferred, not measured on these animals, and microbial activity is a co-varying factor."
   - "TagSeq gives about one read per transcript; quantification must skip length correction, as for CGIG_HEAT_RNASEQ_PRJNA913164. The P. ochraceus reference GCA_010994315.2 has no RefSeq annotation; scripts/prepare_poch_augustus_reference.py builds one from the authors' AUGUSTUS gene models."
