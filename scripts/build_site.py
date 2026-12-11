@@ -250,7 +250,7 @@ Last updated from commit [`{sha}`]({repo}/commit/{sha}) ({commit_date}); site bu
 </div>
 ```
 
-[Browse real-study findings](candidates.qmd) · [Browse cross-study synthesis](meta-analysis.qmd) · [Browse real evidence cards](evidence_cards/index.qmd)
+[Browse real-study findings](candidates.qmd) · [Browse cross-study synthesis](meta-analysis.qmd) · [Sea star wasting across species](meta-analysis.qmd#sea-star-wasting) · [Browse real evidence cards](evidence_cards/index.qmd)
 
 Findings retain study-specific contrasts, gene descriptions, uncertainty and design limitations. They describe molecular associations, not validated predictors of resilience. Shared controls are not independent replication; [cross-study synthesis](meta-analysis.qmd) pools only comparability-reviewed strata with shared-control covariance modeling and tank-aware inference.
 
@@ -497,6 +497,8 @@ def synthesis_page(out, real_cards):
                 "selection_log2fc", "selection_padj",
             ]].head(10)) + "\n")
 
+    parts.extend(sswd_section(out))
+
     unpooled = config.get("unpooled_contrasts", [])
     if unpooled:
         parts.append("## Harmonized contrasts withheld from cross-study pooling\n")
@@ -509,6 +511,79 @@ def synthesis_page(out, real_cards):
     parts.append("The earlier synthetic demonstration remains available in [demo meta-analysis](demo/meta-analysis.qmd).\n")
     return "\n".join(parts)
 
+
+
+SSWD_LABELS = {
+    "POCH_dermis": ("Pisaster dermis", "POCH_SSWD_DERMIS_RNASEQ_PRJNA603587"),
+    "POCH_pyloric": ("Pisaster pyloric caecum", "POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587"),
+    "POCH_tubefeet": ("Pisaster tube feet", "POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587"),
+    "POCH_epidermis": ("Pisaster epidermis (lab)", "POCH_SSWD_RNASEQ_PRJNA934423"),
+    "PHEL_homogenate": ("Pycnopodia homogenate", "PHEL_SSWD_RNASEQ_PRJNA1440140"),
+    "PHEL_filtrate": ("Pycnopodia 0.22 um filtrate", "PHEL_SSWD_RNASEQ_PRJNA270176"),
+}
+
+
+def sswd_section(out):
+    """Unpooled gene-level comparison of the sea star wasting records, if committed."""
+    src = ROOT / "reports" / "analysis" / "sswd_cross_study"
+    pw_path, core_path = src / "pairwise_concordance.tsv", src / "core_wasting_genes.tsv"
+    if not (pw_path.exists() and core_path.exists()):
+        return []
+    # build() already copies reports/analysis/* to analysis/, so the downloads link there.
+    pw = pd.read_csv(pw_path, sep="\t")
+    core = pd.read_csv(core_path, sep="\t")
+
+    def label(code):
+        name, study = SSWD_LABELS.get(code, (code, None))
+        return "[{}](studies/{}.qmd)".format(name, study) if study else name
+
+    keep = pw[pw.comparison != "same_animals"].copy()
+    keep["order"] = keep.comparison.map({"same_species": 1, "cross_species": 0})
+    keep = keep.sort_values(["order", "genes_sig_both"], ascending=[False, False])
+    rows = []
+    for r in keep.itertuples(index=False):
+        frac = "" if pd.isna(r.fraction_same_direction) else "{:.1%}".format(r.fraction_same_direction)
+        rows.append([label(r.record_a), label(r.record_b), r.comparison.replace("_", " "),
+                     "{:,}".format(int(r.genes_tested_both)), "{:.2f}".format(r.spearman_lfc_all_tested),
+                     "{:,}".format(int(r.genes_sig_both)), frac])
+    lfc_cols = [c for c in core.columns if c.startswith("lfc_")]
+    gene_rows = []
+    for direction in ("core_up", "core_down"):
+        sub = core[core.core_wasting_gene == direction].copy()
+        sub = sub.sort_values("median_lfc", ascending=(direction == "core_down")).head(10)
+        for r in sub.itertuples(index=False):
+            desc = r.mgigas_description if isinstance(r.mgigas_description, str) else "no M. gigas ortholog"
+            gene_rows.append(["up" if direction == "core_up" else "down", r.poch_gene, r.phel_gene, desc,
+                              "{:.2f}".format(r.median_lfc),
+                              int(r.n_records_sig_up + r.n_records_sig_down)])
+    n_up = int((core.core_wasting_gene == "core_up").sum())
+    n_down = int((core.core_wasting_gene == "core_down").sum())
+    return [
+        "## Cross-study comparison: sea star wasting (not pooled) {#sea-star-wasting}\n",
+        "Six harmonized records describe sea star wasting in two species: three field tissues from the same "
+        "ochre sea stars (PRJNA603587), laboratory epidermal biopsies (PRJNA934423), and two sunflower sea star "
+        "coelomocyte challenges (PRJNA1440140, whole homogenate; PRJNA270176, 0.22 um filtrate). They are compared "
+        "gene by gene, with *Pisaster* and *Pycnopodia* genes paired directly by DIAMOND reciprocal best hits "
+        "rather than through *M. gigas*. Effect sizes are not pooled: species, tissue, how disease arose and "
+        "the comparison all differ, and the three PRJNA603587 tissues share animals.\n",
+        "[Download pairwise agreement](analysis/sswd_cross_study/pairwise_concordance.tsv) · "
+        "[Download core genes](analysis/sswd_cross_study/core_wasting_genes.tsv) · "
+        "[Download gene matrix](analysis/sswd_cross_study/gene_matrix.tsv) · "
+        "[Method and full tables](analysis/sswd_cross_study/README.md)\n",
+        "### Agreement between records\n",
+        "*Same direction* is the share of genes significant (FDR < 0.05) in both records whose log2 fold "
+        "changes have the same sign; Spearman is over all genes tested in both. Pairs of PRJNA603587 tissues "
+        "are left out because they share animals.\n",
+        md_table(pd.DataFrame(rows, columns=["Record A", "Record B", "Relation", "Genes tested in both",
+                                             "Spearman", "Significant in both", "Same direction"])) + "\n",
+        "### Core wasting genes\n",
+        "{:,} genes rise and {:,} fall in both *Pycnopodia* challenges and in at least one *Pisaster* record, "
+        "with no record significant the other way. The ten with the largest median fold change in each "
+        "direction:\n".format(n_up, n_down),
+        md_table(pd.DataFrame(gene_rows, columns=["Direction", "Pisaster gene", "Pycnopodia gene",
+                                                  "M. gigas ortholog", "Median log2FC",
+                                                  "Significant records"])) + "\n",
+    ]
 
 def analyses_page(analyses):
     parts = ['---\ntitle: "Raw-data reanalyses"\n---\n']
