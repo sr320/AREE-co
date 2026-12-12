@@ -34,6 +34,8 @@ CREATE TABLE IF NOT EXISTS studies (
     experimental_treatment TEXT,
     control_condition TEXT,
     phenotype_direction TEXT,
+    priming_design TEXT,
+    priming_json TEXT,
     limitations_json TEXT
 );
 
@@ -174,6 +176,8 @@ def _load_studies_df(root: Path, include_simulated: bool = False) -> pd.DataFram
             "experimental_treatment": meta.get("experimental_treatment", ""),
             "control_condition": meta.get("control_condition", ""),
             "phenotype_direction": meta.get("phenotype_direction", ""),
+            "priming_design": (meta.get("priming") or {}).get("design", ""),
+            "priming_json": json.dumps(meta["priming"]) if meta.get("priming") else "",
             "limitations_json": json.dumps(meta.get("limitations", [])),
         })
     return pd.DataFrame(rows)

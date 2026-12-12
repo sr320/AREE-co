@@ -631,6 +631,49 @@ def test_study_validation_enforces_controlled_vocabularies_and_filename(tmp_path
             validate_study_file(path)
 
 
+def test_study_validation_checks_priming_block(tmp_path):
+    from aree.intake.registry import flatten_for_registry
+
+    study = yaml.safe_load((ROOT / "registry/studies/CGIG_HEAT_RNASEQ_001.yaml").read_text())
+    path = tmp_path / "{}.yaml".format(study["study_id"])
+    priming = {
+        "design": "hardening",
+        "priming_stressor": "temperature",
+        "priming_exposure": "1 h at 34 C",
+        "challenge_stressor": "temperature",
+        "interval": "3 d",
+        "sampling": "24 h after challenge",
+        "contrast": "primed_vs_unprimed_after_challenge",
+        "reported_effect": "protective",
+        "notes": None,
+    }
+
+    def check(**changes):
+        path.write_text(yaml.safe_dump(dict(study, priming=dict(priming, **changes))))
+        return validate_study_file(path)
+
+    assert flatten_for_registry(check())["priming_design"] == "hardening"
+    assert flatten_for_registry(study)["priming_design"] == ""
+    check(challenge_stressor=None, contrast="primed_vs_unprimed_without_challenge", design="intergenerational")
+
+    for field, bad_value in [
+        ("design", "fake_design"),
+        ("contrast", "fake_contrast"),
+        ("reported_effect", "fake_effect"),
+        ("priming_stressor", "fake_stressor"),
+        ("challenge_stressor", "fake_stressor"),
+    ]:
+        with pytest.raises(ValueError, match="Invalid priming.{}".format(field)):
+            check(**{field: bad_value})
+    with pytest.raises(ValueError, match="cross_stress"):
+        check(design="cross_stress")
+    with pytest.raises(ValueError, match="needs a challenge_stressor"):
+        check(challenge_stressor=None)
+    for changes in ({"unknown_field": "x"}, {"priming_stressor": None}):
+        with pytest.raises(jsonschema.ValidationError):
+            check(**changes)
+
+
 def test_cli_harmonize_missing_input_columns_does_not_blame_output(tmp_path):
     from typer.testing import CliRunner
 

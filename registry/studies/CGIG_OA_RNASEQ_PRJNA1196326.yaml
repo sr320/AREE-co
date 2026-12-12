@@ -18,6 +18,16 @@ exposure:
   intensity: "parental exposure to elevated pCO2 at pH 7.4 against ambient pH 8.1 (BioProject description); pCO2, carbonate chemistry and temperature are not recorded"
   duration: "parental exposure duration not recorded; larvae collected 2024-09-24"
   timing: "parental (transgenerational) exposure; whether the larvae themselves were reared at ambient or acidified pH is not recorded"
+priming:
+  design: "intergenerational"
+  priming_stressor: "ocean_acidification_pH"
+  priming_exposure: "Parents held under elevated pCO2 at pH 7.4 against ambient pH 8.1; duration and carbonate chemistry not recorded"
+  challenge_stressor: null
+  interval: "One generation (F0 parents exposed, F1 eyed larvae sampled)"
+  sampling: "Eyed larvae; whether larvae were reared at ambient or acidified pH is not recorded"
+  contrast: "primed_vs_unprimed_without_challenge"
+  reported_effect: "not_assessed"
+  notes: "No larval performance or survival phenotype is deposited. Parental treatment is confounded with parentage (see limitations)."
 phenotype: "acidification_tolerance"
 phenotype_direction: "The BioProject frames the study as transcriptional acclimation of offspring after parental acidification exposure; no larval performance or survival phenotype is deposited, so AREE records the larval transcriptional response to parental acidification, not a measured tolerance phenotype"
 phenotype_units: null

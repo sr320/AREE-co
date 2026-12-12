@@ -5,17 +5,38 @@
 3. Preserve original treatment and control labels.
 4. Record raw and processed data availability separately.
 5. Add caveats instead of hiding missing metadata.
-6. Validate the file:
+6. If an earlier exposure is part of the design, add a `priming` block (see [Priming designs](#priming-designs)).
+7. Validate the file:
 
 ```bash
 aree validate-study registry/studies/STUDY_ID.yaml
 ```
 
-7. Add it to the registry:
+8. Add it to the registry:
 
 ```bash
 aree register-study registry/studies/STUDY_ID.yaml
 ```
+
+## Priming Designs
+
+Some studies ask how an earlier exposure changes the response to a later one: heat hardening, immune priming with a pathogen, a first stressor followed by a different one, parental exposure, or field thermal history before a common challenge. Record that structure in the optional `priming` block so these studies can be found and compared as a group. Terms come from `registry/controlled_vocabularies/priming.yaml`; both stressor fields use `stressors.yaml`.
+
+| Field | Meaning |
+|---|---|
+| `design` | `hardening`, `repeated_exposure`, `cross_stress`, `intergenerational`, `transgenerational`, `acclimatization_history` or `fluctuating_exposure` |
+| `priming_stressor` | Stressor class of the prime |
+| `priming_exposure` | Dose, duration and life stage of the prime |
+| `challenge_stressor` | Stressor class of the later challenge, or `null` when no challenge was applied or sampled |
+| `interval` | Time or generations between prime and challenge (or sampling) |
+| `sampling` | When tissue was taken relative to the prime and the challenge |
+| `contrast` | What the record's primary contrast compares: `primed_vs_unprimed_after_challenge`, `primed_vs_unprimed_without_challenge`, `repeat_vs_first_exposure` or `prime_vs_control` |
+| `reported_effect` | The source's reported effect of the prime: `protective`, `detrimental`, `tolerance_dampened`, `no_detectable_effect` or `not_assessed` |
+| `notes` | Anything the terms cannot carry |
+
+`stressor_class` stays the stressor of the record's primary contrast; for a hardening study with a heat challenge both are `temperature`. Validation rejects a `cross_stress` design whose two stressors match, and a `primed_vs_unprimed_after_challenge` contrast with no challenge stressor. The registry CSV carries `priming_design`, and database exports carry the block as `priming_design` and `priming_json`.
+
+A record may hold one contrast from a larger priming experiment. When several contrasts of one experiment are registered (for example, the response to the first exposure and the response to the repeat), give each its own record and note the shared samples in `limitations`, as for any shared control.
 
 ## Raw Reanalysis Versus Processed Harmonization
 

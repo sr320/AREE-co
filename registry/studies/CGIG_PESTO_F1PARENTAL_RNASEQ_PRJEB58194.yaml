@@ -18,6 +18,16 @@ exposure:
   intensity: "mixture of 18 pesticides and metals, nominal sum 2.85 ug/L"
   duration: "0-48 h post fertilization"
   timing: "intergenerational: the exposure happened to the parents' generation, from 0 to 48 h post fertilization; stage is blocked in the model"
+priming:
+  design: "intergenerational"
+  priming_stressor: "pollutant_exposure"
+  priming_exposure: "Mixture of 18 pesticides and metals, nominal sum 2.85 ug/L, applied to the parents' generation from 0 to 48 h post fertilization"
+  challenge_stressor: null
+  interval: "One generation (F0 exposed as embryos and larvae, unexposed F1 sampled)"
+  sampling: "F1 gastrulae (6 hpf) and metamorphosis-competent pediveligers"
+  contrast: "primed_vs_unprimed_without_challenge"
+  reported_effect: "detrimental"
+  notes: "The publication reports lower epinephrine-induced metamorphosis and field survival in offspring of exposed parents. Parental treatment is confounded with parentage (see limitations)."
 phenotype: "larval_viability"
 phenotype_direction: "The publication found that parental exposure drove the offspring phenotype more than direct exposure: offspring of exposed parents had lower epinephrine-induced metamorphosis and field survival, and RNA-seq and methyl-seq separated offspring by F0 treatment. AREE records the intergenerational transcriptional effect averaged over two stages."
 phenotype_units: null

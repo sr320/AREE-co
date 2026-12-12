@@ -1,0 +1,29 @@
+# Terms for the optional `priming` block of a study record. A study has a
+# priming component when an earlier exposure (the prime) is part of the design
+# and the record asks how that history changes later expression or tolerance.
+# `priming_stressor` and `challenge_stressor` use the terms in stressors.yaml.
+
+# How the prime relates to what was sampled.
+priming_designs:
+  - hardening            # brief sublethal dose of a stressor, later challenge with the same stressor (e.g. heat hardening)
+  - repeated_exposure    # the same stressor applied two or more times, including immune priming with a pathogen
+  - cross_stress         # prime with one stressor, challenge with a different one
+  - intergenerational    # parents (F0) or their gametes exposed, offspring (F1) sampled
+  - transgenerational    # F2 or later sampled, with no direct exposure of that generation's germline
+  - acclimatization_history  # field or laboratory environmental history before a common challenge or common garden
+  - fluctuating_exposure     # cyclic or variable regime compared with a stable one
+
+# What the record's primary contrast compares.
+priming_contrasts:
+  - primed_vs_unprimed_after_challenge     # both arms challenged; arms differ only in prime history
+  - primed_vs_unprimed_without_challenge   # the primed state itself, before or without a later challenge
+  - repeat_vs_first_exposure               # response to a second exposure against the response to the first
+  - prime_vs_control                       # response to the priming exposure alone
+
+# The effect of the prime on the later outcome, as the source reports it.
+priming_effects:
+  - protective            # higher tolerance, survival or performance after priming
+  - detrimental           # lower tolerance, survival or performance after priming (sensitization)
+  - tolerance_dampened    # weaker molecular response to a repeat exposure, with no performance outcome
+  - no_detectable_effect
+  - not_assessed          # no performance or survival outcome was measured or deposited

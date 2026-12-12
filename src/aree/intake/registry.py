@@ -21,6 +21,7 @@ REGISTRY_COLUMNS = [
     "data_status",
     "analysis_status",
     "quality_control_status",
+    "priming_design",
 ]
 
 
@@ -40,6 +41,7 @@ def flatten_for_registry(study):
         "data_status": study["data_availability"]["status"],
         "analysis_status": study["analysis_status"],
         "quality_control_status": study["quality_control_status"],
+        "priming_design": (study.get("priming") or {}).get("design", ""),
     }
 
 

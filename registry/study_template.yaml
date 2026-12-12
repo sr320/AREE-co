@@ -21,6 +21,20 @@ exposure:
   intensity: "28 C"
   duration: "24 h"
   timing: "acute"
+# Optional: include `priming` only when an earlier exposure is part of the design
+# (hardening, repeated or cross-stress exposure, parental exposure, environmental
+# history). Terms are in registry/controlled_vocabularies/priming.yaml; delete
+# the block otherwise.
+# priming:
+#   design: "hardening"
+#   priming_stressor: "temperature"
+#   priming_exposure: "1 h at 34 C"
+#   challenge_stressor: "temperature"
+#   interval: "3 d recovery at 18 C"
+#   sampling: "gill 24 h after the challenge"
+#   contrast: "primed_vs_unprimed_after_challenge"
+#   reported_effect: "protective"
+#   notes: null
 phenotype: "thermal_tolerance"
 phenotype_direction: "higher survival under heat is favorable"
 phenotype_units: "percent survival"

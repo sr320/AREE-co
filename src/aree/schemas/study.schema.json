@@ -53,6 +53,23 @@
       },
       "additionalProperties": false
     },
+    "priming": {
+      "type": "object",
+      "description": "Optional. Present only when an earlier exposure (the prime) is part of the design. design, contrast and reported_effect use registry/controlled_vocabularies/priming.yaml; the two stressors use stressors.yaml.",
+      "required": ["design", "priming_stressor", "challenge_stressor", "interval", "contrast", "reported_effect"],
+      "properties": {
+        "design": {"type": "string"},
+        "priming_stressor": {"type": "string"},
+        "priming_exposure": {"type": ["string", "null"], "description": "Dose, duration and life stage of the prime."},
+        "challenge_stressor": {"type": ["string", "null"], "description": "null when no later challenge was applied or sampled."},
+        "interval": {"type": ["string", "null"], "description": "Time or generations between the prime and the challenge or sampling."},
+        "sampling": {"type": ["string", "null"], "description": "When tissue was taken relative to the prime and the challenge."},
+        "contrast": {"type": "string"},
+        "reported_effect": {"type": "string"},
+        "notes": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
     "phenotype": {"type": "string"},
     "phenotype_direction": {"type": "string"},
     "phenotype_units": {"type": ["string", "null"]},

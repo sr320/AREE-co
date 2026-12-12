@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS studies (
     experimental_treatment TEXT,
     control_condition TEXT,
     phenotype_direction TEXT,
+    priming_design TEXT,
+    priming_json TEXT,
     limitations_json TEXT
 );
 
