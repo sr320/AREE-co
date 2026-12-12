@@ -8,7 +8,7 @@ citation: "Dong H, Wan L, Wang C, Sun C, Wang X, Xu L. Transcriptomic Responses 
 species: "Patiria pectinifera"
 strain_population_family: "Wild blue bat stars collected at 6 m off Qingdao, China, in 2023 and held 5 days in the laboratory before the experiment"
 genome_assembly: "GCA_029964075.1"
-annotation_version: null
+annotation_version: "Jung et al. 2023 MAKER models, figshare doi:10.6084/m9.figshare.23118647.v2"
 assay_type: "rnaseq"
 tissue: "tube_feet"
 life_stage: "not_recorded"
@@ -24,23 +24,24 @@ phenotype_direction: "Survival and maintained function after burial are favorabl
 phenotype_units: null
 resilience_classification: "stress_response"
 sample_size: 6
-biological_replication: "6 tube-foot libraries, 3 burial and 3 control (SRR31720740-SRR31720745). The publication describes 7 individuals per group with three replicates per group, so each library is probably a replicate aquarium (pooled animals); whether the three replicates are separate aquaria is not stated."
+biological_replication: "6 tube-foot libraries, 3 burial and 3 control (SRR31720740-SRR31720745). The publication says three surviving animals per group were sequenced, but expressed-SNP genotypes show that the three libraries of each arm are technical replicates of one RNA sample, so the study has one sample per arm (1 v 1)."
 platform: "Illumina NovaSeq 6000, 150 bp paired-end"
 data_availability:
   raw: true
   processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 136,193,487 read pairs (2 x 150 bp) were staged from NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.3.4 (stranded ISR) against the authors' MAKER gene models (40,468 genes; CDS only, the genome as decoys; scripts/prepare_ppec_reference.py). Control libraries map at 36.0-38.3% (43.5% to decoys), burial libraries at 33.8-34.9% (49.0-49.2% to decoys). Expressed-SNP allele frequencies at 978 sites (scripts/check_replicate_genotypes.py, 4M read pairs per library) show that the three libraries in each arm are one RNA sample: within-arm pairs differ by 0.030 (0.017-0.036) against 0.029 expected from resequencing the same RNA (r = 0.98), while the arms differ by 0.459 against 0.044. Neither arm shows a clean 0, 0.5 and 1 allele-frequency pattern, so each sample may be a pool, although the paper describes single animals. Collapsing to one sample per arm leaves 1 v 1, which DESeq2 cannot test; the 3 v 3 fit, run for descriptive fold changes only, gives 7,732 of 15,322 tested genes at a nominal FDR < 0.05 (3,838 higher, 3,894 lower after burial), inflated by pseudoreplication, and PC1 carries 99.5% of the variance. Within-arm VST correlations are 0.997-0.999; AREE's outlier rule flags no library and is not meaningful here."
+analysis_status: "raw_reanalysis_complete_not_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1197689"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1197689"
     - "https://doi.org/10.3390/ijms26115208"
   curator: "AREE contributors"
-  curation_date: "2026-12-03"
+  curation_date: "2026-12-12"
 limitations:
   - "Sediment burial is a new stressor class for AREE (added to the controlled vocabulary with this record); it combines physical smothering, hypoxia and altered feeding, and has no bivalve counterpart in the registry yet."
   - "3 v 3 with uncertain pooling; tissue was taken only from survivors, so the response is conditioned on survival."
-  - "The P. pectinifera reference GCA_029964075.1 (Ppec_1.0) is GenBank-only with no RefSeq annotation; the authors used a de novo assembly. A reference entry and ortholog map must be added before reanalysis."
-  - "Same burial protocol and group as AAMU_BURIAL_RNASEQ_PRJNA1437503 (Asterias amurensis); the two are separate animals and species. In AAMU the three libraries of each arm proved to be resequencing of one pooled RNA sample, so any reanalysis here should run the expressed-SNP replicate check first."
+  - "The P. pectinifera reference GCA_029964075.1 (Ppec_1.0) is GenBank-only with no RefSeq annotation; the reanalysis uses the genome authors' MAKER models (Jung et al. 2023, Sci Data 10:631), quantified as CDS without UTRs. The authors of this study used a Trinity assembly and report 15,083 DEG unigenes."
+  - "Not harmonized into the evidence base (decision 2026-12-12, following AAMU_BURIAL_RNASEQ_PRJNA1437503). The three libraries per arm are resequencing of one RNA sample, so burial is confounded with whatever else differs between the two samples and no valid test of the burial effect exists. The 3 v 3 DESeq2 results are kept outside the repository as descriptive fold changes only. P. pectinifera was therefore not added to the ortholog release; an OrthoFinder run with it (15 species) maps 16,794 genes to M. gigas and can become a release if usable data appear."
+  - "Same burial protocol and group as AAMU_BURIAL_RNASEQ_PRJNA1437503 (Asterias amurensis), and the same replication problem: in both, the three libraries of each arm are resequencing of one RNA sample."
