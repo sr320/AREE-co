@@ -1,6 +1,6 @@
 # Repository and website review — 17 October 2026
 
-Reviewed the repository at `1b0b2f3` against the published [AREE website](https://sr320.github.io/AREE-co/), then revised its documentation and website-generation text. The initially clean local checkout was 31 commits behind the already-fetched `origin/main`; it was fast-forwarded to the revision identified on the live page before editing.
+Reviewed the repository at `9f64e6a` (`1b0b2f3` before the December 2026 history rewrite) against the published [AREE website](https://sr320.github.io/AREE-co/), then revised its documentation and website-generation text. The initially clean local checkout was 31 commits behind the already-fetched `origin/main`; it was fast-forwarded to the revision identified on the live page before editing.
 
 ## Accuracy checks
 
