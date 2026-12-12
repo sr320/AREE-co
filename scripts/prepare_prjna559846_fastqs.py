@@ -9,10 +9,12 @@ bioassays (30 min azamethiphos at 8 ppb or cypermethrin at 5 ppb, 40 min deltame
 kept 24 h in clean seawater and fixed; each strain also had an unexposed control. Each library is
 one pool of RNA from five adult females. Library names read <Drug>-<R|S>-<exp|Ctrl>_1.
 
-The BioProject holds three sequencings of these 12 pools: the NovaSeq 6000 2 x 151 bp runs used
-here (SRR10011221-SRR10011232), the same reads deposited again as SRR9951644-SRR9951655 (identical
-read counts), and 36 HiSeq single-end runs named -1/-2/-3, which the paper describes as three
-sequencing replicates per library. Twelve small-RNA libraries (-miRNA) complete the deposit.
+The BioProject holds these 12 pools as NovaSeq 6000 2 x 151 bp mRNA libraries (SRR10011221-
+SRR10011232, used here) and again as SRR9951644-SRR9951655 (identical read counts). The rest is
+small RNA: 12 libraries named -miRNA (SRR12727687-98) and 36 HiSeq 2000 single-end 51 bp runs named
+-1/-2/-3 (SRR12934884-919). The latter are miRNA-Seq in the SRA, and their reads end in the small-RNA
+3' adapter after 20-27 nt, so they are not the mRNA "sequencing replicates" the paper mentions and
+cannot be quantified against the gene models.
 
 The record compares drug-exposed with unexposed pools within strain (~ strain + condition, 6 v 6);
 each strain is a separate farm population with its own bioassay and control, so the strains are the

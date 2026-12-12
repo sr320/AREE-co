@@ -29,7 +29,7 @@ def test_one_exposed_and_one_control_pool_per_strain():
         assert row["library_name"] == "{}-{}_1".format(prefix, suffix)
         assert row["dose_ppb"] == (DOSE_PPB[drug] if row["condition"] == "exposed" else "0")
         assert run_mates(row) == ("1", "2") and row["read_length_bp"] == "151"
-        # The NovaSeq runs only: not the duplicate uploads, small-RNA or HiSeq technical runs.
+        # The NovaSeq runs only: not the duplicate uploads, or small-RNA (miRNA-Seq) runs.
         assert 10011221 <= int(row["run_accession"][3:]) <= 10011232
 
 

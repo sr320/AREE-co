@@ -24,7 +24,7 @@ phenotype_direction: "Strains come from farms with low or high treatment efficac
 phenotype_units: "bioassay EC50 (ppb) of the source strain"
 resilience_classification: "stress_response"
 sample_size: 5
-biological_replication: "12 whole-body libraries, one exposed and one control pool per strain, each pool of RNA from five adult females. The strain (farm population) is the unit of replication; within a strain each condition is a single pool. The paper's three sequencing replicates per library are the HiSeq runs SRR12934884-919 and are not used. AREE's outlier rule leaves strain D out of the primary fit, so it pairs 5 strains (10 libraries)."
+biological_replication: "12 whole-body libraries, one exposed and one control pool per strain, each pool of RNA from five adult females. The strain (farm population) is the unit of replication; within a strain each condition is a single pool. The paper mentions three sequencing replicates per library, but none are deposited as mRNA: the 36 HiSeq runs named -1/-2/-3 (SRR12934884-919) are small-RNA libraries (SRA miRNA-Seq; 20-27 nt inserts before the small-RNA adapter) and cannot be quantified here. AREE's outlier rule leaves strain D out of the primary fit, so it pairs 5 strains (10 libraries)."
 platform: "Illumina NovaSeq, paired-end 2 x 151 bp (SRA; the paper describes MiSeq), stranded (Salmon ISR)"
 data_availability:
   raw: true
@@ -42,7 +42,7 @@ provenance:
 limitations:
   - "Each strain was bathed in a different drug (two organophosphate strains, four pyrethroid strains), so the within-strain contrast measures the response common to a delousing bath; a drug-specific response or a low- against high-efficacy difference has one strain per cell and cannot be tested."
   - "One pool of five females per strain and condition. Pools average over individuals, which steadies the means, but nothing measures variation between pools within a strain; the replication is across 5 strains."
-  - "The paper's MiSeq 2 x 250 description does not match the deposited NovaSeq 2 x 151 libraries, and the BioProject also holds duplicate uploads of the same libraries (SRR9951644-55), small-RNA libraries and HiSeq technical replicates. Labels follow the SRA library names and could not be confirmed by expressed SNPs."
+  - "The paper's MiSeq 2 x 250 description does not match the deposited NovaSeq 2 x 151 libraries, and the BioProject also holds duplicate uploads of the same libraries (SRR9951644-55), and 48 small-RNA libraries (SRR12727687-98 and the HiSeq runs SRR12934884-919, whose -2 and -3 runs have BioSamples labelled as biological replicates; a small-RNA record could test whether those are separate pools). Labels follow the SRA library names and could not be confirmed by expressed SNPs."
   - "The submitter gene models are fragmentary and only 13-14% of fragments reach them; 6,271 further loci of biotype 'other' are not quantified. 7,111 models are named only 'Hypothetical protein' and 5,930 'Uncharacterized protein'."
   - "Effects reach M. gigas only through OrthoFinder v6 orthology across phyla (Arthropoda to Mollusca): 4,076 of 19,128 genes map and 2,248 keep a unique target (data/mappings/crog_to_mgigas_orthofinder_v6_unique_targets.tsv)."
   - "A parasite of salmon, not a resilience model in the AREE sense. The record is the first crustacean in AREE and is harmonized but not pooled."
