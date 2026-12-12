@@ -18,11 +18,11 @@ PRJNA1195080 record tests whether the core replicates in a third, independent ch
 import argparse
 import glob
 import itertools
+import math
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 FDR = 0.05
 RECORDS = [
@@ -70,7 +70,7 @@ def build_matrix(records, rbh):
         else:
             t = t.rename(columns={"gene": "poch_gene"})[["poch_gene", "lfc", "padj"]]
         t = t.set_index("poch_gene")
-        phel = t.pop("phel_gene") if "phel_gene" in t else None
+        t = t.drop(columns="phel_gene", errors="ignore")  # rebuilt from the RBH pairs below
         t.columns = ["lfc_" + label, "padj_" + label]
         frames.append(t)
     matrix = pd.concat(frames, axis=1, join="outer")
@@ -89,16 +89,16 @@ def classify(matrix):
         sig_down[label] = sig & (m["lfc_" + label] < 0)
     up = pd.DataFrame(sig_up)
     down = pd.DataFrame(sig_down)
-    m["n_records_tested"] = m[["lfc_" + l for l in LABELS]].notna().sum(axis=1)
+    m["n_records_tested"] = m[["lfc_" + lab for lab in LABELS]].notna().sum(axis=1)
     m["n_records_sig_up"] = up.sum(axis=1)
     m["n_records_sig_down"] = down.sum(axis=1)
     groups = sorted(set(GROUPS.values()))
-    up_g = pd.DataFrame({g: up[[l for l in LABELS if GROUPS[l] == g]].any(axis=1) for g in groups})
-    down_g = pd.DataFrame({g: down[[l for l in LABELS if GROUPS[l] == g]].any(axis=1) for g in groups})
+    up_g = pd.DataFrame({g: up[[lab for lab in LABELS if GROUPS[lab] == g]].any(axis=1) for g in groups})
+    down_g = pd.DataFrame({g: down[[lab for lab in LABELS if GROUPS[lab] == g]].any(axis=1) for g in groups})
     m["n_experiments_sig_up"] = up_g.sum(axis=1)
     m["n_experiments_sig_down"] = down_g.sum(axis=1)
-    poch = [l for l in LABELS if l.startswith("POCH")]
-    phel = [l for l in LABELS if l.startswith("PHEL")]
+    poch = [lab for lab in LABELS if lab.startswith("POCH")]
+    phel = [lab for lab in LABELS if lab.startswith("PHEL")]
     calls = []
     for i in range(len(m)):
         pu, pd_ = up.loc[i, poch].any(), down.loc[i, poch].any()
@@ -140,9 +140,14 @@ def replication(m):
 
 
 def binom_two_sided(k, n):
-    """Two-sided exact binomial p-value against p = 0.5 (older SciPy lacks binomtest)."""
-    tail = stats.binom.cdf(min(k, n - k), n, 0.5)
+    """Two-sided exact binomial p-value against p = 0.5, in exact integer arithmetic."""
+    tail = sum(math.comb(n, i) for i in range(min(k, n - k) + 1)) / 2 ** n
     return min(1.0, 2 * tail)
+
+
+def spearman(a, b):
+    """Spearman correlation: Pearson correlation of average ranks, as scipy.stats.spearmanr."""
+    return a.rank().corr(b.rank())
 
 
 def pairwise(matrix):
@@ -153,9 +158,9 @@ def pairwise(matrix):
         sig = tested & (matrix["padj_" + a] < FDR) & (matrix["padj_" + b] < FDR)
         same = int((np.sign(la[sig]) == np.sign(lb[sig])).sum())
         n_sig = int(sig.sum())
-        rho = stats.spearmanr(la[tested], lb[tested]).correlation if tested.sum() > 2 else np.nan
+        rho = spearman(la[tested], lb[tested]) if tested.sum() > 2 else np.nan
         either = tested & ((matrix["padj_" + a] < FDR) | (matrix["padj_" + b] < FDR))
-        rho_either = (stats.spearmanr(la[either], lb[either]).correlation
+        rho_either = (spearman(la[either], lb[either])
                       if either.sum() > 2 else np.nan)
         rows.append({
             "record_a": a, "record_b": b,
@@ -256,7 +261,7 @@ def write_summary(m, pw, output_dir, rbh):
             "{:.1%}".format(rep["sig_same"] / rep["sig"]) if rep["sig"] else "n/a",
             rep["same"], rep["tested"]), "",
     ]
-    lfc_cols = ["lfc_" + l for l in LABELS]
+    lfc_cols = ["lfc_" + lab for lab in LABELS]
     for direction, asc in (("core_up", False), ("core_down", True)):
         sub = core[core.core_wasting_gene == direction].copy()
         sub["median_lfc"] = sub[lfc_cols].median(axis=1)
@@ -284,7 +289,7 @@ def run(processed_dir, rbh_path, poch_map_path, annotation_glob, output_dir):
     matrix.to_csv(output_dir / "gene_matrix.tsv", sep="\t", index=False)
     pw.to_csv(output_dir / "pairwise_concordance.tsv", sep="\t", index=False)
     core = matrix[matrix.core_wasting_gene != ""].copy()
-    core["median_lfc"] = core[["lfc_" + l for l in LABELS]].median(axis=1)
+    core["median_lfc"] = core[["lfc_" + lab for lab in LABELS]].median(axis=1)
     core.sort_values(["core_wasting_gene", "median_lfc"], ascending=[False, False]).to_csv(
         output_dir / "core_wasting_genes.tsv", sep="\t", index=False)
     write_summary(matrix, pw, output_dir, rbh)

@@ -558,7 +558,6 @@ def sswd_section(out):
         rows.append([label(r.record_a), label(r.record_b), r.comparison.replace("_", " "),
                      "{:,}".format(int(r.genes_tested_both)), "{:.2f}".format(r.spearman_lfc_all_tested),
                      "{:,}".format(int(r.genes_sig_both)), frac])
-    lfc_cols = [c for c in core.columns if c.startswith("lfc_")]
     gene_rows = []
     for direction in ("core_up", "core_down"):
         sub = core[core.core_wasting_gene == direction].copy()
