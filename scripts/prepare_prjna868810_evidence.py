@@ -2,7 +2,7 @@
 
 The record compares the starved with the fed libraries, quantified against the species' own
 reference GCF_054643075.1 (RS_2026_08, catalog code aplan). The processed table keeps A. planci
-GeneIDs; `aree harmonize --mapping data/mappings/aplan_to_mgigas_orthofinder_v5_unique_targets.tsv`
+GeneIDs; `aree harmonize --mapping data/mappings/aplan_to_mgigas_orthofinder_v6_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs, as for the other A. planci records.
 """
 

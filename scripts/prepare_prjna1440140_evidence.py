@@ -6,7 +6,7 @@ with trial and age class blocked (~ cohort + condition; 12 exposed v 13 control 
 outliers are left out). Libraries are quantified
 against AUGUSTUS gene models on GCA_032158295.1 (scripts/prepare_phel_augustus_reference.py). The
 processed table keeps PHEL_51C59ZWFD_ gene IDs;
-`aree harmonize --mapping data/mappings/phel_to_mgigas_orthofinder_v5_unique_targets.tsv`
+`aree harmonize --mapping data/mappings/phel_to_mgigas_orthofinder_v6_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs.
 """
 

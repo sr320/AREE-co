@@ -14,8 +14,8 @@ REFERENCE_RELEASE = "GCA_010994315.2-AUGUSTUS_doi:10.6071/M3ND50"
 GENE_ID_PATTERN = r"POCH_M3ND50_g\d+"
 MAPPING_EVIDENCE = "direct_gene_id_from_augustus_tx2gene"
 TX2GENE = Path("data/reference/GCA_010994315.2/tx2gene.tsv")
-ORTHOLOG_MAP = Path("data/mappings/orthologs/poch_to_mgigas_orthofinder_v5.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/poch_to_mgigas_orthofinder_v5_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/poch_to_mgigas_orthofinder_v6.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/poch_to_mgigas_orthofinder_v6_unique_targets.tsv")
 
 
 def augustus_annotations(tx2gene_path):

@@ -5,7 +5,7 @@ Each record compares wasting-symptomatic with asymptomatic wild Pisaster ochrace
 the authors' AUGUSTUS gene models on GCA_010994315.2 (scripts/prepare_poch_augustus_reference.py).
 Expressed-SNP genotypes show that the three tissues of each animal come from it, so the records
 share the dependence group PRJNA603587_animals. The processed tables keep POCH_M3ND50_ gene IDs;
-`aree harmonize --mapping data/mappings/poch_to_mgigas_orthofinder_v5_unique_targets.tsv`
+`aree harmonize --mapping data/mappings/poch_to_mgigas_orthofinder_v6_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs.
 """
 

@@ -672,6 +672,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CROG_DELOUSING_RNASEQ_PRJNA559846.tsv",
+      "identifier": "CROG_DELOUSING_RNASEQ_PRJNA559846",
+      "name": "CROG_DELOUSING_RNASEQ_PRJNA559846 \u2014 Caligus rogercresseyi (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA559846 (pollutant_exposure; survival).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/CROG_DELOUSING_RNASEQ_PRJNA559846.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "survival",
+        "whole_body"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
@@ -733,9 +750,9 @@
     {
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/tree/main/data/mappings/orthologs",
-      "identifier": "orthofinder3.1.5_9bivalves_4asteroids_2026-12-09_v5",
-      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars)",
-      "description": "Pairwise gene ortholog maps from 11 species to Magallana gigas.",
+      "identifier": "orthofinder3.1.5_9bivalves_4asteroids_1copepod_2026-12-11_v6",
+      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars, 1 copepod)",
+      "description": "Pairwise gene ortholog maps from 13 species to Magallana gigas.",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",

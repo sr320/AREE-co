@@ -1,7 +1,7 @@
 """Build processed evidence for the two Argopecten purpuratus records, quantified against A. irradians.
 
 Both studies were cross-mapped to the bay scallop reference GCF_041381155.1 (RS_2024_10, catalog code
-airra). The processed tables keep A. irradians GeneIDs; `aree harmonize --mapping data/mappings/airra_to_mgigas_orthofinder_v5_unique_targets.tsv`
+airra). The processed tables keep A. irradians GeneIDs; `aree harmonize --mapping data/mappings/airra_to_mgigas_orthofinder_v6_unique_targets.tsv`
 then translates them to Magallana gigas GeneIDs. That map (written by --write-unique-target-map) keeps
 only one-to-one and one-to-many orthologs, so each oyster gene carries at most one effect per study;
 other genes stay as unresolved A. irradians IDs.
@@ -40,8 +40,8 @@ CONTRASTS = {
 }
 
 
-ORTHOLOG_MAP = Path("data/mappings/orthologs/airra_to_mgigas_orthofinder_v5.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/airra_to_mgigas_orthofinder_v5_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/airra_to_mgigas_orthofinder_v6.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/airra_to_mgigas_orthofinder_v6_unique_targets.tsv")
 def write_unique_target_mapping(ortholog_map=ORTHOLOG_MAP, output=UNIQUE_TARGET_MAP):
     """Keep the ortholog rows whose M. gigas target no other A. irradians gene shares; return the row count."""
     return _write_unique_target_mapping(ortholog_map, output)

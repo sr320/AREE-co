@@ -7,7 +7,7 @@ output directory as supporting contrasts; they share both the wild arm and the c
 this record, so they are not harmonized as records of their own.
 
 The processed table keeps A. planci GeneIDs; `aree harmonize --mapping
-data/mappings/aplan_to_mgigas_orthofinder_v5_unique_targets.tsv` translates them to Magallana gigas
+data/mappings/aplan_to_mgigas_orthofinder_v6_unique_targets.tsv` translates them to Magallana gigas
 GeneIDs, as for the PRJNA1416491 records.
 """
 

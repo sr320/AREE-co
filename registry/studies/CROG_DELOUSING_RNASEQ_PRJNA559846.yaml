@@ -1,0 +1,48 @@
+study_id: CROG_DELOUSING_RNASEQ_PRJNA559846
+doi: "10.3390/genes11080857"
+accessions:
+  bioproject: "PRJNA559846"
+  pmid: "32726954"
+  pmcid: "PMC7464394"
+citation: "Núñez-Acuña G, Sáez-Vera C, Valenzuela-Muñoz V, Valenzuela-Miranda D, Arriagada G, Gallardo-Escárate C. Tackling the molecular drug sensitivity in the sea louse Caligus rogercresseyi based on mRNA and lncRNA interactions. Genes (Basel). 2020;11(8):857."
+species: "Caligus rogercresseyi"
+strain_population_family: "Six laboratory F1 strains raised from sea lice collected at Chilean salmon farms (Los Lagos and Aysén regions) with contrasting delousing-treatment efficacy (Núñez-Acuña et al. 2020, Table 1): A and B for azamethiphos, C and D for deltamethrin, E and F for cypermethrin, the first of each pair from a farm with low efficacy. Expressed-SNP allele frequencies of the pooled libraries do not separate the strains."
+genome_assembly: "GCA_013387185.1"
+annotation_version: "GCA_013387185.1 submitter annotation (Universidad de Concepción; FKW44_ locus tags, 19,128 protein-coding genes)"
+assay_type: "rnaseq"
+tissue: "whole_body"
+life_stage: "adult"
+experimental_treatment: "SEARCH bioassay bath in each strain's delousing drug (azamethiphos 8 ppb for 30 min, deltamethrin 3 ppb for 40 min or cypermethrin 5 ppb for 30 min), then 24 h in clean seawater before fixation in RNAlater; adult females"
+control_condition: "Unexposed adult females of the same strain"
+stressor_class: "pollutant_exposure"
+exposure:
+  intensity: "Azamethiphos 8 ppb (strains A, B), deltamethrin 3 ppb (C, D), cypermethrin 5 ppb (E, F); the sequenced concentration of each strain's bioassay series"
+  duration: "30-40 min bath, sampled 24 h later"
+  timing: "Acute exposure of laboratory-reared F1 adults"
+phenotype: "survival"
+phenotype_direction: "Strains come from farms with low or high treatment efficacy (EC50 0.48-13.7 ppb); the record captures the shared transcriptional response to a sublethal delousing bath, not the difference in drug sensitivity"
+phenotype_units: "bioassay EC50 (ppb) of the source strain"
+resilience_classification: "stress_response"
+sample_size: 5
+biological_replication: "12 whole-body libraries, one exposed and one control pool per strain, each pool of RNA from five adult females. The strain (farm population) is the unit of replication; within a strain each condition is a single pool. The paper's three sequencing replicates per library are the HiSeq runs SRR12934884-919 and are not used. AREE's outlier rule leaves strain D out of the primary fit, so it pairs 5 strains (10 libraries)."
+platform: "Illumina NovaSeq, paired-end 2 x 151 bp (SRA; the paper describes MiSeq), stranded (Salmon ISR)"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "The 12 NovaSeq libraries (SRR10011221-32; 290,631,856 read pairs, 20.6-27.3 million per library) were fetched as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.3.4 against the submitter gene models on GCA_013387185.1 (scripts/prepare_crog_reference.py: 19,128 protein-coding models, every translation matches the deposited protein; decoy-aware). Strain, drug and condition come from the SRA library names (<Drug>-<R|S>-<exp|Ctrl>) and Table 1 of the paper. The models are fragmentary (median protein 94 aa, 73% single-CDS) and carry no UTRs: 12.8-14.1% of fragments (2.6-3.8 million per library) reach them and 55-62% fall on genome decoys. Expressed-SNP allele frequencies (4 million read pairs per library; scripts/check_replicate_genotypes.py compare --pairwise, 1,164 sites) do not separate strains: exposed and control pools of one strain differ by 0.183-0.194 and pools of different strains by 0.162-0.216, all far above same-RNA noise (about 0.045), so no two libraries share RNA but the labels cannot be confirmed genetically. AREE's outlier rule (median VST correlation below the median minus three robust SDs, all-libraries fit: median 0.959, threshold 0.9340) catches control_strainD at 0.9334; strain D is the most distinct strain on PC1 and its exposed pool sits beside its control, so the call is narrow and the all-libraries fit keeps it. ~ strain + condition on 5 strains: 20 of 5,734 tested genes reach FDR < 0.05 (14 higher, 6 lower after the bath); with all 6 strains 47 of 5,798 (31 higher), including 17 of the 20 (Spearman 0.94 between the two fits). The strongest responses are small heat shock proteins (four lethal(2)essential-for-life copies, up to 9.6-fold, and two heat shock protein beta-1), two ELOVL fatty-acid elongases, SOX4 and SETD7 (higher), and galactose-1-phosphate uridylyltransferase and trypsin-1 (lower). 1,910 of the 5,734 tested genes translate to M. gigas through the OrthoFinder v6 unique-target map, but only 3 of the 20 significant ones do (a midline fasciclin-like protein, lower, and two uncharacterized proteins): the small heat shock proteins, elongases and most other hits have no unshared oyster ortholog, so the harmonized record carries little of the response."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA559846"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA559846"
+    - "https://doi.org/10.3390/genes11080857"
+  curator: "AREE contributors"
+  curation_date: "2026-12-11"
+limitations:
+  - "Each strain was bathed in a different drug (two organophosphate strains, four pyrethroid strains), so the within-strain contrast measures the response common to a delousing bath; a drug-specific response or a low- against high-efficacy difference has one strain per cell and cannot be tested."
+  - "One pool of five females per strain and condition. Pools average over individuals, which steadies the means, but nothing measures variation between pools within a strain; the replication is across 5 strains."
+  - "The paper's MiSeq 2 x 250 description does not match the deposited NovaSeq 2 x 151 libraries, and the BioProject also holds duplicate uploads of the same libraries (SRR9951644-55), small-RNA libraries and HiSeq technical replicates. Labels follow the SRA library names and could not be confirmed by expressed SNPs."
+  - "The submitter gene models are fragmentary and only 13-14% of fragments reach them; 6,271 further loci of biotype 'other' are not quantified. 7,111 models are named only 'Hypothetical protein' and 5,930 'Uncharacterized protein'."
+  - "Effects reach M. gigas only through OrthoFinder v6 orthology across phyla (Arthropoda to Mollusca): 4,076 of 19,128 genes map and 2,248 keep a unique target (data/mappings/crog_to_mgigas_orthofinder_v6_unique_targets.tsv)."
+  - "A parasite of salmon, not a resilience model in the AREE sense. The record is the first crustacean in AREE and is harmonized but not pooled."

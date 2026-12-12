@@ -8,7 +8,7 @@ against AUGUSTUS gene models on GCA_032158295.1 (scripts/prepare_phel_augustus_r
 day-0 contrast (exposed against control before any sign) and the paired within-star fits
 (exposed_within, control_within) are checks and are not exported.
 The processed table keeps PHEL_51C59ZWFD_ gene IDs;
-`aree harmonize --mapping data/mappings/phel_to_mgigas_orthofinder_v5_unique_targets.tsv`
+`aree harmonize --mapping data/mappings/phel_to_mgigas_orthofinder_v6_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs.
 """
 

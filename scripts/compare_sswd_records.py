@@ -296,7 +296,7 @@ def main():
     parser.add_argument("--processed-dir", default="data/processed")
     parser.add_argument("--rbh", type=Path, default=DEFAULT_RBH)
     parser.add_argument("--poch-map", type=Path,
-                        default=Path("data/mappings/orthologs/poch_to_mgigas_orthofinder_v5.tsv"))
+                        default=Path("data/mappings/orthologs/poch_to_mgigas_orthofinder_v6.tsv"))
     parser.add_argument("--annotation-glob", default="reports/analysis/*/refseq_gene_annotations.tsv")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()

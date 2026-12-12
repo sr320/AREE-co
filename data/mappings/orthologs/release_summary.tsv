@@ -1,13 +1,14 @@
 species_code	species	source_assembly	total_mapped_genes	one_to_one	many_to_one	one_to_many	many_to_many_inferred	single_copy_all_species_orthogroups	mgigas_indexed_genes
-cvirg	Crassostrea virginica	GCF_053477285.1	23197	12515	4265	1158	5259	2546	25445
-medul	Mytilus edulis	GCF_963676685.1	20789	9885	4838	845	5221	2546	25445
-mgall	Mytilus galloprovincialis	GCF_965363235.1	18062	9982	3469	832	3779	2546	25445
-mcali	Mytilus californianus	GCF_021869535.1	17219	9852	3017	820	3530	2546	25445
-mtros	Mytilus trossulus	GCF_036588685.1	20229	9526	5080	873	4750	2546	25445
-mmerc	Mercenaria mercenaria	GCF_021730395.1	19706	8584	5231	766	5125	2546	25445
-rphil	Ruditapes philippinarum	GCF_026571515.1	21476	7600	8015	696	5165	2546	25445
-airra	Argopecten irradians	GCF_041381155.1	17341	9868	3325	959	3189	2546	25445
-aplan	Acanthaster planci	GCF_054643075.1	11879	6545	2576	725	2033	2546	25445
-aamur	Asterias amurensis	GCF_032118995.1	11076	7024	1557	780	1715	2546	25445
-poch	Pisaster ochraceus	GCA_010994315.2	11962	6454	2961	812	1735	2546	25445
-phel	Pycnopodia helianthoides	GCA_032158295.1	12428	6100	3519	769	2040	2546	25445
+cvirg	Crassostrea virginica	GCF_053477285.1	23351	12552	4329	1152	5318	467	25486
+medul	Mytilus edulis	GCF_963676685.1	20813	9824	4812	861	5316	467	25486
+mgall	Mytilus galloprovincialis	GCF_965363235.1	18086	9932	3459	841	3854	467	25486
+mcali	Mytilus californianus	GCF_021869535.1	17180	9807	2936	842	3595	467	25486
+mtros	Mytilus trossulus	GCF_036588685.1	20270	9468	5172	875	4755	467	25486
+mmerc	Mercenaria mercenaria	GCF_021730395.1	19891	8544	5387	767	5193	467	25486
+rphil	Ruditapes philippinarum	GCF_026571515.1	21848	7525	8331	697	5295	467	25486
+airra	Argopecten irradians	GCF_041381155.1	17304	9830	3422	949	3103	467	25486
+aplan	Acanthaster planci	GCF_054643075.1	11780	6429	2553	696	2102	467	25486
+aamur	Asterias amurensis	GCF_032118995.1	10977	6900	1610	756	1711	467	25486
+poch	Pisaster ochraceus	GCA_010994315.2	11965	6297	3178	796	1694	467	25486
+phel	Pycnopodia helianthoides	GCA_032158295.1	12386	5955	3667	725	2039	467	25486
+crog	Caligus rogercresseyi	GCA_013387185.1	4076	1567	1258	683	568	467	25486

@@ -58,8 +58,8 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 | POCH_M3ND50_g1132 | PHEL_51C59ZWFD_g14049 | no M. gigas ortholog | 4.66 | 4 |
 | POCH_M3ND50_g14951 | PHEL_51C59ZWFD_g20971 | metalloproteinase inhibitor 3 | 4.57 | 4 |
 | POCH_M3ND50_g20230 | PHEL_51C59ZWFD_g14788 | no M. gigas ortholog | 4.38 | 5 |
-| POCH_M3ND50_g7152 | PHEL_51C59ZWFD_g7922 | transcription factor ETV7 | 4.33 | 5 |
-| POCH_M3ND50_g20996 | PHEL_51C59ZWFD_g17246 | no M. gigas ortholog | 4.20 | 5 |
+| POCH_M3ND50_g7152 | PHEL_51C59ZWFD_g7922 | no M. gigas ortholog | 4.33 | 5 |
+| POCH_M3ND50_g20996 | PHEL_51C59ZWFD_g17246 | flavin-containing monooxygenase 5 | 4.20 | 5 |
 | POCH_M3ND50_g2746 | PHEL_51C59ZWFD_g2478 | uncharacterized LOC105338374 | 4.11 | 4 |
 | POCH_M3ND50_g14718 | PHEL_51C59ZWFD_g21043 | inter-alpha-trypsin inhibitor heavy chain H4 | 4.09 | 5 |
 | POCH_M3ND50_g5937 | PHEL_51C59ZWFD_g22189 | no M. gigas ortholog | 4.05 | 5 |
@@ -80,7 +80,7 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 |---|---|---|---:|---:|
 | POCH_M3ND50_g16868 | PHEL_51C59ZWFD_g18919 | serine racemase | -2.98 | 5 |
 | POCH_M3ND50_g14957 | PHEL_51C59ZWFD_g20965 | metalloproteinase inhibitor 3 | -2.77 | 4 |
-| POCH_M3ND50_g9556 | PHEL_51C59ZWFD_g866 | ectonucleotide pyrophosphatase/phosphodiesterase family member 5 | -2.55 | 4 |
+| POCH_M3ND50_g9556 | PHEL_51C59ZWFD_g866 | no M. gigas ortholog | -2.55 | 4 |
 | POCH_M3ND50_g19749 | PHEL_51C59ZWFD_g14541 | phosphoserine aminotransferase | -2.24 | 4 |
 | POCH_M3ND50_g9082 | PHEL_51C59ZWFD_g339 | xylose isomerase | -2.19 | 5 |
 | POCH_M3ND50_g9953 | PHEL_51C59ZWFD_g6126 | headcase protein | -2.10 | 4 |
@@ -91,7 +91,7 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 | POCH_M3ND50_g13959 | PHEL_51C59ZWFD_g10162 | corticotropin-releasing factor receptor 1 | -1.91 | 4 |
 | POCH_M3ND50_g11097 | PHEL_51C59ZWFD_g4887 | no M. gigas ortholog | -1.87 | 3 |
 | POCH_M3ND50_g14956 | PHEL_51C59ZWFD_g20966 | metalloproteinase inhibitor 3-like | -1.83 | 3 |
-| POCH_M3ND50_g3545 | PHEL_51C59ZWFD_g22674 | heparan sulfate glucosamine 3-O-sulfotransferase 5 | -1.74 | 4 |
+| POCH_M3ND50_g3545 | PHEL_51C59ZWFD_g22674 | no M. gigas ortholog | -1.74 | 4 |
 | POCH_M3ND50_g11830 | PHEL_51C59ZWFD_g4026 | calpain-B | -1.72 | 5 |
 | POCH_M3ND50_g2110 | PHEL_51C59ZWFD_g2805 | dehydrogenase/reductase SDR family member 4 | -1.65 | 5 |
 | POCH_M3ND50_g3453 | PHEL_51C59ZWFD_g22920 | epidermal retinol dehydrogenase 2 | -1.64 | 5 |

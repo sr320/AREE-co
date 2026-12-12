@@ -14,8 +14,8 @@ REFERENCE_RELEASE = "GCA_032158295.1-AUGUSTUS_doi:10.5061/dryad.51c59zwfd"
 GENE_ID_PATTERN = r"PHEL_51C59ZWFD_g\d+"
 MAPPING_EVIDENCE = "direct_gene_id_from_augustus_tx2gene"
 TX2GENE = Path("data/reference/GCA_032158295.1/tx2gene.tsv")
-ORTHOLOG_MAP = Path("data/mappings/orthologs/phel_to_mgigas_orthofinder_v5.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/phel_to_mgigas_orthofinder_v5_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/phel_to_mgigas_orthofinder_v6.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/phel_to_mgigas_orthofinder_v6_unique_targets.tsv")
 
 
 def augustus_annotations(tx2gene_path):

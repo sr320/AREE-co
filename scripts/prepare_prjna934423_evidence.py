@@ -5,7 +5,7 @@ it was asymptomatic, within star (~ individual + condition, the authors' model).
 labels come from Pespeni & Lloyd 2023 Table S1. Libraries are quantified against the authors'
 AUGUSTUS gene models on GCA_010994315.2 (scripts/prepare_poch_augustus_reference.py). The processed
 table keeps POCH_M3ND50_ gene IDs;
-`aree harmonize --mapping data/mappings/poch_to_mgigas_orthofinder_v5_unique_targets.tsv`
+`aree harmonize --mapping data/mappings/poch_to_mgigas_orthofinder_v6_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs.
 """
 

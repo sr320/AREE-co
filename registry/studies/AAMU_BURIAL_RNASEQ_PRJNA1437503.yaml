@@ -41,4 +41,4 @@ limitations:
   - "No publication found; burial depth, duration and pooling are inferred from the companion P. pectinifera study (PPEC_BURIAL_RNASEQ_PRJNA1197689) and must be confirmed."
   - "3 v 3; life stage not recorded."
   - "Not harmonized into the evidence base (decision 2026-12-05, following CGIG_OA_RNASEQ_PRJNA1196326). The three libraries per arm are resequencing of one pooled RNA sample, so there is one sample per arm, burial is confounded with whatever else differs between the two pools, and no valid test of the burial effect exists. The 3 v 3 DESeq2 results are kept outside the repository as descriptive fold changes only."
-  - "If the depositors hold the per-animal or per-tank RNA, a replicated resequencing would make the record usable: the reference (GCF_032118995.1, cataloged as aamur), Salmon scripts and the A. amurensis to M. gigas OrthoFinder v5 map are in place."
+  - "If the depositors hold the per-animal or per-tank RNA, a replicated resequencing would make the record usable: the reference (GCF_032118995.1, cataloged as aamur), Salmon scripts and the A. amurensis to M. gigas OrthoFinder v6 map are in place."
