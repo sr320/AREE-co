@@ -11,11 +11,15 @@ from aree.attribution import (
     default_contributors_path,
     default_markdown_path,
     load_contributors,
+    load_primary_studies,
     normalize_orcid,
     render_bibtex,
     render_citation_cff,
     render_contributors_markdown,
     render_plain_citation,
+    render_primary_study_references,
+    render_results_bibtex,
+    render_results_plain_citation,
     save_contributors,
     sync_attribution,
 )
@@ -178,7 +182,7 @@ def test_cli_add_sync_and_cite(tmp_path):
 
 def test_committed_attribution_files_are_valid_and_in_sync():
     data = load_contributors(default_contributors_path())
-    assert default_citation_path().read_text() == render_citation_cff(data)
+    assert default_citation_path().read_text() == render_citation_cff(data, load_primary_studies())
     assert default_markdown_path().read_text() == render_contributors_markdown(data)
 
 
@@ -191,8 +195,10 @@ def test_website_build_generates_citation_page(tmp_path):
     content = citation_qmd.read_text()
     assert 'title: "Citation & Contributors"' in content
     assert "Steven Roberts" in content
-    assert "[Studies](studies.qmd)" in content
+    assert "[Primary Study Citations](#primary-study-citations)" in content
     assert "## Primary Study Citations" in content
+    assert "### Citing AREC results" in content
+    assert "[Data set]" in content
     assert "PRJNA" in content
 
     index_qmd = (Path(out) / "index.qmd").read_text()
@@ -202,3 +208,91 @@ def test_website_build_generates_citation_page(tmp_path):
     quarto_yml = yaml.safe_load((Path(out) / "_quarto.yml").read_text())
     footer_right = quarto_yml["website"]["page-footer"]["right"]
     assert any(item.get("href") == "citation.qmd" for item in footer_right)
+
+
+def _results_data():
+    data = _sample_data()
+    data["project"]["results"] = {
+        "title": "AREC reanalysis results",
+        "version": "ortholog-release-v6",
+        "date_released": "2026-12-12",
+        "url": "https://sr320.github.io/AREE-co/",
+    }
+    return data
+
+
+_PRIMARY = [
+    {"bioproject": "PRJEB58194", "study_ids": ["A_F0"], "doi": "10.1016/j.envpol.2023.121472",
+     "citation": "Sol Dourdin T, Riviere G, de Lorgeril J. Molecular effects of a pesticide mixture in the Pacific oyster, "
+                 "Crassostrea gigas. Environ Pollut. 2023;326:121472."},
+    {"bioproject": "PRJEB99999", "study_ids": ["A_OTHER"], "doi": "10.1016/j.envpol.2023.121472",
+     "citation": "Sol Dourdin T, Riviere G, de Lorgeril J. Molecular effects of a pesticide mixture in the Pacific oyster, "
+                 "Crassostrea gigas. Environ Pollut. 2023;326:121472."},
+    {"bioproject": "PRJNA826964", "study_ids": ["B_OA"], "doi": "",
+     "citation": "Institute of Oceanology, Chinese Academy of Sciences. Energy management under ocean acidification. "
+                 "NCBI BioProject PRJNA826964; public 2022. No linked publication identified."},
+]
+
+
+def test_primary_study_references_parse_articles_and_bioprojects():
+    refs = render_primary_study_references(_PRIMARY)
+    assert len(refs) == 2  # the shared DOI is one reference carrying both BioProjects
+    article, data_ref = refs
+    assert article["type"] == "article"
+    assert article["doi"] == "10.1016/j.envpol.2023.121472"
+    assert article["authors"][0] == {"family-names": "Sol Dourdin", "given-names": "T"}
+    assert article["authors"][2] == {"family-names": "de Lorgeril", "given-names": "J"}
+    assert article["title"] == "Molecular effects of a pesticide mixture in the Pacific oyster, Crassostrea gigas"
+    assert article["journal"] == "Environ Pollut" and article["year"] == 2023
+    assert [i["description"] for i in article["identifiers"]] == ["BioProject PRJEB58194", "BioProject PRJEB99999"]
+    assert data_ref["type"] == "data"
+    assert data_ref["authors"] == [{"name": "Institute of Oceanology, Chinese Academy of Sciences"}]
+    assert data_ref["title"] == "Energy management under ocean acidification"
+    assert data_ref["url"] == "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA826964"
+
+
+def test_results_dataset_citations():
+    data = _results_data()
+    plain = render_results_plain_citation(data)
+    assert plain == ("Roberts, S. (2026). AREC reanalysis results (Version ortholog-release-v6) [Data set]. "
+                     "https://sr320.github.io/AREE-co/")
+    bib = render_results_bibtex(data)
+    assert "@misc{arec_results_2026," in bib and "Data set, version ortholog-release-v6" in bib
+
+    cff = yaml.safe_load(render_citation_cff(data, _PRIMARY))
+    assert cff["type"] == "software"
+    types = [r["type"] for r in cff["references"]]
+    assert types == ["data", "article", "data"]
+    assert cff["references"][0]["version"] == "ortholog-release-v6"
+
+    md = render_contributors_markdown(data, include_front_matter=True, primary_studies=_PRIMARY)
+    assert "### Citing AREC results" in md and plain in md
+
+    assert render_results_plain_citation(_sample_data()) is None
+    assert "references" not in yaml.safe_load(render_citation_cff(_sample_data()))
+
+
+def test_load_primary_studies_skips_simulated(tmp_path):
+    (tmp_path / "REAL.yaml").write_text(
+        "study_id: REAL\ndoi: '10.1/x'\naccessions: {bioproject: PRJNA1}\ncitation: 'A B. T. J. 2020;1:1.'\n"
+        "data_availability: {status: public_raw_aree_reanalysis_complete}\n"
+    )
+    (tmp_path / "SIM.yaml").write_text(
+        "study_id: SIM\ndoi: null\ncitation: Simulated\ndata_availability: {status: simulated_demo}\n"
+    )
+    assert load_primary_studies(tmp_path) == [
+        {"bioproject": "PRJNA1", "study_ids": ["REAL"], "citation": "A B. T. J. 2020;1:1.", "doi": "10.1/x"}
+    ]
+    assert load_primary_studies(tmp_path / "missing") == []
+
+
+def test_cli_cite_results(tmp_path):
+    contrib_path = tmp_path / "contributors.yaml"
+    save_contributors(_results_data(), contrib_path)
+    res = runner.invoke(app, ["cite", "--results", "--contributors-file", str(contrib_path)])
+    assert res.exit_code == 0, res.output
+    assert "[Data set]" in res.output
+
+    save_contributors(_sample_data(), contrib_path)
+    res = runner.invoke(app, ["cite", "--results", "--contributors-file", str(contrib_path)])
+    assert res.exit_code != 0

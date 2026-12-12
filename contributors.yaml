@@ -17,6 +17,16 @@ project:
       documentation, and workflow/website scaffolding. All scientific interpretations were
       directed, reviewed, and verified by human contributors, who take full responsibility
       for the repository and its outputs.
+  results:
+    title: 'AREC cross-study reanalysis results: harmonized differential expression evidence, candidate scores and syntheses'
+    version: ortholog-release-v6
+    date_released: '2026-12-12'
+    description: >-
+      Harmonized per-study differential-expression evidence from public raw-data reanalyses,
+      translated to M. gigas genes through the OrthoFinder v6 ortholog map, with the candidate
+      scores, cross-study syntheses and evidence cards built from it.
+    url: https://sr320.github.io/AREE-co/
+    doi: null
 contributors:
   - given_name: Steven
     family_name: Roberts

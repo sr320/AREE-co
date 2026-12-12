@@ -12,3 +12,944 @@ date-released: '2026-11-26'
 repository-code: https://github.com/sr320/AREE-co
 url: https://sr320.github.io/AREE-co/
 license: MIT
+references:
+- type: data
+  title: 'AREC cross-study reanalysis results: harmonized differential expression
+    evidence, candidate scores and syntheses'
+  authors:
+  - family-names: Roberts
+    given-names: Steven
+    affiliation: University of Washington
+    email: sr320@uw.edu
+  version: ortholog-release-v6
+  date-released: '2026-12-12'
+  year: 2026
+  url: https://sr320.github.io/AREE-co/
+  repository-code: https://github.com/sr320/AREE-co
+  abstract: Harmonized per-study differential-expression evidence from public raw-data
+    reanalyses, translated to M. gigas genes through the OrthoFinder v6 ortholog map,
+    with the candidate scores, cross-study syntheses and evidence cards built from
+    it.
+- type: data
+  authors:
+  - name: Zhejiang Sci-Tech University
+  title: Transcriptomic response study of Asterias amurensis to sediment burial
+  notes: Zhejiang Sci-Tech University. Transcriptomic response study of Asterias amurensis
+    to sediment burial. NCBI BioProject PRJNA1437503; registered 2026. No linked publication
+    identified; the design appears to follow Dong H et al. Int J Mol Sci. 2025;26(11):5208
+    (doi:10.3390/ijms26115208) for Patiria pectinifera.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437503
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437503
+    description: BioProject PRJNA1437503
+- type: article
+  authors:
+  - family-names: Morin
+    given-names: M
+  - family-names: Jönsson
+    given-names: M
+  - family-names: Wang
+    given-names: CK
+  - family-names: Craik
+    given-names: DJ
+  - family-names: Degnan
+    given-names: SM
+  - family-names: Degnan
+    given-names: BM
+  title: Captivity induces a sweeping and sustained genomic response in a starfish
+  journal: Mol Ecol
+  year: 2023
+  doi: 10.1111/mec.16947
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA821257
+    description: BioProject PRJNA821257
+- type: data
+  authors:
+  - name: South China Sea Institute of Oceanology, Chinese Academy of Sciences
+  title: Transcriptomic data of crown-of-thorns starfish under food limitation and
+    low temperature stress
+  notes: South China Sea Institute of Oceanology, Chinese Academy of Sciences. Transcriptomic
+    data of crown-of-thorns starfish under food limitation and low temperature stress.
+    NCBI BioProject PRJNA1416491; registered 2026, public 2026. No linked publication
+    identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1416491
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1416491
+    description: BioProject PRJNA1416491
+- type: data
+  authors:
+  - name: South China Sea Institute of Oceanology, Chinese Academy of Sciences
+  title: Transcriptome sequencing data from starved Crown-of-Thorn starfish
+  notes: South China Sea Institute of Oceanology, Chinese Academy of Sciences. Transcriptome
+    sequencing data from starved Crown-of-Thorn starfish. NCBI BioProject PRJNA868810;
+    registered 2022. No linked publication identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA868810
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA868810
+    description: BioProject PRJNA868810
+- type: article
+  authors:
+  - family-names: Jeria
+    given-names: E
+  - family-names: Oyanedel
+    given-names: D
+  - family-names: Rojas
+    given-names: R
+  - family-names: Farlora
+    given-names: R
+  - family-names: Lira
+    given-names: G
+  - family-names: Mercado
+    given-names: A
+  - family-names: Muñoz
+    given-names: K
+  - family-names: Destoumieux-Garzón
+    given-names: D
+  - family-names: Brokordt
+    given-names: K
+  - family-names: Schmitt
+    given-names: P
+  title: Resistance of Argopecten purpuratus scallop larvae to vibriosis is associated
+    with the front-loading of immune genes and enhanced antimicrobial response
+  journal: Front Immunol
+  year: 2023
+  doi: 10.3389/fimmu.2023.1150280
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA891447
+    description: BioProject PRJNA891447
+- type: article
+  authors:
+  - family-names: Flores-Herrera
+    given-names: P
+  - family-names: Farlora
+    given-names: R
+  - family-names: González
+    given-names: R
+  - family-names: Brokordt
+    given-names: K
+  - family-names: Schmitt
+    given-names: P
+  title: De novo assembly, characterization of tissue-specific transcriptomes and
+    identification of immune related genes from the scallop Argopecten purpuratus
+  journal: Fish Shellfish Immunol
+  year: 2019
+  doi: 10.1016/j.fsi.2019.03.069
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA494400
+    description: BioProject PRJNA494400
+- type: article
+  authors:
+  - family-names: Núñez-Acuña
+    given-names: G
+  - family-names: Fernandez
+    given-names: C
+  - family-names: Sanhueza-Guevara
+    given-names: S
+  - family-names: Gallardo-Escárate
+    given-names: C
+  title: Transcriptome profiling of the early developmental stages in the giant mussel
+    Choromytilus chorus exposed to delousing drugs
+  journal: Mar Genomics
+  year: 2022
+  doi: 10.1016/j.margen.2022.100970
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA743852
+    description: BioProject PRJNA743852
+- type: article
+  authors:
+  - family-names: Payton
+    given-names: L
+  - family-names: Perrigault
+    given-names: M
+  - family-names: Hoede
+    given-names: C
+  - family-names: Massabuau
+    given-names: JC
+  - family-names: Sow
+    given-names: M
+  - family-names: Huvet
+    given-names: A
+  - family-names: Boullot
+    given-names: F
+  - family-names: Fabioux
+    given-names: C
+  - family-names: Hegaret
+    given-names: H
+  - family-names: Tran
+    given-names: D
+  title: Remodeling of the cycling transcriptome of the oyster Crassostrea gigas by
+    the harmful algae Alexandrium minutum
+  journal: Sci Rep
+  year: 2017
+  doi: 10.1038/s41598-017-03797-4
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB18614
+    description: BioProject PRJEB18614
+- type: data
+  authors:
+  - name: Chinese Academy of Sciences
+  title: Magallana gigas transcriptome or gene expression (role of ERK kinase in thermal
+    adaptation)
+  notes: Chinese Academy of Sciences. Magallana gigas transcriptome or gene expression
+    (role of ERK kinase in thermal adaptation). NCBI BioProject PRJNA1244231; registered
+    2025. No linked publication identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1244231
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1244231
+    description: BioProject PRJNA1244231
+- type: article
+  authors:
+  - family-names: Li
+    given-names: A
+  - family-names: Li
+    given-names: L
+  - family-names: Wang
+    given-names: W
+  - family-names: Song
+    given-names: K
+  - family-names: Zhang
+    given-names: G
+  title: Transcriptomics and fitness data reveal adaptive plasticity of thermal tolerance
+    in oysters inhabiting different tidal zones
+  journal: Front Physiol
+  year: 2018
+  doi: 10.3389/fphys.2018.00825
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA407831
+    description: BioProject PRJNA407831
+- type: data
+  authors:
+  - name: Chinese Academy of Sciences
+  title: Gill transcriptomes of Pacific oyster (Magallana gigas) and a backcross Crassostrea
+    line under control and heat conditions
+  notes: Chinese Academy of Sciences. Gill transcriptomes of Pacific oyster (Magallana
+    gigas) and a backcross Crassostrea line under control and heat conditions. NCBI
+    BioProject PRJNA1511593; public 2026. No linked publication identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1511593
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1511593
+    description: BioProject PRJNA1511593
+- type: article
+  authors:
+  - family-names: Duperret
+    given-names: L
+  - family-names: Valdivieso
+    given-names: A
+  - family-names: Kunselman
+    given-names: E
+  - family-names: Petton
+    given-names: B
+  - family-names: Morga
+    given-names: B
+  - family-names: de Lorgeril
+    given-names: J
+  - family-names: Pernet
+    given-names: F
+  - family-names: Degremont
+    given-names: L
+  - family-names: Faury
+    given-names: N
+  - family-names: Allienne
+    given-names: JF
+  - family-names: Pouzadoux
+    given-names: J
+  - family-names: Romatif
+    given-names: O
+  - family-names: Courtay
+    given-names: G
+  - family-names: Monaco
+    given-names: CJ
+  - family-names: Toulza
+    given-names: E
+  - family-names: Delisle
+    given-names: L
+  - family-names: Vidal-Dupiol
+    given-names: J
+  - family-names: Lagorce
+    given-names: A
+  - family-names: Mitta
+    given-names: G
+  title: Deciphering the molecular mechanisms of oyster resistance to Pacific Oyster
+    Mortality Syndrome (POMS) disease induced by high temperatures
+  journal: Sci Total Environ
+  year: 2025
+  doi: 10.1016/j.scitotenv.2025.180026
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB86646
+    description: BioProject PRJEB86646
+- type: article
+  authors:
+  - family-names: Liu
+    given-names: Y
+  - family-names: Li
+    given-names: L
+  - family-names: Huang
+    given-names: B
+  - family-names: Wang
+    given-names: W
+  - family-names: Zhang
+    given-names: G
+  title: RNAi based transcriptome suggests genes potentially regulated by HSF1 in
+    the Pacific oyster Crassostrea gigas under thermal stress
+  journal: BMC Genomics
+  year: 2019
+  doi: 10.1186/s12864-019-6003-8
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA516762
+    description: BioProject PRJNA516762
+- type: article
+  authors:
+  - family-names: Delisle
+    given-names: L
+  - family-names: Pauletto
+    given-names: M
+  - family-names: Vidal-Dupiol
+    given-names: J
+  - family-names: Petton
+    given-names: B
+  - family-names: Bargelloni
+    given-names: L
+  - family-names: Montagnani
+    given-names: C
+  - family-names: Pernet
+    given-names: F
+  - family-names: Corporeau
+    given-names: C
+  - family-names: Fleury
+    given-names: E
+  title: High temperature induces transcriptomic changes in Crassostrea gigas that
+    hinder progress of ostreid herpesvirus (OsHV-1) and promote survival
+  journal: J Exp Biol
+  year: 2020
+  doi: 10.1242/jeb.226233
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA593309
+    description: BioProject PRJNA593309
+- type: article
+  authors:
+  - family-names: George
+    given-names: MN
+  - family-names: Cattau
+    given-names: O
+  - family-names: Middleton
+    given-names: MA
+  - family-names: Lawson
+    given-names: D
+  - family-names: Vadopalas
+    given-names: B
+  - family-names: Gavery
+    given-names: M
+  - family-names: Roberts
+    given-names: SB
+  title: Triploid Pacific oysters exhibit stress response dysregulation and elevated
+    mortality following heatwaves
+  journal: Glob Chang Biol
+  year: 2023
+  doi: 10.1111/gcb.16880
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA913164
+    description: BioProject PRJNA913164
+- type: data
+  authors:
+  - name: University of Brest
+  title: RNA-seq of Pacific oyster Crassostrea gigas larvae (trochophore, early and
+    late veliger) reared under two pH and two temperature levels
+  notes: University of Brest. RNA-seq of Pacific oyster Crassostrea gigas larvae (trochophore,
+    early and late veliger) reared under two pH and two temperature levels. NCBI BioProject
+    PRJNA298285; public 2015. No linked publication identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA298285
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA298285
+    description: BioProject PRJNA298285
+- type: data
+  authors:
+  - name: Institute of Oceanology, Chinese Academy of Sciences
+  title: Transcriptional acclimation following transgenerational exposure of oysters
+    to ocean acidification
+  notes: Institute of Oceanology, Chinese Academy of Sciences. Transcriptional acclimation
+    following transgenerational exposure of oysters to ocean acidification. NCBI BioProject
+    PRJNA1196326; public 2024. No linked publication identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1196326
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1196326
+    description: BioProject PRJNA1196326
+- type: article
+  authors:
+  - family-names: Lutier
+    given-names: M
+  - family-names: Di Poi
+    given-names: C
+  - family-names: Gazeau
+    given-names: F
+  - family-names: Appolis
+    given-names: A
+  - family-names: Le Luyer
+    given-names: J
+  - family-names: Pernet
+    given-names: F
+  title: 'Revisiting tolerance to ocean acidification: Insights from a new framework
+    combining physiological and molecular tipping points of Pacific oyster'
+  journal: Glob Chang Biol
+  year: 2022
+  doi: 10.1111/gcb.16101
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA735889
+    description: BioProject PRJNA735889
+- type: data
+  authors:
+  - name: Institute of Oceanology, Chinese Academy of Sciences
+  title: The compromised energy management of Pacific oysters (Crassostrea gigas)
+    under ocean acidification conditions
+  notes: Institute of Oceanology, Chinese Academy of Sciences. The compromised energy
+    management of Pacific oysters (Crassostrea gigas) under ocean acidification conditions.
+    NCBI BioProject PRJNA826964; public 2022. No linked publication identified.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA826964
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA826964
+    description: BioProject PRJNA826964
+- type: article
+  authors:
+  - family-names: Calla
+    given-names: B
+  - family-names: Thompson
+    given-names: NF
+  - family-names: Burge
+    given-names: CA
+  title: Population-specific transcriptomics of Pacific oyster after exposure to a
+    highly pathogenic, globally distributed virus
+  journal: Fish Shellfish Immunol
+  year: 2026
+  doi: 10.1016/j.fsi.2026.111154
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1329250
+    description: BioProject PRJNA1329250
+- type: article
+  authors:
+  - family-names: Sol Dourdin
+    given-names: T
+  - family-names: Riviere
+    given-names: G
+  - family-names: Cormier
+    given-names: A
+  - family-names: Di Poi
+    given-names: C
+  - family-names: Guyomard
+    given-names: K
+  - family-names: Rabiller
+    given-names: M
+  - family-names: Akcha
+    given-names: F
+  - family-names: Bah Sadialiou
+    given-names: T
+  - family-names: Le Monier
+    given-names: P
+  - family-names: Sussarellu
+    given-names: R
+  title: Molecular and phenotypic effects of early exposure to an environmentally
+    relevant pesticide mixture in the Pacific oyster, Crassostrea gigas
+  journal: Environ Pollut
+  year: 2023
+  doi: 10.1016/j.envpol.2023.121472
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB58194
+    description: BioProject PRJEB58194
+- type: article
+  authors:
+  - family-names: Sol Dourdin
+    given-names: T
+  - family-names: Guyomard
+    given-names: K
+  - family-names: Rabiller
+    given-names: M
+  - family-names: Houssais
+    given-names: N
+  - family-names: Cormier
+    given-names: A
+  - family-names: Le Monier
+    given-names: P
+  - family-names: Sussarellu
+    given-names: R
+  - family-names: Riviere
+    given-names: G
+  title: 'Ancestors'' gift: parental early exposure to the environmentally realistic
+    pesticide mixture drives offspring phenotype in a larger extent than direct exposure
+    in the Pacific oyster, Crassostrea gigas'
+  journal: Environ Sci Technol
+  year: 2024
+  doi: 10.1021/acs.est.3c08201
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB58194
+    description: BioProject PRJEB58194
+- type: article
+  authors:
+  - family-names: Li
+    given-names: X
+  - family-names: Yang
+    given-names: B
+  - family-names: Shi
+    given-names: C
+  - family-names: Wang
+    given-names: H
+  - family-names: Yu
+    given-names: R
+  - family-names: Li
+    given-names: Q
+  - family-names: Liu
+    given-names: S
+  title: Synergistic interaction of low salinity stress with Vibrio infection causes
+    mass mortalities in the oyster by inducing host microflora imbalance and immune
+    dysregulation
+  journal: Front Immunol
+  year: 2022
+  doi: 10.3389/fimmu.2022.859975
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA756710
+    description: BioProject PRJNA756710
+- type: article
+  authors:
+  - family-names: Duperret
+    given-names: L
+  - family-names: Valdivieso
+    given-names: A
+  - family-names: Petton
+    given-names: B
+  - family-names: Morga
+    given-names: B
+  - family-names: Faury
+    given-names: N
+  - family-names: de Lorgeril
+    given-names: J
+  - family-names: Corporeau
+    given-names: C
+  - family-names: Degremont
+    given-names: L
+  - family-names: Allienne
+    given-names: JF
+  - family-names: Henry
+    given-names: S
+  - family-names: Turtoi
+    given-names: A
+  - family-names: Pouzadoux
+    given-names: J
+  - family-names: Romatif
+    given-names: O
+  - family-names: Courtay
+    given-names: G
+  - family-names: Monaco
+    given-names: CJ
+  - family-names: Toulza
+    given-names: E
+  - family-names: Lagorce
+    given-names: A
+  - family-names: Pernet
+    given-names: F
+  - family-names: Vidal-Dupiol
+    given-names: J
+  - family-names: Mitta
+    given-names: G
+  title: 'Food deprivation enhances disease resistance: Underlying mechanisms in oysters
+    confronted with pacific oyster mortality syndrome'
+  journal: iScience
+  year: 2026
+  doi: 10.1016/j.isci.2025.114333
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB86618
+    description: BioProject PRJEB86618
+- type: article
+  authors:
+  - family-names: Tan
+    given-names: Y
+  - family-names: Cong
+    given-names: R
+  - family-names: Qi
+    given-names: H
+  - family-names: Wang
+    given-names: L
+  - family-names: Zhang
+    given-names: G
+  - family-names: Pan
+    given-names: Y
+  - family-names: Li
+    given-names: L
+  title: Transcriptomics Analysis and Re-sequencing Reveal the Mechanism Underlying
+    the Thermotolerance of an Artificial Selection Population of the Pacific Oyster
+  journal: Front Physiol
+  year: 2021
+  doi: 10.3389/fphys.2021.663023
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA694496
+    description: BioProject PRJNA694496
+- type: article
+  authors:
+  - family-names: Bernardini
+    given-names: I
+  - family-names: Tallec
+    given-names: K
+  - family-names: Paul-Pont
+    given-names: I
+  - family-names: Peruzza
+    given-names: L
+  - family-names: Dalla Rovere
+    given-names: G
+  - family-names: Huber
+    given-names: M
+  - family-names: Di Poi
+    given-names: C
+  - family-names: Koechlin
+    given-names: H
+  - family-names: Quere
+    given-names: C
+  - family-names: Quillien
+    given-names: V
+  - family-names: Le Grand
+    given-names: J
+  - family-names: Le Goic
+    given-names: N
+  - family-names: Lambert
+    given-names: C
+  - family-names: Lagarde
+    given-names: F
+  - family-names: Detree
+    given-names: C
+  - family-names: Trevisan
+    given-names: R
+  - family-names: Corporeau
+    given-names: C
+  - family-names: Patarnello
+    given-names: T
+  - family-names: Milan
+    given-names: M
+  - family-names: Huvet
+    given-names: A
+  title: Effects of tire particles and associated-chemicals on the Pacific oyster
+    (Magallana gigas) physiology, reproduction and next-generation
+  journal: J Hazard Mater
+  year: 2024
+  doi: 10.1016/j.jhazmat.2024.135742
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA856813
+    description: BioProject PRJNA856813
+- type: article
+  authors:
+  - family-names: Rubio
+    given-names: T
+  - family-names: Oyanedel
+    given-names: D
+  - family-names: Labreuche
+    given-names: Y
+  - family-names: Toulza
+    given-names: E
+  - family-names: Luo
+    given-names: X
+  - family-names: Bruto
+    given-names: M
+  - family-names: Chaparro
+    given-names: C
+  - family-names: Torres
+    given-names: M
+  - family-names: de Lorgeril
+    given-names: J
+  - family-names: Haffner
+    given-names: P
+  - family-names: Vidal-Dupiol
+    given-names: J
+  - family-names: Lagorce
+    given-names: A
+  - family-names: Petton
+    given-names: B
+  - family-names: Mitta
+    given-names: G
+  - family-names: Jacq
+    given-names: A
+  - family-names: Le Roux
+    given-names: F
+  - family-names: Charriere
+    given-names: GM
+  - family-names: Destoumieux-Garzon
+    given-names: D
+  title: Species-specific mechanisms of cytotoxicity toward immune cells determine
+    the successful outcome of Vibrio infections
+  journal: Proc Natl Acad Sci U S A
+  year: 2019
+  doi: 10.1073/pnas.1905747116
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA515169
+    description: BioProject PRJNA515169
+- type: data
+  authors:
+  - name: Zhejiang Wanli University
+  title: Vibrio stress of the Pacific oyster (digestive gland RNA-seq time course)
+  notes: Zhejiang Wanli University. Vibrio stress of the Pacific oyster (digestive
+    gland RNA-seq time course). NCBI BioProject PRJNA852380; submitted 2022, public
+    2026. No linked publication confirmed; possibly the Vibrio dataset of Liu Y, Bao
+    Z, Lin Z, Xue Q. Fish Shellfish Immunol. 2022;131:1027-1039 (doi:10.1016/j.fsi.2022.11.009).
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA852380
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA852380
+    description: BioProject PRJNA852380
+- type: article
+  authors:
+  - family-names: Núñez-Acuña
+    given-names: G
+  - family-names: Sáez-Vera
+    given-names: C
+  - family-names: Valenzuela-Muñoz
+    given-names: V
+  - family-names: Valenzuela-Miranda
+    given-names: D
+  - family-names: Arriagada
+    given-names: G
+  - family-names: Gallardo-Escárate
+    given-names: C
+  title: Tackling the molecular drug sensitivity in the sea louse Caligus rogercresseyi
+    based on mRNA and lncRNA interactions
+  journal: Genes (Basel)
+  year: 2020
+  doi: 10.3390/genes11080857
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA559846
+    description: BioProject PRJNA559846
+- type: article
+  authors:
+  - family-names: Montúfar-Romero
+    given-names: M
+  - family-names: Valenzuela-Muñoz
+    given-names: V
+  - family-names: Valenzuela-Miranda
+    given-names: D
+  - family-names: Gallardo-Escárate
+    given-names: C
+  title: Hypoxia in the blue mussel Mytilus chilensis induces a transcriptome shift
+    associated with endoplasmic reticulum stress, metabolism, and immune response
+  journal: Genes (Basel)
+  year: 2024
+  doi: 10.3390/genes15060658
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1099139
+    description: BioProject PRJNA1099139
+- type: article
+  authors:
+  - family-names: Prentice
+    given-names: MB
+  - family-names: Crandall
+    given-names: GA
+  - family-names: Chan
+    given-names: AM
+  - family-names: Davis
+    given-names: KM
+  - family-names: Hershberger
+    given-names: PK
+  - family-names: Finke
+    given-names: JF
+  - family-names: Hodin
+    given-names: J
+  - family-names: McCracken
+    given-names: A
+  - family-names: Kellogg
+    given-names: CTE
+  - family-names: Clemente-Carvalho
+    given-names: RBG
+  - family-names: Prentice
+    given-names: C
+  - family-names: Zhong
+    given-names: KX
+  - family-names: Harvell
+    given-names: CD
+  - family-names: Suttle
+    given-names: CA
+  - family-names: Gehman
+    given-names: AM
+  title: Vibrio pectenicida strain FHCF-3 is a causative agent of sea star wasting
+    disease
+  journal: Nat Ecol Evol
+  year: 2025
+  doi: 10.1038/s41559-025-02797-2
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1195080
+    description: BioProject PRJNA1195080
+- type: article
+  authors:
+  - family-names: Crandall
+    given-names: G
+  - family-names: Gehman
+    given-names: AM
+  - family-names: Davis
+    given-names: K
+  - family-names: Prentice
+    given-names: MB
+  - family-names: Harvell
+    given-names: D
+  - family-names: White
+    given-names: SJ
+  - family-names: Hershberger
+    given-names: P
+  - family-names: Roberts
+    given-names: S
+  title: A Comparison of Juvenile and Adult Sunflower Sea Star Transcriptomic Responses
+    to Challenge With Sea Star Wasting Disease Tissue Homogenates
+  journal: Ecol Evol
+  year: 2026
+  doi: 10.1002/ece3.74379
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1440140
+    description: BioProject PRJNA1440140
+- type: article
+  authors:
+  - family-names: Fuess
+    given-names: LE
+  - family-names: Eisenlord
+    given-names: ME
+  - family-names: Closek
+    given-names: CJ
+  - family-names: Tracy
+    given-names: AM
+  - family-names: Mauntz
+    given-names: R
+  - family-names: Gignoux-Wolfsohn
+    given-names: S
+  - family-names: Moritsch
+    given-names: MM
+  - family-names: Yoshioka
+    given-names: R
+  - family-names: Burge
+    given-names: CA
+  - family-names: Harvell
+    given-names: CD
+  - family-names: Friedman
+    given-names: CS
+  - family-names: Hewson
+    given-names: I
+  - family-names: Hershberger
+    given-names: PK
+  - family-names: Roberts
+    given-names: SB
+  title: 'Up in Arms: Immune and Nervous System Response to Sea Star Wasting Disease'
+  journal: PLoS One
+  year: 2015
+  doi: 10.1371/journal.pone.0133053
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA270176
+    description: BioProject PRJNA270176
+- type: article
+  authors:
+  - family-names: Chandler
+    given-names: VK
+  - family-names: Wares
+    given-names: JP
+  title: RNA expression and disease tolerance are associated with a "keystone mutation"
+    in the ochre sea star Pisaster ochraceus
+  journal: PeerJ
+  year: 2017
+  doi: 10.7717/peerj.3696
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA357374
+    description: BioProject PRJNA357374
+- type: data
+  authors:
+  - name: University of Georgia
+  title: Differential gene expression patterns among wasting Pisaster ochraceus individuals
+    following organic matter enrichment (TagSeq of tube feet)
+  notes: University of Georgia. Differential gene expression patterns among wasting
+    Pisaster ochraceus individuals following organic matter enrichment (TagSeq of
+    tube feet). NCBI BioProject PRJNA1116313; registered 2024, public 2025. No linked
+    publication identified. Samples come from the organic-matter enrichment experiment
+    of Aquino CA, Besemer RM, DeRito CM, Kocian J, Porter IR, Raimondi PT, Rede JE,
+    Schiebelhut LM, Sparks JP, Wares JP, Hewson I. Evidence That Microorganisms at
+    the Animal-Water Interface Drive Sea Star Wasting Disease. Front Microbiol. 2020;11:610009
+    (doi:10.3389/fmicb.2020.610009).
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1116313
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1116313
+    description: BioProject PRJNA1116313
+- type: article
+  authors:
+  - family-names: Ruiz-Ramos
+    given-names: DV
+  - family-names: Schiebelhut
+    given-names: LM
+  - family-names: Hoff
+    given-names: KJ
+  - family-names: Wares
+    given-names: JP
+  - family-names: Dawson
+    given-names: MN
+  title: An initial comparative genomic autopsy of wasting disease in sea stars
+  journal: Mol Ecol
+  year: 2020
+  doi: 10.1111/mec.15386
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603587
+    description: BioProject PRJNA603587
+- type: article
+  authors:
+  - family-names: Pespeni
+    given-names: MH
+  - family-names: Lloyd
+    given-names: MM
+  title: Sea stars resist wasting through active immune and collagen systems
+  journal: Proc Biol Sci
+  year: 2023
+  doi: 10.1098/rspb.2023.0347
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA934423
+    description: BioProject PRJNA934423
+- type: article
+  authors:
+  - family-names: Dong
+    given-names: H
+  - family-names: Wan
+    given-names: L
+  - family-names: Wang
+    given-names: C
+  - family-names: Sun
+    given-names: C
+  - family-names: Wang
+    given-names: X
+  - family-names: Xu
+    given-names: L
+  title: Transcriptomic Responses of Blue Bat Star Patiria pectinifera to Sediment
+    Burial
+  journal: Int J Mol Sci
+  year: 2025
+  doi: 10.3390/ijms26115208
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1197689
+    description: BioProject PRJNA1197689

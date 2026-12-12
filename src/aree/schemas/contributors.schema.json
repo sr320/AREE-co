@@ -25,6 +25,23 @@
         "acknowledgments": {
           "type": "array",
           "items": {"type": "string", "minLength": 1}
+        },
+        "results": {
+          "description": "The versioned analysis results (evidence tables, candidate scores, syntheses), cited as a dataset separately from the software.",
+          "type": "object",
+          "required": ["title", "version", "date_released"],
+          "additionalProperties": false,
+          "properties": {
+            "title": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "date_released": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "description": {"type": ["string", "null"]},
+            "url": {"type": ["string", "null"]},
+            "doi": {"type": ["string", "null"]}
+          }
         }
       }
     },

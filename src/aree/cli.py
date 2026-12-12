@@ -8,7 +8,10 @@ from aree.attribution import (
     load_contributors,
     render_bibtex,
     render_citation_cff,
+    load_primary_studies,
     render_plain_citation,
+    render_results_bibtex,
+    render_results_plain_citation,
     sync_attribution as sync_attribution_files,
 )
 from aree.export.database import export_jsonld_catalog, export_parquet_bundle, export_schema_sql, export_sqlite
@@ -417,6 +420,9 @@ def sync_attribution_cmd(
 @app.command("cite")
 def cite_cmd(
     format: str = typer.Option("text", "--format", help="Citation output format: text, bibtex, or cff."),
+    results: bool = typer.Option(
+        False, "--results", help="Cite the versioned analysis results (a dataset) instead of the software."
+    ),
     contributors_file: Optional[Path] = typer.Option(
         None, "--contributors-file", help="Path to contributors.yaml (defaults to project root)."
     ),
@@ -424,14 +430,21 @@ def cite_cmd(
     """Print the current AREC citation in plain text, BibTeX, or CFF format."""
     data = load_contributors(contributors_file)
     fmt = format.strip().lower()
-    if fmt == "text":
+    if fmt not in ("text", "bibtex", "cff"):
+        raise typer.BadParameter("Unsupported --format {!r}; expected text, bibtex, or cff".format(format))
+    if results and fmt == "cff":
+        raise typer.BadParameter("--results has no separate CFF form; the results dataset is a reference in CITATION.cff")
+    if results:
+        text = render_results_plain_citation(data) if fmt == "text" else render_results_bibtex(data)
+        if text is None:
+            raise typer.BadParameter("contributors.yaml declares no project.results dataset to cite")
+        typer.echo(text.rstrip())
+    elif fmt == "text":
         typer.echo(render_plain_citation(data))
     elif fmt == "bibtex":
         typer.echo(render_bibtex(data).rstrip())
-    elif fmt == "cff":
-        typer.echo(render_citation_cff(data).rstrip())
     else:
-        raise typer.BadParameter("Unsupported --format {!r}; expected text, bibtex, or cff".format(format))
+        typer.echo(render_citation_cff(data, load_primary_studies()).rstrip())
 
 
 if __name__ == "__main__":

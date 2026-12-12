@@ -15,7 +15,12 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from aree.attribution import load_contributors, render_contributors_markdown, render_plain_citation
+from aree.attribution import (
+    load_contributors,
+    load_primary_studies,
+    render_contributors_markdown,
+    render_plain_citation,
+)
 from aree.reporting.site_findings import load_findings, write_query_parquet, write_real_findings
 from aree.reporting.evidence_cards import card_filename
 from aree.intake.registry import flatten_for_registry, REGISTRY_COLUMNS
@@ -712,17 +717,7 @@ def build(out):
     write(out / "analyses.qmd", analyses_page(analyses))
     contributors_file = ROOT / "contributors.yaml"
     if contributors_file.exists():
-        real_reg = registry[~registry["data_status"].map(is_simulated)]
-        grouped_studies = {}
-        for rec in real_reg.itertuples(index=False):
-            bp = bioproject_for(rec.study_id, extra)
-            cite = (extra.get(rec.study_id, {}).get("citation") or "").strip()
-            doi = str(rec.doi).strip() if isinstance(rec.doi, str) and rec.doi.strip() else ""
-            key = (bp, cite, doi)
-            if key not in grouped_studies:
-                grouped_studies[key] = {"bioproject": bp, "study_ids": [], "citation": cite, "doi": doi}
-            grouped_studies[key]["study_ids"].append(rec.study_id)
-        primary_studies = list(grouped_studies.values())
+        primary_studies = load_primary_studies(ROOT / "registry" / "studies")
         write(
             out / "citation.qmd",
             render_contributors_markdown(

@@ -74,8 +74,9 @@ def _coerce_dates(data: Dict[str, Any]) -> Dict[str, Any]:
     """Ensure YAML-parsed date objects are ISO strings before schema validation."""
     if isinstance(data, dict):
         project = data.get("project")
-        if isinstance(project, dict) and isinstance(project.get("date_released"), (datetime.date, datetime.datetime)):
-            project["date_released"] = project["date_released"].strftime("%Y-%m-%d")
+        for block in (project, (project or {}).get("results") if isinstance(project, dict) else None):
+            if isinstance(block, dict) and isinstance(block.get("date_released"), (datetime.date, datetime.datetime)):
+                block["date_released"] = block["date_released"].strftime("%Y-%m-%d")
     return data
 
 
@@ -235,8 +236,116 @@ def cited_contributors(data: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [c for c in data.get("contributors", []) if c.get("include_in_citation", True)]
 
 
-def render_citation_cff(data: Dict[str, Any]) -> str:
-    project = data["project"]
+def default_studies_dir() -> Path:
+    return root_path("registry", "studies")
+
+
+def load_primary_studies(studies_dir: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """Group the registry's real (non-simulated) studies by primary source.
+
+    Returns one entry per distinct ``(bioproject, citation, doi)`` with the study IDs it covers,
+    in study-ID order. A missing studies directory gives an empty list.
+    """
+    target = Path(studies_dir) if studies_dir is not None else default_studies_dir()
+    if not target.is_dir():
+        return []
+    grouped: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+    for path in sorted(target.glob("*.yaml")):
+        with path.open() as handle:
+            study = yaml.safe_load(handle) or {}
+        status = str((study.get("data_availability") or {}).get("status") or "")
+        if status.startswith("simulated"):
+            continue
+        study_id = study.get("study_id") or path.stem
+        bioproject = str((study.get("accessions") or {}).get("bioproject") or "").strip()
+        citation = str(study.get("citation") or "").strip()
+        doi = str(study.get("doi") or "").strip()
+        key = (bioproject, citation, doi)
+        if key not in grouped:
+            grouped[key] = {"bioproject": bioproject, "study_ids": [], "citation": citation, "doi": doi}
+        grouped[key]["study_ids"].append(study_id)
+    return list(grouped.values())
+
+
+_VANCOUVER_RE = re.compile(
+    r"^(?P<authors>[^.]+?)\. (?P<title>.+?)\.? (?P<journal>[^.]+)\. (?P<year>\d{4})\b"
+)
+_INITIALS_RE = re.compile(r"^[A-Z]{1,4}$")
+
+
+def _cff_person(author: str) -> Dict[str, str]:
+    """``'Sol Dourdin T'`` -> family 'Sol Dourdin', given 'T'; anything else becomes an entity name."""
+    parts = author.split()
+    if len(parts) >= 2 and _INITIALS_RE.match(parts[-1]):
+        return {"family-names": " ".join(parts[:-1]), "given-names": parts[-1]}
+    return {"name": author}
+
+
+def _parse_vancouver(citation: str) -> Optional[Dict[str, Any]]:
+    """Split a Vancouver-style reference ('Authors. Title. Journal. Year;...') into CFF fields."""
+    match = _VANCOUVER_RE.match(citation)
+    if not match:
+        return None
+    authors = [a.strip() for a in match.group("authors").split(",") if a.strip()]
+    if not authors:
+        return None
+    return {
+        "authors": [_cff_person(a) for a in authors],
+        "title": match.group("title").strip(),
+        "journal": match.group("journal").strip(),
+        "year": int(match.group("year")),
+    }
+
+
+def _primary_study_reference(item: Dict[str, Any]) -> Dict[str, Any]:
+    citation = item.get("citation") or ""
+    doi = item.get("doi") or ""
+    bioproject = item.get("bioproject") or ""
+    parsed = _parse_vancouver(citation) if doi else None
+    if parsed:
+        ref: Dict[str, Any] = {"type": "article", "authors": parsed["authors"], "title": parsed["title"],
+                               "journal": parsed["journal"], "year": parsed["year"], "doi": doi}
+    else:
+        # A BioProject without a linked publication: cite the deposited data itself.
+        head, _, rest = citation.partition(". ")
+        title = rest.split(". ", 1)[0].strip() if rest else ""
+        ref = {"type": "data" if not doi else "article",
+               "authors": [{"name": head.strip() or "Unknown"}],
+               "title": title or (bioproject and "NCBI BioProject " + bioproject) or citation}
+        if doi:
+            ref["doi"] = doi
+        if citation:
+            ref["notes"] = citation
+    if bioproject:
+        if not doi:
+            ref["url"] = "https://www.ncbi.nlm.nih.gov/bioproject/" + bioproject
+        ref.setdefault("identifiers", []).append(
+            {"type": "url", "value": "https://www.ncbi.nlm.nih.gov/bioproject/" + bioproject,
+             "description": "BioProject " + bioproject}
+        )
+    return ref
+
+
+def render_primary_study_references(primary_studies: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """One CFF reference per publication (by DOI) or per unpublished BioProject."""
+    refs: Dict[str, Dict[str, Any]] = {}
+    for item in primary_studies:
+        doi = (item.get("doi") or "").strip()
+        key = "doi:" + doi.lower() if doi else "bp:" + (item.get("bioproject") or item.get("citation") or "")
+        if key in refs:
+            bioproject = item.get("bioproject")
+            known = {i["value"] for i in refs[key].get("identifiers", [])}
+            url = "https://www.ncbi.nlm.nih.gov/bioproject/" + bioproject if bioproject else None
+            if url and url not in known:
+                refs[key].setdefault("identifiers", []).append(
+                    {"type": "url", "value": url, "description": "BioProject " + bioproject}
+                )
+            continue
+        refs[key] = _primary_study_reference(item)
+    return list(refs.values())
+
+
+def _cff_authors(data: Dict[str, Any]) -> List[Dict[str, Any]]:
     authors = []
     for person in cited_contributors(data):
         author: Dict[str, Any] = {
@@ -253,6 +362,36 @@ def render_citation_cff(data: Dict[str, Any]) -> str:
 
     if not authors:
         authors = [{"name": "AREC contributors"}]
+    return authors
+
+
+def _results_reference(data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    project = data["project"]
+    results = project.get("results")
+    if not results:
+        return None
+    ref: Dict[str, Any] = {
+        "type": "data",
+        "title": results["title"],
+        "authors": _cff_authors(data),
+        "version": results["version"],
+        "date-released": results["date_released"],
+        "year": int(str(results["date_released"])[:4]),
+    }
+    if results.get("doi"):
+        ref["doi"] = results["doi"]
+    if results.get("url") or project.get("url"):
+        ref["url"] = results.get("url") or project["url"]
+    ref["repository-code"] = project["repository_code"]
+    if results.get("description"):
+        ref["abstract"] = results["description"]
+    return ref
+
+
+def render_citation_cff(data: Dict[str, Any], primary_studies: Optional[Sequence[Dict[str, Any]]] = None) -> str:
+    """Render CITATION.cff: the software as the main entry, the results dataset and primary studies as references."""
+    project = data["project"]
+    authors = _cff_authors(data)
 
     cff: Dict[str, Any] = {
         "cff-version": "1.2.0",
@@ -270,6 +409,14 @@ def render_citation_cff(data: Dict[str, Any]) -> str:
         cff["doi"] = project["doi"]
     cff["license"] = project["license"]
 
+    references: List[Dict[str, Any]] = []
+    results_ref = _results_reference(data)
+    if results_ref:
+        references.append(results_ref)
+    references.extend(render_primary_study_references(primary_studies or []))
+    if references:
+        cff["references"] = references
+
     return yaml.safe_dump(cff, sort_keys=False, allow_unicode=True)
 
 
@@ -278,9 +425,7 @@ def _initials(given_name: str) -> str:
     return " ".join(p[0].upper() + "." for p in parts)
 
 
-def render_plain_citation(data: Dict[str, Any]) -> str:
-    project = data["project"]
-    year = str(project["date_released"])[:4]
+def _plain_authors(data: Dict[str, Any]) -> str:
     people = cited_contributors(data)
     if people:
         formatted = ["{}, {}".format(p["family_name"], _initials(p["given_name"])) for p in people]
@@ -292,10 +437,31 @@ def render_plain_citation(data: Dict[str, Any]) -> str:
             author_str = ", ".join(formatted[:-1]) + ", & " + formatted[-1]
     else:
         author_str = "AREC contributors"
+    return author_str
 
+
+def render_plain_citation(data: Dict[str, Any]) -> str:
+    project = data["project"]
+    year = str(project["date_released"])[:4]
     location = "https://doi.org/{}".format(project["doi"]) if project.get("doi") else project["repository_code"]
     return "{} ({}). {} (Version {}) [Computer software]. {}".format(
-        author_str, year, project["title"], project["version"], location
+        _plain_authors(data), year, project["title"], project["version"], location
+    )
+
+
+def render_results_plain_citation(data: Dict[str, Any]) -> Optional[str]:
+    """Plain-text citation for the versioned results dataset, or ``None`` when none is declared."""
+    project = data["project"]
+    results = project.get("results")
+    if not results:
+        return None
+    year = str(results["date_released"])[:4]
+    if results.get("doi"):
+        location = "https://doi.org/{}".format(results["doi"])
+    else:
+        location = results.get("url") or project.get("url") or project["repository_code"]
+    return "{} ({}). {} (Version {}) [Data set]. {}".format(
+        _plain_authors(data), year, results["title"], results["version"], location
     )
 
 
@@ -320,6 +486,35 @@ def render_bibtex(data: Dict[str, Any]) -> str:
     ]
     if project.get("doi"):
         lines.append("  doi     = {" + project["doi"] + "},")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def render_results_bibtex(data: Dict[str, Any]) -> Optional[str]:
+    """BibTeX for the results dataset (``@misc``, which every BibTeX style accepts), or ``None``."""
+    project = data["project"]
+    results = project.get("results")
+    if not results:
+        return None
+    year = str(results["date_released"])[:4]
+    abbrev = (project.get("abbreviation") or "arec").lower()
+    key = "{}_results_{}".format(re.sub(r"[^a-z0-9]+", "", abbrev) or "arec", year)
+    people = cited_contributors(data)
+    if people:
+        author_str = " and ".join("{}, {}".format(p["family_name"], p["given_name"]) for p in people)
+    else:
+        author_str = "{AREC contributors}"
+    url = results.get("url") or project.get("url") or project["repository_code"]
+    lines = [
+        "@misc{" + key + ",",
+        "  author       = {" + author_str + "},",
+        "  title        = {{" + results["title"] + "}},",
+        "  year         = {" + year + "},",
+        "  howpublished = {\\url{" + url + "}},",
+        "  note         = {Data set, version " + results["version"] + "},",
+    ]
+    if results.get("doi"):
+        lines.append("  doi          = {" + results["doi"] + "},")
     lines.append("}")
     return "\n".join(lines) + "\n"
 
@@ -368,9 +563,39 @@ def render_contributors_markdown(
     studies_ref = "[Studies](studies.qmd)" if include_front_matter else "`registry/study_registry.csv`"
     lines.append(
         "Machine-readable citation metadata is also provided in `CITATION.cff` "
-        "(used automatically by GitHub's **Cite this repository** button). "
+        "(used automatically by GitHub's **Cite this repository** button), which lists the "
+        "results dataset and the primary studies as references."
+    )
+    lines.append("")
+
+    results_plain = render_results_plain_citation(data)
+    if results_plain:
+        results = project["results"]
+        lines.extend(["### Citing AREC results", ""])
+        lines.append(
+            "The software citation above covers the code. When you use AREC's findings (harmonized "
+            "differential-expression evidence, candidate scores, cross-study syntheses or evidence cards), "
+            "cite the results as a dataset and give the version you used: these results are regenerated "
+            "when studies are added or the ortholog map changes, so a finding may differ between versions."
+        )
+        lines.append("")
+        if results.get("description"):
+            lines.append(results["description"])
+            lines.append("")
+        lines.append("**Plain text**")
+        lines.append("")
+        lines.append("> " + results_plain)
+        lines.append("")
+        lines.append("**BibTeX**")
+        lines.append("")
+        lines.append("```bibtex")
+        lines.append((render_results_bibtex(data) or "").rstrip())
+        lines.append("```")
+        lines.append("")
+    primary_ref = "[Primary Study Citations](#primary-study-citations) below" if primary_studies else studies_ref
+    lines.append(
         "When reporting results derived from AREC, please also cite the primary public studies "
-        "listed in {}.".format(studies_ref)
+        "behind them, listed in {}.".format(primary_ref)
     )
     lines.append("")
 
@@ -468,16 +693,22 @@ def sync_attribution(
     contributors_path: Optional[Path] = None,
     citation_path: Optional[Path] = None,
     markdown_path: Optional[Path] = None,
+    studies_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """Validate ``contributors.yaml`` and regenerate ``CITATION.cff`` and ``CONTRIBUTORS.md``."""
+    """Validate ``contributors.yaml`` and regenerate ``CITATION.cff`` and ``CONTRIBUTORS.md``.
+
+    ``CITATION.cff`` lists the registry's primary studies (from ``studies_dir``) as references.
+    """
     data = load_contributors(contributors_path)
+    primary_studies = load_primary_studies(studies_dir)
     cff_out = Path(citation_path) if citation_path is not None else default_citation_path()
     md_out = Path(markdown_path) if markdown_path is not None else default_markdown_path()
-    cff_out.write_text(render_citation_cff(data))
+    cff_out.write_text(render_citation_cff(data, primary_studies))
     md_out.write_text(render_contributors_markdown(data))
     return {
         "n_contributors": len(data.get("contributors", [])),
         "n_cited_authors": len(cited_contributors(data)),
+        "n_primary_references": len(render_primary_study_references(primary_studies)),
         "citation_path": str(cff_out),
         "markdown_path": str(md_out),
     }

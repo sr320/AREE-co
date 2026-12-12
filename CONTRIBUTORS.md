@@ -22,7 +22,31 @@ If you use AREC, please cite this repository and the underlying public datasets.
 }
 ```
 
-Machine-readable citation metadata is also provided in `CITATION.cff` (used automatically by GitHub's **Cite this repository** button). When reporting results derived from AREC, please also cite the primary public studies listed in `registry/study_registry.csv`.
+Machine-readable citation metadata is also provided in `CITATION.cff` (used automatically by GitHub's **Cite this repository** button), which lists the results dataset and the primary studies as references.
+
+### Citing AREC results
+
+The software citation above covers the code. When you use AREC's findings (harmonized differential-expression evidence, candidate scores, cross-study syntheses or evidence cards), cite the results as a dataset and give the version you used: these results are regenerated when studies are added or the ortholog map changes, so a finding may differ between versions.
+
+Harmonized per-study differential-expression evidence from public raw-data reanalyses, translated to M. gigas genes through the OrthoFinder v6 ortholog map, with the candidate scores, cross-study syntheses and evidence cards built from it.
+
+**Plain text**
+
+> Roberts, S. (2026). AREC cross-study reanalysis results: harmonized differential expression evidence, candidate scores and syntheses (Version ortholog-release-v6) [Data set]. https://sr320.github.io/AREE-co/
+
+**BibTeX**
+
+```bibtex
+@misc{arec_results_2026,
+  author       = {Roberts, Steven},
+  title        = {{AREC cross-study reanalysis results: harmonized differential expression evidence, candidate scores and syntheses}},
+  year         = {2026},
+  howpublished = {\url{https://sr320.github.io/AREE-co/}},
+  note         = {Data set, version ortholog-release-v6},
+}
+```
+
+When reporting results derived from AREC, please also cite the primary public studies behind them, listed in `registry/study_registry.csv`.
 
 ## Contributors
 
