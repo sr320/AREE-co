@@ -1,0 +1,62 @@
+study_id: MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718
+doi: "10.3389/fimmu.2019.01894"
+accessions:
+  bioproject: "PRJNA466718"
+  sra: "SRP145077"
+  pmid: "31447861"
+  pmcid: "PMC6697025"
+citation: "Rey-Campos M, Moreira R, Gerdol M, Pallavicini A, Novoa B, Figueras A. Immune Tolerance in Mytilus galloprovincialis Hemocytes After Repeated Contact With Vibrio splendidus. Front Immunol. 2019;10:1894."
+species: "Mytilus galloprovincialis"
+strain_population_family: "Adults (shell 8-10 cm) from a commercial shellfish farm in Vigo, Galicia, Spain; acclimatized 1 week at 15 C in open-circuit filtered seawater and fed Phaeodactylum tricornutum and Isochrysis galbana"
+genome_assembly: "GCF_965363235.1"
+annotation_version: "RS_2025_08"
+assay_type: "rnaseq"
+tissue: "hemocytes"
+life_stage: "adult"
+experimental_treatment: "Mussels injected in the adductor muscle with Vibrio splendidus LGP32 (100 ul of 1e7 CFU/ml), then injected again 2 weeks later (100 ul of 1e8 CFU/ml); hemolymph withdrawn from the same individuals (library labels I1, I2, I10)"
+control_condition: "Mussels injected twice in the same way with 100 ul filtered seawater on the same schedule (library labels C2, C3, C4)"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "Sublethal V. splendidus LGP32 by intramuscular injection: about 1e6 CFU per mussel at the first injection and 1e7 CFU at the second (100 ul of 1e7 and 1e8 CFU/ml)"
+  duration: "Two injections 2 weeks apart; hemolymph sampled before the first injection (t0), 24 h after the first (24h), 24 h after the second (24h2) and 7 d after the second (7d2)"
+  timing: "Acute infection, repeated after clearance: V. splendidus 16S was back to control levels 7 d after the first injection"
+priming:
+  design: "repeated_exposure"
+  priming_stressor: "pathogen_challenge"
+  priming_exposure: "One intramuscular injection of 1e6 CFU V. splendidus LGP32 (100 ul of 1e7 CFU/ml) into adult mussels"
+  challenge_stressor: "pathogen_challenge"
+  interval: "2 weeks between injections; the first infection was cleared within 7 d"
+  sampling: "Hemolymph from the same marked mussels at t0, 24 h after the first injection, and 24 h and 7 d after the second; 7 d after the first was collected but not sequenced"
+  contrast: "repeat_vs_first_exposure"
+  reported_effect: "tolerance_dampened"
+  notes: "The authors report 1,216 DEGs (infected v FSW control) 24 h after the first injection, 236 after the second and 80 seven days later, a shift from inflammatory to anti-inflammatory, ROS-limiting expression on re-exposure, and in a separate 8-per-group repeat experiment restored hemocyte populations and lower respiratory burst after two injections. Survival was not measured. The second dose was 10 times the first, so dose is confounded with repeat."
+phenotype: "immune_responsiveness"
+phenotype_direction: "The source frames a dampened, anti-inflammatory response on re-exposure (tolerance that limits tissue damage) as the favorable outcome; no survival or performance outcome was measured, so AREE records how the hemocyte transcriptional response to V. splendidus changes with prior exposure, not a measured tolerance phenotype"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 12
+biological_replication: "Sample size counts the 12 libraries of the planned primary contrast (infection response at 24h2 against the response at 24h, each relative to time-matched FSW controls): 6 individually marked mussels, 3 V. splendidus-injected (I1, I2, I10) and 3 FSW-injected (C2, C3, C4), each sampled at 24h and 24h2. Mussel is the independent unit and must be modelled as a random or blocking effect. The BioProject holds 24 paired-end libraries (SRR7138608-SRR7138631), one per mussel per time point (t0, 24h, 24h2, 7d2), so the t0 and 7d2 libraries can enter a full repeated-measures model. Twenty mussels were in the experiment (10 per arm); the 6 sequenced were chosen for RNA quantity and quality. How mussels were housed (shared or separate tanks) is not stated."
+platform: "Illumina HiSeq 4000, 2 x 100 bp (SRA reports 202 bp per spot), TruSeq mRNA (poly-A)"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA466718"
+    - "https://www.ncbi.nlm.nih.gov/sra/SRP145077"
+    - "https://doi.org/10.3389/fimmu.2019.01894"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC6697025/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-12"
+limitations:
+  - "3 v 3 mussels. The 6 sequenced animals were picked from 10 per arm for RNA quantity and quality, which may favour animals that responded least or recovered best."
+  - "The second injection delivered 10 times the bacteria of the first (1e7 v 1e6 CFU), so a dampened second response is conservative evidence of tolerance, but dose and prior exposure cannot be separated."
+  - "First and second exposures are 2 weeks apart in the same animals, so the repeat contrast also carries time in captivity, repeated hemolymph withdrawal and season. The FSW controls follow the same schedule and are needed to remove these effects: the primary contrast is the treatment-by-exposure interaction, not infected 24h2 against infected 24h alone."
+  - "Library depth is uneven: I1 has 6.8-26.1 million read pairs per library (6.8 M at 7d2) against 22-51 M for the other mussels, so I1 will contribute least information and should be checked for outlier behaviour."
+  - "No survival, pathogen load at re-exposure or other performance outcome was measured on the sequenced animals; the functional assays (flow cytometry, apoptosis, respiratory burst) come from a separate repeat of the design with 8 mussels per group and are not linked to these libraries."
+  - "The authors' expression results are keyed to their de novo hemocyte assembly (Mg_contig_* identifiers, 260,664 contigs) analysed in CLC Genomics Workbench; AREE will reanalyze the raw reads against the M. galloprovincialis RefSeq annotation (GCF_965363235.1, RS_2025_08), which maps to M. gigas through the v6 ortholog release."
+  - "Hemolymph RNA may carry V. splendidus, ciliate and microalgal reads; the authors filtered these from their assembly, and mapping rates should be compared between arms and time points."
+  - "Hemocytes are a new tissue for a Mytilus record; within-species comparisons are limited until other M. galloprovincialis hemocyte records are registered (PRJNA1227433 is a candidate)."
