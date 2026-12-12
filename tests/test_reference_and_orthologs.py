@@ -148,13 +148,20 @@ def test_ortholog_builders_cardinality_and_identifier_lookup(tmp_path):
 
     idx_out = tmp_path / "idx.tsv"
     assert build_mgigas_orthogroup_index(of_dir / "Orthogroups" / "Orthogroups.tsv", sc, idx_out) == 6
+    # A .gz index holds the same text and is reproducible byte for byte (no name or timestamp in the header).
+    gz_out = tmp_path / "idx.tsv.gz"
+    assert build_mgigas_orthogroup_index(of_dir / "Orthogroups" / "Orthogroups.tsv", sc, gz_out) == 6
+    first = gz_out.read_bytes()
+    assert gzip.decompress(first) == idx_out.read_bytes()
+    build_mgigas_orthogroup_index(of_dir / "Orthogroups" / "Orthogroups.tsv", sc, gz_out)
+    assert gz_out.read_bytes() == first
 
     all_out = tmp_path / "release"
     summaries = build_all_multispecies_maps(of_dir, all_out, species_codes=["cvirg"])
     assert len(summaries) == 1
     assert (all_out / "release_summary.tsv").exists()
     assert (all_out / "cvirg_to_mgigas_orthofinder_v6.tsv").exists()
-    assert (all_out / "mgigas_orthogroups_v6.tsv").exists()
+    assert (all_out / "mgigas_orthogroups_v6.tsv.gz").exists()
 
 
 def test_committed_ortholog_release_integrity():
@@ -171,7 +178,11 @@ def test_committed_ortholog_release_integrity():
             "one-to-one ortholog", "many-to-one ortholog", "one-to-many ortholog", "inferred"
         })
         assert set(table["mapping_release"]) == {DEFAULT_RELEASE}
-    assert (ortho_dir / "mgigas_orthogroups_v6.tsv").exists()
+    index = pd.read_csv(ortho_dir / "mgigas_orthogroups_v6.tsv.gz", sep="\t",
+                        usecols=["feature_id_standardized", "ortholog_reference"])
+    assert len(index) == summary["mgigas_indexed_genes"].iloc[0]
+    assert index["feature_id_standardized"].is_unique
+    assert not (ortho_dir / "mgigas_orthogroups_v6.tsv").exists()  # kept compressed, under GitHub's size limits
     assert not any(list(ortho_dir.glob("*_v{}.tsv".format(old))) for old in (1, 2, 3, 4, 5))
     poch = pd.read_csv(ortho_dir / "poch_to_mgigas_orthofinder_v6.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
     assert poch["feature_id_original"].str.match(r"^POCH_M3ND50_g\d+$").all()

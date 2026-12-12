@@ -1,6 +1,8 @@
 """Multi-species OrthoFinder 3.1.5 ortholog mapping builders anchored on *Magallana gigas*."""
 
 import csv
+import gzip
+import io
 from collections import Counter
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
@@ -174,7 +176,11 @@ def build_mgigas_orthogroup_index(
     single_copy_ogs: Optional[Set[str]] = None,
     output_path: Optional[Path] = None,
 ) -> int:
-    """Build a *Magallana gigas*-anchored orthogroup index TSV across all cataloged species."""
+    """Build a *Magallana gigas*-anchored orthogroup index TSV across all cataloged species.
+
+    An ``output_path`` ending in ``.gz`` is gzip-compressed with no embedded name or timestamp,
+    so rebuilding unchanged input reproduces the file byte for byte.
+    """
     single_copy_ogs = single_copy_ogs or set()
     partner_codes = PARTNER_CODES
     all_codes = [TARGET_SPECIES_CODE] + partner_codes
@@ -216,10 +222,15 @@ def build_mgigas_orthogroup_index(
     if output_path is not None:
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        with output_path.open("w", newline="", encoding="utf-8") as out:
-            writer = csv.DictWriter(out, fieldnames=fieldnames, delimiter="\t")
-            writer.writeheader()
-            writer.writerows(rows)
+        buffer = io.StringIO(newline="")
+        writer = csv.DictWriter(buffer, fieldnames=fieldnames, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(rows)
+        data = buffer.getvalue().encode("utf-8")
+        if output_path.suffix == ".gz":
+            # The 14-species index is ~52 MB as text, over GitHub's 50 MB warning; it compresses ~7x.
+            data = gzip.compress(data, compresslevel=9, mtime=0)
+        output_path.write_bytes(data)
     return len(rows)
 
 
@@ -245,7 +256,7 @@ def build_all_multispecies_maps(
     n_index = build_mgigas_orthogroup_index(
         og_path,
         single_copy_ogs=single_copy,
-        output_path=output_dir / "{}_orthogroups_{}.tsv".format(TARGET_SPECIES_CODE, version),
+        output_path=output_dir / "{}_orthogroups_{}.tsv.gz".format(TARGET_SPECIES_CODE, version),
     )
 
     codes = list(species_codes) if species_codes is not None else list(PARTNER_CODES)

@@ -4,7 +4,7 @@ These are versioned gene-level ortholog maps. They translate thirteen annotation
 
 ## Files
 
-- `mgigas_orthogroups_v6.tsv`: an orthogroup table anchored on *M. gigas* GeneIDs, with `25,486` indexed *M. gigas* genes across the 14 species.
+- `mgigas_orthogroups_v6.tsv.gz`: an orthogroup table anchored on *M. gigas* GeneIDs, with `25,486` indexed *M. gigas* genes across the 14 species. It is gzip-compressed (7.5 MB; 52 MB uncompressed, over GitHub's 50 MB warning) with no embedded timestamp, so a rebuild reproduces it byte for byte. `pandas.read_csv(path, sep="\t")`, R's `read.delim()` and `zcat` read it directly.
 - `<sp>_to_mgigas_orthofinder_v6.tsv`: one row per source gene. These tables are compatible with `aree.harmonize.identifiers.load_mapping`:
 
   | Table | Species | Assembly | Genes mapped |
