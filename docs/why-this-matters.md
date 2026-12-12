@@ -1,13 +1,13 @@
 # Why This Resource Matters
 
-Oyster farmers and researchers want to understand why some oysters survive environmental stress or disease better than others. Public gene-expression experiments offer clues, but studies often use different tissues, ages, treatments and gene names. A list of genes from one experiment can be difficult to compare with another.
+Shellfish farmers, managers and researchers want to understand why some animals survive environmental stress or disease better than others. Public gene-expression experiments offer clues, but studies often use different tissues, ages, treatments and gene names. A list of genes from one experiment can be difficult to compare with another.
 
-AREC brings these results together with enough context to judge what each experiment can tell us. The current real-study collection focuses on Pacific oyster (*Crassostrea gigas*) RNA sequencing, which measures RNA abundance as an indicator of gene activity. The software also accepts processed methylation, protein and metabolite results; these additional assay types are currently illustrated in the synthetic demo.
+AREC brings these results together with enough context to judge what each experiment can tell us. The real-study collection is RNA sequencing, which measures RNA abundance as an indicator of gene activity. Pacific oyster (*Crassostrea gigas*) supplies most of the real-study collection, which also includes sea stars (including sea star wasting studies), scallops, mussels and a salmon sea louse. The software also accepts processed methylation, protein and metabolite results; these additional assay types are currently illustrated in the synthetic demo.
 
 ## What the effort involves
 
 1. **Understand the experiment.** Read the deposited sample information and available publication to identify the treatment, control, tissue, life stage and measured outcomes. Check whether samples represent independent animals, tanks or pools.
-2. **Re-examine the data.** Download the public sequencing reads, check file integrity and sample quality, and estimate RNA abundance using a documented oyster genome and gene annotation. Analysis choices depend on the study design and sequencing method.
+2. **Re-examine the data.** Download the public sequencing reads, check file integrity and sample quality, and estimate RNA abundance using a documented genome and gene annotation for the species. Analysis choices depend on the study design and sequencing method.
 3. **Record the differences.** Estimate which genes have higher or lower RNA abundance between groups, how large those differences are and how uncertain they are. Keep results without a statistically supported difference as well.
 4. **Check alternative explanations.** Consider whether parentage, developmental stage, shared controls or repeated measurements could explain an apparent treatment response. Some comparisons are withheld from the evidence release because these problems prevent the intended interpretation.
 5. **Make the evidence inspectable.** Publish study summaries, downloadable tables and gene evidence cards with links to sources and limitations. A card brings together available results for a gene without assuming the experiments measure the same biological response.

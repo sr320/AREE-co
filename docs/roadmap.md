@@ -13,7 +13,7 @@
 
 ## Available real-study workflows
 
-- Verified public Pacific oyster accessions and documented study designs.
+- Verified public accessions and documented study designs for Pacific oyster and, through ortholog mapping, sea stars, scallops, mussels and a sea louse.
 - Raw RNA-seq reanalysis and harmonized evidence, with a synthetic end-to-end Nextflow check in CI.
 - Study-specific QuantSeq 3' Tag-seq reanalysis with counts exported without a transcript-length offset.
 - Tank-aware mixed-model RNA-seq reanalysis (`variancePartition::dream` with Satterthwaite degrees of freedom) for `PRJNA735889`.

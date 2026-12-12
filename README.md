@@ -1,6 +1,6 @@
 # Aquaculture Resilience Evidence Companion (AREC)
 
-AREC is an open, reproducible evidence-generation system for aquaculture resilience biomarker discovery. The MVP focuses on Pacific oyster (*Crassostrea gigas*) and is structured so additional shellfish species and aquaculture organisms can be added without changing the core model.
+AREC is an open, reproducible evidence-generation system for aquaculture resilience biomarker discovery. It began with Pacific oyster (*Crassostrea gigas*), which still supplies most of the real studies; sea stars, scallops, mussels and a salmon sea louse have since been added without changing the core model, with other species mapped to *C. gigas* through versioned ortholog releases.
 
 AREC is not a static list of papers. It provides a versioned path from public study registration, through harmonized processed-result intake or raw RNA-seq reanalysis, into cross-study evidence tables, meta-analysis summaries, transparent candidate prioritization, evidence cards, and user-facing reports.
 

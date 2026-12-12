@@ -168,6 +168,28 @@ def quarto_config(analyses, cards, queryable):
     return yaml.safe_dump(config, sort_keys=False)
 
 
+def collection_notes(real, summaries, extra):
+    """Describe the species with harmonized evidence and the BioProjects that supply several contrasts.
+
+    Both are computed from the registry and evidence so the home page cannot fall behind the collection.
+    """
+    harmonized = set(summaries.loc[summaries["records"].gt(0), "study_id"])
+    counts = real[real["study_id"].isin(harmonized)]["species"].value_counts()
+    counts = counts.sort_values(ascending=False, kind="mergesort")
+    parts = ["*{}* ({:,})".format(name, n) for name, n in counts.items()]
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    species = "Harmonized evidence currently covers {} species, with contrasts per species in parentheses: {}.".format(
+        len(parts), listed)
+    per_project = real["study_id"].map(lambda study: bioproject_for(study, extra)).value_counts()
+    multi = per_project[per_project.gt(1)]
+    if multi.empty:
+        note = "Each BioProject contributes one contrast."
+    else:
+        note = ("{:,} of {:,} BioProjects contribute more than one contrast (up to {:,}); contrasts from one "
+                "project often share controls or animals.").format(len(multi), len(per_project), int(multi.max()))
+    return species, note
+
+
 def progress_page(registry, extra, summaries, cards, highlights, evidence):
     real = registry[~registry["data_status"].map(is_simulated)]
     reanalyzed = real[real["data_status"].str.contains("reanalysis_complete", na=False)]
@@ -183,6 +205,7 @@ def progress_page(registry, extra, summaries, cards, highlights, evidence):
         ("Real harmonized evidence records", len(evidence)),
         ("Real evidence cards", len(cards)),
     ]
+    species_md, multi_md = collection_notes(real, summaries, extra)
     tile_md = "\n".join(
         '<div class="stat"><div class="stat-value">{:,}</div><div class="stat-label">{}</div></div>'.format(value, label)
         for label, value in tiles
@@ -238,7 +261,7 @@ toc: false
 page-layout: full
 ---
 
-AREC re-examines public Pacific oyster gene-expression experiments to help researchers investigate how oysters respond to stress and what may contribute to survival, growth or recovery. It brings the results into a common format while keeping each experiment's biological context and limitations. This page is rebuilt automatically every time results are pushed to `main`.
+AREC re-examines public gene-expression experiments on aquaculture and marine invertebrates to help researchers investigate how animals respond to stress and disease and what may contribute to survival, growth or recovery. It brings the results into a common format while keeping each experiment's biological context and limitations. {species} This page is rebuilt automatically every time results are pushed to `main`.
 
 ::: {{.callout-tip appearance="simple"}}
 Last updated from commit [`{sha}`]({repo}/commit/{sha}) ({commit_date}); site built {built}.
@@ -254,13 +277,13 @@ Last updated from commit [`{sha}`]({repo}/commit/{sha}) ({commit_date}); site bu
 
 Findings retain study-specific contrasts, gene descriptions, uncertainty and design limitations. They describe molecular associations, not validated predictors of resilience. Shared controls are not independent replication; [cross-study synthesis](meta-analysis.qmd) pools only comparability-reviewed strata with shared-control covariance modeling and tank-aware inference.
 
-Counts distinguish public BioProjects from registered contrasts. PRJNA913164 contributes two contrasts with shared controls; neither the contrast count nor the BioProject count establishes independent replication.
+Counts distinguish public BioProjects from registered contrasts. {multi} Neither the contrast count nor the BioProject count establishes independent replication.
 
 [How do expression findings relate to resilience?](docs/interpreting-evidence.md#how-expression-findings-relate-to-resilience) Learn what the comparison supports, why higher expression does not necessarily mean greater resilience, and what validation is needed.
 
 ## What the work involves
 
-For each experiment, we check which oysters were compared, recover the public RNA-sequencing data, estimate gene activity using a documented genome reference, and assess the quality of the samples and the experimental design. We then record expression differences, their uncertainty, and the reasons to treat a result cautiously. Some comparisons are withheld when treatment cannot be separated from parentage, developmental stage or inadequate replication.
+For each experiment, we check which animals were compared, recover the public RNA-sequencing data, estimate gene activity using a documented genome reference, and assess the quality of the samples and the experimental design. We then record expression differences, their uncertainty, and the reasons to treat a result cautiously. Some comparisons are withheld when treatment cannot be separated from parentage, developmental stage or inadequate replication.
 
 The result is a resource for choosing follow-up experiments. A gene that changes after heat exposure may reflect protection, damage or both. Showing that it predicts survival requires independent animals with measured outcomes.
 
@@ -293,6 +316,8 @@ The [synthetic demo](demo/index.qmd) contains simulated studies, scores, meta-an
         commit_date=commit_date or "unknown",
         built=built,
         tiles=tile_md,
+        species=species_md,
+        multi=multi_md,
         real_table=real_table,
         top=top,
         citation_section=citation_section,
