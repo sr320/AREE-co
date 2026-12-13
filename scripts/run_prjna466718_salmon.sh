@@ -45,8 +45,11 @@ tail -n +2 "$SAMPLESHEET" | while IFS=, read -r sample fastq_1 fastq_2 strandedn
     [[ -s "$fastq_path" ]] || { echo "missing FASTQ: $fastq_path" >&2; exit 1; }
   done
   sample_quant="$QUANT_DIR/$sample"
-  if [[ -s "$sample_quant/quant.sf" && -s "$sample_quant/aux_info/meta_info.json" ]] &&
-    python -c 'import json,sys; m=json.load(open(sys.argv[1])); sys.exit(0 if m.get("end_time") and not m.get("quant_errors") and m.get("num_processed",0)>0 else 1)' "$sample_quant/aux_info/meta_info.json"; then
+  # Reuse a result only if it finished and was made from this sample's current FASTQ, so a relabelled
+  # library (see assignment_evidence in the manifest) is requantified under its corrected name.
+  if [[ -s "$sample_quant/quant.sf" && -s "$sample_quant/aux_info/meta_info.json" && -s "$sample_quant/cmd_info.json" ]] &&
+    python -c 'import json,sys; m=json.load(open(sys.argv[1])); sys.exit(0 if m.get("end_time") and not m.get("quant_errors") and m.get("num_processed",0)>0 else 1)' "$sample_quant/aux_info/meta_info.json" &&
+    python -c 'import json,sys; c=json.load(open(sys.argv[1])); m=c.get("mates1"); m=m[0] if isinstance(m,list) else m; sys.exit(0 if m==sys.argv[2] else 1)' "$sample_quant/cmd_info.json" "$fastq_1"; then
     echo "verified existing Salmon result: $sample"
     continue
   fi

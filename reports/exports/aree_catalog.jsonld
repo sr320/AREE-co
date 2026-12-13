@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 48 real study entries, 5 synthesis strata, and 11 RefSeq reference assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 53 real study entries, 5 synthesis strata, and 11 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -451,6 +451,142 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1440140.tsv",
+      "identifier": "PHEL_SSWD_RNASEQ_PRJNA1440140",
+      "name": "PHEL_SSWD_RNASEQ_PRJNA1440140 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1440140 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1440140.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "coelomocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA270176.tsv",
+      "identifier": "PHEL_SSWD_RNASEQ_PRJNA270176",
+      "name": "PHEL_SSWD_RNASEQ_PRJNA270176 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA270176 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA270176.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "coelomocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1195080.tsv",
+      "identifier": "PHEL_SSWD_RNASEQ_PRJNA1195080",
+      "name": "PHEL_SSWD_RNASEQ_PRJNA1195080 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1195080 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1195080.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "coelomic_fluid"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_HEAT_RNASEQ_PRJNA357374.tsv",
+      "identifier": "POCH_HEAT_RNASEQ_PRJNA357374",
+      "name": "POCH_HEAT_RNASEQ_PRJNA357374 \u2014 Pisaster ochraceus (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA357374 (temperature; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_HEAT_RNASEQ_PRJNA357374.tsv"
+      },
+      "variableMeasured": [
+        "temperature",
+        "thermal_tolerance",
+        "tube_feet"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_RNASEQ_PRJNA934423.tsv",
+      "identifier": "POCH_SSWD_RNASEQ_PRJNA934423",
+      "name": "POCH_SSWD_RNASEQ_PRJNA934423 \u2014 Pisaster ochraceus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA934423 (pathogen_challenge; disease_resistance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_RNASEQ_PRJNA934423.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "disease_resistance",
+        "epidermis"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_DERMIS_RNASEQ_PRJNA603587.tsv",
+      "identifier": "POCH_SSWD_DERMIS_RNASEQ_PRJNA603587",
+      "name": "POCH_SSWD_DERMIS_RNASEQ_PRJNA603587 \u2014 Pisaster ochraceus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA603587 (pathogen_challenge; disease_susceptibility).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_DERMIS_RNASEQ_PRJNA603587.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "disease_susceptibility",
+        "dermis"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587.tsv",
+      "identifier": "POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587",
+      "name": "POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587 \u2014 Pisaster ochraceus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA603587 (pathogen_challenge; disease_susceptibility).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "disease_susceptibility",
+        "pyloric_caecum"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587.tsv",
+      "identifier": "POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587",
+      "name": "POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587 \u2014 Pisaster ochraceus (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA603587 (pathogen_challenge; disease_susceptibility).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "disease_susceptibility",
+        "tube_feet"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/APLA_CAPTIVITY_RNASEQ_PRJNA821257.tsv",
       "identifier": "APLA_CAPTIVITY_RNASEQ_PRJNA821257",
       "name": "APLA_CAPTIVITY_RNASEQ_PRJNA821257 \u2014 Acanthaster planci (handling_or_transport_stress)",
@@ -536,142 +672,6 @@
     },
     {
       "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_HEAT_RNASEQ_PRJNA357374.tsv",
-      "identifier": "POCH_HEAT_RNASEQ_PRJNA357374",
-      "name": "POCH_HEAT_RNASEQ_PRJNA357374 \u2014 Pisaster ochraceus (temperature)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA357374 (temperature; thermal_tolerance).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_HEAT_RNASEQ_PRJNA357374.tsv"
-      },
-      "variableMeasured": [
-        "temperature",
-        "thermal_tolerance",
-        "tube_feet"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_DERMIS_RNASEQ_PRJNA603587.tsv",
-      "identifier": "POCH_SSWD_DERMIS_RNASEQ_PRJNA603587",
-      "name": "POCH_SSWD_DERMIS_RNASEQ_PRJNA603587 \u2014 Pisaster ochraceus (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA603587 (pathogen_challenge; disease_susceptibility).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_DERMIS_RNASEQ_PRJNA603587.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "disease_susceptibility",
-        "dermis"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587.tsv",
-      "identifier": "POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587",
-      "name": "POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587 \u2014 Pisaster ochraceus (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA603587 (pathogen_challenge; disease_susceptibility).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_PYLORIC_RNASEQ_PRJNA603587.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "disease_susceptibility",
-        "pyloric_caecum"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587.tsv",
-      "identifier": "POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587",
-      "name": "POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587 \u2014 Pisaster ochraceus (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA603587 (pathogen_challenge; disease_susceptibility).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "disease_susceptibility",
-        "tube_feet"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/POCH_SSWD_RNASEQ_PRJNA934423.tsv",
-      "identifier": "POCH_SSWD_RNASEQ_PRJNA934423",
-      "name": "POCH_SSWD_RNASEQ_PRJNA934423 \u2014 Pisaster ochraceus (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA934423 (pathogen_challenge; disease_resistance).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/POCH_SSWD_RNASEQ_PRJNA934423.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "disease_resistance",
-        "epidermis"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1440140.tsv",
-      "identifier": "PHEL_SSWD_RNASEQ_PRJNA1440140",
-      "name": "PHEL_SSWD_RNASEQ_PRJNA1440140 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA1440140 (pathogen_challenge; immune_responsiveness).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1440140.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "immune_responsiveness",
-        "coelomocytes"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA270176.tsv",
-      "identifier": "PHEL_SSWD_RNASEQ_PRJNA270176",
-      "name": "PHEL_SSWD_RNASEQ_PRJNA270176 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA270176 (pathogen_challenge; immune_responsiveness).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA270176.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "immune_responsiveness",
-        "coelomocytes"
-      ]
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1195080.tsv",
-      "identifier": "PHEL_SSWD_RNASEQ_PRJNA1195080",
-      "name": "PHEL_SSWD_RNASEQ_PRJNA1195080 \u2014 Pycnopodia helianthoides (pathogen_challenge)",
-      "description": "Harmonized differential molecular association table for BioProject PRJNA1195080 (pathogen_challenge; immune_responsiveness).",
-      "distribution": {
-        "@type": "DataDownload",
-        "encodingFormat": "text/tab-separated-values",
-        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/PHEL_SSWD_RNASEQ_PRJNA1195080.tsv"
-      },
-      "variableMeasured": [
-        "pathogen_challenge",
-        "immune_responsiveness",
-        "coelomic_fluid"
-      ]
-    },
-    {
-      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/CROG_DELOUSING_RNASEQ_PRJNA559846.tsv",
       "identifier": "CROG_DELOUSING_RNASEQ_PRJNA559846",
       "name": "CROG_DELOUSING_RNASEQ_PRJNA559846 \u2014 Caligus rogercresseyi (pollutant_exposure)",
@@ -685,6 +685,23 @@
         "pollutant_exposure",
         "survival",
         "whole_body"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718.tsv",
+      "identifier": "MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718",
+      "name": "MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718 \u2014 Mytilus galloprovincialis (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA466718 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "hemocytes"
       ]
     },
     {

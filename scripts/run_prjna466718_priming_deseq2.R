@@ -1,6 +1,7 @@
 usage <- paste(
   "usage: Rscript run_prjna466718_priming_deseq2.R QUANT_DIR DESIGN.csv TX2GENE.tsv OUTPUT_DIR",
-  "[--timepoints=t0+24h+24h2+7d2] [--exclude=MUSSEL[+MUSSEL...]] [--min-samples=3]"
+  "[--timepoints=t0+24h+24h2+7d2] [--exclude=MUSSEL[+MUSSEL...]] [--min-samples=3]",
+  "[--min-per-cell=2] [--cell-count=5]"
 )
 # PRJNA466718 (Rey-Campos et al. 2019): hemocytes from the same marked Mytilus galloprovincialis
 # sampled at t0, 24 h after a first injection (24h), and 24 h and 7 d after a second (24h2, 7d2).
@@ -13,10 +14,16 @@ usage <- paste(
 # the first-infection response, so time in captivity, repeated bleeding and season, shared by the
 # two arms, cancel. Positive log2 fold changes are genes that respond more (or turn up) on
 # re-exposure; negative ones respond less (dampened, the authors' "tolerized" direction).
+#
+# Every arm x time point cell enters the interaction, so a gene must be measured in each: at least
+# --min-per-cell libraries (fewer if a cell has fewer) with a normalized count >= --cell-count. Without
+# this, genes absent from a whole cell (sporadic or presence-absence genes, common in Mytilus) get
+# log2 fold changes of 20-60 that the Wald test still calls significant.
 args <- commandArgs(trailingOnly = TRUE)
 is_option <- grepl("^--", args)
 positional <- args[!is_option]
-options <- list(timepoints = "t0+24h+24h2+7d2", exclude = "", min_samples = "3")
+options <- list(timepoints = "t0+24h+24h2+7d2", exclude = "", min_samples = "3", min_per_cell = "2",
+                cell_count = "5")
 for (arg in args[is_option]) {
   parts <- regmatches(arg, regexec("^--([a-z-]+)=(.*)$", arg))[[1]]
   key <- if (length(parts) == 3) gsub("-", "_", parts[[2]]) else ""
@@ -38,6 +45,8 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 timepoints <- strsplit(options$timepoints, "+", fixed = TRUE)[[1]]
 excluded <- if (nzchar(options$exclude)) strsplit(options$exclude, "+", fixed = TRUE)[[1]] else character()
 min_samples <- as.integer(options$min_samples)
+min_per_cell <- as.integer(options$min_per_cell)
+cell_count <- as.numeric(options$cell_count)
 if (!all(c("24h", "24h2") %in% timepoints)) stop("--timepoints must include 24h and 24h2")
 
 samples <- read.csv(design_path, stringsAsFactors = FALSE, check.names = FALSE)
@@ -77,6 +86,15 @@ txi <- tximport(quant_files, type = "salmon", tx2gene = tx2gene[, c("transcript_
 dds <- DESeqDataSetFromTximport(txi, colData = samples, design = ~ arm)
 genes_imported <- nrow(dds)
 dds <- dds[rowSums(counts(dds) >= 10) >= min_samples, ]
+genes_after_count_filter <- nrow(dds)
+dds <- estimateSizeFactors(dds)
+detected <- counts(dds, normalized = TRUE) >= cell_count
+cell <- interaction(samples$arm, samples$timepoint, drop = TRUE)
+measured_in_every_cell <- Reduce(`&`, lapply(levels(cell), function(level) {
+  in_cell <- cell == level
+  rowSums(detected[, in_cell, drop = FALSE]) >= min(min_per_cell, sum(in_cell))
+}))
+dds <- dds[measured_in_every_cell, ]
 dds <- DESeq(dds, full = model_matrix)
 
 coefficients <- colnames(model_matrix)
@@ -125,7 +143,10 @@ write.table(summary_table, file.path(output_dir, "contrast_summary.tsv"), sep = 
 writeLines(c(paste(deparse(design), collapse = ""),
              paste("timepoints:", paste(levels(samples$timepoint), collapse = ",")),
              paste("excluded:", if (length(excluded)) paste(excluded, collapse = ",") else "none"),
-             paste("genes_imported:", genes_imported), paste("genes_tested:", nrow(dds))),
+             paste("genes_imported:", genes_imported),
+             paste("genes_after_count_filter (>= 10 counts in >=", min_samples, "libraries):", genes_after_count_filter),
+             paste("cell_filter: normalized count >=", cell_count, "in >=", min_per_cell, "libraries of every arm x time point"),
+             paste("genes_tested:", nrow(dds))),
            file.path(output_dir, "design_formula.txt"))
 
 normalized <- as.data.frame(counts(dds, normalized = TRUE), check.names = FALSE)

@@ -7,11 +7,13 @@ well-expressed single-isoform transcripts.
 
     python scripts/check_replicate_genotypes.py targets --quant-dir ANALYSIS/salmon \\
         --tx2gene REF/GCF_963853765.1_tx2gene.tsv --output targets.txt
-    # per library, on a read subsample (4M pairs is plenty):
-    salmon quant -i REF/salmon_index_decoy -l A -p 8 -1 <(gzip -dc R1 | head -16000000) \\
-        -2 <(gzip -dc R2 | head -16000000) --writeMappings=/dev/stdout -o /tmp/sq 2>/dev/null \\
-      | python scripts/check_replicate_genotypes.py pileup --targets targets.txt \\
-        --transcripts REF/GCF_963853765.1_xbMagGiga1.1_rna.fna.gz --output geno/SAMPLE.npz
+    # per library, on a read subsample (4M pairs is plenty); Salmon 2.8 cannot read FASTQ from a
+    # pipe or process substitution ("Illegal seek"), so the subsample goes to files first:
+    gzip -dc R1 | head -16000000 > sub_1.fq; gzip -dc R2 | head -16000000 > sub_2.fq
+    salmon quant -i REF/salmon_index_decoy -l A -p 8 -1 sub_1.fq -2 sub_2.fq \\
+        --writeMappings=sub.sam -o sub_quant 2>/dev/null
+    python scripts/check_replicate_genotypes.py pileup --targets targets.txt \\
+        --transcripts REF/GCF_963853765.1_xbMagGiga1.1_rna.fna.gz --output geno/SAMPLE.npz < sub.sam
     python scripts/check_replicate_genotypes.py compare geno/*.npz
 
 ``compare`` groups libraries by their name minus the trailing ``_<replicate>`` and reports the mean
