@@ -19,7 +19,7 @@ def findings():
 def test_real_findings_do_not_use_simulated_data_or_global_rankings(findings):
     studies, (evidence, summaries, selected) = findings
     assert len(evidence) == 750515
-    assert len(summaries) == 53
+    assert len(summaries) == 54
     assert len(selected) == 402
     assert selected.study_id.nunique() == 41
     # Each study features ten findings, or all of them when fewer reach FDR < 0.05.
