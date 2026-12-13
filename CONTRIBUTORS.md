@@ -8,7 +8,7 @@ If you use AREC, please cite this repository and the underlying public datasets.
 
 **Plain text**
 
-> Roberts, S. (2026). Aquaculture Resilience Evidence Companion (Version 0.2.0) [Computer software]. https://github.com/sr320/AREE-co
+> Roberts, S. (2026). Aquaculture Resilience Evidence Companion (Version 0.2.0) [Computer software]. https://doi.org/10.5281/zenodo.25161827
 
 **BibTeX**
 
@@ -19,6 +19,7 @@ If you use AREC, please cite this repository and the underlying public datasets.
   version = {0.2.0},
   year    = {2026},
   url     = {https://github.com/sr320/AREE-co},
+  doi     = {10.5281/zenodo.25161827},
 }
 ```
 
@@ -32,7 +33,7 @@ Harmonized per-study differential-expression evidence from public raw-data reana
 
 **Plain text**
 
-> Roberts, S. (2026). AREC cross-study reanalysis results: harmonized differential expression evidence, candidate scores and syntheses (Version ortholog-release-v6) [Data set]. https://sr320.github.io/AREE-co/
+> Roberts, S. (2026). AREC cross-study reanalysis results: harmonized differential expression evidence, candidate scores and syntheses (Version ortholog-release-v6) [Data set]. https://doi.org/10.5281/zenodo.25161827
 
 **BibTeX**
 
@@ -43,6 +44,7 @@ Harmonized per-study differential-expression evidence from public raw-data reana
   year         = {2026},
   howpublished = {\url{https://sr320.github.io/AREE-co/}},
   note         = {Data set, version ortholog-release-v6},
+  doi          = {10.5281/zenodo.25161827},
 }
 ```
 

@@ -11,6 +11,7 @@ version: 0.2.0
 date-released: '2026-12-12'
 repository-code: https://github.com/sr320/AREE-co
 url: https://sr320.github.io/AREE-co/
+doi: 10.5281/zenodo.25161827
 license: MIT
 references:
 - type: data
@@ -24,6 +25,7 @@ references:
   version: ortholog-release-v6
   date-released: '2026-12-12'
   year: 2026
+  doi: 10.5281/zenodo.25161827
   url: https://sr320.github.io/AREE-co/
   repository-code: https://github.com/sr320/AREE-co
   abstract: Harmonized per-study differential-expression evidence from public raw-data
@@ -773,6 +775,29 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1099139
     description: BioProject PRJNA1099139
+- type: article
+  authors:
+  - family-names: Chapuis
+    given-names: AF
+  - family-names: Wale
+    given-names: MA
+  - family-names: Bailey
+    given-names: M
+  - family-names: Farley
+    given-names: HM
+  - family-names: Bean
+    given-names: TP
+  - family-names: Regan
+    given-names: T
+  title: Anthropogenic noise exposure suppresses the immune response in Mytilus spp.
+    following Vibrio splendidus challenge
+  journal: Front Immunol
+  year: 2025
+  doi: 10.3389/fimmu.2025.1657667
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB91724
+    description: BioProject PRJEB91724
 - type: article
   authors:
   - family-names: Rey-Campos

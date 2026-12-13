@@ -8,6 +8,7 @@ project:
   date_released: '2026-12-12'
   repository_code: https://github.com/sr320/AREE-co
   url: https://sr320.github.io/AREE-co/
+  doi: 10.5281/zenodo.25161827
   license: MIT
   message: If you use AREC, please cite this repository and the underlying public datasets.
   acknowledgments:
@@ -26,7 +27,7 @@ project:
       translated to M. gigas genes through the OrthoFinder v6 ortholog map, with the candidate
       scores, cross-study syntheses and evidence cards built from it.
     url: https://sr320.github.io/AREE-co/
-    doi: null
+    doi: 10.5281/zenodo.25161827
 contributors:
   - given_name: Steven
     family_name: Roberts
