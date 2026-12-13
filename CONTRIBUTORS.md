@@ -8,7 +8,7 @@ If you use AREC, please cite this repository and the underlying public datasets.
 
 **Plain text**
 
-> Roberts, S. (2026). Aquaculture Resilience Evidence Companion (Version 0.1.0) [Computer software]. https://github.com/sr320/AREE-co
+> Roberts, S. (2026). Aquaculture Resilience Evidence Companion (Version 0.2.0) [Computer software]. https://github.com/sr320/AREE-co
 
 **BibTeX**
 
@@ -16,7 +16,7 @@ If you use AREC, please cite this repository and the underlying public datasets.
 @software{arec_2026,
   author  = {Roberts, Steven},
   title   = {{Aquaculture Resilience Evidence Companion}},
-  version = {0.1.0},
+  version = {0.2.0},
   year    = {2026},
   url     = {https://github.com/sr320/AREE-co},
 }

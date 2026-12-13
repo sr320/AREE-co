@@ -7,8 +7,8 @@ authors:
   given-names: Steven
   affiliation: University of Washington
   email: sr320@uw.edu
-version: 0.1.0
-date-released: '2026-11-26'
+version: 0.2.0
+date-released: '2026-12-12'
 repository-code: https://github.com/sr320/AREE-co
 url: https://sr320.github.io/AREE-co/
 license: MIT
