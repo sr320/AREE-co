@@ -193,15 +193,31 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB18614
     description: BioProject PRJEB18614
-- type: data
+- type: article
   authors:
-  - name: Chinese Academy of Sciences
-  title: Magallana gigas transcriptome or gene expression (role of ERK kinase in thermal
-    adaptation)
-  notes: Chinese Academy of Sciences. Magallana gigas transcriptome or gene expression
-    (role of ERK kinase in thermal adaptation). NCBI BioProject PRJNA1244231; registered
-    2025. No linked publication identified.
-  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1244231
+  - family-names: Wang
+    given-names: M
+  - family-names: Wang
+    given-names: C
+  - family-names: Du
+    given-names: M
+  - family-names: Jiang
+    given-names: Z
+  - family-names: Chen
+    given-names: J
+  - family-names: Cong
+    given-names: R
+  - family-names: Wang
+    given-names: W
+  - family-names: Zhang
+    given-names: G
+  - family-names: Li
+    given-names: L
+  title: MAPK/ERK-driven transcriptional regulation mediates divergent thermal tolerance
+    in two congeneric oyster species
+  journal: Aquaculture
+  year: 2025
+  doi: 10.1016/j.aquaculture.2025.742855
   identifiers:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1244231
@@ -757,6 +773,29 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1099139
     description: BioProject PRJNA1099139
+- type: article
+  authors:
+  - family-names: Rey-Campos
+    given-names: M
+  - family-names: Moreira
+    given-names: R
+  - family-names: Gerdol
+    given-names: M
+  - family-names: Pallavicini
+    given-names: A
+  - family-names: Novoa
+    given-names: B
+  - family-names: Figueras
+    given-names: A
+  title: Immune Tolerance in Mytilus galloprovincialis Hemocytes After Repeated Contact
+    With Vibrio splendidus
+  journal: Front Immunol
+  year: 2019
+  doi: 10.3389/fimmu.2019.01894
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA466718
+    description: BioProject PRJNA466718
 - type: article
   authors:
   - family-names: Prentice
