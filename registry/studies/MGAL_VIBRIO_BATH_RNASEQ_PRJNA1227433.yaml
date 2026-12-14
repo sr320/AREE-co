@@ -1,0 +1,49 @@
+study_id: MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433
+doi: "10.1016/j.fsi.2025.110443"
+accessions:
+  bioproject: "PRJNA1227433"
+  sra: "SRP566142"
+  pmid: "40412571"
+citation: "Saco A, Rey-Campos M, Panebianco A, Novoa B, Figueras A. Comparative transcriptomics reveals different grades of susceptibility to a bacterial infection in bivalves. Fish Shellfish Immunol. 2025;165:110443."
+species: "Mytilus galloprovincialis"
+strain_population_family: "Wild or farmed adults from the Galician coast (BioSample: Vigo, Galicia, Spain; collected October 2022), held alongside cockles (Cerastoderma edule) and clams (Ruditapes decussatus) from the same environment; source, size and husbandry are in the paper's methods, which are not open access"
+genome_assembly: "GCF_965363235.1"
+annotation_version: "RS_2025_08"
+assay_type: "rnaseq"
+tissue: "hemocytes"
+life_stage: "adult"
+experimental_treatment: "Waterborne (bath) infection with Vibrio splendidus; hemolymph hemocytes sampled 24 h after the start of exposure (library labels musselI1-musselI3, BioSamples HMI_1-HMI_3)"
+control_condition: "Mussels handled the same way without bacteria, sampled at 24 h (library labels musselC1-musselC3, BioSamples HMC_1-HMC_3)"
+stressor_class: "pathogen_challenge"
+exposure:
+  intensity: "V. splendidus by immersion; strain and dose are in the paper's methods, which are not open access, and are not given in the BioProject or BioSamples"
+  duration: "24 h from the start of the bath to hemolymph sampling"
+  timing: "Acute single exposure"
+phenotype: "immune_responsiveness"
+phenotype_direction: "The source treats a broad hemocyte transcriptional response (recognition, inflammation, oxidative stress, apoptosis inhibition) as an effective immune response and the near-absent response of clams as susceptibility; no survival or bacterial-load outcome is linked to the sequenced mussels, so AREE records the hemocyte response to V. splendidus, not a measured resistance phenotype"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 6
+biological_replication: "6 paired-end hemocyte libraries from 6 mussels, 3 V. splendidus-exposed (SRR32479296-SRR32479298) and 3 controls (SRR32479299-SRR32479301), one mussel per library according to the BioSamples. The BioProject also holds 6 cockle and 6 clam libraries in the same 3 v 3 design (SRR32479288-SRR32479295, SRR32479302-SRR32479305); they are not part of this record because neither species has an annotated RefSeq reference in AREE's catalog. Whether infected and control mussels shared tanks is not stated in the open metadata."
+platform: "Illumina NovaSeq 6000, 2 x 151 bp (SRA reports 302 bp per spot); library selection RANDOM per SRA, kit not stated in the open metadata"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1227433"
+    - "https://www.ncbi.nlm.nih.gov/sra?term=SRP566142"
+    - "https://doi.org/10.1016/j.fsi.2025.110443"
+    - "https://pubmed.ncbi.nlm.nih.gov/40412571/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-14"
+limitations:
+  - "3 v 3 mussels. With so few animals, one atypical mussel can drive the contrast, so AREE's outlier rule and the expressed-SNP check that each library is a different mussel should be run before the record is used."
+  - "The paper is not open access, so V. splendidus strain, dose, tank arrangement and RNA-seq library preparation could not be read; the record leaves those fields open until the methods are checked."
+  - "Library depth is modest (10.1-12.1 million read pairs per library)."
+  - "Hemolymph RNA can carry Vibrio and other bacterial reads; the authors used them for metatranscriptomics and dual RNA-seq, and found a high Vibrio load in clams. Mapping rates should be compared between infected and control mussels."
+  - "Same laboratory (IIM-CSIC, Vigo), species, tissue and pathogen as MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718, but a separate experiment with different animals, a waterborne rather than intramuscular route and a later collection (2022); the two records should be compared rather than treated as replicates of one design."
+  - "Only the mussel arm is registered. The cockle and clam arms would need reference entries (C. edule GCA_947846245.1 and R. decussatus GCA_977926895.1 are GenBank chromosome assemblies without annotation) before they could be reanalysed."
