@@ -42,10 +42,10 @@ biological_replication: "24 paired-end gill libraries from E-MTAB-15323 (ERR1519
 platform: "Illumina NovaSeq (ENA reports NovaSeq 6000; the protocol says NovaSeq X Plus), 2 x 150 bp, strand-specific poly-A libraries by Genewiz/Azenta"
 data_availability:
   raw: true
-  processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 36 gill libraries (24 of E-MTAB-15323 and the 12 of the E-MTAB-15321 2 x 2; 1,466,002,911 read pairs) were fetched as NCBI .sra archives that match NCBI's size and MD5 (ENA served under 1 MB/s), converted with fastq-dump and fastp (read counts match SRA exactly) and quantified with Salmon 2.8.0 against GCF_963676685.1 (RS_2025_02) with the genome as decoys. E-MTAB-15323 libraries hold 27.1-44.4 M read pairs and map at 40.1-65.7% (median 55.6%; 7.4-10.3% to decoys); the E-MTAB-15321 2 x 2 maps at 40.8-57.0% (median 48.8%). Every library is stranded reverse (ISR, 98.1-99.7% compatible). Expressed-SNP allele frequencies (4 million read pairs per library, scripts/check_replicate_genotypes.py, 20,881 candidate sites) put every pair of the 36 libraries 0.32-0.39 apart, with no pair near the level of two libraries from one RNA, so each library is a distinct mussel, within and across the two experiments. PC1 of E-MTAB-15323 (23% of variance) tracks mapping rate (Spearman 0.73), driven by mussels 1-3 of both uninfected cells (40-49%), and AREE's outlier rule (median VST correlation below the median minus three robust SDs) flags two of them, 1N and 3C; neither aligns with noise. ~ noise + vibrio + noise:vibrio (DESeq2 1.50.2 via tximport 1.38.2), testing only genes quantified in every cell (normalized count >= 5 in at least 2 libraries of each): of 20,957 tested genes, 12 reach FDR < 0.05 for the interaction (|log2 fold change| 2.3-7.2): 10 are induced by Vibrio in silent-tank mussels but barely after noise, and 2 are repressed by Vibrio in silent-tank mussels but not after noise. V. splendidus changes 1,645 genes in silent-tank mussels and 186 after noise (the authors report 72 and 14 at nominal p < 0.01 with kallisto); 89% of the 1,645 move the same way after noise but 96% by less (median |log2 fold change| 1.99 against 0.76), a blunted rather than redirected response. Noise alone changes 2 genes in uninfected mussels. Genes induced by Vibrio only without noise include acidic chitinase, peptidoglycan recognition protein 1 (also reported by the authors), two ceramide kinases, cytochrome P450 CYP12A2 and an EGR2-like E3 SUMO ligase; NRAMP2 is one of the two repressed genes. All 12 keep their direction with mapping rate as a covariate (9 still significant; 1,549 against 97 Vibrio genes) and without 1N and 3C (11 significant; 1,326 against 69). In the 3-per-cell E-MTAB-15321 repeat the interaction gives 100 genes (146 without its 6.7 M-pair library NV2), and 9 of the 11 E-MTAB-15323 interaction genes quantified there have the same sign (5 at nominal p < 0.05), but genome-wide the two experiments' interaction estimates barely correlate (Spearman 0.10) and the repeat's Vibrio response in silent-tank mussels is weaker (147 genes). 9,263 tested genes (5 significant) translate to M. gigas through the OrthoFinder v6 unique-target map (10,641 M. edulis genes)."
+analysis_status: "raw_reanalysis_harmonized"
 provenance:
   source_links:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB91724"
@@ -54,16 +54,18 @@ provenance:
     - "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-15321"
     - "https://doi.org/10.3389/fimmu.2025.1657667"
     - "https://pmc.ncbi.nlm.nih.gov/articles/PMC12488463/"
-    - "https://github.com/Roslin-Aquaculture/Mussel_Noise_RNAseq"
+    - "https://github.com/Roslin-Aquaculture/Mussel_Noise_RNAseq (cited in the paper; returned 404 in December 2026)"
   curator: "AREE contributors"
-  curation_date: "2026-12-13"
+  curation_date: "2026-12-14"
 limitations:
   - "One tank per cell: noise and silence were applied to one tank each and each was split into one infected and one uninfected bath tank, so every treatment effect, including the noise x Vibrio interaction, is confounded with a tank effect and the 6 mussels per cell are not independent replicates of the treatment."
-  - "The animals are M. edulis x M. galloprovincialis hybrids mapped to the M. edulis reference (GCF_963676685.1); the authors note Mytilus gene presence-absence variation, so genes absent from some mussels or from the reference will be lost or noisy, and a per-cell detection filter (as for MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718) is likely to be needed."
+  - "The animals are M. edulis x M. galloprovincialis hybrids mapped to the M. edulis reference (GCF_963676685.1); the authors note Mytilus gene presence-absence variation, so genes absent from some mussels or from the reference will be lost or noisy, and only genes quantified in every noise x Vibrio cell are tested (20,957 of 26,139 that pass the count filter). Mapping rates of 40-66% fit a hybrid on a single-species reference."
   - "The V. splendidus strain (C04a, isolated from a Pacific oyster mortality event) is not known to be pathogenic to Mytilus, and the dose was chosen to avoid disease, so the response is to an opportunistic, low-dose exposure and is modest (72 DEGs at p < 0.01 in silent-tank mussels)."
   - "The authors report DEG counts at nominal p < 0.01 and p < 0.05 without multiple-testing correction, so their counts are not comparable to AREE's FDR-based counts."
   - "Recovery time between noise and challenge is given as 48 h in ArrayExpress and as 'a day' in the paper, and the dose as 1e7 CFU/ml in ArrayExpress and 2e7 CFU/ml in the paper; AREE records both."
   - "Survival and hemolymph burden were measured on other mussels from the same tanks, not on the sequenced animals, and neither differed with noise; only the GFP+ fraction of recovered colonies did."
-  - "The companion experiment (PRJEB91723) has one library with 6.7 million read pairs (T24-N-V2, ERR15198203) against 44-61 million for the rest, which weakens its noise x Vibrio cell to effectively 2-3 mussels."
-  - "Same lab, population and protocol in both experiments; if the companion 2 x 2 is analysed as a replication it is a separate experiment with separate animals but should share a dependence group with this record."
+  - "The companion experiment (PRJEB91723) has one library with 6.7 million read pairs (T24-N-V2, ERR15198203) against 47-61 million for the rest, which weakens its noise x Vibrio cell to effectively 2-3 mussels; a fit without it is reported in the QC summary."
+  - "Same lab, population and protocol in both experiments; if the companion 2 x 2 is analysed as a replication it is a separate experiment with separate animals but should share a dependence group with this record. AREE harmonizes only the E-MTAB-15323 interaction and uses the repeat as a check."
   - "Anthropogenic noise is a new stressor class for AREE (added to the controlled vocabulary with this record) and has no other registered study."
+  - "Mussels 1-3 of both uninfected cells map 40-49% against about 55% for the rest and dominate PC1, which inflates the variance of the uninfected cells; the interaction genes keep their direction with mapping rate as a covariate and without the two flagged libraries (1N, 3C)."
+  - "Only 9,263 of the 20,957 tested genes (5 of 12 significant) translate to M. gigas through unique-target orthology, so most of this record stays in M. edulis gene space."

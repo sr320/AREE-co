@@ -706,6 +706,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MEDU_NOISE_VIBRIO_RNASEQ_PRJEB91724.tsv",
+      "identifier": "MEDU_NOISE_VIBRIO_RNASEQ_PRJEB91724",
+      "name": "MEDU_NOISE_VIBRIO_RNASEQ_PRJEB91724 \u2014 Mytilus edulis (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJEB91724 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MEDU_NOISE_VIBRIO_RNASEQ_PRJEB91724.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "gill"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
