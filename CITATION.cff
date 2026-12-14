@@ -800,6 +800,27 @@ references:
     description: BioProject PRJEB91724
 - type: article
   authors:
+  - family-names: Saco
+    given-names: A
+  - family-names: Rey-Campos
+    given-names: M
+  - family-names: Panebianco
+    given-names: A
+  - family-names: Novoa
+    given-names: B
+  - family-names: Figueras
+    given-names: A
+  title: Comparative transcriptomics reveals different grades of susceptibility to
+    a bacterial infection in bivalves
+  journal: Fish Shellfish Immunol
+  year: 2025
+  doi: 10.1016/j.fsi.2025.110443
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1227433
+    description: BioProject PRJNA1227433
+- type: article
+  authors:
   - family-names: Rey-Campos
     given-names: M
   - family-names: Moreira
