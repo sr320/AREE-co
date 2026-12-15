@@ -164,6 +164,55 @@ references:
         md5: a50a39b184e5748a374c2db71f7b6d39
         sha256: 8dff26fc31cd30375d7589d9ca8c3ccd45ace68f3b1ed5f48f463d6914297531
         bytes: 141916595
+  GCF_032884065.1:
+    accession: GCF_032884065.1
+    species: Artemia franciscana
+    species_code: afran
+    synonyms:
+    - brine shrimp
+    ncbi_taxid: 6661
+    assembly_id: ASM3288406v1
+    annotation_release: GCF_032884065.1-RS_2024_06
+    source_base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/
+    tx2gene_genes: 18583
+    tx2gene_transcripts: 33992
+    files:
+      rna_fna:
+        filename: GCF_032884065.1_ASM3288406v1_rna.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/GCF_032884065.1_ASM3288406v1_rna.fna.gz
+        md5: f764b0890661893036ee32e6b5a40d01
+        sha256: 75ea7bb56c63fa1fdb706d82657720b6e1bc8386b0821b3b200970a0642afe00
+        bytes: 17610926
+      genomic_gtf:
+        filename: GCF_032884065.1_ASM3288406v1_genomic.gtf.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/GCF_032884065.1_ASM3288406v1_genomic.gtf.gz
+        md5: 8644f22b193ce96899c782e1e89fbb8b
+        sha256: e1efd1b40e27c06a68aff504fa424d8107a997f1e09d979077251a50861cc6f6
+        bytes: 6819482
+      protein_faa:
+        filename: GCF_032884065.1_ASM3288406v1_protein.faa.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/GCF_032884065.1_ASM3288406v1_protein.faa.gz
+        md5: 51814dc11f6a3547ffe8e2f9304ec300
+        sha256: 7467e1b690a2d1580a1256ee9495f496ffa9e7a0caf9f903b28f16d9aadc7654
+        bytes: 5265271
+      feature_table_txt:
+        filename: GCF_032884065.1_ASM3288406v1_feature_table.txt.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/GCF_032884065.1_ASM3288406v1_feature_table.txt.gz
+        md5: 753883393896e60b0087df2f154fc5af
+        sha256: cfc4beed9de5c12d2f33161bc781f79974b6ecfa91df2b35686b0d4d9b288f70
+        bytes: 1913005
+      genomic_gff:
+        filename: GCF_032884065.1_ASM3288406v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/GCF_032884065.1_ASM3288406v1_genomic.gff.gz
+        md5: 3823b462dd324a07d154615501503654
+        sha256: 9d352f20c39e40a117278f02eb6291e6e525758845a8cc768be554571cda057b
+        bytes: 7573984
+      genomic_fna:
+        filename: GCF_032884065.1_ASM3288406v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/884/065/GCF_032884065.1_ASM3288406v1/GCF_032884065.1_ASM3288406v1_genomic.fna.gz
+        md5: ef49781fe2246deab4c683e2508e3db3
+        sha256: c95af1e430e468599e4db3ccc3e8373c5f9dc3a710c107b0cdbf15b31cbdce50
+        bytes: 368109370
   GCF_036588685.1:
     accession: GCF_036588685.1
     species: Mytilus trossulus

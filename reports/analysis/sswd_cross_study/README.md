@@ -49,14 +49,14 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 | POCH gene | PHEL gene | M. gigas ortholog | Median LFC | Sig records |
 |---|---|---|---:|---:|
 | POCH_M3ND50_g20988 | PHEL_51C59ZWFD_g16695 | no M. gigas ortholog | 8.13 | 5 |
-| POCH_M3ND50_g3834 | PHEL_51C59ZWFD_g11276 | A disintegrin and metalloproteinase with thrombospondin motifs 1 | 8.11 | 4 |
-| POCH_M3ND50_g1005 | PHEL_51C59ZWFD_g14230 | no M. gigas ortholog | 7.06 | 5 |
+| POCH_M3ND50_g3834 | PHEL_51C59ZWFD_g11276 | no M. gigas ortholog | 8.11 | 4 |
+| POCH_M3ND50_g1005 | PHEL_51C59ZWFD_g14230 | quinone oxidoreductase | 7.06 | 5 |
 | POCH_M3ND50_g17246 | PHEL_51C59ZWFD_g19419 | macrophage migration inhibitory factor homolog | 6.91 | 5 |
 | POCH_M3ND50_g12344 | PHEL_51C59ZWFD_g3602 | no M. gigas ortholog | 5.86 | 4 |
 | POCH_M3ND50_g4771 | PHEL_51C59ZWFD_g12304 | fatty acid synthase | 5.82 | 5 |
 | POCH_M3ND50_g9838 | PHEL_51C59ZWFD_g6281 | no M. gigas ortholog | 5.04 | 5 |
 | POCH_M3ND50_g1132 | PHEL_51C59ZWFD_g14049 | no M. gigas ortholog | 4.66 | 4 |
-| POCH_M3ND50_g14951 | PHEL_51C59ZWFD_g20971 | metalloproteinase inhibitor 3 | 4.57 | 4 |
+| POCH_M3ND50_g14951 | PHEL_51C59ZWFD_g20971 | metalloproteinase inhibitor 2-like | 4.57 | 4 |
 | POCH_M3ND50_g20230 | PHEL_51C59ZWFD_g14788 | no M. gigas ortholog | 4.38 | 5 |
 | POCH_M3ND50_g7152 | PHEL_51C59ZWFD_g7922 | no M. gigas ortholog | 4.33 | 5 |
 | POCH_M3ND50_g20996 | PHEL_51C59ZWFD_g17246 | flavin-containing monooxygenase 5 | 4.20 | 5 |
@@ -69,7 +69,7 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 | POCH_M3ND50_g20649 | PHEL_51C59ZWFD_g17647 | no M. gigas ortholog | 3.50 | 4 |
 | POCH_M3ND50_g15346 | PHEL_51C59ZWFD_g21387 | uncharacterized LOC105339419 | 3.48 | 5 |
 | POCH_M3ND50_g7595 | PHEL_51C59ZWFD_g7808 | TNF receptor-associated factor 6 | 3.40 | 4 |
-| POCH_M3ND50_g14949 | PHEL_51C59ZWFD_g20973 | metalloproteinase inhibitor 3 | 3.33 | 4 |
+| POCH_M3ND50_g14949 | PHEL_51C59ZWFD_g20973 | metalloproteinase inhibitor 2-like | 3.33 | 4 |
 | POCH_M3ND50_g14789 | PHEL_51C59ZWFD_g21118 | serum amyloid A-5 protein | 3.18 | 4 |
 | POCH_M3ND50_g751 | PHEL_51C59ZWFD_g4348 | putative glutathione-specific gamma-glutamylcyclotransferase 2 | 3.16 | 5 |
 | POCH_M3ND50_g864 | PHEL_51C59ZWFD_g14443 | uncharacterized LOC105317119 | 3.12 | 4 |
@@ -79,7 +79,7 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 | POCH gene | PHEL gene | M. gigas ortholog | Median LFC | Sig records |
 |---|---|---|---:|---:|
 | POCH_M3ND50_g16868 | PHEL_51C59ZWFD_g18919 | serine racemase | -2.98 | 5 |
-| POCH_M3ND50_g14957 | PHEL_51C59ZWFD_g20965 | metalloproteinase inhibitor 3 | -2.77 | 4 |
+| POCH_M3ND50_g14957 | PHEL_51C59ZWFD_g20965 | metalloproteinase inhibitor 2-like | -2.77 | 4 |
 | POCH_M3ND50_g9556 | PHEL_51C59ZWFD_g866 | no M. gigas ortholog | -2.55 | 4 |
 | POCH_M3ND50_g19749 | PHEL_51C59ZWFD_g14541 | phosphoserine aminotransferase | -2.24 | 4 |
 | POCH_M3ND50_g9082 | PHEL_51C59ZWFD_g339 | xylose isomerase | -2.19 | 5 |
@@ -89,9 +89,9 @@ PHEL_coelomic does not enter the core definition except that it may not oppose a
 | POCH_M3ND50_g11828 | PHEL_51C59ZWFD_g4028 | lysosome membrane protein 2 | -1.98 | 4 |
 | POCH_M3ND50_g6945 | PHEL_51C59ZWFD_g9016 | no M. gigas ortholog | -1.97 | 5 |
 | POCH_M3ND50_g13959 | PHEL_51C59ZWFD_g10162 | corticotropin-releasing factor receptor 1 | -1.91 | 4 |
-| POCH_M3ND50_g11097 | PHEL_51C59ZWFD_g4887 | no M. gigas ortholog | -1.87 | 3 |
-| POCH_M3ND50_g14956 | PHEL_51C59ZWFD_g20966 | metalloproteinase inhibitor 3-like | -1.83 | 3 |
-| POCH_M3ND50_g3545 | PHEL_51C59ZWFD_g22674 | no M. gigas ortholog | -1.74 | 4 |
+| POCH_M3ND50_g11097 | PHEL_51C59ZWFD_g4887 | lectin-like | -1.87 | 3 |
+| POCH_M3ND50_g14956 | PHEL_51C59ZWFD_g20966 | metalloproteinase inhibitor 2-like | -1.83 | 3 |
+| POCH_M3ND50_g3545 | PHEL_51C59ZWFD_g22674 | heparan sulfate glucosamine 3-O-sulfotransferase 6 | -1.74 | 4 |
 | POCH_M3ND50_g11830 | PHEL_51C59ZWFD_g4026 | calpain-B | -1.72 | 5 |
 | POCH_M3ND50_g2110 | PHEL_51C59ZWFD_g2805 | dehydrogenase/reductase SDR family member 4 | -1.65 | 5 |
 | POCH_M3ND50_g3453 | PHEL_51C59ZWFD_g22920 | epidermal retinol dehydrogenase 2 | -1.64 | 5 |

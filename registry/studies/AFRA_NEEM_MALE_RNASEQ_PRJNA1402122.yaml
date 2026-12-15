@@ -1,0 +1,51 @@
+study_id: AFRA_NEEM_MALE_RNASEQ_PRJNA1402122
+doi: 10.1371/journal.pone.0348463
+accessions:
+  bioproject: PRJNA1402122
+  biostudies: S-BSST3203
+  pmid: '42579718'
+  pmcid: PMC13460601
+citation: 'Farlora R, Bustos P, Tine EM, Jeria E, Eapen A, Pillai P, Pino J, Brown DI, Whitlock K. Effects of neem extract on Artemia franciscana: Insights from high-throughput transcriptomics and phenotypic analysis. PLoS One. 2026;21(8):e0348463.'
+species: Artemia franciscana
+strain_population_family: Sexually mature males (with claspers) from a laboratory colony kept in artificial seawater at 35-40 ppt and 28 C, 14 h light / 10 h dark, fed SERA Micron (Universidad de Valparaíso, Chile)
+genome_assembly: GCF_032884065.1
+annotation_version: RS_2024_06
+assay_type: rnaseq
+tissue: whole_body
+life_stage: adult
+experimental_treatment: 7 days at 250 ppm nominal neem kernel extract (NeemAzal technical, 25-50% azadirachtin A) in 0.5% DMSO, 3 males per well in 10 ml renewed daily, fed daily; library labels AFAMT1_1-3 (AFAMT1_3_bup). 500 ppm (AFAMT2_1-3) is a secondary contrast
+control_condition: 0.5% DMSO in artificial seawater, same wells, renewal and feeding; library labels AFAMC1-3
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 250 ppm (mg/L) nominal total neem extract; male survival at 250 ppm did not differ significantly from controls over 7 days, whereas 500 ppm killed over 80%
+  duration: 7 days, test solution renewed daily
+  timing: Subchronic exposure of adults
+phenotype: survival
+phenotype_direction: Neem lowers adult survival in a dose-dependent way, males earlier than females; AREE records the transcriptional response of survivors at a dose that did not significantly reduce survival
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 6
+biological_replication: 6 whole-body libraries in the primary contrast, 3 control (AFAMC1-3; SRR36802470, SRR36802469, SRR36802468) and 3 at 250 ppm (AFAMT1_1-3; SRR36802463, SRR36802462, SRR36802461). Each library is a pool of three males alive on day 7, combined across wells of the same arm where needed (six wells of three per arm). The deposit also holds 500 ppm (3 pools of survivors).
+platform: Illumina NovaSeq 6000, 2 x 150 bp, unstranded TruSeq RNA v2 libraries (Novogene USA)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'All 33 PRJNA1402122 libraries (813,292,392 read pairs, 2 x 150 bp NovaSeq 6000, TruSeq RNA v2) were fetched as NCBI .sra archives that match NCBI''s size and MD5, converted with fastq-dump and fastp (read counts match SRA exactly) and quantified with Salmon 2.3.4 against GCF_032884065.1 (RS_2024_06; 33,992 transcripts of 18,583 genes) with the genome as decoys; every library is unstranded (IU). Expressed-SNP allele frequencies (4 million read pairs per library, scripts/check_replicate_genotypes.py) were compared within each life stage or sex: adult libraries (pools of three animals) differ by 0.187 (males, 702 sites) and 0.183 (females, 1,757 sites) within and between arms against 0.039-0.051 expected for one RNA, so every adult library is a separate pool; juvenile libraries (about 50 nauplii each, 1,638 sites) differ by 0.063 within and between arms against 0.051 for one RNA, as expected for large pools from one cyst population, and replicates of an arm are no closer than libraries of different arms. Male libraries hold 20.5-28.0 M read pairs and map at 69.3-75.0% (22.2-27.1% to decoys), except AFAMT2_2 (500 ppm, SRR36802456): 21.4% to the transcripts and 7.9% to decoys, so about 70% of its reads are not A. franciscana (unidentified); its 6.0 M mapped fragments correlate normally with the other males and it is kept in the secondary 500 ppm fit. The outlier rule applied to the 9 male libraries flags AFAMC3 marginally (median VST correlation 0.911 against 0.914), and in the 250 ppm fit (0.908 against 0.925) but not the 500 ppm fit; it is kept. ~ condition (DESeq2 1.50.2 via tximport 1.38.2): 1,534 of 11,666 genes with an adjusted p reach FDR < 0.05 at 250 ppm (663 higher, 871 lower; 91 at |log2 fold change| >= 4); PC1 carries 52% of variance. At 500 ppm 2,447 genes respond, and 88.6% of the 250 ppm genes keep their sign there (782 significant in both; Spearman 0.52 genome-wide). The male and female 250 ppm responses barely agree genome-wide (Spearman 0.17). 4,485 tested genes (507 significant) translate to M. gigas through the OrthoFinder v7 unique-target map (4,604 A. franciscana genes).'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1402122
+  - https://www.ebi.ac.uk/ena/browser/view/PRJNA1402122
+  - https://doi.org/10.1371/journal.pone.0348463
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13460601/
+  - https://www.ebi.ac.uk/biostudies/studies/S-BSST3203
+  curator: AREE contributors
+  curation_date: '2026-12-14'
+limitations:
+- Pools are of animals alive on day 7; at 250 ppm some died (not significantly more than controls), so the pools may be enriched for tolerant individuals.
+- 500 ppm, the authors' main adult dose, killed over 80% of males, so its libraries are pools of rare survivors and are kept as a secondary contrast; one 500 ppm library (AFAMT2_2) is about 70% non-Artemia reads.
+- Neem concentrations are nominal mg/L of a commercial extract (25-50% azadirachtin A plus other azadirachtins, limonoids and fatty acids); azadirachtin was not measured, so doses are not comparable to studies that report azadirachtin.
+- Three pooled libraries per arm. The juvenile, male and female records come from one laboratory, one extract and one solvent, with separate controls; they share the dependence group PRJNA1402122_artemia_lab.
+- The authors analysed contigs of a CLC de novo assembly (88,367 contigs, BioStudies S-BSST3203) at |log2 fold change| >= 4 and FDR < 0.05 and report 933 juvenile and 19,957 adult differentially abundant contigs across all doses; AREE's gene-level counts on the RefSeq annotation are not comparable.
+- Artemia is a branchiopod crustacean used as a non-target ecotoxicology model and live feed in aquaculture, not an aquaculture species in the AREE sense; the records are harmonized to M. gigas through orthology across more than 500 million years of divergence, so only a minority of genes translate.

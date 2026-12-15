@@ -1,0 +1,51 @@
+study_id: AFRA_NEEM_JUVENILE_RNASEQ_PRJNA1402122
+doi: 10.1371/journal.pone.0348463
+accessions:
+  bioproject: PRJNA1402122
+  biostudies: S-BSST3203
+  pmid: '42579718'
+  pmcid: PMC13460601
+citation: 'Farlora R, Bustos P, Tine EM, Jeria E, Eapen A, Pillai P, Pino J, Brown DI, Whitlock K. Effects of neem extract on Artemia franciscana: Insights from high-throughput transcriptomics and phenotypic analysis. PLoS One. 2026;21(8):e0348463.'
+species: Artemia franciscana
+strain_population_family: Nauplii (instar I-II, 12-24 h post-hatch) hatched from A. franciscana cysts in artificial seawater at 35-40 ppt and 28 C, 14 h light / 10 h dark (Universidad de Valparaíso, Chile); cyst source not stated
+genome_assembly: GCF_032884065.1
+annotation_version: RS_2024_06
+assay_type: rnaseq
+tissue: whole_larva
+life_stage: larva
+experimental_treatment: 24 h static exposure of about 50 nauplii per well (2 ml, 24-well plates) to 200 ppm nominal neem kernel extract (NeemAzal technical, 25-50% azadirachtin A) in 0.5% DMSO; library labels AFLT2_1-3. 100, 300 and 400 ppm (AFLT1, AFLT3, AFLT4) are secondary contrasts
+control_condition: 0.5% DMSO in artificial seawater, same plates and duration; library labels AFLC1-3
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 200 ppm (mg/L) nominal total neem extract; the 24 h LC50 is 292 ppm (95% CI 258-332) and the EC50 for abnormal + dead 146 ppm, so about 17% of nauplii remain normal at 200 ppm
+  duration: 24 h, solution not renewed
+  timing: Acute exposure of first-instar nauplii
+phenotype: larval_viability
+phenotype_direction: Higher neem doses raise abnormal swimming and death of nauplii within 24 h (EC50 146 ppm, LC50 292 ppm); AREE records the transcriptional response at a dose below the LC50, not a tolerance phenotype
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 6
+biological_replication: 6 whole-nauplius libraries in the primary contrast, 3 control (AFLC1-3; SRR36802477, SRR36802476, SRR36802465) and 3 at 200 ppm (AFLT2_1-3; SRR36802448, SRR36802447, SRR36802446). Each library is one well of about 50 nauplii, collected whole on filter paper, so live, abnormal and dead animals are pooled. The deposit also holds 100, 300 and 400 ppm (3 wells each; 15 juvenile libraries in all).
+platform: Illumina NovaSeq 6000, 2 x 150 bp, unstranded TruSeq RNA v2 libraries (Novogene USA)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'All 33 PRJNA1402122 libraries (813,292,392 read pairs, 2 x 150 bp NovaSeq 6000, TruSeq RNA v2) were fetched as NCBI .sra archives that match NCBI''s size and MD5, converted with fastq-dump and fastp (read counts match SRA exactly) and quantified with Salmon 2.3.4 against GCF_032884065.1 (RS_2024_06; 33,992 transcripts of 18,583 genes) with the genome as decoys; every library is unstranded (IU). Expressed-SNP allele frequencies (4 million read pairs per library, scripts/check_replicate_genotypes.py) were compared within each life stage or sex: adult libraries (pools of three animals) differ by 0.187 (males, 702 sites) and 0.183 (females, 1,757 sites) within and between arms against 0.039-0.051 expected for one RNA, so every adult library is a separate pool; juvenile libraries (about 50 nauplii each, 1,638 sites) differ by 0.063 within and between arms against 0.051 for one RNA, as expected for large pools from one cyst population, and replicates of an arm are no closer than libraries of different arms. Juvenile libraries hold 19.6-30.4 M read pairs and map at 47.8-66.0% (31.6-50.6% to decoys); mapping falls with dose (controls 61.6-66.0%, 200 ppm 56.3-61.2%, 300-400 ppm 47.8-60.9%), consistent with dead and degrading animals in the higher-dose pools. AREE''s outlier rule (median VST correlation below the median minus three robust SDs) applied to the 15 juvenile libraries flags the three controls together, because the control arm differs from all 12 treated libraries (PC1 91-93% of variance in every dose fit), not one library; within the 6-library 200 ppm fit no library is flagged, and no library is left out. ~ condition (DESeq2 1.50.2 via tximport 1.38.2): 2,922 of 12,551 tested genes reach FDR < 0.05 at 200 ppm (1,413 higher, 1,509 lower), with modest effects (median |log2 fold change| 0.6; 22 genes at |log2 fold change| >= 4, the authors'' cut-off). The response grows with dose (2,291 genes at 100 ppm, 3,206 at 300 ppm, 3,421 at 400 ppm), and 96.5-99.3% of the 200 ppm genes keep their sign at the other doses (Spearman 0.76-0.83 genome-wide). 4,514 tested genes (860 significant) translate to M. gigas through the OrthoFinder v7 unique-target map (4,604 A. franciscana genes).'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1402122
+  - https://www.ebi.ac.uk/ena/browser/view/PRJNA1402122
+  - https://doi.org/10.1371/journal.pone.0348463
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13460601/
+  - https://www.ebi.ac.uk/biostudies/studies/S-BSST3203
+  curator: AREE contributors
+  curation_date: '2026-12-14'
+limitations:
+- Each library is one well of about 50 nauplii collected whole, including animals scored abnormal or dead, so expression mixes live, moribund and dead larvae in proportions that change with dose; falling mapping rates at 300-400 ppm fit RNA from dead animals. 200 ppm is the highest dose below the 24 h LC50 and is used as the primary contrast for that reason.
+- The three wells per arm come from one hatch and one plate set, so wells are replicates of the exposure but not of the cyst batch; expressed-SNP allele frequencies of 50-animal pools cannot distinguish separate wells from one population.
+- Neem concentrations are nominal mg/L of a commercial extract (25-50% azadirachtin A plus other azadirachtins, limonoids and fatty acids); azadirachtin was not measured, so doses are not comparable to studies that report azadirachtin.
+- Three pooled libraries per arm. The juvenile, male and female records come from one laboratory, one extract and one solvent, with separate controls; they share the dependence group PRJNA1402122_artemia_lab.
+- The authors analysed contigs of a CLC de novo assembly (88,367 contigs, BioStudies S-BSST3203) at |log2 fold change| >= 4 and FDR < 0.05 and report 933 juvenile and 19,957 adult differentially abundant contigs across all doses; AREE's gene-level counts on the RefSeq annotation are not comparable.
+- Artemia is a branchiopod crustacean used as a non-target ecotoxicology model and live feed in aquaculture, not an aquaculture species in the AREE sense; the records are harmonized to M. gigas through orthology across more than 500 million years of divergence, so only a minority of genes translate.

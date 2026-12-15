@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 55 real study entries, 5 synthesis strata, and 11 RefSeq reference assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 58 real study entries, 5 synthesis strata, and 12 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -723,6 +723,57 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122.tsv",
+      "identifier": "AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122",
+      "name": "AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122 \u2014 Artemia franciscana (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1402122 (pollutant_exposure; survival).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "survival",
+        "whole_body"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/AFRA_NEEM_JUVENILE_RNASEQ_PRJNA1402122.tsv",
+      "identifier": "AFRA_NEEM_JUVENILE_RNASEQ_PRJNA1402122",
+      "name": "AFRA_NEEM_JUVENILE_RNASEQ_PRJNA1402122 \u2014 Artemia franciscana (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1402122 (pollutant_exposure; larval_viability).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/AFRA_NEEM_JUVENILE_RNASEQ_PRJNA1402122.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "larval_viability",
+        "whole_larva"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/AFRA_NEEM_MALE_RNASEQ_PRJNA1402122.tsv",
+      "identifier": "AFRA_NEEM_MALE_RNASEQ_PRJNA1402122",
+      "name": "AFRA_NEEM_MALE_RNASEQ_PRJNA1402122 \u2014 Artemia franciscana (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1402122 (pollutant_exposure; survival).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/AFRA_NEEM_MALE_RNASEQ_PRJNA1402122.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "survival",
+        "whole_body"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
@@ -784,9 +835,9 @@
     {
       "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/tree/main/data/mappings/orthologs",
-      "identifier": "orthofinder3.1.5_9bivalves_4asteroids_1copepod_2026-12-11_v6",
-      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars, 1 copepod)",
-      "description": "Pairwise gene ortholog maps from 13 species to Magallana gigas.",
+      "identifier": "orthofinder3.1.5_9bivalves_4asteroids_1copepod_1branchiopod_2026-12-14_v7",
+      "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars, 1 copepod, 1 branchiopod)",
+      "description": "Pairwise gene ortholog maps from 14 species to Magallana gigas.",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",

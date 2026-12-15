@@ -16,8 +16,8 @@ GENE_ID_PATTERN = r"FKW44_\d{6}"
 MAPPING_EVIDENCE = "direct_locus_tag_from_genbank_tx2gene"
 TX2GENE = Path("data/reference/GCA_013387185.1/tx2gene.tsv")
 GFF = Path("data/reference/GCA_013387185.1/source/GCA_013387185.1_ASM1338718v1_genomic.gff.gz")
-ORTHOLOG_MAP = Path("data/mappings/orthologs/crog_to_mgigas_orthofinder_v6.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/crog_to_mgigas_orthofinder_v6_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/crog_to_mgigas_orthofinder_v7.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/crog_to_mgigas_orthofinder_v7_unique_targets.tsv")
 
 
 def genbank_annotations(gff_path=GFF):

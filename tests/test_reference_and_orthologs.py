@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_reference_catalog_resolves_bivalves_and_sea_stars():
     refs = list_references()
-    assert len(refs) == 11
+    assert len(refs) == 12
     assert get_reference_spec("aplan")["accession"] == "GCF_054643075.1"
     assert get_reference_spec("Acanthaster solaris")["accession"] == "GCF_054643075.1"
     assert get_reference_spec("Asterias amurensis")["species_code"] == "aamur"
@@ -34,6 +34,7 @@ def test_reference_catalog_resolves_bivalves_and_sea_stars():
     assert get_reference_spec("Crassostrea gigas")["accession"] == "GCF_963853765.1"
     assert get_reference_spec("crassostrea_virginica")["accession"] == "GCF_053477285.1"
     assert get_reference_spec("GCF_026571515.1")["species_code"] == "rphil"
+    assert get_reference_spec("brine shrimp")["species_code"] == "afran"
     with pytest.raises(KeyError):
         get_reference_spec("UNKNOWN_SP")
 
@@ -160,16 +161,16 @@ def test_ortholog_builders_cardinality_and_identifier_lookup(tmp_path):
     summaries = build_all_multispecies_maps(of_dir, all_out, species_codes=["cvirg"])
     assert len(summaries) == 1
     assert (all_out / "release_summary.tsv").exists()
-    assert (all_out / "cvirg_to_mgigas_orthofinder_v6.tsv").exists()
-    assert (all_out / "mgigas_orthogroups_v6.tsv.gz").exists()
+    assert (all_out / "cvirg_to_mgigas_orthofinder_v7.tsv").exists()
+    assert (all_out / "mgigas_orthogroups_v7.tsv.gz").exists()
 
 
 def test_committed_ortholog_release_integrity():
     ortho_dir = ROOT / "data" / "mappings" / "orthologs"
     summary = pd.read_csv(ortho_dir / "release_summary.tsv", sep="\t")
-    assert set(summary["species_code"]) == {"cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil", "airra", "aplan", "aamur", "poch", "phel", "crog"}
-    for code in ("cvirg", "airra", "aplan", "aamur", "poch", "phel", "crog"):
-        table = pd.read_csv(ortho_dir / "{}_to_mgigas_orthofinder_v6.tsv".format(code), sep="\t", usecols=[
+    assert set(summary["species_code"]) == {"cvirg", "medul", "mgall", "mcali", "mtros", "mmerc", "rphil", "airra", "aplan", "aamur", "poch", "phel", "crog", "afran"}
+    for code in ("cvirg", "airra", "aplan", "aamur", "poch", "phel", "crog", "afran"):
+        table = pd.read_csv(ortho_dir / "{}_to_mgigas_orthofinder_v7.tsv".format(code), sep="\t", usecols=[
             "feature_id_original", "feature_id_standardized", "mapping_confidence", "mapping_release",
             "orthogroup_single_copy_all_species",
         ])
@@ -178,18 +179,21 @@ def test_committed_ortholog_release_integrity():
             "one-to-one ortholog", "many-to-one ortholog", "one-to-many ortholog", "inferred"
         })
         assert set(table["mapping_release"]) == {DEFAULT_RELEASE}
-    index = pd.read_csv(ortho_dir / "mgigas_orthogroups_v6.tsv.gz", sep="\t",
+    index = pd.read_csv(ortho_dir / "mgigas_orthogroups_v7.tsv.gz", sep="\t",
                         usecols=["feature_id_standardized", "ortholog_reference"])
     assert len(index) == summary["mgigas_indexed_genes"].iloc[0]
     assert index["feature_id_standardized"].is_unique
-    assert not (ortho_dir / "mgigas_orthogroups_v6.tsv").exists()  # kept compressed, under GitHub's size limits
-    assert not any(list(ortho_dir.glob("*_v{}.tsv".format(old))) for old in (1, 2, 3, 4, 5))
-    poch = pd.read_csv(ortho_dir / "poch_to_mgigas_orthofinder_v6.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
+    assert not (ortho_dir / "mgigas_orthogroups_v7.tsv").exists()  # kept compressed, under GitHub's size limits
+    assert not any(list(ortho_dir.glob("*_v{}.tsv".format(old))) for old in (1, 2, 3, 4, 5, 6))
+    poch = pd.read_csv(ortho_dir / "poch_to_mgigas_orthofinder_v7.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
     assert poch["feature_id_original"].str.match(r"^POCH_M3ND50_g\d+$").all()
     assert set(poch["source_assembly"]) == {"GCA_010994315.2"}
-    phel = pd.read_csv(ortho_dir / "phel_to_mgigas_orthofinder_v6.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
+    phel = pd.read_csv(ortho_dir / "phel_to_mgigas_orthofinder_v7.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
     assert phel["feature_id_original"].str.match(r"^PHEL_51C59ZWFD_g\d+$").all()
     assert set(phel["source_assembly"]) == {"GCA_032158295.1"}
-    crog = pd.read_csv(ortho_dir / "crog_to_mgigas_orthofinder_v6.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
+    crog = pd.read_csv(ortho_dir / "crog_to_mgigas_orthofinder_v7.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
     assert crog["feature_id_original"].str.match(r"^FKW44_\d{6}$").all()
     assert set(crog["source_assembly"]) == {"GCA_013387185.1"}
+    afran = pd.read_csv(ortho_dir / "afran_to_mgigas_orthofinder_v7.tsv", sep="\t", usecols=["feature_id_original", "source_assembly"])
+    assert afran["feature_id_original"].str.match(r"^NCBI:GeneID:\d+$").all()
+    assert set(afran["source_assembly"]) == {"GCF_032884065.1"}

@@ -439,7 +439,7 @@ def export_jsonld_catalog(
             "@type": "Dataset",
             "@id": "{}/tree/main/data/mappings/orthologs".format(REPO_URL),
             "identifier": ORTHOLOG_RELEASE,
-            "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars, 1 copepod)",
+            "name": "OrthoFinder 3.1.5 Ortholog Mapping Release (9 bivalves, 4 sea stars, 1 copepod, 1 branchiopod)",
             "description": "Pairwise gene ortholog maps from {} species to Magallana gigas.".format(len(ortho_df)),
             "distribution": {
                 "@type": "DataDownload",

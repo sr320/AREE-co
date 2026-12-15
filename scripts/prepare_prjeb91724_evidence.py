@@ -8,7 +8,7 @@ genes that respond more after noise; negative effects respond less.
 
 Libraries are quantified against GCF_963676685.1 (RS_2025_02, catalog code medul). The processed
 table keeps M. edulis GeneIDs; `aree harmonize --mapping
-data/mappings/medul_to_mgigas_orthofinder_v6_unique_targets.tsv` translates them to Magallana gigas
+data/mappings/medul_to_mgigas_orthofinder_v7_unique_targets.tsv` translates them to Magallana gigas
 GeneIDs. That map keeps only orthologs whose oyster target no other M. edulis gene shares.
 """
 
@@ -28,8 +28,8 @@ QUALITY_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "pathogen_chall
                  "priming_cross_stress", "prime=anthropogenic_noise", "one_tank_per_treatment_cell",
                  "hybrid_mytilus_on_medulis_reference", "low_dose_nonpathogenic_vibrio",
                  "six_mussels_per_cell", "dependence_group=PRJEB91724_roslin_noise", "tissue=gill"]
-ORTHOLOG_MAP = Path("data/mappings/orthologs/medul_to_mgigas_orthofinder_v6.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/medul_to_mgigas_orthofinder_v6_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/medul_to_mgigas_orthofinder_v7.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/medul_to_mgigas_orthofinder_v7_unique_targets.tsv")
 
 
 def write_unique_target_mapping(ortholog_map=ORTHOLOG_MAP, output=UNIQUE_TARGET_MAP):

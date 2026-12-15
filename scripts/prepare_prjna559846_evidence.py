@@ -5,7 +5,7 @@ delousing drug (azamethiphos 8 ppb, deltamethrin 3 ppb or cypermethrin 5 ppb) wi
 the same strain, within strain (~ strain + condition), from Núñez-Acuña et al. (2020, Genes
 11:857). Strain D is left out by AREE's outlier rule, so the primary fit has 5 strains. Each library is one pool of five females. Reads are quantified against the submitters'
 gene models on GCA_013387185.1 (scripts/prepare_crog_reference.py). The processed table keeps FKW44_
-locus tags; `aree harmonize --mapping data/mappings/crog_to_mgigas_orthofinder_v6_unique_targets.tsv`
+locus tags; `aree harmonize --mapping data/mappings/crog_to_mgigas_orthofinder_v7_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs. That map (written by --write-unique-target-map) keeps
 only one-to-one and one-to-many orthologs whose oyster target no other C. rogercresseyi gene shares.
 """
