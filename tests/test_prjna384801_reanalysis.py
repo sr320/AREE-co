@@ -74,3 +74,22 @@ def test_harmonized_evidence_keeps_edulis_ids_and_maps_to_gigas():
     assert all(row["feature_id_standardized"] == targets[row["feature_id_original"]] for row in mapped)
     significant = [row for row in mapped if row["adjusted_p_value"] and float(row["adjusted_p_value"]) < 0.05]
     assert len(significant) == 3995
+
+
+def test_depth_sensitivity_strips_crlf_before_filtering_on_lane():
+    # The design sheets end lines with CRLF and lane is the last column, so a bare comparison never matches.
+    script = open("scripts/run_prjna384801_salmon.sh").read()
+    line = next(line for line in script.splitlines() if '$7 != "L004"' in line)
+    assert line.startswith("tr -d '\\r' <")
+
+
+def test_population_tables_match_the_record():
+    contrasts = {(row["fit"], row["contrast"]): int(row["significant_padj_lt_0.05"])
+                 for row in read_tsv("reports/analysis/PRJNA384801/population_contrasts.tsv")}
+    assert contrasts["primary", "omnibus_population_by_salinity"] == 272
+    assert contrasts["primary", "response_LL_minus_OP"] == 13
+    assert contrasts["deep_libraries", "omnibus_population_by_salinity"] == 150
+    genes = Counter(row["population"] for row in read_tsv("reports/analysis/PRJNA384801/population_response_genes.tsv"))
+    assert genes == {code: contrasts["primary", "response_{}_minus_others".format(code)] for code in ("LL", "MA", "OP")}
+    sets = read_tsv("reports/analysis/PRJNA384801/population_gene_sets.tsv")
+    assert {row["n"] for row in sets if row["libraries"] == "deep_libraries"} == {"22"}

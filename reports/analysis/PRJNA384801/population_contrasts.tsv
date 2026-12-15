@@ -1,0 +1,40 @@
+fit	contrast	genes_with_pvalue	significant_padj_lt_0.05	higher	lower
+primary	omnibus_population_by_salinity	14255	272		
+primary	response_LL	14255	2908	1548	1360
+primary	response_MA	14255	1773	1080	693
+primary	response_OP	14255	2843	1429	1414
+primary	response_LL_minus_MA	14255	293	177	116
+primary	response_LL_minus_OP	14255	13	11	2
+primary	response_OP_minus_MA	14255	142	60	82
+primary	response_LL_minus_others	14255	75	59	16
+primary	baseline_LL_minus_others	14255	158	76	82
+primary	response_MA_minus_others	14255	330	156	174
+primary	baseline_MA_minus_others	14255	163	59	104
+primary	response_OP_minus_others	14255	18	8	10
+primary	baseline_OP_minus_others	14255	26	18	8
+all_libraries	omnibus_population_by_salinity	14172	245		
+all_libraries	response_LL	14172	3114	1607	1507
+all_libraries	response_MA	14172	1765	1037	728
+all_libraries	response_OP	14172	2865	1350	1515
+all_libraries	response_LL_minus_MA	14172	245	145	100
+all_libraries	response_LL_minus_OP	14172	17	12	5
+all_libraries	response_OP_minus_MA	14172	137	54	83
+all_libraries	response_LL_minus_others	14172	64	52	12
+all_libraries	baseline_LL_minus_others	14172	142	65	77
+all_libraries	response_MA_minus_others	14172	306	147	159
+all_libraries	baseline_MA_minus_others	14172	150	52	98
+all_libraries	response_OP_minus_others	14172	20	10	10
+all_libraries	baseline_OP_minus_others	14172	26	19	7
+deep_libraries	omnibus_population_by_salinity	14149	150		
+deep_libraries	response_LL	14149	2267	1197	1070
+deep_libraries	response_MA	14149	1155	795	360
+deep_libraries	response_OP	14149	1442	764	678
+deep_libraries	response_LL_minus_MA	14149	162	89	73
+deep_libraries	response_LL_minus_OP	14149	10	8	2
+deep_libraries	response_OP_minus_MA	14149	82	43	39
+deep_libraries	response_LL_minus_others	14149	24	16	8
+deep_libraries	baseline_LL_minus_others	14149	58	26	32
+deep_libraries	response_MA_minus_others	14149	241	130	111
+deep_libraries	baseline_MA_minus_others	14149	267	67	200
+deep_libraries	response_OP_minus_others	14149	25	11	14
+deep_libraries	baseline_OP_minus_others	14149	36	29	7

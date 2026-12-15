@@ -1,0 +1,10 @@
+gene_set	genes	libraries	n	difference_at_33ppt	difference_at_33ppt_p	difference_in_response	difference_in_response_p	difference_at_5ppt	difference_at_5ppt_p
+cilia	118	primary	35	-0.6507	0.0006543	0.856	0.001781	0.2052	0.2559
+cilia	118	deep_libraries	22	-0.3086	0.1049	0.5631	0.03242	0.2545	0.1302
+germline	36	primary	35	-0.4618	0.006419	0.5847	0.01641	0.1229	0.459
+germline	36	deep_libraries	22	-0.2454	0.1647	0.5336	0.03121	0.2882	0.07293
+apoptosis	66	primary	35	0.1355	0.1477	0.02278	0.8651	0.1582	0.1077
+apoptosis	66	deep_libraries	22	0.1287	0.3392	-0.07199	0.6853	0.05674	0.6317
+chaperone	130	primary	35	-0.006133	0.8975	0.1543	0.03367	0.1482	0.005721
+chaperone	130	deep_libraries	22	0.0004373	0.9952	0.1487	0.1376	0.1492	0.032
+cilia (germline score as covariate)	118	primary	35	-0.2837	0.04431	0.3913	0.04975	0.1076	0.3913

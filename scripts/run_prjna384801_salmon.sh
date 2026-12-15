@@ -7,9 +7,11 @@
 # contigs come with no genome annotation to take decoys from, so the Salmon index has no decoys.
 #
 # Fits (all ~ lane + ... + condition; the three HiSeq lanes are unbalanced across groups):
-#   low_salinity/                     primary: 18 v 18, ~ lane + population + condition
-#   low_salinity_all_libraries/       the same with every library (identical unless QC excludes one)
-#   low_salinity_<population>/        6 v 6 within each population, ~ lane + condition
+#   low_salinity/                     primary: 18 v 17, ~ lane + population + condition
+#   low_salinity_all_libraries/       the same with every library (18 v 18)
+#   low_salinity_deep_libraries/      the same without the shallow libraries (22)
+#   low_salinity_<population>/        within each population, ~ lane + condition
+#   population*/                      ~ lane + population * condition on the same three sets
 set -euo pipefail
 
 if [[ $# -lt 1 || $# -gt 3 ]]; then
@@ -76,8 +78,17 @@ for population in "Marshall" "Oyster Point" "Loch Lomond"; do
 done
 
 # Sensitivity: only libraries sequenced past 5 M read pairs (drops lane L004 and two shallow L003 libraries).
-awk -F, 'NR == 1 || ($7 != "L004" && $1 !~ /^low_salinity_OP5_[13]$/)' "$ANALYSIS_ROOT/deseq2_samplesheet.csv" \
+# The design sheets have CRLF line endings, so strip them before comparing the last column (lane).
+tr -d '\r' < "$ANALYSIS_ROOT/deseq2_samplesheet.csv" | awk -F, 'NR == 1 || ($7 != "L004" && $1 !~ /^low_salinity_OP5_[13]$/)' \
   > "$ANALYSIS_ROOT/deseq2_samplesheet_deep.csv"
 Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$ANALYSIS_ROOT/deseq2_samplesheet_deep.csv" "$TX2GENE" \
   "$RESULTS_DIR/low_salinity_deep_libraries" --reference=control --test=low_salinity --replicates=0 \
   --covariate=lane+population "--ma-title=5 ppt versus 33 ppt, whole O. lurida, deep libraries only"
+
+# Do the populations respond differently? ~ lane + population * condition, with the same two sensitivity sets.
+for variant in "" "_all" "_deep"; do
+  suffix=$variant
+  if [[ -n "$variant" ]]; then suffix="${variant}_libraries"; fi
+  Rscript "$SCRIPT_DIR/run_prjna384801_population_deseq2.R" "$QUANT_DIR" "$ANALYSIS_ROOT/deseq2_samplesheet${variant}.csv" \
+    "$TX2GENE" "$RESULTS_DIR/population${suffix}"
+done
