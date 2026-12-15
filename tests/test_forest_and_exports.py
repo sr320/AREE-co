@@ -100,4 +100,4 @@ def test_database_exports_sqlite_parquet_and_jsonld(tmp_path):
     names = {r["name"] for r in pkg["resources"]}
     assert {"studies", "refseq_references", "harmonized_evidence", "synthesis_strata", "synthesis_meta"}.issubset(names)
     df_refs = pd.read_parquet(pq_dir / "refseq_references.parquet")
-    assert len(df_refs) == 12
+    assert len(df_refs) == 13
