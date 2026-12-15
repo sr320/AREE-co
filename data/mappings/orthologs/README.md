@@ -1,34 +1,35 @@
 # Multi-Species Ortholog Mapping Releases
 
-These are versioned gene-level ortholog maps. They translate fourteen annotations (eight aquaculture bivalves, four sea stars, one copepod and one branchiopod) to *Magallana gigas* (`GCF_963853765.1`, annotation `GCF_963853765.1-RS_2024_06`) GeneIDs. Eleven are RefSeq annotations, including the brine shrimp *Artemia franciscana* (`GCF_032884065.1`). The three others use gene models on GenBank assemblies: the authors' AUGUSTUS models for *Pisaster ochraceus* (`GCA_010994315.2`) and *Pycnopodia helianthoides* (`GCA_032158295.1`), and the submitter annotation distributed with the sea louse *Caligus rogercresseyi* assembly (`GCA_013387185.1`). The current release is `orthofinder3.1.5_9bivalves_4asteroids_1copepod_1branchiopod_2026-12-14_v7`. It comes from OrthoFinder 3.1.5 over the longest-isoform proteomes of all fifteen species, adding *A. franciscana* to the v6 all-against-all searches.
+These are versioned gene-level ortholog maps. They translate fifteen annotations (nine aquaculture bivalves, four sea stars, one copepod and one branchiopod) to *Magallana gigas* (`GCF_963853765.1`, annotation `GCF_963853765.1-RS_2024_06`) GeneIDs. Twelve are RefSeq annotations, including the brine shrimp *Artemia franciscana* (`GCF_032884065.1`) and the European flat oyster *Ostrea edulis* (`GCF_947568905.1`). The three others use gene models on GenBank assemblies: the authors' AUGUSTUS models for *Pisaster ochraceus* (`GCA_010994315.2`) and *Pycnopodia helianthoides* (`GCA_032158295.1`), and the submitter annotation distributed with the sea louse *Caligus rogercresseyi* assembly (`GCA_013387185.1`). The current release is `orthofinder3.1.5_10bivalves_4asteroids_1copepod_1branchiopod_2026-12-15_v8`. It comes from a full OrthoFinder 3.1.5 run over the longest-isoform proteomes of all sixteen species, adding *O. edulis* to v7.
 
 ## Files
 
-- `mgigas_orthogroups_v7.tsv.gz`: an orthogroup table anchored on *M. gigas* GeneIDs, with `25,505` indexed *M. gigas* genes across the 15 species. It is gzip-compressed (8.0 MB; 55 MB uncompressed, over GitHub's 50 MB warning) with no embedded timestamp, so a rebuild reproduces it byte for byte. `pandas.read_csv(path, sep="\t")`, R's `read.delim()` and `zcat` read it directly.
-- `<sp>_to_mgigas_orthofinder_v7.tsv`: one row per source gene. These tables are compatible with `aree.harmonize.identifiers.load_mapping`:
+- `mgigas_orthogroups_v8.tsv.gz`: an orthogroup table anchored on *M. gigas* GeneIDs, with `25,557` indexed *M. gigas* genes across the 16 species. It is gzip-compressed (10.3 MB; 71 MB uncompressed, over GitHub's 50 MB warning) with no embedded timestamp, so a rebuild reproduces it byte for byte. `pandas.read_csv(path, sep="\t")`, R's `read.delim()` and `zcat` read it directly.
+- `<sp>_to_mgigas_orthofinder_v8.tsv`: one row per source gene. These tables are compatible with `aree.harmonize.identifiers.load_mapping`:
 
   | Table | Species | Assembly | Genes mapped |
   |---|---|---|---:|
-  | `cvirg_to_mgigas_orthofinder_v7.tsv` | *Crassostrea virginica* | `GCF_053477285.1` | 23,645 |
-  | `medul_to_mgigas_orthofinder_v7.tsv` | *Mytilus edulis* | `GCF_963676685.1` | 20,985 |
-  | `mgall_to_mgigas_orthofinder_v7.tsv` | *Mytilus galloprovincialis* | `GCF_965363235.1` | 18,177 |
-  | `mcali_to_mgigas_orthofinder_v7.tsv` | *Mytilus californianus* | `GCF_021869535.1` | 17,266 |
-  | `mtros_to_mgigas_orthofinder_v7.tsv` | *Mytilus trossulus* | `GCF_036588685.1` | 20,464 |
-  | `mmerc_to_mgigas_orthofinder_v7.tsv` | *Mercenaria mercenaria* | `GCF_021730395.1` | 20,267 |
-  | `rphil_to_mgigas_orthofinder_v7.tsv` | *Ruditapes philippinarum* | `GCF_026571515.1` | 22,352 |
-  | `airra_to_mgigas_orthofinder_v7.tsv` | *Argopecten irradians* | `GCF_041381155.1` | 17,323 |
-  | `aplan_to_mgigas_orthofinder_v7.tsv` | *Acanthaster planci* | `GCF_054643075.1` | 11,736 |
-  | `aamur_to_mgigas_orthofinder_v7.tsv` | *Asterias amurensis* | `GCF_032118995.1` | 10,917 |
-  | `poch_to_mgigas_orthofinder_v7.tsv` | *Pisaster ochraceus* | `GCA_010994315.2` (Dryad doi:10.6071/M3ND50 models) | 12,042 |
-  | `phel_to_mgigas_orthofinder_v7.tsv` | *Pycnopodia helianthoides* | `GCA_032158295.1` (Dryad doi:10.5061/dryad.51c59zwfd models) | 12,466 |
-  | `crog_to_mgigas_orthofinder_v7.tsv` | *Caligus rogercresseyi* | `GCA_013387185.1` (submitter annotation, `FKW44_` locus tags) | 4,106 |
-  | `afran_to_mgigas_orthofinder_v7.tsv` | *Artemia franciscana* | `GCF_032884065.1` | 9,161 |
+  | `cvirg_to_mgigas_orthofinder_v8.tsv` | *Crassostrea virginica* | `GCF_053477285.1` | 23,479 |
+  | `medul_to_mgigas_orthofinder_v8.tsv` | *Mytilus edulis* | `GCF_963676685.1` | 20,903 |
+  | `mgall_to_mgigas_orthofinder_v8.tsv` | *Mytilus galloprovincialis* | `GCF_965363235.1` | 18,124 |
+  | `mcali_to_mgigas_orthofinder_v8.tsv` | *Mytilus californianus* | `GCF_021869535.1` | 17,238 |
+  | `mtros_to_mgigas_orthofinder_v8.tsv` | *Mytilus trossulus* | `GCF_036588685.1` | 20,251 |
+  | `mmerc_to_mgigas_orthofinder_v8.tsv` | *Mercenaria mercenaria* | `GCF_021730395.1` | 19,830 |
+  | `rphil_to_mgigas_orthofinder_v8.tsv` | *Ruditapes philippinarum* | `GCF_026571515.1` | 21,809 |
+  | `airra_to_mgigas_orthofinder_v8.tsv` | *Argopecten irradians* | `GCF_041381155.1` | 17,290 |
+  | `aplan_to_mgigas_orthofinder_v8.tsv` | *Acanthaster planci* | `GCF_054643075.1` | 11,768 |
+  | `aamur_to_mgigas_orthofinder_v8.tsv` | *Asterias amurensis* | `GCF_032118995.1` | 10,905 |
+  | `poch_to_mgigas_orthofinder_v8.tsv` | *Pisaster ochraceus* | `GCA_010994315.2` (Dryad doi:10.6071/M3ND50 models) | 11,993 |
+  | `phel_to_mgigas_orthofinder_v8.tsv` | *Pycnopodia helianthoides* | `GCA_032158295.1` (Dryad doi:10.5061/dryad.51c59zwfd models) | 12,444 |
+  | `crog_to_mgigas_orthofinder_v8.tsv` | *Caligus rogercresseyi* | `GCA_013387185.1` (submitter annotation, `FKW44_` locus tags) | 4,032 |
+  | `afran_to_mgigas_orthofinder_v8.tsv` | *Artemia franciscana* | `GCF_032884065.1` | 9,045 |
+  | `oedul_to_mgigas_orthofinder_v8.tsv` | *Ostrea edulis* | `GCF_947568905.1` | 22,018 |
 
 - `poch_phel_rbh_diamond.tsv`: a direct gene pairing between the two sister sea stars, *P. ochraceus* and *P. helianthoides*, outside the OrthoFinder release. `scripts/build_poch_phel_rbh.py` runs DIAMOND 2.2.9 blastp (`--sensitive`) both ways between the two `proteins_longest.fa` files and keeps reciprocal best hits by bitscore with e-value <= 1e-10 and at least 50% query coverage: 11,960 one-to-one pairs, median 86.5% identity. Of the 5,646 *P. ochraceus* genes that are also single-copy in both species within an *M. gigas*-anchored v5 orthogroup (checked at v5), 99.7% get the same partner. It is used only by `scripts/compare_sswd_records.py`, not for harmonization.
 - `release_summary.tsv`: mapping counts per species, broken down by cardinality.
 - `proteome_manifest.tsv`: the input checksums for the OrthoFinder FASTA files, one row per species. It gives the RefSeq `protein.faa` and `feature_table.txt` md5s, the number of genes kept and the md5 of each staged FASTA. The *A. franciscana* row is a RefSeq proteome like the other catalog species. The *P. ochraceus*, *P. helianthoides* and *C. rogercresseyi* rows have no RefSeq files: their `protein_faa_md5` and `fasta_md5` are both the md5 of `proteins_longest.fa` from `scripts/prepare_poch_augustus_reference.py`, `scripts/prepare_phel_augustus_reference.py` and `scripts/prepare_crog_reference.py`, and their gene IDs are `POCH_M3ND50_g<N>`, `PHEL_51C59ZWFD_g<N>` and `FKW44_<NNNNNN>`.
 
-The bay scallop map is the route by which the Chilean scallop records (`APUR_*`, cross-mapped to *A. irradians*) reach *M. gigas* GeneIDs. The copepod map is sparse (4,106 of 19,128 genes): the submitter models are fragmentary (median protein 94 aa) and copepods and bivalves diverged over 500 million years ago. The brine shrimp map covers 9,161 of 15,504 *A. franciscana* genes; its unique-target map (`data/mappings/afran_to_mgigas_orthofinder_v7_unique_targets.tsv`) keeps 4,604, the route by which the `AFRA_*` records reach *M. gigas*.
+The bay scallop map is the route by which the Chilean scallop records (`APUR_*`, cross-mapped to *A. irradians*) reach *M. gigas* GeneIDs. The copepod map is sparse (4,032 of 19,128 genes): the submitter models are fragmentary (median protein 94 aa) and copepods and bivalves diverged over 500 million years ago. The brine shrimp map covers 9,045 of 15,504 *A. franciscana* genes; its unique-target map (`data/mappings/afran_to_mgigas_orthofinder_v8_unique_targets.tsv`) keeps 4,611, the route by which the `AFRA_*` records reach *M. gigas*. The flat oyster map covers 22,018 of 27,763 *O. edulis* genes (13,140 one-to-one); its unique-target map (`data/mappings/oedul_to_mgigas_orthofinder_v8_unique_targets.tsv`) keeps 14,343. It is the route by which *Ostrea* records reach *M. gigas*: `OLUR_*` (*O. lurida*, no annotated genome) quantifies against the authors' de novo transcriptome, assigns contigs to *O. edulis* genes by DIAMOND (`data/mappings/olur_gse98355_to_oedul_diamond_v1.tsv`) and then translates through this map.
 
 ## Cardinality Rules
 
@@ -38,19 +39,28 @@ Every `feature_id_original` appears at most once in each pairwise release table:
 - `1:M` (`one-to-many ortholog`): one source gene that maps to multiple *M. gigas* co-orthologs. `feature_id_standardized` takes the lowest numeric *M. gigas* GeneID, and `candidate_mgigas_gene_ids` keeps all targets.
 - `M:N` (`inferred`): multiple source genes and multiple *M. gigas* co-orthologs. These rows are tagged `inferred` and record all candidate *M. gigas* GeneIDs.
 
-`orthogroup_single_copy_all_species` flags orthogroups that are single-copy in all fifteen species (`331` orthogroups, against `467` across v6's fourteen and `2,546` across v5's thirteen; the fragmentary copepod models are missing from or duplicated in most of them). The flag does not change the cardinality labels, which come from the pairwise OrthoFinder orthologue tables.
+`orthogroup_single_copy_all_species` flags orthogroups that are single-copy in all sixteen species (`324` orthogroups, against `331` across v7's fifteen, `467` across v6's fourteen and `2,546` across v5's thirteen; the fragmentary copepod models are missing from or duplicated in most of them). The flag does not change the cardinality labels, which come from the pairwise OrthoFinder orthologue tables.
 
 Because `M:1` and `M:N` rows send several source genes to one *M. gigas* GeneID, a harmonized study mapped through these tables can carry more than one row per standardized feature.
 
 ## How the release was built
 
-1. Stage the proteomes. `scripts/prepare_orthofinder_proteomes.py --output-dir proteomes --download-dir <cache>` downloads each catalog species' RefSeq `protein.faa` and `feature_table.txt` and verifies their md5s. It keeps the longest protein per NCBI GeneID, breaking ties by the lowest protein accession. It writes `<species_code>.fa` with the bare GeneID as each header. For v6, `--species` named the ten RefSeq codes above plus `mgigas`, and `--custom-proteome` added *P. ochraceus* (`poch=data/reference/GCA_010994315.2/proteins_longest.fa`, 21,775 genes), *P. helianthoides* (`phel=data/reference/GCA_032158295.1/proteins_longest.fa`, 23,464 genes) and *C. rogercresseyi* (`crog=data/reference/GCA_013387185.1/proteins_longest.fa`, 19,128 genes). For v7, `--species afran` staged *A. franciscana* alone (`GCF_032884065.1-RS_2024_06`, 15,504 genes) into a separate `new_species/` directory. The fourteen older FASTA files are those of v6 (same md5s in `proteome_manifest.tsv`).
-2. Run OrthoFinder. v6 ran `orthofinder -f proteomes -t 8 -a 4 -n 14sp` from the directory that holds `proteomes/`, with the defaults: DIAMOND search, MSA gene trees, and MCL inflation 1.2. v7 adds the new species to a copy of that run's `WorkingDirectory`, so only the searches involving *A. franciscana* are new: `orthofinder -b <copy of Results_14sp/WorkingDirectory> -f new_species -t 8 -a 4 -n 15sp`. Orthogroups, gene trees and orthologues are then inferred afresh for all fifteen species.
-3. Build the maps: `scripts/build_multispecies_ortholog_maps.py --orthofinder-dir <...>/Results_15sp --output-dir data/mappings/orthologs`.
+1. Stage the proteomes. `scripts/prepare_orthofinder_proteomes.py --output-dir proteomes --download-dir <cache>` downloads each catalog species' RefSeq `protein.faa` and `feature_table.txt` and verifies their md5s. It keeps the longest protein per NCBI GeneID, breaking ties by the lowest protein accession. It writes `<species_code>.fa` with the bare GeneID as each header. For v6, `--species` named the ten RefSeq codes above plus `mgigas`, and `--custom-proteome` added *P. ochraceus* (`poch=data/reference/GCA_010994315.2/proteins_longest.fa`, 21,775 genes), *P. helianthoides* (`phel=data/reference/GCA_032158295.1/proteins_longest.fa`, 23,464 genes) and *C. rogercresseyi* (`crog=data/reference/GCA_013387185.1/proteins_longest.fa`, 19,128 genes). For v7, `--species afran` staged *A. franciscana* alone (`GCF_032884065.1-RS_2024_06`, 15,504 genes) into a separate `new_species/` directory. For v8, all sixteen were staged again in one directory (`--species` with `mgigas` and the twelve RefSeq codes above, plus the three `--custom-proteome` files), adding *O. edulis* (`GCF_947568905.1-RS_2023_05`, 27,763 genes); the fifteen older FASTA files have the same md5s as in v7.
+2. Run OrthoFinder. v6 ran `orthofinder -f proteomes -t 8 -a 4 -n 14sp` from the directory that holds `proteomes/`, with the defaults: DIAMOND search, MSA gene trees, and MCL inflation 1.2. v7 added *A. franciscana* to a copy of that run's `WorkingDirectory` (`orthofinder -b <copy of Results_14sp/WorkingDirectory> -f new_species -t 8 -a 4 -n 15sp`). The v7 working directory was not kept, so v8 is a full run: `orthofinder -f proteomes -t 8 -a 4 -n 16sp`.
+3. Build the maps: `scripts/build_multispecies_ortholog_maps.py --orthofinder-dir <...>/Results_16sp --output-dir data/mappings/orthologs`.
 
-Software: OrthoFinder 3.1.5 was installed from the GitHub release tarball `orthofinder-3.1.5.tar.gz`, sha256 `d292dc7ca650de6940996c980917f183366c873fe834cef81515f159e2a41bc5`. The other tools came from bioconda/conda-forge: DIAMOND 2.2.9, FAMSA 2.4.1, FastTree 2.2.0, VeryFastTree 4.0.5, MCL 22.282 and Python 3.11.18. The v7 run took 1 h 6 min on 8 threads (Apple silicon, osx-arm64; the full v6 run took 3 h 28 min). OrthoFinder assigned 376,471 genes (94.5%) to 25,181 orthogroups, and 1,978 of those orthogroups contain all fifteen species; 91.2% of *A. franciscana* genes are assigned. STRIDE again placed the root on the copepod branch, with *A. franciscana* next; unrooted, the two crustaceans group together between the sea stars and the bivalves, consistent with Pancrustacea once the root is put on the sea star branch. Within the sea stars and bivalves the topology is unchanged from v6.
+Software: OrthoFinder 3.1.5 was installed from the GitHub release tarball `orthofinder-3.1.5.tar.gz`, sha256 `d292dc7ca650de6940996c980917f183366c873fe834cef81515f159e2a41bc5`. The other tools came from bioconda/conda-forge: DIAMOND 2.2.9, FAMSA 2.4.1, FastTree 2.2.0, VeryFastTree 4.0.5, MCL 22.282 and Python 3.11.18. The full v8 run took 4 h 44 min on 8 threads (Apple silicon, osx-arm64; the incremental v7 run took 1 h 6 min). OrthoFinder assigned 403,594 genes (94.7%) to 25,253 orthogroups, and 1,981 of those orthogroups contain all sixteen species; 96.7% of *O. edulis* genes are assigned. STRIDE again placed the root on the copepod branch, with *A. franciscana* next. *O. edulis* is sister to the two Crassostreidae (*M. gigas* and *C. virginica*), as expected for Ostreidae.
 
-## Changes from v6
+## Changes from v7
+
+v7 was `orthofinder3.1.5_9bivalves_4asteroids_1copepod_1branchiopod_2026-12-14_v7`, with the same species minus *Ostrea edulis*. For the fourteen partner species shared with v7:
+- Map sizes change by -543 to +32 genes (-2.4% to +0.3%); the two clams lose most (*M. mercenaria* -2.2%, *R. philippinarum* -2.4%).
+- 92.3-95.1% of genes in both releases keep the same *M. gigas* target (93.0% for the copepod).
+- 92.5-98.9% of v7 one-to-one pairs keep the same target (96.0-98.9% without the copepod). *C. virginica* gains one-to-one pairs (12,588 to 13,556), probably because a third oyster species helps resolve co-orthologs.
+
+The twenty-two records harmonized through v7 unique-target maps (three `AFRA_*`, five `APLA_*`, two `APUR_*`, five `POCH_*`, three `PHEL_*`, two `MGAL_*`, and the `CROG_*` and `MEDU_*` records) were re-harmonized through the v8 maps. Their rows and effect sizes are unchanged, and 97.3-99.3% of the genes translated in both releases keep the same target (94.6% for `CROG_*`). Translated genes change by -0.5% to +0.3%. The unique-target maps become *A. irradians* 10,727 (from 10,742), *A. planci* 7,102 (7,108), *P. ochraceus* 6,986 (7,007), *P. helianthoides* 6,651 (6,602), *C. rogercresseyi* 2,235 (2,230), *M. edulis* 10,624 (10,641), *M. galloprovincialis* 10,736 (10,768) and *A. franciscana* 4,611 (4,604); the new *O. edulis* map keeps 14,343.
+
+## Changes from v6 to v7
 
 v6 was `orthofinder3.1.5_9bivalves_4asteroids_1copepod_2026-12-11_v6`, with the same species minus *Artemia franciscana*. For the thirteen partner species shared with v6:
 - Map sizes change by -60 to +504 genes (-0.5% to +2.3%).

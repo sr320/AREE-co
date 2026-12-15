@@ -509,3 +509,43 @@ references:
       genomic_fna:
         filename: GCF_965363235.1_xbMytGall1.hap1.1_genomic.fna.gz
         url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/965/363/235/GCF_965363235.1_xbMytGall1.hap1.1/GCF_965363235.1_xbMytGall1.hap1.1_genomic.fna.gz
+  GCF_947568905.1:
+    accession: GCF_947568905.1
+    species: Ostrea edulis
+    species_code: oedul
+    synonyms:
+    - European flat oyster
+    - flat oyster
+    ncbi_taxid: 37623
+    assembly_id: xbOstEdul1.1
+    annotation_release: GCF_947568905.1-RS_2023_05
+    source_base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/
+    tx2gene_genes: 35282
+    tx2gene_transcripts: 68637
+    files:
+      rna_fna:
+        filename: GCF_947568905.1_xbOstEdul1.1_rna.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_rna.fna.gz
+        md5: e949fb8d139fc4cb986eaaa33694dc29
+        sha256: 041c51d39a769b295f42730ce941a0427a806ff7d6bfce5139c658cd5fcc009c
+      genomic_gtf:
+        filename: GCF_947568905.1_xbOstEdul1.1_genomic.gtf.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_genomic.gtf.gz
+        md5: 6a953d16a50f248e22df7ac95856dde3
+        sha256: bf2e20e1db9be29b09445d6e26304c8ba04d5d4830d8702cde23c2a5acb1e0da
+      protein_faa:
+        filename: GCF_947568905.1_xbOstEdul1.1_protein.faa.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_protein.faa.gz
+        md5: c282582c14019431d77e62c1a2de0243
+        sha256: 3516f0f1a2e581daa68b241f900b5cd9326c1c1b2af876ec498f4d3db9cde6a8
+      feature_table_txt:
+        filename: GCF_947568905.1_xbOstEdul1.1_feature_table.txt.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_feature_table.txt.gz
+        md5: 96b63d503faefd3d1534cb7380280d2b
+        sha256: bad8b6c92a085d6662764cc9a1e3f4de736ca36e88d708bb413b50107bd06874
+      genomic_gff:
+        filename: GCF_947568905.1_xbOstEdul1.1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_genomic.gff.gz
+      genomic_fna:
+        filename: GCF_947568905.1_xbOstEdul1.1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_genomic.fna.gz

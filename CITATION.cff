@@ -47,6 +47,35 @@ references:
     description: BioProject PRJNA1437503
 - type: article
   authors:
+  - family-names: Farlora
+    given-names: R
+  - family-names: Bustos
+    given-names: P
+  - family-names: Tine
+    given-names: EM
+  - family-names: Jeria
+    given-names: E
+  - family-names: Eapen
+    given-names: A
+  - family-names: Pillai
+    given-names: P
+  - family-names: Pino
+    given-names: J
+  - family-names: Brown
+    given-names: DI
+  - family-names: Whitlock
+    given-names: K
+  title: 'Effects of neem extract on Artemia franciscana: Insights from high-throughput
+    transcriptomics and phenotypic analysis'
+  journal: PLoS One
+  year: 2026
+  doi: 10.1371/journal.pone.0348463
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1402122
+    description: BioProject PRJNA1402122
+- type: article
+  authors:
   - family-names: Morin
     given-names: M
   - family-names: Jönsson
@@ -842,6 +871,27 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA466718
     description: BioProject PRJNA466718
+- type: article
+  authors:
+  - family-names: Maynard
+    given-names: A
+  - family-names: Bible
+    given-names: JM
+  - family-names: Pespeni
+    given-names: MH
+  - family-names: Sanford
+    given-names: E
+  - family-names: Evans
+    given-names: TG
+  title: Transcriptomic responses to extreme low salinity among locally adapted populations
+    of Olympia oyster (Ostrea lurida)
+  journal: Mol Ecol
+  year: 2018
+  doi: 10.1111/mec.14863
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA384801
+    description: BioProject PRJNA384801
 - type: article
   authors:
   - family-names: Prentice

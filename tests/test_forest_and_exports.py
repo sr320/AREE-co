@@ -58,14 +58,14 @@ def test_database_exports_sqlite_parquet_and_jsonld(tmp_path):
 
     info = export_sqlite(db_path, root=ROOT)
     assert info["tables"]["studies"] >= 30
-    assert info["tables"]["refseq_references"] == 12
+    assert info["tables"]["refseq_references"] == 13
     assert info["tables"]["harmonized_evidence"] > 100000
     assert info["tables"]["synthesis_strata"] == 5
 
     conn = sqlite3.connect(str(db_path))
     try:
         n_refs = conn.execute("SELECT COUNT(*) FROM refseq_references").fetchone()[0]
-        assert n_refs == 12
+        assert n_refs == 13
         top = conn.execute(
             "SELECT feature_id_standardized FROM synthesis_meta WHERE stratum_id = 'acute_heat_response_gill' LIMIT 5"
         ).fetchall()
