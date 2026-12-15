@@ -3,8 +3,9 @@
 # waterborne Vibrio splendidus bath, 3 controls) against the GCF_965363235.1 RefSeq gentrome with genome
 # decoys, then fit V. splendidus against control.
 #
-# Fits: vibrio_bath/ (primary: all 3 v 3); vibrio_bath_without_<sample>/ (each library left out in
-# turn, refitting on the primary gene set, because with 3 v 3 one mussel can drive the contrast).
+# Fits: vibrio_bath/ (primary: 3 controls v 2 infected, without the QC outlier vibrio_I2);
+# vibrio_bath_all_libraries/ (3 v 3); vibrio_bath_all_libraries_without_<sample>/ (each library left out
+# of the 3 v 3 fit in turn, refitting on its gene set, because with 3 v 3 one mussel can drive the contrast).
 set -euo pipefail
 
 if [[ $# -lt 1 || $# -gt 3 ]]; then
@@ -56,9 +57,14 @@ done
 python "$SCRIPT_DIR/summarize_salmon_qc.py" --quant-dir "$QUANT_DIR" \
   --design-sheet "$DESIGN_SHEET" --output "$QUANT_DIR/salmon_qc_summary.tsv"
 
-Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$DESIGN_SHEET" "$TX2GENE" \
-  "$RESULTS_DIR/vibrio_bath" --reference=control --test=vibrio --replicates=3 "$MA_TITLE"
-tail -n +2 "$DESIGN_SHEET" | cut -d, -f1 | while read -r sample; do
-  Rscript "$SCRIPT_DIR/run_deseq2_leave_one_out.R" "$RESULTS_DIR/vibrio_bath/vibrio_vs_control_dds.rds" "$sample" \
-    "$RESULTS_DIR/vibrio_bath/vibrio_vs_control_deseq2_all_genes.tsv" "$RESULTS_DIR/vibrio_bath_without_$sample" vibrio
+# The primary fit leaves out the QC outlier named in prepare_prjna1227433_fastqs.py (3 v 2);
+# vibrio_bath_all_libraries keeps every library (3 v 3) and is the base for the leave-one-out fits.
+for variant in "" "_all"; do
+  Rscript "$SCRIPT_DIR/run_salmon_tximport_deseq2.R" "$QUANT_DIR" "$ANALYSIS_ROOT/deseq2_samplesheet${variant}.csv" \
+    "$TX2GENE" "$RESULTS_DIR/vibrio_bath${variant:+_all_libraries}" --reference=control --test=vibrio --replicates=0 "$MA_TITLE"
+done
+tail -n +2 "$ANALYSIS_ROOT/deseq2_samplesheet_all.csv" | cut -d, -f1 | while read -r sample; do
+  Rscript "$SCRIPT_DIR/run_deseq2_leave_one_out.R" "$RESULTS_DIR/vibrio_bath_all_libraries/vibrio_vs_control_dds.rds" "$sample" \
+    "$RESULTS_DIR/vibrio_bath_all_libraries/vibrio_vs_control_deseq2_all_genes.tsv" \
+    "$RESULTS_DIR/vibrio_bath_all_libraries_without_$sample" vibrio
 done

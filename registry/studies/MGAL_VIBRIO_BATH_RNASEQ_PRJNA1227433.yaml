@@ -23,15 +23,15 @@ phenotype: "immune_responsiveness"
 phenotype_direction: "The source treats a broad hemocyte transcriptional response (recognition, inflammation, oxidative stress, apoptosis inhibition) as an effective immune response and the near-absent response of clams as susceptibility; no survival or bacterial-load outcome is linked to the sequenced mussels, so AREE records the hemocyte response to V. splendidus, not a measured resistance phenotype"
 phenotype_units: null
 resilience_classification: "stress_response"
-sample_size: 6
-biological_replication: "6 paired-end hemocyte libraries from 6 mussels, 3 V. splendidus-exposed (SRR32479296-SRR32479298) and 3 controls (SRR32479299-SRR32479301), one mussel per library according to the BioSamples. The BioProject also holds 6 cockle and 6 clam libraries in the same 3 v 3 design (SRR32479288-SRR32479295, SRR32479302-SRR32479305); they are not part of this record because neither species has an annotated RefSeq reference in AREE's catalog. Whether infected and control mussels shared tanks is not stated in the open metadata."
+sample_size: 5
+biological_replication: "Sample size counts the 5 libraries of the primary fit (3 controls v 2 infected mussels); vibrio_I2 (SRR32479297) is left out as a QC outlier, and the 3 v 3 fit is kept beside it. 6 paired-end hemocyte libraries from 6 mussels, 3 V. splendidus-exposed (SRR32479296-SRR32479298) and 3 controls (SRR32479299-SRR32479301), one mussel per library according to the BioSamples. The BioProject also holds 6 cockle and 6 clam libraries in the same 3 v 3 design (SRR32479288-SRR32479295, SRR32479302-SRR32479305); they are not part of this record because neither species has an annotated RefSeq reference in AREE's catalog. Whether infected and control mussels shared tanks is not stated in the open metadata."
 platform: "Illumina NovaSeq 6000, 2 x 151 bp (SRA reports 302 bp per spot); library selection RANDOM per SRA, kit not stated in the open metadata"
 data_availability:
   raw: true
-  processed: false
-  status: "public"
-quality_control_status: "not_started"
-analysis_status: "registered"
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 6 libraries (67,862,541 read pairs, 10.1-12.1 M per library) were fetched as NCBI .sra archives that match NCBI's size and MD5, converted with fastq-dump and fastp (read counts match SRA exactly) and quantified with Salmon 2.3.4 against GCF_965363235.1 (RS_2025_08) with the genome as decoys. 62.5-74.6% of fragments map and every library is stranded reverse (ISR). Infected mussels do not lose host reads to bacteria: their mapping rates (64.9-74.6%) are at or above the controls' (62.5-63.7%). Expressed-SNP allele frequencies (4 million read pairs per library, scripts/check_replicate_genotypes.py, 1,031 sites at depth >= 30 in all 6 libraries) put every pair of libraries 0.18-0.22 apart against 0.04 for two libraries of one RNA, so the six are distinct mussels. AREE's outlier rule (median VST correlation below the median minus three robust SDs, 0.932 in the 3 v 3 fit) flags vibrio_I2 (0.923): it alone carries PC1 (52% of variance), has the lowest DESeq2 size factor (0.53) and the highest mapping rate (74.6%), so the primary fit leaves it out. ~ condition (DESeq2 1.50.2 via tximport 1.38.2), 3 controls v 2 infected mussels: of 14,336 genes that pass the count filter, 884 reach FDR < 0.05 (580 higher and 304 lower after the bath; |log2 fold change| 0.39-9.0, median 1.25). The 3 v 3 fit with vibrio_I2 finds 912; 706 genes are significant in both, all in the same direction, and log2 fold changes correlate 0.88. Leaving each library out of the 3 v 3 fit in turn keeps 622-854 significant genes, every gene significant in the full fit keeps its sign, and log2 fold changes correlate 0.87-0.94. The strongest responses are anti-apoptotic and stress-signalling genes: all 8 significant baculoviral IAP repeat genes rise (BIRC7-A-like log2 fold change 5.4, BIRC3-like 4.9), with DNA damage-inducible transcript 4 (4.3), egl nine homolog 1 (3.8) and transmembrane protein 205 (7.4); toll-like receptor 4 (-3.1), cytochrome P450 7A1 (-5.1) and a multidrug and toxin extrusion protein (-5.8) fall. This matches the authors' report of apoptosis inhibition in infected mussel hemocytes. 7,842 tested genes (428 significant: 287 higher, 141 lower) translate to M. gigas through the OrthoFinder v7 unique-target map (10,768 M. galloprovincialis genes)."
+analysis_status: "raw_reanalysis_harmonized"
 provenance:
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1227433"
@@ -41,9 +41,9 @@ provenance:
   curator: "AREE contributors"
   curation_date: "2026-12-14"
 limitations:
-  - "3 v 3 mussels. With so few animals, one atypical mussel can drive the contrast, so AREE's outlier rule and the expressed-SNP check that each library is a different mussel should be run before the record is used."
+  - "3 v 3 mussels, and the primary fit is 3 v 2 after vibrio_I2 fails AREE's outlier rule. With 2 infected animals the response rests on few individuals; the 3 v 3 fit and leave-one-out refits keep the direction of every significant gene, but effect sizes are less certain than the p-values suggest."
   - "The paper is not open access, so V. splendidus strain, dose, tank arrangement and RNA-seq library preparation could not be read; the record leaves those fields open until the methods are checked."
   - "Library depth is modest (10.1-12.1 million read pairs per library)."
-  - "Hemolymph RNA can carry Vibrio and other bacterial reads; the authors used them for metatranscriptomics and dual RNA-seq, and found a high Vibrio load in clams. Mapping rates should be compared between infected and control mussels."
+  - "Hemolymph RNA can carry Vibrio and other bacterial reads; the authors used them for metatranscriptomics and dual RNA-seq, and found a high Vibrio load in clams. Mapping rates do not fall in infected mussels (64.9-74.6% against 62.5-63.7%), so bacterial reads do not displace host reads."
   - "Same laboratory (IIM-CSIC, Vigo), species, tissue and pathogen as MGAL_VIBRIO_PRIMING_RNASEQ_PRJNA466718, but a separate experiment with different animals, a waterborne rather than intramuscular route and a later collection (2022); the two records should be compared rather than treated as replicates of one design."
   - "Only the mussel arm is registered. The cockle and clam arms would need reference entries (C. edule GCA_947846245.1 and R. decussatus GCA_977926895.1 are GenBank chromosome assemblies without annotation) before they could be reanalysed."

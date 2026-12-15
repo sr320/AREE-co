@@ -25,8 +25,12 @@ from aree.raw.sra import check_free_space, convert_run, load_locations, verify_s
 DEFAULT_MANIFEST = Path("data/manifests/MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433_runs.tsv")
 DEFAULT_LOCATIONS = Path("data/manifests/MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433_sra_locations.tsv")
 EXPECTED_CONDITIONS = {"control": 3, "vibrio": 3}
-# Libraries left out of the DESeq2 design sheet after QC (none so far).
-EXCLUDED_SAMPLES = set()
+# Libraries left out of the primary design sheet after QC; deseq2_samplesheet_all.csv keeps them.
+# vibrio_I2 falls below median - 3 x 1.4826 x MAD (0.932) of the median VST correlation with the
+# other 5 libraries in the all-libraries fit (0.923). It alone carries PC1 (52% of variance), has the
+# lowest DESeq2 size factor (0.53) and the highest mapping rate (74.6% against 62.5-66.2%), so the
+# all-libraries fit (3 v 3) is reported beside the primary 3 v 2.
+EXCLUDED_SAMPLES = {"vibrio_I2"}
 DESIGN_COLUMNS = ("individual",)
 
 

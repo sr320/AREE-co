@@ -723,6 +723,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433.tsv",
+      "identifier": "MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433",
+      "name": "MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433 \u2014 Mytilus galloprovincialis (pathogen_challenge)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1227433 (pathogen_challenge; immune_responsiveness).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_VIBRIO_BATH_RNASEQ_PRJNA1227433.tsv"
+      },
+      "variableMeasured": [
+        "pathogen_challenge",
+        "immune_responsiveness",
+        "hemocytes"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122.tsv",
       "identifier": "AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122",
       "name": "AFRA_NEEM_FEMALE_RNASEQ_PRJNA1402122 \u2014 Artemia franciscana (pollutant_exposure)",
