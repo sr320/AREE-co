@@ -35,7 +35,7 @@ def test_summary_matches_its_counts_and_the_harmonized_record(row):
 
 def test_every_checked_record_reports_the_result_and_only_weak_ones_are_flagged():
     studies = {row["study_id"] for row in ROWS}
-    assert len(studies) == 13
+    assert len(studies) == 15
     assert {row["study_id"] for row in ROWS if int(row["at_least_real"])} == set(FLAGS)
     readme = Path("reports/analysis/label_shuffles/README.md").read_text()
     for study_id in studies:

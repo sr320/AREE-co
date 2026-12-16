@@ -1,0 +1,594 @@
+tissue	scucc_gene	description	lfc_3h	padj_3h	lfc_7d	padj_7d	same_direction
+heart	NCBI:GeneID:134230876	uncharacterized LOC134230876	3.771	8.016e-29	-2.433	7.044e-15	False
+heart	NCBI:GeneID:134231119	uncharacterized LOC134231119	3.69	8.656e-28	-2.637	0.001883	False
+heart	NCBI:GeneID:134241802	5-hydroxytryptamine receptor 2-like	2.649	1.425e-18	-1.134	0.02301	False
+heart	NCBI:GeneID:134239363	uncharacterized LOC134239363	1.634	3.967e-13	-0.8662	0.0007607	False
+heart	NCBI:GeneID:134265740	melatonin receptor type 1B-A-like	1.976	1.133e-08	-1.361	0.004181	False
+heart	NCBI:GeneID:134265507	steroid 17-alpha-hydroxylase/17,20 lyase-like	2.286	2.151e-07	-2.435	3.803e-05	False
+heart	NCBI:GeneID:134237500	uncharacterized LOC134237500	1.556	2.764e-07	-2.716	2.195e-05	False
+heart	NCBI:GeneID:134251444	cysteine sulfinic acid decarboxylase-like	1.609	2.817e-07	4.049	1.239e-15	True
+heart	NCBI:GeneID:134275374	dnaJ homolog subfamily B member 1-like	1.351	9.915e-07	-1.32	0.04081	False
+heart	NCBI:GeneID:134252873	early growth response protein 2-like	2.316	1.769e-05	-1.018	0.0213	False
+heart	NCBI:GeneID:134240671	uncharacterized LOC134240671	2.455	4.781e-05	-1.38	0.0366	False
+heart	NCBI:GeneID:134256857	cytochrome P450 2H2-like	1.468	0.0001484	0.9688	0.03586	True
+heart	NCBI:GeneID:134273348	WD repeat and FYVE domain-containing protein 3-like	-0.4593	0.001044	0.6314	0.04927	False
+heart	NCBI:GeneID:134251170	neuropeptide FF receptor 1-like	1.51	0.001127	-1.125	0.04482	False
+heart	NCBI:GeneID:134255783	acyl-CoA dehydrogenase family member 10-like	0.5259	0.001211	-0.6904	0.04068	False
+heart	NCBI:GeneID:134233991	PR domain zinc finger protein 10-like	0.7326	0.001511	1.644	5.375e-06	True
+heart	NCBI:GeneID:134228423	AAC-rich mRNA clone AAC4 protein-like	-1.172	0.004919	-2.595	0.003681	True
+heart	NCBI:GeneID:134283845	sushi, von Willebrand factor type A, EGF and pentraxin domain-containing protein 1-like	0.4418	0.00586	1.305	1.132e-07	True
+heart	NCBI:GeneID:134281141	protein SLC31A2-like	1.381	0.00586	-1.239	0.03134	False
+heart	NCBI:GeneID:134240171	cholecystokinin receptor type A-like	1.087	0.006063	-1.108	0.02007	False
+heart	NCBI:GeneID:134233048	zinc finger protein 271-like	0.7336	0.006063	0.9266	0.02034	True
+heart	NCBI:GeneID:134246974	uncharacterized LOC134246974	-1.484	0.006484	-3.903	1.048e-06	True
+heart	NCBI:GeneID:134251003	uncharacterized LOC134251003	0.773	0.006484	1.112	0.01114	True
+heart	NCBI:GeneID:134231383	calcitonin gene-related peptide type 1 receptor-like	1.165	0.006595	-1.016	0.03933	False
+heart	NCBI:GeneID:134268027	growth arrest and DNA damage-inducible protein GADD45 beta-like	1.066	0.01161	-1.189	0.0339	False
+heart	NCBI:GeneID:134258396	fos-related antigen 1-like	0.7151	0.0177	-1.141	0.04707	False
+heart	NCBI:GeneID:134229572	orexin receptor type 2-like	1.615	0.02507	-0.9767	0.0214	False
+heart	NCBI:GeneID:134283818	SEC14-like protein 1	0.367	0.02666	0.969	0.0001899	True
+heart	NCBI:GeneID:134281972	F-box/LRR-repeat protein fbxl-1-like	0.651	0.02899	-1.271	0.03004	False
+heart	NCBI:GeneID:134278726	uncharacterized LOC134278726	-2.388	0.02996	-2.955	0.03864	True
+heart	NCBI:GeneID:134234341	uncharacterized LOC134234341	1.726	0.03013	-3.266	1.311e-06	False
+heart	NCBI:GeneID:134276750	cholecystokinin receptor-like	2.028	0.03164	-1.02	0.04169	False
+heart	NCBI:GeneID:134239439	uncharacterized LOC134239439	2.332	0.03184	-1.634	0.03289	False
+heart	NCBI:GeneID:134269466	uncharacterized LOC134269466	1.045	0.03436	1.794	0.0004649	True
+heart	NCBI:GeneID:134238221	toll-like receptor 13	1.081	0.03437	-0.6712	0.04873	False
+heart	NCBI:GeneID:134255006	RING finger protein 24-like	0.6978	0.03689	1.27	2.511e-06	True
+heart	NCBI:GeneID:134260616	ubiquitin-associated protein 1-like	0.5153	0.04007	0.9231	0.004773	True
+heart	NCBI:GeneID:134228894	putative defense protein 3	-1.457	0.04083	-2.207	0.0001022	True
+heart	NCBI:GeneID:134233925	N-alpha-acetyltransferase 15, NatA auxiliary subunit-like	-0.3945	0.04438	0.5031	0.03404	False
+heart	NCBI:GeneID:134235938	carbohydrate sulfotransferase 15-like	-0.7353	0.04895	-1.751	1.239e-15	True
+heart	NCBI:GeneID:134281590	uncharacterized LOC134281590	-0.6389	0.04909	-0.8674	0.009388	True
+heart	NCBI:GeneID:134229513	protein cereblon-like	0.6288	0.0495	1.123	0.008641	True
+hemocyte	NCBI:GeneID:134260419	uncharacterized LOC134260419	-2.266	2.699e-08	-1.021	0.005393	True
+hemocyte	NCBI:GeneID:134229594	alpha-crystallin A chain-like	-3.356	2.405e-07	1.441	0.01431	False
+hemocyte	NCBI:GeneID:134252682	MFS-type transporter SLC18B1-like	1.844	1.519e-06	0.7964	0.02832	True
+hemocyte	NCBI:GeneID:134279033	uncharacterized LOC134279033	-3.373	1.519e-06	-1.2	0.001211	True
+hemocyte	NCBI:GeneID:134256177	uncharacterized LOC134256177	-2.138	4.81e-06	-1.031	0.0009688	True
+hemocyte	NCBI:GeneID:134236011	uncharacterized LOC134236011	1.887	5.096e-06	1.335	0.003982	True
+hemocyte	NCBI:GeneID:134251696	uncharacterized LOC134251696	-1.814	7.259e-06	-1.514	0.004849	True
+hemocyte	NCBI:GeneID:134228507	myophilin-like	-1.544	1.353e-05	-0.9709	0.01049	True
+hemocyte	NCBI:GeneID:134274405	oxysterol-binding protein-related protein 8-like	1.595	5.626e-05	0.5181	0.04679	True
+hemocyte	NCBI:GeneID:134268795	protein kreg-1-like	-1.629	5.665e-05	-1.134	0.0001703	True
+hemocyte	NCBI:GeneID:134281400	uncharacterized LOC134281400	-1.618	5.665e-05	-0.8052	0.0003657	True
+hemocyte	NCBI:GeneID:134278846	RUN and FYVE domain-containing protein 2-like	1.403	5.893e-05	0.6609	0.008105	True
+hemocyte	NCBI:GeneID:134241186	uncharacterized LOC134241186	1.619	7.28e-05	0.9946	0.02584	True
+hemocyte	NCBI:GeneID:134258777	uncharacterized LOC134258777	1.037	9.506e-05	0.7248	0.0001036	True
+hemocyte	NCBI:GeneID:134230373	BTB/POZ domain-containing protein 6-like	-1.238	0.0001059	-1.126	0.04225	True
+hemocyte	NCBI:GeneID:134269690	serine/arginine-rich splicing factor 2-like	-1.42	0.0001145	-1.097	0.0003604	True
+hemocyte	NCBI:GeneID:134244281	lon protease homolog 2, peroxisomal-like	1.213	0.0001145	0.5607	0.02078	True
+hemocyte	NCBI:GeneID:134277117	centrosomal protein of 290 kDa-like	3.136	0.0001613	1.427	0.04792	True
+hemocyte	NCBI:GeneID:134245456	ecto-NOX disulfide-thiol exchanger 2-like	0.9366	0.0002244	0.7564	0.00502	True
+hemocyte	NCBI:GeneID:134278876	ornithine decarboxylase antizyme 1-like	-1.452	0.0002695	-0.8323	0.0343	True
+hemocyte	NCBI:GeneID:134281757	dehydrodolichyl diphosphate synthase complex subunit DHDDS-like	-1.028	0.0002859	-0.7495	0.04001	True
+hemocyte	NCBI:GeneID:134276404	uncharacterized LOC134276404	2.757	0.0002926	1.632	0.02863	True
+hemocyte	NCBI:GeneID:134274921	guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-7-like	-1.362	0.0002926	-0.5913	0.01131	True
+hemocyte	NCBI:GeneID:134274754	nuclear receptor 2C2-associated protein-like	-1.669	0.0003032	-0.8832	0.01623	True
+hemocyte	NCBI:GeneID:134269988	uncharacterized LOC134269988	-1.866	0.00031	-1.186	2.562e-05	True
+hemocyte	NCBI:GeneID:134255805	uncharacterized LOC134255805	2.382	0.0003188	2.156	0.004502	True
+hemocyte	NCBI:GeneID:134238483	large ribosomal subunit protein eL33-like	-1.726	0.0003219	-2.65	0.006489	True
+hemocyte	NCBI:GeneID:134283728	UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 1-like	-1.052	0.0003357	-1.206	0.01329	True
+hemocyte	NCBI:GeneID:134230876	uncharacterized LOC134230876	2.04	0.0003516	-2.433	7.044e-15	False
+hemocyte	NCBI:GeneID:134231023	costars family protein ABRACL-like	-1.749	0.0003653	-0.8642	0.01135	True
+hemocyte	NCBI:GeneID:134239877	ATP-binding cassette sub-family F member 2-like	-0.9821	0.0003663	-0.9672	0.0009339	True
+hemocyte	NCBI:GeneID:134239583	coiled-coil domain-containing protein 171-like	1.309	0.0003719	1.444	8.569e-05	True
+hemocyte	NCBI:GeneID:134262503	RNA-binding protein 5-like	1.393	0.0003755	0.6921	0.003987	True
+hemocyte	NCBI:GeneID:134254815	mitochondrial import inner membrane translocase subunit Tim9-like	-2.125	0.0003797	-1.006	0.0343	True
+hemocyte	NCBI:GeneID:134265001	uncharacterized LOC134265001	-1.289	0.0003811	-0.6589	0.04436	True
+hemocyte	NCBI:GeneID:134279499	calcium-dependent protein kinase C-like	0.9284	0.0004145	0.4586	0.0105	True
+hemocyte	NCBI:GeneID:134265347	mRNA turnover protein 4 homolog	-1.483	0.000427	-0.9757	0.001229	True
+hemocyte	NCBI:GeneID:134228579	uncharacterized LOC134228579	-1.67	0.000427	-0.9798	0.009233	True
+hemocyte	NCBI:GeneID:134259681	uncharacterized LOC134259681	-1.693	0.000427	-0.7548	0.01013	True
+hemocyte	NCBI:GeneID:134254481	anamorsin homolog	-0.7357	0.0004303	-0.587	0.03582	True
+hemocyte	NCBI:GeneID:134261649	uncharacterized LOC134261649	1.185	0.0004466	1.74	4.548e-09	True
+hemocyte	NCBI:GeneID:134236576	uncharacterized LOC134236576	-2.777	0.0004526	-0.9989	0.001589	True
+hemocyte	NCBI:GeneID:134273176	zinc finger protein 37 homolog	1.069	0.0004614	1.312	5.62e-06	True
+hemocyte	NCBI:GeneID:134274331	uncharacterized LOC134274331	-1.908	0.0004759	-1.221	1.428e-05	True
+hemocyte	NCBI:GeneID:134276002	uncharacterized LOC134276002	-1.249	0.0005156	-0.6145	0.04165	True
+hemocyte	NCBI:GeneID:134233448	multiple epidermal growth factor-like domains protein 6	2.952	0.0005279	1.893	0.04191	True
+hemocyte	NCBI:GeneID:134230200	protein unc-93 homolog A-like	1.335	0.0005339	1.544	8.263e-11	True
+hemocyte	NCBI:GeneID:134277409	serine/threonine-protein kinase TNNI3K-like	-1.504	0.0005817	-1.853	0.01049	True
+hemocyte	NCBI:GeneID:134248539	serine/arginine-rich splicing factor 2-like	-1.21	0.0006218	-1.085	3.325e-06	True
+hemocyte	NCBI:GeneID:134242188	thyroglobulin-like	-3.023	0.000624	-1.471	0.006733	True
+hemocyte	NCBI:GeneID:134278882	uncharacterized LOC134278882	-1.42	0.0006262	-0.7669	0.02707	True
+hemocyte	NCBI:GeneID:134276710	histone H3.3A	-1.215	0.0006551	-0.68	0.001836	True
+hemocyte	NCBI:GeneID:134262369	histone-arginine methyltransferase CARMER-like	-0.6104	0.0006701	-0.8391	0.0003054	True
+hemocyte	NCBI:GeneID:134265267	uncharacterized LOC134265267	-2.376	0.0006736	-1.319	0.00993	True
+hemocyte	NCBI:GeneID:134236207	protein FAM136A-like	-1.516	0.0006836	-0.975	0.04858	True
+hemocyte	NCBI:GeneID:134239353	uncharacterized LOC134239353	-2.377	0.000753	-1.456	0.01689	True
+hemocyte	NCBI:GeneID:134249393	vacuolar protein sorting-associated protein 29	-1.336	0.000825	-0.7767	0.03289	True
+hemocyte	NCBI:GeneID:134240492	helicase with zinc finger domain 2-like	-4.771	0.0008301	7.59	0.03549	False
+hemocyte	NCBI:GeneID:134241269	ubiquitin-like protein 4A	-1.658	0.0008479	-0.8605	0.002177	True
+hemocyte	NCBI:GeneID:134230961	eukaryotic translation initiation factor 3 subunit F-like	-1.285	0.0008736	-0.9624	0.01127	True
+hemocyte	NCBI:GeneID:134243319	uncharacterized protein DDB_G0287625-like	1.033	0.0008945	0.85	0.0007711	True
+hemocyte	NCBI:GeneID:134275802	MICOS complex subunit Mic10-like	-1.594	0.0009895	-0.9136	0.03935	True
+hemocyte	NCBI:GeneID:134249724	peptidyl-tRNA hydrolase 2, mitochondrial-like	-1.699	0.0009895	-1.461	0.0004394	True
+hemocyte	NCBI:GeneID:134280837	eukaryotic translation initiation factor 5A-1-like	-1.113	0.001036	-0.6845	0.01087	True
+hemocyte	NCBI:GeneID:134276651	glycine-rich protein-like	-4.641	0.001059	-1.791	0.0002041	True
+hemocyte	NCBI:GeneID:134247626	myosin-2 essential light chain-like	-1.752	0.001063	-0.9437	0.00556	True
+hemocyte	NCBI:GeneID:134233991	PR domain zinc finger protein 10-like	1.392	0.001132	1.644	5.375e-06	True
+hemocyte	NCBI:GeneID:134273130	YLP motif-containing protein 1-like	0.9398	0.001139	0.5331	0.01524	True
+hemocyte	NCBI:GeneID:134281590	uncharacterized LOC134281590	-1.361	0.00118	-0.8674	0.009388	True
+hemocyte	NCBI:GeneID:134261580	uncharacterized LOC134261580	-1.558	0.001211	-0.6744	0.04665	True
+hemocyte	NCBI:GeneID:134277969	ATP synthase lipid-binding protein, mitochondrial-like	-1.701	0.001224	-1.155	0.004506	True
+hemocyte	NCBI:GeneID:134236611	rho-related GTP-binding protein RhoE-like	-1.687	0.001224	-1.089	0.01099	True
+hemocyte	NCBI:GeneID:134255834	40-kDa huntingtin-associated protein-like	-0.7903	0.001232	-0.8793	4.32e-05	True
+hemocyte	NCBI:GeneID:134256722	prefoldin subunit 2-like	-1.175	0.001232	-0.7494	0.00903	True
+hemocyte	NCBI:GeneID:134262129	translocon-associated protein subunit delta-like	-1.598	0.001236	-1.101	0.001923	True
+hemocyte	NCBI:GeneID:134266088	uncharacterized LOC134266088	-5.924	0.001236	-1.379	0.02098	True
+hemocyte	NCBI:GeneID:134251532	uncharacterized LOC134251532	-1.403	0.001243	-1.073	0.004369	True
+hemocyte	NCBI:GeneID:134245257	asparagine--tRNA ligase, cytoplasmic-like	-0.849	0.001278	-1.082	0.003911	True
+hemocyte	NCBI:GeneID:134245118	NEDD8-conjugating enzyme Ubc12	-1.007	0.001324	-0.4237	0.04262	True
+hemocyte	NCBI:GeneID:134271569	methionine-R-sulfoxide reductase B1-like	-1.725	0.001462	-0.7439	0.01215	True
+hemocyte	NCBI:GeneID:134277673	chromodomain Y-like protein	1.118	0.001481	0.8245	0.003375	True
+hemocyte	NCBI:GeneID:134255232	uncharacterized LOC134255232	-1.348	0.001484	0.6932	0.04523	False
+hemocyte	NCBI:GeneID:134277798	serine/threonine-protein phosphatase 6 catalytic subunit	-0.895	0.001586	-0.6984	0.00176	True
+hemocyte	NCBI:GeneID:134258652	proline-rich transmembrane protein 1-like	-1.797	0.00174	-1.419	0.02211	True
+hemocyte	NCBI:GeneID:134250682	cell division control protein 42 homolog	-1.698	0.001864	-1.039	0.03012	True
+hemocyte	NCBI:GeneID:134239528	uncharacterized LOC134239528	-1.807	0.001919	-1.32	3.338e-05	True
+hemocyte	NCBI:GeneID:134253950	myotrophin-like	-1.639	0.001986	-0.9588	0.00022	True
+hemocyte	NCBI:GeneID:134228894	putative defense protein 3	-2.186	0.002012	-2.207	0.0001022	True
+hemocyte	NCBI:GeneID:134279093	ATP-dependent RNA helicase DDX19A-like	-0.8449	0.002076	-0.3874	0.03081	True
+hemocyte	NCBI:GeneID:134254099	dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit dad1-like	-1.679	0.002091	-1.137	0.03671	True
+hemocyte	NCBI:GeneID:134241331	uncharacterized LOC134241331	-1.616	0.002239	-0.6891	0.009533	True
+hemocyte	NCBI:GeneID:134252795	ubiquitin-conjugating enzyme E2-17 kDa	-1.266	0.002249	-0.4928	0.04697	True
+hemocyte	NCBI:GeneID:134275895	uncharacterized LOC134275895	1.19	0.002317	1.391	1.644e-07	True
+hemocyte	NCBI:GeneID:134274828	small nuclear ribonucleoprotein F	-1.669	0.002333	-1.213	0.001375	True
+hemocyte	NCBI:GeneID:134270352	microtubule nucleation factor SSNA1-like	-1.579	0.002341	-0.7948	0.0004607	True
+hemocyte	NCBI:GeneID:134254651	zinc finger protein Xfin-like	1.139	0.002363	1.206	0.02468	True
+hemocyte	NCBI:GeneID:134233485	myosin regulatory light polypeptide 9-like	-1.624	0.002385	-1.015	0.0003667	True
+hemocyte	NCBI:GeneID:134249159	zinc finger and BTB domain-containing protein 18-like	0.5479	0.002398	0.6153	0.02574	True
+hemocyte	NCBI:GeneID:134283065	transmembrane protein 208-like	-1.207	0.002414	-1.294	5.378e-06	True
+hemocyte	NCBI:GeneID:134274076	luc7-like protein 3	1.161	0.002415	0.755	0.02637	True
+hemocyte	NCBI:GeneID:134245167	mitochondrial import receptor subunit TOM22 homolog	-1.231	0.002478	-0.6701	0.009632	True
+hemocyte	NCBI:GeneID:134283455	1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase classes I and II-like	1.404	0.002478	1.013	0.00936	True
+hemocyte	NCBI:GeneID:134248555	cytochrome b5-like	-1.541	0.002478	-0.8325	0.01016	True
+hemocyte	NCBI:GeneID:134256863	glia maturation factor beta-like	-1.603	0.0025	-0.7714	0.01979	True
+hemocyte	NCBI:GeneID:134282699	histone H3.3A	-1.24	0.0025	-0.8709	0.02684	True
+hemocyte	NCBI:GeneID:134281747	ATP synthase subunit O, mitochondrial-like	-1.448	0.0025	-0.8756	0.02206	True
+hemocyte	NCBI:GeneID:134258865	actophorin-like	-2.968	0.0025	1.048	0.03729	False
+hemocyte	NCBI:GeneID:134245274	synaptotagmin-1-like	-4.029	0.002548	-1.67	0.001315	True
+hemocyte	NCBI:GeneID:134262497	uncharacterized LOC134262497	-1.44	0.002578	-1.156	0.004568	True
+hemocyte	NCBI:GeneID:134228348	major egg antigen-like	-3.327	0.002582	1.855	4.171e-06	False
+hemocyte	NCBI:GeneID:134231165	uncharacterized sodium-dependent transporter HI_0736-like	-1.714	0.002629	-1.473	0.006529	True
+hemocyte	NCBI:GeneID:134266560	large ribosomal subunit protein mL66-like	-1.348	0.002629	-0.8574	0.02864	True
+hemocyte	NCBI:GeneID:134233334	acyl-CoA-binding protein-like	-1.204	0.002629	-0.7894	0.02333	True
+hemocyte	NCBI:GeneID:134240872	serine/arginine-rich splicing factor 1-like	-0.8205	0.002648	-1.267	8.495e-07	True
+hemocyte	NCBI:GeneID:134277787	uncharacterized LOC134277787	-1.42	0.002713	-0.846	0.03014	True
+hemocyte	NCBI:GeneID:134234369	uncharacterized LOC134234369	1.61	0.00275	1.308	0.006587	True
+hemocyte	NCBI:GeneID:134267631	uncharacterized LOC134267631	1.772	0.002773	1.291	0.001263	True
+hemocyte	NCBI:GeneID:134264702	zinc finger protein 532-like	1.376	0.002774	1.574	0.01173	True
+hemocyte	NCBI:GeneID:134279490	intraflagellar transport protein 27 homolog	-1.337	0.002774	-0.8298	0.01734	True
+hemocyte	NCBI:GeneID:134239661	uncharacterized LOC134239661	-1.436	0.002811	-0.6442	0.0409	True
+hemocyte	NCBI:GeneID:134266063	transport and Golgi organization protein 1 homolog	1.075	0.002895	0.6924	0.003537	True
+hemocyte	NCBI:GeneID:134275871	uncharacterized LOC134275871	-1.638	0.00293	-0.7722	0.04151	True
+hemocyte	NCBI:GeneID:134275576	thioredoxin domain-containing protein 17-like	-1.616	0.002954	-0.7523	0.02149	True
+hemocyte	NCBI:GeneID:134238467	eukaryotic initiation factor 4A-I-like	-0.8475	0.002954	-0.7718	0.02675	True
+hemocyte	NCBI:GeneID:134229740	uncharacterized LOC134229740	-1.451	0.00296	-0.8126	0.02527	True
+hemocyte	NCBI:GeneID:134245985	uncharacterized LOC134245985	-1.452	0.003035	-1.205	9.649e-08	True
+hemocyte	NCBI:GeneID:134278230	chondroitin proteoglycan-2-like	-2.032	0.003043	-2.956	0.04316	True
+hemocyte	NCBI:GeneID:134253918	large ribosomal subunit protein bL32m-like	-1.41	0.003097	-0.8198	0.01505	True
+hemocyte	NCBI:GeneID:134271250	protein ZNRD2-like	-1.611	0.003144	-0.7832	0.003735	True
+hemocyte	NCBI:GeneID:134270026	eukaryotic translation initiation factor 3 subunit G-like	-0.9391	0.003144	-0.6768	0.01382	True
+hemocyte	NCBI:GeneID:134234300	ubiA prenyltransferase domain-containing protein 1-like	-1.035	0.003306	-0.9461	0.03565	True
+hemocyte	NCBI:GeneID:134270976	uncharacterized LOC134270976	-1.647	0.003362	-0.5844	0.00246	True
+hemocyte	NCBI:GeneID:134244812	dual specificity protein kinase splB-like	0.8992	0.003453	0.476	0.002706	True
+hemocyte	NCBI:GeneID:134235938	carbohydrate sulfotransferase 15-like	-1.248	0.003467	-1.751	1.239e-15	True
+hemocyte	NCBI:GeneID:134230873	uncharacterized LOC134230873	-1.65	0.003483	-0.6188	0.04326	True
+hemocyte	NCBI:GeneID:134282633	uncharacterized LOC134282633	-2.82	0.003577	-3.971	8.032e-05	True
+hemocyte	NCBI:GeneID:134275374	dnaJ homolog subfamily B member 1-like	0.7809	0.003624	-1.32	0.04081	False
+hemocyte	NCBI:GeneID:134235172	aquaporin AQPAe.a-like	-2.892	0.003637	-1.151	0.01872	True
+hemocyte	NCBI:GeneID:134245792	small nuclear ribonucleoprotein G-like	-1.472	0.003653	-0.771	0.04735	True
+hemocyte	NCBI:GeneID:134245602	uncharacterized LOC134245602	-2.101	0.003656	-1.88	0.01119	True
+hemocyte	NCBI:GeneID:134241502	adenylate kinase 2, mitochondrial-like	-1.145	0.00366	-1.341	0.0009212	True
+hemocyte	NCBI:GeneID:134265630	Golgi to ER traffic protein 4 homolog	-0.983	0.003696	-0.5064	0.003218	True
+hemocyte	NCBI:GeneID:134231576	barrier-to-autointegration factor-like	-1.248	0.003795	-0.6828	0.01715	True
+hemocyte	NCBI:GeneID:134229726	tubulin polymerization-promoting protein family member 2-like	-2.166	0.003796	1.385	9.428e-06	False
+hemocyte	NCBI:GeneID:134273557	cytochrome b-c1 complex subunit 6, mitochondrial-like	-1.511	0.003796	-0.6381	0.04123	True
+hemocyte	NCBI:GeneID:134236076	large ribosomal subunit protein mL63-like	-1.748	0.003838	-0.7419	0.01282	True
+hemocyte	NCBI:GeneID:134275186	zinc finger protein Xfin-like	1.335	0.003839	1.48	5.001e-06	True
+hemocyte	NCBI:GeneID:134249186	uncharacterized protein YwbO-like	-1.001	0.00385	-0.9735	0.004113	True
+hemocyte	NCBI:GeneID:134235203	ATP synthase subunit d, mitochondrial-like	-1.321	0.00394	-0.6879	0.02921	True
+hemocyte	NCBI:GeneID:134233581	N-acetylglucosamine-1-phosphodiester alpha-N-acetylglucosaminidase-like	0.7926	0.00404	0.9028	0.00791	True
+hemocyte	NCBI:GeneID:134270340	NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 5-like	-1.585	0.004068	-0.7542	0.007675	True
+hemocyte	NCBI:GeneID:134240735	DCC-interacting protein 13-alpha-like	0.8609	0.004089	0.8118	8.884e-05	True
+hemocyte	NCBI:GeneID:134236395	NADH dehydrogenase [ubiquinone] iron-sulfur protein 4, mitochondrial-like	-1.463	0.004175	-0.5826	0.03039	True
+hemocyte	NCBI:GeneID:134251606	small ribosomal subunit protein bS21m-like	-1.719	0.004175	-1.525	0.00125	True
+hemocyte	NCBI:GeneID:134229732	small ribosomal subunit protein uS2-like	-1.422	0.004202	-0.8323	0.03564	True
+hemocyte	NCBI:GeneID:134269671	mitochondrial import receptor subunit TOM20 homolog	-1.311	0.004202	-0.7147	0.02649	True
+hemocyte	NCBI:GeneID:134270971	zinc finger FYVE domain-containing protein 26-like	1.519	0.004247	1.396	1.406e-09	True
+hemocyte	NCBI:GeneID:134228973	circularly permutated Ras protein 1-like	-0.5826	0.004276	-0.5269	0.03378	True
+hemocyte	NCBI:GeneID:134280775	protein IMPACT-B-like	-1.257	0.004332	-1.187	0.00411	True
+hemocyte	NCBI:GeneID:134280865	1-deoxyxylulose-5-phosphate synthase YajO-like	-0.8982	0.004348	-1.078	0.0005964	True
+hemocyte	NCBI:GeneID:134268152	protein Abitram-like	-1.767	0.004355	-1.638	0.01114	True
+hemocyte	NCBI:GeneID:134252038	F-actin-capping protein subunit beta-like	-1.127	0.004399	-0.6	0.04387	True
+hemocyte	NCBI:GeneID:134251068	ATP synthase subunit gamma, mitochondrial-like	-1.219	0.004533	-0.7305	0.01125	True
+hemocyte	NCBI:GeneID:134266796	large ribosomal subunit protein bL27m-like	-1.437	0.004603	-1.013	0.002832	True
+hemocyte	NCBI:GeneID:134235297	peptidyl-prolyl cis-trans isomerase B-like	-1.596	0.004637	-1.674	7.189e-10	True
+hemocyte	NCBI:GeneID:134262161	zinc finger protein 62 homolog	0.9652	0.00464	0.9926	0.006587	True
+hemocyte	NCBI:GeneID:134255899	uncharacterized LOC134255899	-0.8381	0.004671	-0.9628	0.01985	True
+hemocyte	NCBI:GeneID:134278248	RNA-binding protein 15-like	0.6981	0.00468	0.5783	0.04923	True
+hemocyte	NCBI:GeneID:134262659	E3 ubiquitin-protein ligase RNF123-like	1.054	0.004765	1.162	0.02265	True
+hemocyte	NCBI:GeneID:134257472	epididymal secretory glutathione peroxidase-like	-1.403	0.004849	-0.9364	0.01185	True
+hemocyte	NCBI:GeneID:134266064	ABC transporter F family member 4-like	1.109	0.004923	0.8848	0.0005981	True
+hemocyte	NCBI:GeneID:134278249	actin-related protein 2/3 complex subunit 4-like	-1.347	0.004932	-0.5362	0.01241	True
+hemocyte	NCBI:GeneID:134265184	sororin-B-like	-1.125	0.005048	0.8572	0.01065	False
+hemocyte	NCBI:GeneID:134266473	uncharacterized LOC134266473	-2.192	0.005058	-1.438	0.04425	True
+hemocyte	NCBI:GeneID:134238369	uncharacterized LOC134238369	-1.463	0.005059	-0.7247	0.01324	True
+hemocyte	NCBI:GeneID:134252921	TBC1 domain family member 9-like	0.9318	0.005087	0.7413	0.00777	True
+hemocyte	NCBI:GeneID:134253313	NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 5, mitochondrial-like	-1.316	0.0051	-0.8345	0.003129	True
+hemocyte	NCBI:GeneID:134263281	glutathione S-transferase 3, mitochondrial-like	-1.157	0.005118	-1.064	0.001345	True
+hemocyte	NCBI:GeneID:134251445	actin-related protein 2/3 complex subunit 3-like	-1.033	0.005118	-0.6772	0.008159	True
+hemocyte	NCBI:GeneID:134270038	uncharacterized LOC134270038	0.8882	0.005152	1.177	0.004271	True
+hemocyte	NCBI:GeneID:134279501	PAT complex subunit Asterix-like	-1.228	0.005194	-0.5725	0.01871	True
+hemocyte	NCBI:GeneID:134271726	rab-like protein 3	-1.522	0.005206	-0.9051	0.01979	True
+hemocyte	NCBI:GeneID:134270024	transcriptional protein SWT1-like	1.016	0.005223	1.62	0.008369	True
+hemocyte	NCBI:GeneID:134255769	glyoxylate reductase/hydroxypyruvate reductase-like	-2.951	0.005288	1.552	0.003574	False
+hemocyte	NCBI:GeneID:134254765	uncharacterized LOC134254765	-2.909	0.005338	-2.724	0.04168	True
+hemocyte	NCBI:GeneID:134262681	translocon-associated protein subunit beta-like	-1.568	0.005496	-0.9195	0.001213	True
+hemocyte	NCBI:GeneID:134274376	uncharacterized LOC134274376	-1.502	0.005527	-0.8462	0.04236	True
+hemocyte	NCBI:GeneID:134271664	myelin expression factor 2-like	0.7353	0.005566	0.5071	0.003615	True
+hemocyte	NCBI:GeneID:134238979	uncharacterized LOC134238979	-1.346	0.005579	-0.7237	0.04979	True
+hemocyte	NCBI:GeneID:134263207	proteasome subunit beta type-5-like	-0.9993	0.005613	-0.8142	0.0002851	True
+hemocyte	NCBI:GeneID:134233713	proteasome subunit beta type-7-like	-0.9809	0.005618	-0.7393	0.0145	True
+hemocyte	NCBI:GeneID:134229525	PDZ and LIM domain protein 1-like	-2.858	0.005618	-1.061	0.02078	True
+hemocyte	NCBI:GeneID:134255211	delta(24)-sterol reductase-like	0.9365	0.005632	0.6834	0.02573	True
+hemocyte	NCBI:GeneID:134275577	uncharacterized LOC134275577	-0.8365	0.005799	-0.5576	0.0192	True
+hemocyte	NCBI:GeneID:134242864	cell death-inducing p53-target protein 1-like	-1.03	0.005799	-0.7142	0.01842	True
+hemocyte	NCBI:GeneID:134235008	U1 small nuclear ribonucleoprotein C-like	-1.222	0.005799	-0.7875	0.0001805	True
+hemocyte	NCBI:GeneID:134264086	small ribosomal subunit protein mS23-like	-1.311	0.00587	-0.5638	0.01604	True
+hemocyte	NCBI:GeneID:134271132	peptidyl-prolyl cis-trans isomerase-like	-1.157	0.005996	-0.6336	0.0442	True
+hemocyte	NCBI:GeneID:134242945	uncharacterized LOC134242945	0.9089	0.005996	-0.9887	0.02859	False
+hemocyte	NCBI:GeneID:134278510	biogenesis of lysosome-related organelles complex 1 subunit 3-like	-1.36	0.006037	-1.23	0.008442	True
+hemocyte	NCBI:GeneID:134252504	calmodulin	-1.042	0.006037	-0.6756	0.02921	True
+hemocyte	NCBI:GeneID:134252549	NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 13-like	-1.585	0.006043	-0.8644	0.005734	True
+hemocyte	NCBI:GeneID:134248856	uncharacterized LOC134248856	-2.551	0.006066	-1.627	0.04216	True
+hemocyte	NCBI:GeneID:134256530	NADH-quinone oxidoreductase subunit B 2-like	-1.151	0.006066	-0.832	0.02698	True
+hemocyte	NCBI:GeneID:134238175	ATP synthase F(0) complex subunit B1, mitochondrial-like	-1.135	0.006107	-0.6502	0.04652	True
+hemocyte	NCBI:GeneID:134252849	uncharacterized LOC134252849	-2.511	0.006169	-1.774	0.008317	True
+hemocyte	NCBI:GeneID:134266802	transmembrane protein 94-like	0.8467	0.006269	0.564	0.03666	True
+hemocyte	NCBI:GeneID:134242385	protein Dr1-like	-1.425	0.006283	-0.9668	3.2e-07	True
+hemocyte	NCBI:GeneID:134272137	tachykinin-like peptides receptor 99D	-1.092	0.006283	-0.9187	0.04751	True
+hemocyte	NCBI:GeneID:134243628	uncharacterized LOC134243628	2.53	0.006306	1.928	0.04804	True
+hemocyte	NCBI:GeneID:134282693	protein phosphatase 1E-like	1.138	0.006338	1.126	1.738e-07	True
+hemocyte	NCBI:GeneID:134279827	mitochondrial import inner membrane translocase subunit Tim17-A-like	-1.304	0.006422	-0.6361	0.03933	True
+hemocyte	NCBI:GeneID:134232673	formin-binding protein 4-like	1.228	0.006539	1.037	0.01291	True
+hemocyte	NCBI:GeneID:134259031	obg-like ATPase 1	-0.8217	0.006555	-0.6605	0.01785	True
+hemocyte	NCBI:GeneID:134244017	E3 ubiquitin-protein ligase COP1-like	1.18	0.006631	1.388	0.005103	True
+hemocyte	NCBI:GeneID:134250205	transgelin-3-like	-2.455	0.006657	-1.356	0.005357	True
+hemocyte	NCBI:GeneID:134279457	vam6/Vps39-like protein	0.737	0.006657	0.8071	0.01707	True
+hemocyte	NCBI:GeneID:134266987	DNA-binding protein HEXBP-like	-0.5367	0.006723	-0.9781	3.222e-12	True
+hemocyte	NCBI:GeneID:134278755	mitogen-activated protein kinase kinase kinase 4-like	0.963	0.006763	0.7071	0.02853	True
+hemocyte	NCBI:GeneID:134245688	NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 6-like	-1.426	0.006868	-0.8577	0.006274	True
+hemocyte	NCBI:GeneID:134270391	NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 6-like	-1.426	0.006868	-0.8577	0.006274	True
+hemocyte	NCBI:GeneID:134255528	small ribosomal subunit protein uS5	-1.062	0.007017	-0.8143	0.04018	True
+hemocyte	NCBI:GeneID:134279010	uncharacterized LOC134279010	1.082	0.007311	0.8082	0.006269	True
+hemocyte	NCBI:GeneID:134280912	peptidyl-tRNA hydrolase 2, mitochondrial-like	-1.529	0.007315	-1.41	0.01222	True
+hemocyte	NCBI:GeneID:134242036	unconventional myosin-Ib-like	1.211	0.00749	0.798	0.0003442	True
+hemocyte	NCBI:GeneID:134239989	ras-like GTP-binding protein RHO	-0.8936	0.007491	-0.6166	0.03218	True
+hemocyte	NCBI:GeneID:134269427	uncharacterized LOC134269427	1.135	0.007543	1.148	0.007725	True
+hemocyte	NCBI:GeneID:134279046	uncharacterized LOC134279046	-2.446	0.007548	1.267	0.02986	False
+hemocyte	NCBI:GeneID:134229004	uncharacterized LOC134229004	1.351	0.007745	-2.194	9.143e-05	False
+hemocyte	NCBI:GeneID:134264049	E3 ubiquitin-protein ligase TRIM71-like	1.055	0.007836	0.9638	0.004439	True
+hemocyte	NCBI:GeneID:134228663	fructose-bisphosphate aldolase-like	-0.8637	0.007909	-0.8818	0.02675	True
+hemocyte	NCBI:GeneID:134269363	translocator protein-like	-1.449	0.00795	-0.9361	0.001274	True
+hemocyte	NCBI:GeneID:134245653	protein RER1-like	-1.246	0.008033	-0.9463	0.01891	True
+hemocyte	NCBI:GeneID:134234204	transmembrane emp24 domain-containing protein eca-like	-0.9411	0.008033	-0.7801	0.01359	True
+hemocyte	NCBI:GeneID:134269257	proteasome subunit beta type-3-like	-1.319	0.008064	-0.9366	0.01111	True
+hemocyte	NCBI:GeneID:134261866	ubiquitin-conjugating enzyme E2 L3-like	-1.065	0.00816	-0.8138	0.009048	True
+hemocyte	NCBI:GeneID:134231856	T-complex protein 1 subunit delta-like	-0.8749	0.008211	-0.8975	0.02011	True
+hemocyte	NCBI:GeneID:134258959	uncharacterized LOC134258959	-2.072	0.008211	-0.8745	0.02606	True
+hemocyte	NCBI:GeneID:134235318	cytosolic Fe-S cluster assembly factor NUBP1 homolog	-1.134	0.008216	-0.8547	0.009294	True
+hemocyte	NCBI:GeneID:134247287	AP-3 complex subunit sigma-1-like	-1.028	0.00838	-0.6918	0.003911	True
+hemocyte	NCBI:GeneID:134264328	ubiquitin-like modifier-activating enzyme 5	-0.6693	0.008479	-0.4807	0.0321	True
+hemocyte	NCBI:GeneID:134250322	ubiquitin carboxyl-terminal hydrolase 22-like	0.9669	0.008594	0.9435	0.01125	True
+hemocyte	NCBI:GeneID:134268618	26S proteasome non-ATPase regulatory subunit 3-like	-0.9765	0.008595	-0.6435	0.01145	True
+hemocyte	NCBI:GeneID:134273873	uncharacterized LOC134273873	0.8688	0.008686	0.5151	0.02921	True
+hemocyte	NCBI:GeneID:134250068	NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 7-like	-1.576	0.008769	-0.7827	0.03029	True
+hemocyte	NCBI:GeneID:134258119	uncharacterized LOC134258119	1.848	0.008883	1.007	0.002925	True
+hemocyte	NCBI:GeneID:134252379	NADH-ubiquinone oxidoreductase subunit 8-like	-1.318	0.009124	-0.6542	0.01031	True
+hemocyte	NCBI:GeneID:134266782	hepatoma-derived growth factor-related protein 2-like	1.097	0.009296	0.9735	0.03507	True
+hemocyte	NCBI:GeneID:134234360	D-aminoacyl-tRNA deacylase 2-like	-1.333	0.009374	-1.035	0.03624	True
+hemocyte	NCBI:GeneID:134263512	uncharacterized LOC134263512	1.479	0.0096	1.546	0.02887	True
+hemocyte	NCBI:GeneID:134248706	CXXC motif containing zinc binding protein-like	-1.133	0.00962	-0.9248	0.01105	True
+hemocyte	NCBI:GeneID:134280418	hepatocyte nuclear factor 3-gamma-like	-1.171	0.009621	-1.285	0.04873	True
+hemocyte	NCBI:GeneID:134240681	phytanoyl-CoA dioxygenase, peroxisomal-like	-0.6952	0.009694	-0.9119	0.002339	True
+hemocyte	NCBI:GeneID:134276087	uncharacterized LOC134276087	-0.9393	0.009832	-0.5604	0.008917	True
+hemocyte	NCBI:GeneID:134246488	large ribosomal subunit protein P2-like	-1.417	0.009859	-0.7249	0.01389	True
+hemocyte	NCBI:GeneID:134245743	uncharacterized LOC134245743	1.095	0.01001	0.957	0.003756	True
+hemocyte	NCBI:GeneID:134273900	uncharacterized LOC134273900	2.311	0.01006	1.594	0.002177	True
+hemocyte	NCBI:GeneID:134256977	glutathione peroxidase-like	-1.212	0.01007	-1.021	0.0183	True
+hemocyte	NCBI:GeneID:134246692	ATPase ASNA1 homolog	-1.103	0.01053	-0.7424	0.03682	True
+hemocyte	NCBI:GeneID:134252197	phosphatidylinositol transfer protein alpha isoform-like	-0.7004	0.01066	-0.8223	0.003558	True
+hemocyte	NCBI:GeneID:134278924	cytochrome c oxidase assembly protein COX19-like	-1.406	0.01082	-0.8252	0.008327	True
+hemocyte	NCBI:GeneID:134237477	excitatory amino acid transporter-like	-1.347	0.01084	-2.588	0.001677	True
+hemocyte	NCBI:GeneID:134279692	uncharacterized LOC134279692	1.178	0.01086	1.827	6.868e-07	True
+hemocyte	NCBI:GeneID:134281475	uncharacterized LOC134281475	-1.881	0.01086	-2.359	5.459e-07	True
+hemocyte	NCBI:GeneID:134251824	solute carrier family 25 member 3-like	-1	0.0109	-1.222	5.701e-06	True
+hemocyte	NCBI:GeneID:134266530	protein Dr1-like	-1.385	0.0109	-0.8958	0.0005102	True
+hemocyte	NCBI:GeneID:134264178	cytochrome P450 2B9-like	-1.009	0.01132	-1.692	0.0205	True
+hemocyte	NCBI:GeneID:134264052	bromodomain adjacent to zinc finger domain protein 2B-like	1.151	0.01146	0.8304	0.01647	True
+hemocyte	NCBI:GeneID:134270703	A-kinase anchor protein 13-like	1.024	0.01155	0.7076	0.03381	True
+hemocyte	NCBI:GeneID:134265392	uncharacterized LOC134265392	-3.594	0.01184	-1.416	0.006436	True
+hemocyte	NCBI:GeneID:134230909	prefoldin subunit 1-like	-1.282	0.0122	-1.012	0.0001881	True
+hemocyte	NCBI:GeneID:134278436	uncharacterized LOC134278436	1.041	0.01224	1.332	0.0002349	True
+hemocyte	NCBI:GeneID:134268767	metaxin-2-like	-1.117	0.01231	-0.8188	0.0445	True
+hemocyte	NCBI:GeneID:134274081	uncharacterized LOC134274081	1.49	0.01231	1.128	0.01382	True
+hemocyte	NCBI:GeneID:134273680	uncharacterized LOC134273680	-1.168	0.01231	-0.9022	0.03737	True
+hemocyte	NCBI:GeneID:134234274	esterase OVCA2-like	-1.426	0.0126	-1.075	8.869e-05	True
+hemocyte	NCBI:GeneID:134273592	PDZ and LIM domain protein 7-like	-1.332	0.01262	-0.7067	0.02606	True
+hemocyte	NCBI:GeneID:134264969	uncharacterized LOC134264969	0.8645	0.01262	1.23	0.01004	True
+hemocyte	NCBI:GeneID:134246928	asparagine--tRNA ligase, cytoplasmic-like	-0.7643	0.01262	-1.252	0.004164	True
+hemocyte	NCBI:GeneID:134247591	intermembrane lipid transfer protein VPS13C-like	1.205	0.01265	1.166	0.0459	True
+hemocyte	NCBI:GeneID:134253624	uncharacterized LOC134253624	-2.535	0.01265	-2.868	0.005816	True
+hemocyte	NCBI:GeneID:134249215	ubiquitin-fold modifier 1	-1.416	0.01301	-0.7994	0.0251	True
+hemocyte	NCBI:GeneID:134281283	transcriptional repressor protein YY1-like	-0.5006	0.01318	-0.7645	0.008785	True
+hemocyte	NCBI:GeneID:134269770	eukaryotic translation initiation factor 4E-like	-0.6011	0.01321	-0.7151	0.03507	True
+hemocyte	NCBI:GeneID:134281045	adenylate kinase 2, mitochondrial-like	-0.9794	0.01367	-1.274	7.958e-05	True
+hemocyte	NCBI:GeneID:134249330	WASH complex subunit 2C-like	0.9999	0.01368	0.5492	0.04801	True
+hemocyte	NCBI:GeneID:134230070	uncharacterized LOC134230070	0.7178	0.01375	0.7486	0.03682	True
+hemocyte	NCBI:GeneID:134251003	uncharacterized LOC134251003	1.103	0.01378	1.112	0.01114	True
+hemocyte	NCBI:GeneID:134253938	serine/arginine-rich splicing factor 6-like	-0.9147	0.01392	-1.135	0.0001113	True
+hemocyte	NCBI:GeneID:134233917	solute carrier family 49 member 4 homolog	1.872	0.01402	-0.9934	0.03848	False
+hemocyte	NCBI:GeneID:134269811	U2 snRNP-associated SURP motif-containing protein-like	1.245	0.01403	0.9412	0.008162	True
+hemocyte	NCBI:GeneID:134268272	multidrug resistance-associated protein 1-like	1.29	0.01414	1.155	0.01707	True
+hemocyte	NCBI:GeneID:134233933	uncharacterized LOC134233933	-1.028	0.01442	-1.344	0.002757	True
+hemocyte	NCBI:GeneID:134272810	NADH dehydrogenase [ubiquinone] iron-sulfur protein 3, mitochondrial-like	-0.9861	0.01456	-0.7599	0.02645	True
+hemocyte	NCBI:GeneID:134242159	PR domain zinc finger protein 15-like	1.045	0.01466	1.492	0.01527	True
+hemocyte	NCBI:GeneID:134248888	zinc finger protein 106-like	1.305	0.01467	0.9672	0.002675	True
+hemocyte	NCBI:GeneID:134258842	hypoxanthine-guanine phosphoribosyltransferase-like	-1.179	0.01467	-2.058	4.42e-05	True
+hemocyte	NCBI:GeneID:134273728	uncharacterized LOC134273728	1.307	0.01471	-1.217	0.01794	False
+hemocyte	NCBI:GeneID:134271855	uncharacterized LOC134271855	1.418	0.01476	2.438	0.0006614	True
+hemocyte	NCBI:GeneID:134233361	prefoldin subunit 6-like	-1.373	0.01481	-0.6824	0.04681	True
+hemocyte	NCBI:GeneID:134269949	E3 ubiquitin ligase Rnf121-like	-0.8243	0.01483	-1.019	0.004539	True
+hemocyte	NCBI:GeneID:134266350	serine/arginine repetitive matrix protein 2-like	1.043	0.01492	1.476	0.004043	True
+hemocyte	NCBI:GeneID:134251593	proteasome subunit beta type-1-like	-1.031	0.01498	-0.5964	0.009388	True
+hemocyte	NCBI:GeneID:134259541	uncharacterized LOC134259541	-1.185	0.0152	-0.79	0.03105	True
+hemocyte	NCBI:GeneID:134229567	RAB11-binding protein RELCH homolog	1.065	0.01531	1.004	9.07e-06	True
+hemocyte	NCBI:GeneID:134258510	amphiphysin-like	0.8742	0.01533	0.8253	0.01198	True
+hemocyte	NCBI:GeneID:134276031	caspase-3-like	-0.7794	0.01549	-0.5812	0.04404	True
+hemocyte	NCBI:GeneID:134273673	uncharacterized LOC134273673	-1.257	0.01554	-0.9391	0.02111	True
+hemocyte	NCBI:GeneID:134279196	splicing factor Cactin-like	0.78	0.01558	0.5608	0.0419	True
+hemocyte	NCBI:GeneID:134279341	proteasome subunit alpha type-5-like	-0.975	0.01565	-0.9853	8.771e-05	True
+hemocyte	NCBI:GeneID:134250301	calcium homeostasis endoplasmic reticulum protein-like	0.5782	0.01577	-0.7881	0.01762	False
+hemocyte	NCBI:GeneID:134256071	uncharacterized LOC134256071	-1.454	0.01587	-0.8291	0.0283	True
+hemocyte	NCBI:GeneID:134261352	ETS-related transcription factor Elf-5-like	-2.729	0.01623	-2.868	0.0008775	True
+hemocyte	NCBI:GeneID:134242867	suppressor of cytokine signaling 2-like	-1.863	0.01626	-2.047	0.0001041	True
+hemocyte	NCBI:GeneID:134246787	DNA polymerase zeta catalytic subunit-like	1.251	0.0165	1.318	0.001615	True
+hemocyte	NCBI:GeneID:134246617	mitochondrial import inner membrane translocase subunit Tim8 A-like	-1.482	0.01668	-1.091	0.02609	True
+hemocyte	NCBI:GeneID:134246554	ankyrin-2-like	1.112	0.01681	0.746	0.0441	True
+hemocyte	NCBI:GeneID:134240083	interferon alpha-inducible protein 27-like protein 2B	-1.119	0.01697	-1.007	0.0402	True
+hemocyte	NCBI:GeneID:134256857	cytochrome P450 2H2-like	1.127	0.01698	0.9688	0.03586	True
+hemocyte	NCBI:GeneID:134229727	splicing factor U2AF 50 kDa subunit-like	-0.6562	0.01707	-0.5826	0.04034	True
+hemocyte	NCBI:GeneID:134280365	A-kinase anchor protein 9-like	0.9979	0.0172	1.01	0.01186	True
+hemocyte	NCBI:GeneID:134228899	trichohyalin-like	1.497	0.01724	1.443	0.0008612	True
+hemocyte	NCBI:GeneID:134251721	T-complex protein 1 subunit beta-like	-0.8211	0.01733	-1.058	0.005744	True
+hemocyte	NCBI:GeneID:134273746	zinc finger TRAF-type-containing protein 1-B-like	0.9878	0.01735	0.7695	0.01294	True
+hemocyte	NCBI:GeneID:134232714	retinal rod rhodopsin-sensitive cGMP 3',5'-cyclic phosphodiesterase subunit delta-like	-0.6145	0.01735	-0.5949	0.003212	True
+hemocyte	NCBI:GeneID:134265393	kyphoscoliosis peptidase-like	-2.172	0.01739	-1.477	0.004905	True
+hemocyte	NCBI:GeneID:134271837	GDNF-inducible zinc finger protein 1-like	0.6394	0.01739	0.6233	0.002601	True
+hemocyte	NCBI:GeneID:134241681	TBC1 domain family member 5-like	0.9155	0.0174	0.969	0.001615	True
+hemocyte	NCBI:GeneID:134281492	poly [ADP-ribose] polymerase 1-like	1.144	0.01747	1.297	8.931e-08	True
+hemocyte	NCBI:GeneID:134243636	uncharacterized LOC134243636	-1.755	0.01765	-3.27	0.003472	True
+hemocyte	NCBI:GeneID:134248853	tubulin polyglutamylase TTLL5-like	1.569	0.01775	0.8046	0.01068	True
+hemocyte	NCBI:GeneID:134242163	epidermal retinol dehydrogenase 2-like	-0.9477	0.01808	-1.13	0.00411	True
+hemocyte	NCBI:GeneID:134273174	uncharacterized LOC134273174	0.8073	0.01813	0.7984	0.02097	True
+hemocyte	NCBI:GeneID:134268297	properdin-like	-1.7	0.01821	-0.9257	0.01458	True
+hemocyte	NCBI:GeneID:134273727	DNA ligase 1-like	0.9914	0.0183	1.206	0.01828	True
+hemocyte	NCBI:GeneID:134231149	eukaryotic translation initiation factor 3 subunit M-like	-0.7489	0.01833	-0.9497	0.002544	True
+hemocyte	NCBI:GeneID:134283826	uncharacterized LOC134283826	0.864	0.01835	0.6614	0.04358	True
+hemocyte	NCBI:GeneID:134277347	BOS complex subunit TMEM147-like	-1.095	0.01839	-0.9738	0.01756	True
+hemocyte	NCBI:GeneID:134277956	26S proteasome non-ATPase regulatory subunit 14	-0.796	0.0185	-0.7271	0.0004239	True
+hemocyte	NCBI:GeneID:134239196	uncharacterized LOC134239196	2.329	0.01857	3.81	0.02164	True
+hemocyte	NCBI:GeneID:134269896	uncharacterized LOC134269896	-1.246	0.01872	1.144	0.02784	False
+hemocyte	NCBI:GeneID:134273423	uncharacterized LOC134273423	1.253	0.01873	1.186	0.01038	True
+hemocyte	NCBI:GeneID:134230345	Na(+)/dicarboxylate cotransporter 3-like	-0.973	0.01887	-1.806	0.01416	True
+hemocyte	NCBI:GeneID:134258236	proteasome subunit alpha type-1-like	-0.8815	0.01892	-0.7373	0.01466	True
+hemocyte	NCBI:GeneID:134232261	transmembrane protein 79-like	-1.396	0.01892	-1.794	0.002368	True
+hemocyte	NCBI:GeneID:134283062	uncharacterized LOC134283062	1.3	0.01907	-0.9327	0.04558	False
+hemocyte	NCBI:GeneID:134268830	uncharacterized LOC134268830	3.039	0.01949	6.519	0.001771	True
+hemocyte	NCBI:GeneID:134265528	uncharacterized LOC134265528	-1.27	0.01951	-0.5579	0.03546	True
+hemocyte	NCBI:GeneID:134279486	zinc finger Ran-binding domain-containing protein 2-like	0.6247	0.0197	0.6387	0.02857	True
+hemocyte	NCBI:GeneID:134253493	probable small nuclear ribonucleoprotein Sm D1	-0.9604	0.0197	-0.5897	0.04975	True
+hemocyte	NCBI:GeneID:134237492	protein CBFA2T1-like	1.033	0.01991	0.578	0.04521	True
+hemocyte	NCBI:GeneID:134276679	translocator protein-like	-1.456	0.01994	-0.9254	0.01473	True
+hemocyte	NCBI:GeneID:134252644	uncharacterized LOC134252644	0.916	0.02006	1.085	0.002881	True
+hemocyte	NCBI:GeneID:134274347	Golgi SNAP receptor complex member 2-like	-1.088	0.02026	-0.8106	0.03517	True
+hemocyte	NCBI:GeneID:134243721	GTPase IMAP family member 7-like	1.05	0.02047	-0.9377	0.002606	False
+hemocyte	NCBI:GeneID:134273725	uncharacterized LOC134273725	0.7411	0.02048	0.5928	0.04334	True
+hemocyte	NCBI:GeneID:134261379	ataxin-1-like	0.8554	0.02068	-0.9485	0.002199	False
+hemocyte	NCBI:GeneID:134250232	serine/threonine-protein kinase MRCK alpha-like	1.049	0.02069	0.8204	0.005001	True
+hemocyte	NCBI:GeneID:134266894	uncharacterized LOC134266894	0.8005	0.02084	1.969	0.001166	True
+hemocyte	NCBI:GeneID:134263084	ras guanyl-releasing protein 3-like	0.7059	0.02095	-1.229	0.01363	False
+hemocyte	NCBI:GeneID:134240316	exosome complex component CSL4-like	-1.368	0.02095	-1.357	0.001957	True
+hemocyte	NCBI:GeneID:134240464	polyubiquitin-C-like	-0.9191	0.02102	-1.178	0.009456	True
+hemocyte	NCBI:GeneID:134263387	serine/arginine repetitive matrix protein 2-like	1.231	0.02108	0.8961	0.0397	True
+hemocyte	NCBI:GeneID:134228657	density-regulated protein homolog	-1.282	0.02134	-0.5988	0.02815	True
+hemocyte	NCBI:GeneID:134262825	uncharacterized LOC134262825	-1.377	0.02154	-2.069	0.0009339	True
+hemocyte	NCBI:GeneID:134235181	RNA exonuclease 1 homolog	1.019	0.02158	1.551	0.005289	True
+hemocyte	NCBI:GeneID:134244908	GDNF-inducible zinc finger protein 1-like	1.148	0.02164	0.8683	0.005664	True
+hemocyte	NCBI:GeneID:134238579	tetraspanin-1-like	-1.212	0.02166	-2.908	4.811e-11	True
+hemocyte	NCBI:GeneID:134251051	WASH complex subunit 4-like	0.7936	0.02167	0.6048	0.02566	True
+hemocyte	NCBI:GeneID:134228634	major facilitator superfamily domain-containing protein 12-like	0.8932	0.0218	1.518	1.27e-09	True
+hemocyte	NCBI:GeneID:134266778	uncharacterized LOC134266778	1.117	0.02221	1.108	0.04959	True
+hemocyte	NCBI:GeneID:134269432	protein disulfide-isomerase-like	-0.7794	0.02231	-0.7286	0.02784	True
+hemocyte	NCBI:GeneID:134281495	26S proteasome non-ATPase regulatory subunit 8-like	-1.087	0.02231	-0.9805	0.01642	True
+hemocyte	NCBI:GeneID:134277553	mitochondrial S-adenosylmethionine carrier protein-like	-1.309	0.02246	-1.349	0.004987	True
+hemocyte	NCBI:GeneID:134257481	zinc finger CCCH domain-containing protein 4-like	0.7668	0.02251	0.9117	0.0005395	True
+hemocyte	NCBI:GeneID:134271923	interferon-induced protein 44-like	-1.644	0.02253	-1.214	0.03694	True
+hemocyte	NCBI:GeneID:134259643	uncharacterized LOC134259643	-1.516	0.02253	-1.232	0.01697	True
+hemocyte	NCBI:GeneID:134273861	voltage-dependent anion-selective channel protein 2-like	-0.8463	0.02257	-0.6613	0.03629	True
+hemocyte	NCBI:GeneID:134238574	cilia- and flagella-associated protein 43-like	1.632	0.02265	0.9234	0.03945	True
+hemocyte	NCBI:GeneID:134228941	AF4/FMR2 family member 4-like	1.003	0.02266	0.8311	0.01939	True
+hemocyte	NCBI:GeneID:134229798	uncharacterized LOC134229798	3.948	0.02294	-2.03	2.273e-07	False
+hemocyte	NCBI:GeneID:134253607	myeloid differentiation primary response protein MyD88-like	-2.073	0.02338	-2.337	0.001774	True
+hemocyte	NCBI:GeneID:134272100	uncharacterized LOC134272100	-1.553	0.02342	-1.009	0.03035	True
+hemocyte	NCBI:GeneID:134252825	mitochondrial import inner membrane translocase subunit Tim8 A-like	-1.529	0.02346	-0.9522	0.02439	True
+hemocyte	NCBI:GeneID:134277492	WD repeat domain phosphoinositide-interacting protein 4-like	-0.6084	0.02348	-0.508	0.03758	True
+hemocyte	NCBI:GeneID:134235120	biogenesis of lysosome-related organelles complex 1 subunit 5-like	-1.251	0.02348	-0.8168	0.01157	True
+hemocyte	NCBI:GeneID:134262375	uncharacterized LOC134262375	1.15	0.02358	1.313	0.009883	True
+hemocyte	NCBI:GeneID:134273968	sodium-independent sulfate anion transporter-like	0.9861	0.0237	-0.8442	0.01622	False
+hemocyte	NCBI:GeneID:134262377	L-threonine 3-dehydrogenase, mitochondrial-like	-1.415	0.02411	-2.486	7.866e-07	True
+hemocyte	NCBI:GeneID:134235702	zinc finger protein 37 homolog	0.6584	0.02415	1.163	0.002518	True
+hemocyte	NCBI:GeneID:134234998	uncharacterized LOC134234998	2.095	0.02444	1.306	0.04255	True
+hemocyte	NCBI:GeneID:134265313	uncharacterized LOC134265313	-2.154	0.02445	-0.5588	0.03817	True
+hemocyte	NCBI:GeneID:134235806	NADH dehydrogenase [ubiquinone] flavoprotein 3, mitochondrial-like	-1.317	0.0245	3.625	2.878e-09	False
+hemocyte	NCBI:GeneID:134228980	uncharacterized LOC134228980	-1.226	0.02451	-1.083	0.006173	True
+hemocyte	NCBI:GeneID:134274906	glutaredoxin-2, mitochondrial-like	-1.737	0.02469	-0.8901	0.01522	True
+hemocyte	NCBI:GeneID:134265622	cytochrome P450 2B9-like	-0.9665	0.02469	-1.467	0.02282	True
+hemocyte	NCBI:GeneID:134246217	T-complex protein 1 subunit delta-like	-0.6784	0.02475	-0.9694	0.001496	True
+hemocyte	NCBI:GeneID:134283822	condensin complex subunit 3-like	1.005	0.02504	1.278	0.0008297	True
+hemocyte	NCBI:GeneID:134247967	osteopetrosis-associated transmembrane protein 1-like	-0.723	0.02508	0.73	0.03685	False
+hemocyte	NCBI:GeneID:134273753	piezo-type mechanosensitive ion channel component 2-like	0.7793	0.02509	0.6197	0.03034	True
+hemocyte	NCBI:GeneID:134249749	maestro heat-like repeat-containing protein family member 1	0.5664	0.02509	0.5819	0.02707	True
+hemocyte	NCBI:GeneID:134247181	RING finger protein nhl-1-like	-2.371	0.02509	1.357	0.002625	False
+hemocyte	NCBI:GeneID:134260052	protein RER1-like	-1.174	0.02558	-1.072	0.0035	True
+hemocyte	NCBI:GeneID:134234828	phytanoyl-CoA hydroxylase-interacting protein-like	2.333	0.02559	1.585	0.01379	True
+hemocyte	NCBI:GeneID:134253878	uncharacterized LOC134253878	1.281	0.02571	1.177	0.00258	True
+hemocyte	NCBI:GeneID:134251357	pre-mRNA-splicing factor 38A-like	-0.5713	0.02584	-0.7205	0.02901	True
+hemocyte	NCBI:GeneID:134252564	proteasome subunit alpha type-7-like	-0.8073	0.02584	-1.069	2.19e-05	True
+hemocyte	NCBI:GeneID:134229676	mid1-interacting protein 1A-like	-1.069	0.02603	-1.366	0.0001348	True
+hemocyte	NCBI:GeneID:134244710	26S proteasome non-ATPase regulatory subunit 8-like	-1.142	0.02652	-0.7849	0.02214	True
+hemocyte	NCBI:GeneID:134233926	pre-mRNA cleavage complex 2 protein Pcf11-like	0.7666	0.02656	1.971	1.075e-07	True
+hemocyte	NCBI:GeneID:134230908	KH domain-containing, RNA-binding, signal transduction-associated protein 2-like	-0.6657	0.02677	-0.9368	6.679e-05	True
+hemocyte	NCBI:GeneID:134229264	uncharacterized LOC134229264	-1.191	0.02693	-1.269	0.0006032	True
+hemocyte	NCBI:GeneID:134255230	MICOS complex subunit Mic19-like	-1.131	0.02704	-1.106	0.000139	True
+hemocyte	NCBI:GeneID:134279450	beclin 1-associated autophagy-related key regulator-like	1.195	0.02717	1.152	0.04658	True
+hemocyte	NCBI:GeneID:134245178	trafficking protein particle complex subunit 5-like	-1.115	0.02757	-0.8194	0.0005916	True
+hemocyte	NCBI:GeneID:134281027	glutathione S-transferase omega-1-like	-1.173	0.0276	-0.7107	0.04658	True
+hemocyte	NCBI:GeneID:134247315	COMM domain-containing protein 7-like	-1.03	0.0276	-1.227	0.0006469	True
+hemocyte	NCBI:GeneID:134240911	syntaxin-binding protein 5-like	0.9436	0.02764	0.8439	0.0005367	True
+hemocyte	NCBI:GeneID:134257920	maestro heat-like repeat-containing protein family member 1	0.7105	0.02801	0.7409	0.02259	True
+hemocyte	NCBI:GeneID:134255218	formylglycine-generating enzyme-like	-0.6698	0.02814	-0.7905	0.01583	True
+hemocyte	NCBI:GeneID:134236445	TP53-binding protein 1-like	1.019	0.02828	1.4	0.0005777	True
+hemocyte	NCBI:GeneID:134260779	microtubule-associated protein futsch-like	1.046	0.02845	1.725	0.004985	True
+hemocyte	NCBI:GeneID:134228948	protein Fe65 homolog	1.007	0.02868	0.7709	0.01194	True
+hemocyte	NCBI:GeneID:134239582	E3 ubiquitin-protein ligase RNF115-like	-0.5304	0.02878	0.5325	0.04278	False
+hemocyte	NCBI:GeneID:134238887	receptor-type tyrosine-protein phosphatase C-like	1.002	0.02892	-0.6412	0.001964	False
+hemocyte	NCBI:GeneID:134261864	ATPase MORC2-like	0.8478	0.02892	0.9559	0.01467	True
+hemocyte	NCBI:GeneID:134282686	cysteine and tyrosine-rich protein 1-like	-2.635	0.02892	-0.7702	0.02228	True
+hemocyte	NCBI:GeneID:134247499	heterogeneous nuclear ribonucleoprotein A/B-like	-0.791	0.02898	-0.7602	0.04051	True
+hemocyte	NCBI:GeneID:134278602	GRAM domain-containing protein 4-like	1.847	0.02898	0.7482	0.04966	True
+hemocyte	NCBI:GeneID:134274610	antistasin-like	-1.537	0.02903	-1.006	0.01692	True
+hemocyte	NCBI:GeneID:134252873	early growth response protein 2-like	1.479	0.02908	-1.018	0.0213	False
+hemocyte	NCBI:GeneID:134232439	cyclin-T1-like	0.8967	0.02934	0.7257	0.02259	True
+hemocyte	NCBI:GeneID:134233478	PITH domain-containing protein GA19395-like	-0.8124	0.02941	-1.354	1.761e-06	True
+hemocyte	NCBI:GeneID:134230886	uncharacterized LOC134230886	0.9246	0.02943	1.28	0.02837	True
+hemocyte	NCBI:GeneID:134258047	probable N-acetylgalactosaminyltransferase 9	0.9396	0.02954	0.5382	0.03332	True
+hemocyte	NCBI:GeneID:134231956	cholecystokinin receptor-like	-1.115	0.02962	-2.145	7.346e-07	True
+hemocyte	NCBI:GeneID:134266364	uncharacterized LOC134266364	1.223	0.03029	0.7695	0.003312	True
+hemocyte	NCBI:GeneID:134283575	tyrosine--tRNA ligase, cytoplasmic-like	-0.8017	0.03035	-1.133	0.0001702	True
+hemocyte	NCBI:GeneID:134248753	tectonin beta-propeller repeat-containing protein 2-like	0.8192	0.03046	1.357	0.0001495	True
+hemocyte	NCBI:GeneID:134228423	AAC-rich mRNA clone AAC4 protein-like	-1.495	0.03048	-2.595	0.003681	True
+hemocyte	NCBI:GeneID:134245482	2-iminobutanoate/2-iminopropanoate deaminase-like	-1.206	0.03065	-1.242	0.002302	True
+hemocyte	NCBI:GeneID:134267024	coiled-coil domain-containing protein 186-like	0.8259	0.03076	1.105	0.04483	True
+hemocyte	NCBI:GeneID:134268140	microtubule-associated protein futsch-like	0.988	0.03129	1.368	0.005664	True
+hemocyte	NCBI:GeneID:134263463	inverted formin-2-like	2.064	0.03162	0.783	0.04744	True
+hemocyte	NCBI:GeneID:134273947	zinc finger SWIM domain-containing protein 8-like	0.7771	0.03185	0.7579	0.003512	True
+hemocyte	NCBI:GeneID:134280395	probable serine--tRNA ligase, cytoplasmic	-0.8214	0.03198	-1.525	0.003223	True
+hemocyte	NCBI:GeneID:134238089	DNA mismatch repair protein Msh3-like	0.7975	0.03259	0.9852	0.01028	True
+hemocyte	NCBI:GeneID:134255872	uncharacterized LOC134255872	0.8031	0.03265	1.17	0.04567	True
+hemocyte	NCBI:GeneID:134238221	toll-like receptor 13	1.701	0.03282	-0.6712	0.04873	False
+hemocyte	NCBI:GeneID:134235684	ribosomal protein S6 kinase delta-1-like	1.166	0.03308	1.047	0.0009586	True
+hemocyte	NCBI:GeneID:134239619	uncharacterized LOC134239619	-0.8097	0.03308	-0.6867	0.02787	True
+hemocyte	NCBI:GeneID:134260124	uncharacterized LOC134260124	1.011	0.03347	1.221	0.008442	True
+hemocyte	NCBI:GeneID:134276717	ubiquitin domain-containing protein UBFD1-like	-0.5196	0.03358	0.5022	0.004616	False
+hemocyte	NCBI:GeneID:134252765	galactoside 2-alpha-L-fucosyltransferase Sec1-like	-0.7283	0.03399	-0.7807	0.0136	True
+hemocyte	NCBI:GeneID:134233418	tetratricopeptide repeat protein 1-like	-0.7973	0.03406	-0.6543	0.001496	True
+hemocyte	NCBI:GeneID:134242506	protein capicua homolog	1.092	0.03415	1.203	0.001263	True
+hemocyte	NCBI:GeneID:134242068	proteasome subunit alpha type-4-like	-0.7703	0.03458	-1.08	0.007355	True
+hemocyte	NCBI:GeneID:134233502	S-methyl-5'-thioadenosine phosphorylase-like	-0.8927	0.03508	-1.182	0.0001046	True
+hemocyte	NCBI:GeneID:134251040	MAP kinase-activated protein kinase 2-like	-0.4491	0.03517	-0.554	0.005816	True
+hemocyte	NCBI:GeneID:134279218	nucleic acid dioxygenase ALKBH1-like	-0.7363	0.03528	-0.5747	0.0478	True
+hemocyte	NCBI:GeneID:134275738	mucin-2-like	1.138	0.03531	1.45	0.004821	True
+hemocyte	NCBI:GeneID:134229308	phenylalanine--tRNA ligase beta subunit-like	-0.575	0.03534	-0.7851	0.02299	True
+hemocyte	NCBI:GeneID:134264007	protein hobbit-like	1.246	0.03552	1.246	0.0003321	True
+hemocyte	NCBI:GeneID:134250426	transcription elongation regulator 1-like	0.5563	0.03561	0.7518	9.143e-05	True
+hemocyte	NCBI:GeneID:134242771	uncharacterized LOC134242771	0.7676	0.03563	0.7079	0.02226	True
+hemocyte	NCBI:GeneID:134256783	26S proteasome non-ATPase regulatory subunit 13-like	-0.6643	0.03576	-0.8022	0.002524	True
+hemocyte	NCBI:GeneID:134253949	acyl-CoA synthetase short-chain family member 3, mitochondrial-like	0.9745	0.03612	1.702	3.498e-14	True
+hemocyte	NCBI:GeneID:134283704	complement C1q-like protein 4	-2.291	0.03621	-1.515	1.195e-05	True
+hemocyte	NCBI:GeneID:134251140	microtubule-associated serine/threonine-protein kinase 2-like	0.8646	0.03621	0.693	0.02436	True
+hemocyte	NCBI:GeneID:134228896	ferric-chelate reductase 1-like	-1.631	0.0364	-1.41	0.03798	True
+hemocyte	NCBI:GeneID:134268352	fibroblast growth factor receptor homolog 1-like	1.137	0.0364	0.7314	0.02873	True
+hemocyte	NCBI:GeneID:134255898	eukaryotic translation initiation factor 3 subunit L-like	-0.8421	0.03642	-0.6378	0.03581	True
+hemocyte	NCBI:GeneID:134252688	serine/arginine repetitive matrix protein 2-like	0.7648	0.03658	1.534	0.0004828	True
+hemocyte	NCBI:GeneID:134264117	probable delta-1-pyrroline-5-carboxylate synthase	1.216	0.03671	1.267	0.04462	True
+hemocyte	NCBI:GeneID:134228556	trichohyalin-like	0.8947	0.03679	0.9285	0.01468	True
+hemocyte	NCBI:GeneID:134235100	uncharacterized LOC134235100	0.9126	0.03706	1.439	0.006478	True
+hemocyte	NCBI:GeneID:134236811	serine--tRNA ligase, cytoplasmic-like	-0.5244	0.03731	-1.217	0.005411	True
+hemocyte	NCBI:GeneID:134276086	huntingtin-interacting protein 1-like	0.7996	0.03733	1.113	0.02232	True
+hemocyte	NCBI:GeneID:134268858	trichohyalin-like	1.101	0.03761	1.003	0.002651	True
+hemocyte	NCBI:GeneID:134237687	zinc finger protein 888-like	0.9899	0.03801	1.365	0.000448	True
+hemocyte	NCBI:GeneID:134255902	uncharacterized LOC134255902	0.6387	0.03802	0.9226	9.143e-05	True
+hemocyte	NCBI:GeneID:134233640	uncharacterized LOC134233640	0.9499	0.03816	1.077	0.002496	True
+hemocyte	NCBI:GeneID:134273841	QRFP-like peptide receptor	2.904	0.03834	0.9824	0.02751	True
+hemocyte	NCBI:GeneID:134247861	slit homolog 1 protein-like	-4.747	0.03876	-1.564	0.004164	True
+hemocyte	NCBI:GeneID:134237088	serine/threonine-protein kinase 26-like	-1.063	0.03877	-1.07	0.0001491	True
+hemocyte	NCBI:GeneID:134236286	peroxisomal bifunctional enzyme-like	0.7969	0.03888	-1.131	0.0001837	False
+hemocyte	NCBI:GeneID:134230367	eukaryotic translation elongation factor 1 epsilon-1-like	-1.326	0.03901	-0.6812	0.02477	True
+hemocyte	NCBI:GeneID:134277603	uncharacterized LOC134277603	-1.319	0.03917	-1.331	0.025	True
+hemocyte	NCBI:GeneID:134265561	uncharacterized LOC134265561	-1.042	0.03919	-0.9172	0.02318	True
+hemocyte	NCBI:GeneID:134243457	interleukin 17-like protein	-2.456	0.03927	-1.727	0.009632	True
+hemocyte	NCBI:GeneID:134253339	protein hobbit-like	0.8396	0.03948	1.412	6.898e-06	True
+hemocyte	NCBI:GeneID:134283241	E3 ubiquitin-protein ligase TRIM37-like	0.6093	0.03962	0.6629	0.01687	True
+hemocyte	NCBI:GeneID:134245638	protein ITPRID2-like	1.104	0.03976	0.6858	0.02333	True
+hemocyte	NCBI:GeneID:134258396	fos-related antigen 1-like	0.667	0.0402	-1.141	0.04707	False
+hemocyte	NCBI:GeneID:134265074	anoctamin-4-like	1.162	0.0402	0.8501	0.04471	True
+hemocyte	NCBI:GeneID:134270614	fatty-acid amide hydrolase 2-like	1.082	0.04049	-0.696	0.0373	False
+hemocyte	NCBI:GeneID:134241957	double-strand break repair protein MRE11-like	0.7848	0.04059	0.9493	0.02108	True
+hemocyte	NCBI:GeneID:134283690	zinc finger protein ZFP2-like	1.483	0.04101	1.315	0.02483	True
+hemocyte	NCBI:GeneID:134229728	ubiquitin-conjugating enzyme E2 D2B-like	-1.225	0.04106	-0.7284	0.02986	True
+hemocyte	NCBI:GeneID:134236840	uncharacterized LOC134236840	-1.409	0.04138	-1.094	0.04082	True
+hemocyte	NCBI:GeneID:134252355	RIMS-binding protein 2-like	1.404	0.04162	1.013	0.03823	True
+hemocyte	NCBI:GeneID:134245241	dentin sialophosphoprotein-like	-2.383	0.04183	-1.776	0.009782	True
+hemocyte	NCBI:GeneID:134265124	potassium channel subfamily K member 1-like	1.096	0.04184	1.394	0.003439	True
+hemocyte	NCBI:GeneID:134243147	snRNA-activating protein complex subunit 5-like	-0.6361	0.04203	-0.9334	0.0005174	True
+hemocyte	NCBI:GeneID:134258018	cytochrome P450 4F4-like	0.7409	0.0423	0.8745	0.01115	True
+hemocyte	NCBI:GeneID:134269235	bolA-like protein 3	-1.205	0.04232	-1.285	3.968e-05	True
+hemocyte	NCBI:GeneID:134257739	complement C1q tumor necrosis factor-related protein 3-like	-2.385	0.04243	-1.038	0.01548	True
+hemocyte	NCBI:GeneID:134235199	vacuolar fusion protein CCZ1 homolog	-0.4631	0.04243	-0.6467	0.002969	True
+hemocyte	NCBI:GeneID:134237615	UDP-glucose 4-epimerase-like	-0.5771	0.04278	-0.7956	0.0003917	True
+hemocyte	NCBI:GeneID:134251245	uncharacterized LOC134251245	-3.105	0.04281	-3.082	0.0007716	True
+hemocyte	NCBI:GeneID:134232595	uncharacterized LOC134232595	1.007	0.04317	1.02	1.135e-05	True
+hemocyte	NCBI:GeneID:134235266	serine/arginine repetitive matrix protein 2-like	0.628	0.04339	0.7685	0.02682	True
+hemocyte	NCBI:GeneID:134275761	tRNA (34-2'-O)-methyltransferase regulator WDR6-like	1.373	0.04383	1.255	0.02342	True
+hemocyte	NCBI:GeneID:134247183	E3 ubiquitin-protein ligase TRIM56-like	-0.6814	0.04386	1.105	0.001508	False
+hemocyte	NCBI:GeneID:134273224	serine/threonine-protein kinase Wnk-like	0.7541	0.04403	0.8017	0.03629	True
+hemocyte	NCBI:GeneID:134266989	high mobility group protein B3-like	-0.5366	0.04405	-1.269	3.162e-08	True
+hemocyte	NCBI:GeneID:134252727	ubiquitin fusion degradation protein 1 homolog	-0.6808	0.04417	-0.7252	0.02067	True
+hemocyte	NCBI:GeneID:134233403	PWWP domain-containing protein 2A-like	0.7241	0.04418	1.124	0.02191	True
+hemocyte	NCBI:GeneID:134261867	uncharacterized LOC134261867	-1.062	0.0443	-1.68	0.03842	True
+hemocyte	NCBI:GeneID:134265737	transportin-3-like	0.6638	0.04458	0.6652	0.007032	True
+hemocyte	NCBI:GeneID:134251444	cysteine sulfinic acid decarboxylase-like	1.287	0.04458	4.049	1.239e-15	True
+hemocyte	NCBI:GeneID:134268551	triosephosphate isomerase-like	-0.6134	0.04482	-0.7695	0.0164	True
+hemocyte	NCBI:GeneID:134272118	caprin-1-like	-0.5076	0.04494	0.3331	0.0442	False
+hemocyte	NCBI:GeneID:134283358	uncharacterized LOC134283358	1.05	0.0453	1.56	0.00153	True
+hemocyte	NCBI:GeneID:134233982	uncharacterized LOC134233982	1.051	0.04534	-1.108	0.0204	False
+hemocyte	NCBI:GeneID:134250403	remodeling and spacing factor 1-like	0.9222	0.04534	1.096	0.005001	True
+hemocyte	NCBI:GeneID:134233061	titin-like	0.4421	0.04541	-0.9919	0.001821	False
+hemocyte	NCBI:GeneID:134279944	histone-lysine N-methyltransferase 2A-like	1.044	0.04552	1.323	0.0372	True
+hemocyte	NCBI:GeneID:134233758	cell division cycle and apoptosis regulator protein 1-like	0.9417	0.04569	1.082	0.002161	True
+hemocyte	NCBI:GeneID:134272083	uncharacterized LOC134272083	1.836	0.04586	0.9656	0.03344	True
+hemocyte	NCBI:GeneID:134260527	TBC1 domain family member 13-like	-0.7433	0.04586	-1.134	0.0001351	True
+hemocyte	NCBI:GeneID:134248876	RNA-binding protein lark-like	-0.5525	0.0459	-0.5251	0.03957	True
+hemocyte	NCBI:GeneID:134261616	zinc finger protein 37-like	1.006	0.04602	0.9466	0.009076	True
+hemocyte	NCBI:GeneID:134283739	GTP-binding protein 1-like	0.4858	0.04626	0.8117	0.02582	True
+hemocyte	NCBI:GeneID:134244576	C2 domain-containing protein 3-like	1.348	0.04639	1.29	0.01498	True
+hemocyte	NCBI:GeneID:134266779	serine-rich adhesin for platelets-like	1.236	0.04657	1.286	0.01479	True
+hemocyte	NCBI:GeneID:134255215	protein CFAP20DC-like	1.048	0.0466	0.8687	0.02013	True
+hemocyte	NCBI:GeneID:134228732	all trans-polyprenyl-diphosphate synthase PDSS1-like	-0.6609	0.04662	-1.158	0.006684	True
+hemocyte	NCBI:GeneID:134239998	uncharacterized LOC134239998	1.582	0.04731	1.376	0.0001073	True
+hemocyte	NCBI:GeneID:134248855	uncharacterized LOC134248855	0.8012	0.04774	0.9516	0.000302	True
+hemocyte	NCBI:GeneID:134243266	uncharacterized LOC134243266	1.057	0.04785	1.218	0.03582	True
+hemocyte	NCBI:GeneID:134230254	uro-adherence factor A-like	2.522	0.04818	3.376	0.03622	True
+hemocyte	NCBI:GeneID:134266710	cAMP-regulated phosphoprotein 19-A-like	-0.5706	0.04844	0.7069	0.008626	False
+hemocyte	NCBI:GeneID:134244809	trichohyalin-like	0.8552	0.04871	1.461	0.002954	True
+hemocyte	NCBI:GeneID:134278103	26S proteasome regulatory subunit 8	-0.544	0.0489	-0.6226	0.01924	True
+hemocyte	NCBI:GeneID:134264235	elongation of very long chain fatty acids protein 4-like	-1.706	0.04952	-1.329	0.001477	True
+hemocyte	NCBI:GeneID:134242417	nuclear receptor coactivator 2-like	0.9629	0.04958	0.8562	0.01282	True
+hemocyte	NCBI:GeneID:134281028	adenosylhomocysteinase B-like	-0.8826	0.04978	-1.182	0.002081	True
+hemocyte	NCBI:GeneID:134240262	uncharacterized LOC134240262	0.9957	0.04983	-2.112	2.595e-06	False
+hemocyte	NCBI:GeneID:134250668	lysosomal acid glucosylceramidase-like	0.7062	0.04983	0.7898	0.02999	True
+hemocyte	NCBI:GeneID:134234433	spidroin-1-like	-3.602	0.04983	-2.674	0.003096	True

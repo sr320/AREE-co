@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 64 real study entries, 5 synthesis strata, and 14 RefSeq reference assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 66 real study entries, 5 synthesis strata, and 14 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -872,6 +872,40 @@
         "pollutant_exposure",
         "metabolic_resilience",
         "gill_mantle_adductor_gonad_digestive_pool"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582.tsv",
+      "identifier": "SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582",
+      "name": "SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582 \u2014 Saccostrea glomerata (multi_stressor_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA804582 (multi_stressor_exposure; salinity_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582.tsv"
+      },
+      "variableMeasured": [
+        "multi_stressor_exposure",
+        "salinity_tolerance",
+        "heart"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/SGLO_MULTISTRESS_HEMOCYTE_RNASEQ_PRJNA804582.tsv",
+      "identifier": "SGLO_MULTISTRESS_HEMOCYTE_RNASEQ_PRJNA804582",
+      "name": "SGLO_MULTISTRESS_HEMOCYTE_RNASEQ_PRJNA804582 \u2014 Saccostrea glomerata (multi_stressor_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA804582 (multi_stressor_exposure; salinity_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/SGLO_MULTISTRESS_HEMOCYTE_RNASEQ_PRJNA804582.tsv"
+      },
+      "variableMeasured": [
+        "multi_stressor_exposure",
+        "salinity_tolerance",
+        "hemocytes"
       ]
     },
     {

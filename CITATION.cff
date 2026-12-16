@@ -1128,6 +1128,71 @@ references:
     description: BioProject PRJNA289038
 - type: article
   authors:
+  - family-names: Abramov
+    given-names: T
+  - family-names: Suwansa-ard
+    given-names: S
+  - family-names: da Silva
+    given-names: PM
+  - family-names: Wang
+    given-names: T
+  - family-names: Dove
+    given-names: M
+  - family-names: O'Connor
+    given-names: W
+  - family-names: Parker
+    given-names: L
+  - family-names: Russell
+    given-names: FD
+  - family-names: Lovejoy
+    given-names: DA
+  - family-names: Cummins
+    given-names: SF
+  - family-names: Elizur
+    given-names: A
+  title: A novel role for Teneurin C-terminal Associated Peptide (TCAP) in the regulation
+    of cardiac activity in the Sydney rock oyster, Saccostrea glomerata
+  journal: Front Endocrinol
+  year: 2023
+  doi: 10.3389/fendo.2023.1020368
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA804582
+    description: BioProject PRJNA804582
+- type: article
+  authors:
+  - family-names: Abramov
+    given-names: T
+  - family-names: Suwansa-ard
+    given-names: S
+  - family-names: da Silva
+    given-names: PM
+  - family-names: Wang
+    given-names: T
+  - family-names: Dove
+    given-names: M
+  - family-names: O'Connor
+    given-names: W
+  - family-names: Parker
+    given-names: L
+  - family-names: Lovejoy
+    given-names: DA
+  - family-names: Cummins
+    given-names: SF
+  - family-names: Elizur
+    given-names: A
+  title: 'Teneurin and TCAP Phylogeny and Physiology: Molecular Analysis, Immune Activity,
+    and Transcriptomic Analysis of the Stress Response in the Sydney Rock Oyster (Saccostrea
+    glomerata) Hemocytes'
+  journal: Front Endocrinol
+  year: 2022
+  doi: 10.3389/fendo.2022.891714
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA804582
+    description: BioProject PRJNA804582
+- type: article
+  authors:
   - family-names: Ertl
     given-names: NG
   - family-names: O'Connor

@@ -1,0 +1,3 @@
+tissue	shared_genes	genes_in_test	significant_both	same_direction	significant_prjna289038	of_those_same_direction	spearman	relabelings	relabelings_at_least_as_correlated
+heart	21993	20206	42	17	2508	1495	0.07607	400	50
+hemocyte	20305	18345	551	511	2382	1888	0.3698	400	12

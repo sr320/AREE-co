@@ -1,0 +1,46 @@
+study_id: SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582
+doi: "10.3389/fendo.2023.1020368"
+accessions:
+  bioproject: "PRJNA804582"
+  pmid: "36814576"
+citation: "Abramov T, Suwansa-ard S, da Silva PM, Wang T, Dove M, O'Connor W, Parker L, Russell FD, Lovejoy DA, Cummins SF, Elizur A. A novel role for Teneurin C-terminal Associated Peptide (TCAP) in the regulation of cardiac activity in the Sydney rock oyster, Saccostrea glomerata. Front Endocrinol. 2023;14:1020368."
+species: "Saccostrea glomerata"
+strain_population_family: "Adult female Sydney rock oysters from the Port Stephens Fisheries Institute, New South Wales, Australia"
+genome_assembly: "GCF_032062105.1 (Saccostrea cuccullata, sister species; S. glomerata has no public gene models)"
+annotation_version: "GCF_032062105.1-RS_2024_01"
+assay_type: "rnaseq"
+tissue: "heart"
+life_stage: "adult"
+experimental_treatment: "Held at 30 C and 15 ppt for 3 h after an injection (TCAP peptide or seawater) and 10 min in air"
+control_condition: "Held at 22 C and 34 ppt for the same 3 h after the same injections and air exposure"
+stressor_class: "multi_stressor_exposure"
+exposure:
+  intensity: "30 C and 15 ppt against 22 C and 34 ppt"
+  duration: "3 h"
+  timing: "Acute exposure after 5-7 days of acclimation at 23 C and 34 ppt; sampled at the end"
+phenotype: "salinity_tolerance"
+phenotype_direction: "AREE records the transcriptional response to combined heat and low salinity, not survival or tolerance."
+phenotype_units: "transcriptional response"
+resilience_classification: "stress_response"
+sample_size: 12
+biological_replication: "12 paired-end libraries, each a pool of two oysters: six stressed (three pools injected with TCAP, three with seawater) and six controls (three and three)."
+platform: "Illumina NovaSeq 6000, 2 x 150 bp; NEBNext Ultra, unstranded poly-A"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 24 libraries of the study (288,891,317 read pairs; 145,098,895 in this tissue) were fetched as NCBI .sra archives that match NCBI's size and MD5 and converted with fastq-dump and fastp (read counts match SRA). Salmon 2.3.4 quantifies against the RefSeq transcripts of the sister species S. cuccullata with genome decoys: 65.2-69.9% of fragments map (median 67.1%). 136 rRNA genes are left out of the counts. Expressed-SNP allele frequencies (pilot reads, 9,141 sites) match each heart library to the hemocyte library of the same name, so both tissues come from the same oysters. ~ injection + condition (DESeq2 1.50.2 via tximport 1.38.2, 6 v 6): of 23,440 tested genes, 263 reach FDR < 0.05 (166 higher and 97 lower under stress). Label check (scripts/check_label_shuffles.R, ~ injection + condition): 82 near-balanced shuffles give a median of 22.5 significant genes (largest 58), none as many as the true labels. No library fails AREE's outlier rule. Leaving out any one library gives 186-698 significant genes, and every primary gene keeps its direction. On the S. glomerata genome 276 genes are significant, and 222 of the 224 primary genes tested there keep their direction. Seawater-injected oysters alone (3 v 3) give 184 genes and TCAP-injected oysters alone 335; 49 genes respond differently between injections and 17 differ between injections overall. Chaperones rise: heat shock 70 kDa protein-like (log2 fold change 4.3), heat shock protein 68-like (3.5), BAG3-like (2.1) and DnaJ B1-like (1.4); 9 of 197 tested heat-shock, DnaJ and BAG genes are higher and none lower. Serum amyloid A-5 protein-like is lower (-3.2). 78 genes are significant in both tissues, all in the same direction. The response does not repeat the one-week response of SGLO_MULTISTRESS_RNASEQ_PRJNA289038: of 42 genes significant in both, 17 agree in direction (rank correlation 0.08). 8,378 of the 23,765 exported genes (114 significant: 76 higher, 38 lower) translate to M. gigas through the OrthoFinder v9 unique-target map (11,470 S. cuccullata genes)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA804582"
+    - "https://doi.org/10.3389/fendo.2023.1020368"
+    - "https://pubmed.ncbi.nlm.nih.gov/36814576/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-16"
+limitations:
+  - "Two records of this study (this one and SGLO_MULTISTRESS_HEMOCYTE_RNASEQ_PRJNA804582) come from the same oysters, so they must not be treated as independent."
+  - "Every oyster was injected: half of each group with the peptide TCAP and half with seawater. The contrast averages over the two with injection as a block, and no uninjected oysters were sequenced. Oysters also spent 10 minutes in air before the exposure."
+  - "Heat and low salinity were applied together only, so their separate effects and any interaction cannot be told apart."
+  - "Each library pools two oysters. The papers do not say how oysters were divided among tanks or sequencing lanes, so neither can be modelled and p-values may be too small."
+  - "Gene identity rests on S. cuccullata gene models. Genes absent from or divergent in S. cuccullata are missed, and only a little over a third of the exported genes translate to M. gigas."

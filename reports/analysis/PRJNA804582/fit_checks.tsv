@@ -1,0 +1,56 @@
+tissue	check	detail	significant	higher	primary_genes_significant	primary_genes_same_direction
+heart	primary	all	263	166	263	263
+heart	leave_out	control_ASHt1	211	141	167	263
+heart	leave_out	control_ASHt2	698	306	243	263
+heart	leave_out	control_ASHt3	193	134	159	263
+heart	leave_out	control_ATHt1	234	163	171	263
+heart	leave_out	control_ATHt2	200	139	160	263
+heart	leave_out	control_ATHt3	318	198	210	263
+heart	leave_out	stress_SSHt1	238	146	174	263
+heart	leave_out	stress_SSHt2	263	157	194	263
+heart	leave_out	stress_SSHt3	186	127	150	263
+heart	leave_out	stress_STHt1	346	181	202	263
+heart	leave_out	stress_STHt2	243	157	186	263
+heart	leave_out	stress_STHt3	201	137	163	263
+heart	sham	3 v 3	184	136	74	263
+heart	tcap	3 v 3	335	109	59	263
+heart	injection	tcap_vs_sham	17	6	NA	NA
+heart	interaction	injection:condition	49	17	NA	NA
+hemocyte	primary	all	3050	1083	3050	3050
+hemocyte	leave_out	control_ASHe1	1714	538	1633	3050
+hemocyte	leave_out	control_ASHe2	2981	995	2514	3050
+hemocyte	leave_out	control_ASHe3	4731	2049	2870	3050
+hemocyte	leave_out	control_ATHe1	1801	561	1727	3050
+hemocyte	leave_out	control_ATHe2	1930	692	1808	3050
+hemocyte	leave_out	control_ATHe3	3545	1303	2723	3050
+hemocyte	leave_out	stress_SSHe1	2372	708	2131	3050
+hemocyte	leave_out	stress_SSHe2	2915	1000	2527	3050
+hemocyte	leave_out	stress_SSHe3	2595	840	2351	3050
+hemocyte	leave_out	stress_STHe1	2202	721	1974	3050
+hemocyte	leave_out	stress_STHe2	1997	615	1877	3050
+hemocyte	leave_out	stress_STHe3	1962	612	1863	3050
+hemocyte	sham	3 v 3	190	110	135	3047
+hemocyte	tcap	3 v 3	2094	623	1368	3049
+hemocyte	injection	tcap_vs_sham	58	8	NA	NA
+hemocyte	interaction	injection:condition	127	20	NA	NA
+hemocyte	without_three_controls	control_ASHe1,control_ASHe2,control_ASHe3	3259	1217	1940	3049
+hemocyte	without_three_controls	control_ASHe1,control_ASHe2,control_ATHe1	482	208	343	3050
+hemocyte	without_three_controls	control_ASHe1,control_ASHe2,control_ATHe2	568	232	386	3048
+hemocyte	without_three_controls	control_ASHe1,control_ASHe2,control_ATHe3	2131	706	1610	3047
+hemocyte	without_three_controls	control_ASHe1,control_ASHe3,control_ATHe1	1885	683	1413	3050
+hemocyte	without_three_controls	control_ASHe1,control_ASHe3,control_ATHe2	2021	818	1444	3050
+hemocyte	without_three_controls	control_ASHe1,control_ASHe3,control_ATHe3	4289	1810	2383	3049
+hemocyte	without_three_controls	control_ASHe1,control_ATHe1,control_ATHe2	209	119	165	3046
+hemocyte	without_three_controls	control_ASHe1,control_ATHe1,control_ATHe3	1008	364	843	3049
+hemocyte	without_three_controls	control_ASHe1,control_ATHe2,control_ATHe3	830	327	712	3050
+hemocyte	without_three_controls	control_ASHe2,control_ASHe3,control_ATHe1	3881	1653	2326	3050
+hemocyte	without_three_controls	control_ASHe2,control_ASHe3,control_ATHe2	4195	1902	2353	3050
+hemocyte	without_three_controls	control_ASHe2,control_ASHe3,control_ATHe3	6476	3095	2768	3050
+hemocyte	without_three_controls	control_ASHe2,control_ATHe1,control_ATHe2	386	201	309	3050
+hemocyte	without_three_controls	control_ASHe2,control_ATHe1,control_ATHe3	2108	678	1681	3050
+hemocyte	without_three_controls	control_ASHe2,control_ATHe2,control_ATHe3	2009	717	1594	3050
+hemocyte	without_three_controls	control_ASHe3,control_ATHe1,control_ATHe2	1787	845	1341	3050
+hemocyte	without_three_controls	control_ASHe3,control_ATHe1,control_ATHe3	4110	1742	2382	3049
+hemocyte	without_three_controls	control_ASHe3,control_ATHe2,control_ATHe3	4130	1840	2399	3050
+hemocyte	without_three_controls	control_ATHe1,control_ATHe2,control_ATHe3	184	108	145	3046
+hemocyte	flagged_vs_other_controls	3 v 3	560	440	299	305

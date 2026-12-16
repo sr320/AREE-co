@@ -1,0 +1,47 @@
+study_id: SGLO_MULTISTRESS_HEMOCYTE_RNASEQ_PRJNA804582
+doi: "10.3389/fendo.2022.891714"
+accessions:
+  bioproject: "PRJNA804582"
+  pmid: "35784537"
+citation: "Abramov T, Suwansa-ard S, da Silva PM, Wang T, Dove M, O'Connor W, Parker L, Lovejoy DA, Cummins SF, Elizur A. Teneurin and TCAP Phylogeny and Physiology: Molecular Analysis, Immune Activity, and Transcriptomic Analysis of the Stress Response in the Sydney Rock Oyster (Saccostrea glomerata) Hemocytes. Front Endocrinol. 2022;13:891714."
+species: "Saccostrea glomerata"
+strain_population_family: "Adult female Sydney rock oysters from the Port Stephens Fisheries Institute, New South Wales, Australia"
+genome_assembly: "GCF_032062105.1 (Saccostrea cuccullata, sister species; S. glomerata has no public gene models)"
+annotation_version: "GCF_032062105.1-RS_2024_01"
+assay_type: "rnaseq"
+tissue: "hemocytes"
+life_stage: "adult"
+experimental_treatment: "Held at 30 C and 15 ppt for 3 h after an injection (TCAP peptide or seawater) and 10 min in air"
+control_condition: "Held at 22 C and 34 ppt for the same 3 h after the same injections and air exposure"
+stressor_class: "multi_stressor_exposure"
+exposure:
+  intensity: "30 C and 15 ppt against 22 C and 34 ppt"
+  duration: "3 h"
+  timing: "Acute exposure after 5-7 days of acclimation at 23 C and 34 ppt; sampled at the end"
+phenotype: "salinity_tolerance"
+phenotype_direction: "AREE records the transcriptional response to combined heat and low salinity, not survival or tolerance."
+phenotype_units: "transcriptional response"
+resilience_classification: "stress_response"
+sample_size: 12
+biological_replication: "12 paired-end libraries, each a pool of two oysters: six stressed (three pools injected with TCAP, three with seawater) and six controls (three and three)."
+platform: "Illumina NovaSeq 6000, 2 x 150 bp; NEBNext Ultra, unstranded poly-A"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 24 libraries of the study (288,891,317 read pairs; 143,792,422 in this tissue) were fetched as NCBI .sra archives that match NCBI's size and MD5 and converted with fastq-dump and fastp (read counts match SRA). Salmon 2.3.4 quantifies against the RefSeq transcripts of the sister species S. cuccullata with genome decoys: 69.0-72.9% of fragments map (median 70.6%). 136 rRNA genes are left out of the counts. Expressed-SNP allele frequencies (pilot reads, 9,141 sites) match each heart library to the hemocyte library of the same name, so both tissues come from the same oysters. ~ injection + condition (DESeq2 1.50.2 via tximport 1.38.2, 6 v 6): of 21,310 tested genes, 3,050 reach FDR < 0.05 (1,083 higher and 1,967 lower under stress). Label check (scripts/check_label_shuffles.R, ~ injection + condition): 82 near-balanced shuffles give a median of 11.5 significant genes (largest 64), none as many as the true labels. Three controls (ASHe1, ATHe1, ATHe2) fall below AREE's outlier rule (median VST correlation 0.886, 0.878 and 0.848 against a cut-off of 0.889). No library is left out: the rule flags half of one treatment group, ASHe1 and ATHe1 correlate with the other controls as well as the unflagged controls do, and leaving them out would discard the controls that differ most from stressed oysters. The number of significant genes depends on them: without all three 209 genes are significant, and leaving out each possible set of three controls gives 184-6,476, with at least 3,046 of the 3,050 primary genes keeping their direction every time. The three also differ from the other controls (560 genes, 3 v 3). Leaving out any one library gives 1,714-4,731 significant genes, and every primary gene keeps its direction. On the S. glomerata genome 2,827 genes are significant, and 2,525 of the 2,546 primary genes tested there keep their direction. Seawater-injected oysters alone (3 v 3) give 190 genes and TCAP-injected oysters alone 2,094; 127 genes respond differently between injections and 58 differ between injections overall. ASHe3 carries about ten times as many reads from heart-enriched genes as the median library, which suggests some heart tissue in that sample; without it 4,731 genes are significant. Inhibitor of apoptosis genes and heat shock protein 68-like (log2 fold change 2.9) are higher; serum amyloid A-5 protein-like (-4.8) and alpha-crystallin A chain-like (-3.4) are lower. 78 genes are significant in both tissues, all in the same direction. The response partly repeats the one-week response of SGLO_MULTISTRESS_RNASEQ_PRJNA289038 in other oysters and tissues: of 551 genes significant in both, 511 agree in direction (rank correlation 0.37; 12 of 400 relabelings correlate as strongly). The authors report 164 genes for seawater-injected oysters (FDR 0.05, at least a two-fold change). 7,989 of the 21,695 exported genes (1,475 significant: 486 higher, 989 lower) translate to M. gigas through the OrthoFinder v9 unique-target map (11,470 S. cuccullata genes)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA804582"
+    - "https://doi.org/10.3389/fendo.2022.891714"
+    - "https://pubmed.ncbi.nlm.nih.gov/35784537/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-16"
+limitations:
+  - "Two records of this study (this one and SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582) come from the same oysters, so they must not be treated as independent."
+  - "The number of significant genes depends on three of the six control libraries (see quality_control_status). Directions are stable, but the gene count and individual borderline genes are not."
+  - "Every oyster was injected: half of each group with the peptide TCAP and half with seawater. The contrast averages over the two with injection as a block, and no uninjected oysters were sequenced. Oysters also spent 10 minutes in air before the exposure."
+  - "Heat and low salinity were applied together only, so their separate effects and any interaction cannot be told apart."
+  - "Each library pools two oysters. The papers do not say how oysters were divided among tanks or sequencing lanes, so neither can be modelled and p-values may be too small."
+  - "Gene identity rests on S. cuccullata gene models. Genes absent from or divergent in S. cuccullata are missed, and only a little over a third of the exported genes translate to M. gigas."
