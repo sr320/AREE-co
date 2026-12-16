@@ -14,12 +14,12 @@ CONTRASTS = {
     "leachate_high": {
         "study_id": "CGIG_TIRELEACHATE_RNASEQ_PRJNA856813",
         "sample_comparison": "tire_leachate_high_vs_control_gill_day41",
-        "quality_flags": [*COMMON_FLAGS, "tire_leachate"],
+        "quality_flags": [*COMMON_FLAGS, "tire_leachate", "borderline_against_shuffled_labels"],
     },
     "tire_particles_high": {
         "study_id": "CGIG_TIREPARTICLE_RNASEQ_PRJNA856813",
         "sample_comparison": "tire_microparticles_high_vs_control_gill_day41",
-        "quality_flags": [*COMMON_FLAGS, "tire_microparticles"],
+        "quality_flags": [*COMMON_FLAGS, "tire_microparticles", "not_distinguishable_from_shuffled_labels"],
     },
 }
 

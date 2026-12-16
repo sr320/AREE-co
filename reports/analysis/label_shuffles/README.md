@@ -1,6 +1,6 @@
 # Do the contrasts beat shuffled labels?
 
-A list of genes at FDR < 0.05 can arise when a few samples happen to resemble each other. For 11 records with eight or more samples and saved fits, `scripts/check_label_shuffles.R` refits the record's own model with shuffled treatment labels and counts the significant genes. The true labels are refitted first and must reproduce the published count.
+A list of genes at FDR < 0.05 can arise when a few samples happen to resemble each other. For 13 records with eight or more samples, `scripts/check_label_shuffles.R` refits the record's own model with shuffled treatment labels and counts the significant genes. The true labels are refitted first and must reproduce the count of the saved fit.
 
 | Record | Design | True labels | Shuffled median (largest) | Shuffles with at least as many |
 |---|---|---:|---:|---:|
@@ -14,11 +14,15 @@ A list of genes at FDR < 0.05 can arise when a few samples happen to resemble ea
 | `POCH_SSWD_DERMIS_RNASEQ_PRJNA603587` | 2 v 14 | 1,326 | 3 (253) | 0 of 40 |
 | `POCH_HEAT_RNASEQ_PRJNA357374` | 9 pairs | 501 | 0 (21) | 0 of 40 |
 | `POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587` | 3 v 14 | 32 | 4 (132) | 7 of 40 |
+| `CGIG_TIRELEACHATE_RNASEQ_PRJNA856813` | 6 v 6 | 48 | 14 (182) | 7 of 100 |
+| `CGIG_TIREPARTICLE_RNASEQ_PRJNA856813` | 6 v 6 | 8 | 13 (300) | 73 of 100 |
 | `POCH_SSWD_RNASEQ_PRJNA934423` | 39 v 51 biopsies | 4 | 5.5 (36) | 24 of 40 |
 
 - **Nine records beat chance.** No shuffle comes close to their true count.
-- **`POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587` is borderline** and carries the flag `borderline_against_shuffled_labels`.
-- **`POCH_SSWD_RNASEQ_PRJNA934423` does not beat chance** and carries the flag `not_distinguishable_from_shuffled_labels`.
+- **`POCH_SSWD_TUBEFEET_RNASEQ_PRJNA603587` and `CGIG_TIRELEACHATE_RNASEQ_PRJNA856813` are borderline** and carry the flag `borderline_against_shuffled_labels`.
+- **`POCH_SSWD_RNASEQ_PRJNA934423` and `CGIG_TIREPARTICLE_RNASEQ_PRJNA856813` do not beat chance** and carry the flag `not_distinguishable_from_shuffled_labels`.
+
+The tire reads were mapped again for this check. Tire particles gives the published 8 genes; leachate gives 48, including all 46 published ones. The records keep their published values.
 
 ## How the labels are shuffled
 
@@ -30,4 +34,4 @@ A list of genes at FDR < 0.05 can arise when a few samples happen to resemble ea
 
 - Beating chance shows that the groups differ, not that the treatment is the cause. Site, season, batch and shared tanks can separate groups too; each record lists its own.
 - Shuffling treats samples in a block as interchangeable. One animal gives a library to both tube-foot groups, which is ignored.
-- Other records are not covered: with three samples per group there are too few distinct shuffles, and the *M. gigas* records have no saved fits here. The PRJNA281433 and PRJNA289038 records report their own checks.
+- Other records are not covered: with three samples per group there are too few distinct shuffles, and the other *M. gigas* records have no saved fits here. The PRJNA281433 and PRJNA289038 records report their own checks.
