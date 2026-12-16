@@ -1,0 +1,54 @@
+study_id: SGLO_OA_RNASEQ_PRJNA317523
+doi: null
+accessions:
+  bioproject: "PRJNA317523"
+citation: "Macquarie University. RNA sequence reads (HiSeq 2000) from oysters exposed to different CO2 conditions. NCBI BioProject PRJNA317523; public 2016. No publication cites the accession in the sources checked. It probably belongs to Goncalves P, Jones DB, Thompson EL, Parker LM, Ross PM, Raftos DA. Transcriptomic profiling of adaptive responses to ocean acidification. Mol Ecol. 2017;26:5974-5988 (doi:10.1111/mec.14333)."
+species: "Saccostrea glomerata"
+strain_population_family: "Oysters from the Port Stephens Fisheries Institute, New South Wales, Australia. The BioSamples do not name the breeding line or families; the probable paper studied the B2 line, bred for growth and disease resistance and reported to be resilient to acidification"
+genome_assembly: "GCF_032062105.1 (Saccostrea cuccullata, sister species; S. glomerata has no public gene models)"
+annotation_version: "GCF_032062105.1-RS_2024_01"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "F1 generation of oysters transgenerationally exposed to elevated CO2 (BioSample isolation source; samples 6-10)"
+control_condition: "F1 generation of oysters transgenerationally exposed to ambient CO2 (BioSample isolation source; samples 1-5)"
+stressor_class: "ocean_acidification_pH"
+exposure:
+  intensity: "Elevated against ambient CO2; pCO2 and pH are not in the public records"
+  duration: "Not recorded; the abstract of the probable paper says exposure over two consecutive generations"
+  timing: "Transgenerational; whether the sequenced F1 oysters were themselves held at elevated CO2 is not recorded in the BioSamples. All gills are dated 2013-07-18"
+priming:
+  design: "intergenerational"
+  priming_stressor: "ocean_acidification_pH"
+  priming_exposure: "Oyster lines held at elevated against ambient CO2; pCO2, pH and duration not in the public records"
+  challenge_stressor: null
+  interval: "One generation (F1 adults sampled)"
+  sampling: "Gill of F1 adults; their own CO2 exposure is not recorded in the BioSamples"
+  contrast: "primed_vs_unprimed_without_challenge"
+  reported_effect: "not_assessed"
+  notes: "Blocked: library quality separates the two groups completely (see limitations)."
+phenotype: "acidification_tolerance"
+phenotype_direction: "No performance or survival phenotype is deposited; the contrast would be the gill transcriptional state of oysters from elevated-CO2 lines, not measured tolerance"
+phenotype_units: null
+resilience_classification: "environmental_exposure"
+sample_size: 10
+biological_replication: "10 gill libraries, 5 from the elevated-CO2 group and 5 from the ambient-CO2 group, one BioSample each. Tanks, families and parent numbers are not recorded."
+platform: "Illumina HiSeq 2000, 2 x 100 bp; all 10 libraries on one lane (read names D3VG1JS1:195:C4GKPACXX, lane 4)"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "Pilot of 1 million read pairs per library (spots 2,000,001-3,000,000), Salmon against the RefSeq transcripts of S. cuccullata with genome decoys. rRNA takes 33-56% of read pairs in the ambient group and 3-6% in the elevated-CO2 group; read pairs counted in genes are 25-36% and 56-57%, mean fragment length 148-160 and 124-133 bp, and duplicates 12-21% and 4-6%. No range overlaps. No gene-level result is reported. See reports/analysis/PRJNA317523/README.md."
+analysis_status: "registered_blocked_library_quality_confounded_with_treatment"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA317523"
+    - "https://doi.org/10.1111/mec.14333"
+  curator: "AREE contributors"
+  curation_date: "2026-12-16"
+limitations:
+  - "Blocked: the two CO2 groups differ completely in rRNA content, fragment length, GC content and duplication, so a CO2 effect cannot be told apart from differences in RNA quality or library preparation. All libraries share one sequencing lane, so the difference arose before sequencing. Deeper sequencing or a full download would not resolve it."
+  - "The pilot fit finds 563 genes at FDR < 0.05 and no other 5 v 5 split of the libraries comes close (largest 75), but that shows only that the groups differ, not why. Genes lower in the elevated-CO2 group are much longer than other genes. Taking out the gene-length trend leaves 408 genes; adjusting for rRNA percentage leaves 7, but rRNA tracks treatment so closely (r = -0.96) that this would remove a real effect too. These genes must not be used as evidence."
+  - "To unblock: new libraries from both groups, made from RNA of matching quality and prepared together. The probable paper is paywalled and its methods have not been read; it reports qPCR follow-up, which could support individual genes but not the RNA-seq contrast as a whole."
+  - "The link to doi:10.1111/mec.14333 rests on matching institution, species, tissue and design, not on a stated accession."
+  - "The groups may come from few parents. Expressed SNPs show no repeated oyster; the groups diverge slightly more than most random splits (8th of 126), so a family difference is possible but not shown."

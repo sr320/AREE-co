@@ -1,0 +1,5 @@
+check	significant	higher	lower	note
+primary	563	142	421	10592 genes tested; median length 1563 bases (higher), 4493 (lower), 1832 (other)
+gene_length_trend_removed	408	101	307	331 also significant in the primary fit
+rrna_percent_as_covariate	7	7	0	correlation of rRNA percent with group -0.96
+label_shuffles	75			largest of all 125 other 5 v 5 splits; median 2; 0 reach the primary count

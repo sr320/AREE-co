@@ -1191,6 +1191,20 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA804582
     description: BioProject PRJNA804582
+- type: data
+  authors:
+  - name: Macquarie University
+  title: RNA sequence reads (HiSeq 2000) from oysters exposed to different CO2 conditions
+  notes: Macquarie University. RNA sequence reads (HiSeq 2000) from oysters exposed
+    to different CO2 conditions. NCBI BioProject PRJNA317523; public 2016. No publication
+    cites the accession in the sources checked. It probably belongs to Goncalves P,
+    Jones DB, Thompson EL, Parker LM, Ross PM, Raftos DA. Transcriptomic profiling
+    of adaptive responses to ocean acidification. Mol Ecol. 2017;26:5974-5988 (doi:10.1111/mec.14333).
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA317523
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA317523
+    description: BioProject PRJNA317523
 - type: article
   authors:
   - family-names: Ertl
