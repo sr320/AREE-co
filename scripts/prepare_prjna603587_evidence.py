@@ -21,13 +21,15 @@ RESULTS_ROOT = "data/raw/POCH_SSWD_RNASEQ_PRJNA603587/deseq2"
 COMMON_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "observational_field_disease_status",
                 "symptomatic_animals_confounded_with_site_and_batch", "augustus_models_no_utr",
                 "dependence_group=PRJNA603587_animals"]
+# scripts/check_label_shuffles.R: 7 of 40 groups of three asymptomatic libraries give as many genes as the true labels.
+TISSUE_FLAGS = {"tube_feet": ["borderline_against_shuffled_labels"]}
 TISSUE_CODES = {"dermis": "DERMIS", "pyloric_caecum": "PYLORIC", "tube_feet": "TUBEFEET"}
 CONTRASTS = {
     tissue: {
         "study_id": "POCH_SSWD_{}_RNASEQ_PRJNA603587".format(code),
         "results": "{}/{}_wasting/symptomatic_vs_asymptomatic_deseq2_all_genes.tsv".format(RESULTS_ROOT, tissue),
         "sample_comparison": "wasting_symptomatic_vs_asymptomatic_{}".format(tissue),
-        "quality_flags": [*COMMON_FLAGS, "tissue={}".format(tissue)],
+        "quality_flags": [*COMMON_FLAGS, *TISSUE_FLAGS.get(tissue, []), "tissue={}".format(tissue)],
     }
     for tissue, code in TISSUE_CODES.items()
 }

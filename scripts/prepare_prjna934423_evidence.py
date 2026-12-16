@@ -22,7 +22,7 @@ RESULTS = "data/raw/{}/deseq2/wasting/symptomatic_vs_asymptomatic_deseq2_all_gen
 SAMPLE_COMPARISON = "wasting_symptomatic_vs_asymptomatic_epidermis_within_individual"
 QUALITY_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "observational_lab_disease_progression",
                  "within_individual_repeated_biopsies", "disease_state_confounded_with_time_in_captivity",
-                 "augustus_models_no_utr", "tissue=epidermis"]
+                 "augustus_models_no_utr", "not_distinguishable_from_shuffled_labels", "tissue=epidermis"]
 
 
 def prepare(results_path, tx2gene_path, processed_path, mapping_path, annotation_path):

@@ -30,7 +30,7 @@ data_availability:
   processed: true
   status: public_raw_aree_reanalysis_complete
 quality_control_status: 'All 24 libraries (632,505,072 read pairs, 2 x 150 bp) were quantified with Salmon 2.3.4 against GCF_054643075.1/RS_2026_08 from NCBI .sra archives that match NCBI''s size and MD5. Expressed-SNP allele frequencies at 1,926 sites show that replicate n is the same animal in all three tissues (cross-tissue pairs with the same temperature and replicate differ by 0.032-0.041, every other pair by 0.333-0.400), so the study has 8 animals, 4 per temperature, and the three tissue records share them. Tube feet libraries map at 87.1-88.5% (median 87.9%). ~ condition (4 v 4): 3023 of 16193 tested genes reach FDR < 0.05 (1437 higher, 1586 lower in the cold). 6856 genes (1605 significant) translate to M. gigas through the OrthoFinder v9 unique-target map. In all three tissues the strongest cold responses are rises in RNA-binding and chromatin proteins (high mobility group B1 and B2, serine/arginine-rich splicing factor 7, hnRNP A1), a cold-shock-like signature; 289 genes reach
-  FDR < 0.05 in all three tissues in the 4 v 4 fits.'
+  FDR < 0.05 in all three tissues in the 4 v 4 fits. Label check (scripts/check_label_shuffles.R): the same model refitted with 18 near-balanced shuffles of the labels gives a median of 19 significant genes (largest 75), and none of them give at least as many as the true labels (3,023).'
 analysis_status: raw_reanalysis_harmonized
 provenance:
   source_links:
