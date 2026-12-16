@@ -806,6 +806,27 @@ references:
     description: BioProject PRJNA1099139
 - type: article
   authors:
+  - family-names: Clarke
+    given-names: SB
+  - family-names: Ignatz
+    given-names: EH
+  - family-names: Hori
+    given-names: TS
+  - family-names: Comeau
+    given-names: LA
+  - family-names: Filgueira
+    given-names: R
+  title: 'Turning up the heat: Differential responses of blue mussels (Mytilus edulis)
+    in Atlantic Canada to thermal stress'
+  journal: Mar Environ Res
+  year: 2025
+  doi: 10.1016/j.marenvres.2025.107356
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1050756
+    description: BioProject PRJNA1050756
+- type: article
+  authors:
   - family-names: Chapuis
     given-names: AF
   - family-names: Wale
