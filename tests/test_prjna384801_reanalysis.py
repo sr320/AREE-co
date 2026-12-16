@@ -70,10 +70,10 @@ def test_harmonized_evidence_keeps_edulis_ids_and_maps_to_gigas():
     assert all(row["species"] == "Ostrea lurida" for row in rows)
     targets = {row["feature_id_original"]: row["feature_id_standardized"] for row in read_tsv(UNIQUE_TARGET_MAP)}
     mapped = [row for row in rows if row["mapping_confidence"] != "unresolved"]
-    assert len(mapped) == 11430
+    assert len(mapped) == 11458
     assert all(row["feature_id_standardized"] == targets[row["feature_id_original"]] for row in mapped)
     significant = [row for row in mapped if row["adjusted_p_value"] and float(row["adjusted_p_value"]) < 0.05]
-    assert len(significant) == 3995
+    assert len(significant) == 4002
 
 
 def test_depth_sensitivity_strips_crlf_before_filtering_on_lane():

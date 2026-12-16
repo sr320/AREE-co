@@ -1088,3 +1088,20 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1197689
     description: BioProject PRJNA1197689
+- type: article
+  authors:
+  - family-names: Ertl
+    given-names: NG
+  - family-names: O'Connor
+    given-names: WA
+  - family-names: Elizur
+    given-names: A
+  title: 'Molecular effects of a variable environment on Sydney rock oysters, Saccostrea
+    glomerata: Thermal and low salinity stress, and their synergistic effect'
+  journal: Mar Genomics
+  year: 2019
+  doi: 10.1016/j.margen.2018.10.003
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA289038
+    description: BioProject PRJNA289038

@@ -24,7 +24,7 @@ from aree.raw.gff import gene_annotations
 
 ANALYSIS_ROOT = Path("data/raw/OLUR_LOWSALINITY_RNASEQ_PRJNA384801")
 OUTPUT_DIR = Path("reports/analysis/PRJNA384801")
-MAPPING = Path("data/mappings/oedul_to_mgigas_orthofinder_v8_unique_targets.tsv")
+MAPPING = Path("data/mappings/oedul_to_mgigas_orthofinder_v9_unique_targets.tsv")
 GFF = Path("data/reference/GSE98355/genomic.gff.gz")
 CODES = {"Loch Lomond": "LL", "Marshall": "MA", "Oyster Point": "OP"}
 FITS = {"primary": "population", "all_libraries": "population_all_libraries", "deep_libraries": "population_deep_libraries"}

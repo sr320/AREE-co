@@ -54,7 +54,7 @@ def test_harmonized_evidence_keeps_galloprovincialis_ids_and_maps_to_gigas():
     assert len(rows) == 14336
     assert all(row["species"] == "Mytilus galloprovincialis" for row in rows)
     mapped = [row for row in rows if row["mapping_confidence"] != "unresolved"]
-    assert len(mapped) == 7801
-    assert all(row["mapping_release"].endswith("_v8") for row in mapped)
+    assert len(mapped) == 7781
+    assert all(row["mapping_release"].endswith("_v9") for row in mapped)
     significant = [row for row in mapped if row["adjusted_p_value"] and float(row["adjusted_p_value"]) < 0.05]
-    assert len(significant) == 424
+    assert len(significant) == 431

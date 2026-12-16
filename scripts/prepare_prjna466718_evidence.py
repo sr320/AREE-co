@@ -8,7 +8,7 @@ re-exposure; negative effects respond less.
 
 Libraries are quantified against GCF_965363235.1 (RS_2025_08, catalog code mgall). The processed table
 keeps M. galloprovincialis GeneIDs; `aree harmonize --mapping
-data/mappings/mgall_to_mgigas_orthofinder_v8_unique_targets.tsv` translates them to Magallana gigas
+data/mappings/mgall_to_mgigas_orthofinder_v9_unique_targets.tsv` translates them to Magallana gigas
 GeneIDs. That map keeps only orthologs whose oyster target no other M. galloprovincialis gene shares.
 """
 
@@ -28,8 +28,8 @@ QUALITY_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "pathogen_chall
                  "priming_repeat_vs_first_exposure", "within_individual_repeated_hemolymph_sampling",
                  "second_dose_10x_first", "sequenced_mussels_selected_for_rna_quality",
                  "three_mussels_per_arm", "dependence_group=PRJNA466718_mussels", "tissue=hemocytes"]
-ORTHOLOG_MAP = Path("data/mappings/orthologs/mgall_to_mgigas_orthofinder_v8.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/mgall_to_mgigas_orthofinder_v8_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/mgall_to_mgigas_orthofinder_v9.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/mgall_to_mgigas_orthofinder_v9_unique_targets.tsv")
 
 
 def write_unique_target_mapping(ortholog_map=ORTHOLOG_MAP, output=UNIQUE_TARGET_MAP):

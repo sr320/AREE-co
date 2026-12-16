@@ -373,7 +373,7 @@ with tabs[4]:
             },
             {
                 "layer": "Multi-species RefSeq catalog & OrthoFinder maps",
-                "status": "complete (13 RefSeq assemblies, including A. franciscana and O. edulis, + P. ochraceus and P. helianthoides AUGUSTUS models and C. rogercresseyi submitter models; 15-species OrthoFinder v8 maps)",
+                "status": "complete (14 RefSeq assemblies, including A. franciscana, O. edulis and S. cuccullata, + P. ochraceus and P. helianthoides AUGUSTUS models and C. rogercresseyi submitter models; 16-species OrthoFinder v9 maps)",
             },
             {
                 "layer": "Database export targets (SQLite, Parquet, JSON-LD)",

@@ -1,0 +1,4 @@
+first	second	significant_in_both	same_direction	lfc_correlation_shared_controls	lfc_correlation_split_controls
+low_salinity	heat	101	92	0.4083	0.01667
+low_salinity	heat_low_salinity	253	217	0.3497	0.01547
+heat	heat_low_salinity	335	331	0.5553	0.1764

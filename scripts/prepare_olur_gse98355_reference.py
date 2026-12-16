@@ -14,7 +14,7 @@ Contigs are grouped into genes by homology: each contig is searched against the 
 proteome (GCF_947568905.1, RS_2023_05, catalog code oedul) with DIAMOND blastx, and a contig whose
 best hit has e-value <= 1e-5 is assigned that protein's NCBI GeneID. tximport then sums the
 fragments of one gene. Contigs without a hit are left out of tx2gene and so out of the gene-level
-counts. The O. edulis GeneIDs reach Magallana gigas through the v8 oedul ortholog map.
+counts. The O. edulis GeneIDs reach Magallana gigas through the v9 oedul ortholog map.
 
 The assignments are committed as data/mappings/olur_gse98355_to_oedul_diamond_v1.tsv;
 ``--reuse-assignments`` rebuilds tx2gene from that table without rerunning DIAMOND.

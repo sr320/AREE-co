@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 
-DEFAULT_RELEASE = "orthofinder3.1.5_10bivalves_4asteroids_1copepod_1branchiopod_2026-12-15_v8"
+DEFAULT_RELEASE = "orthofinder3.1.5_11bivalves_4asteroids_1copepod_1branchiopod_2026-12-15_v9"
 RELEASE_VERSION = DEFAULT_RELEASE.rsplit("_", 1)[-1]
 TARGET_SPECIES_CODE = "mgigas"
 TARGET_ASSEMBLY = "GCF_963853765.1"
@@ -30,6 +30,7 @@ SPECIES_METADATA = {
     "crog": ("Caligus rogercresseyi", "GCA_013387185.1"),
     "afran": ("Artemia franciscana", "GCF_032884065.1"),
     "oedul": ("Ostrea edulis", "GCF_947568905.1"),
+    "scucc": ("Saccostrea cuccullata", "GCF_032062105.1"),
 }
 PARTNER_CODES = [code for code in SPECIES_METADATA if code != TARGET_SPECIES_CODE]
 

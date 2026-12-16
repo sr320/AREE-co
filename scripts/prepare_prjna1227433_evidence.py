@@ -8,7 +8,7 @@ higher after infection.
 
 Libraries are quantified against GCF_965363235.1 (RS_2025_08, catalog code mgall). The processed table
 keeps M. galloprovincialis GeneIDs; `aree harmonize --mapping
-data/mappings/mgall_to_mgigas_orthofinder_v8_unique_targets.tsv` translates them to Magallana gigas
+data/mappings/mgall_to_mgigas_orthofinder_v9_unique_targets.tsv` translates them to Magallana gigas
 GeneIDs. That map keeps only orthologs whose oyster target no other M. galloprovincialis gene shares.
 """
 

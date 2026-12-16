@@ -11,7 +11,7 @@ O. lurida has no annotated genome. Libraries are quantified against the authors'
 transcriptome (GEO GSE98355) and contigs are grouped by best DIAMOND blastx hit to Ostrea edulis
 RefSeq proteins (GCF_947568905.1, RS_2023_05; scripts/prepare_olur_gse98355_reference.py and
 data/mappings/olur_gse98355_to_oedul_diamond_v1.tsv). The processed table keeps O. edulis GeneIDs;
-`aree harmonize --mapping data/mappings/oedul_to_mgigas_orthofinder_v8_unique_targets.tsv`
+`aree harmonize --mapping data/mappings/oedul_to_mgigas_orthofinder_v9_unique_targets.tsv`
 translates them to Magallana gigas GeneIDs.
 """
 
@@ -33,8 +33,8 @@ QUALITY_FLAGS = ["raw_reanalysis", "de_novo_transcriptome_reference", "diamond_a
                  "three_populations_pooled_population_blocked", "sequencing_lane_blocked",
                  "qc_outlier_excluded=low_salinity_LL5_3",
                  "dependence_group=PRJNA384801_oysters", "tissue=whole_organism"]
-ORTHOLOG_MAP = Path("data/mappings/orthologs/oedul_to_mgigas_orthofinder_v8.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/oedul_to_mgigas_orthofinder_v8_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/oedul_to_mgigas_orthofinder_v9.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/oedul_to_mgigas_orthofinder_v9_unique_targets.tsv")
 
 
 def write_unique_target_mapping(ortholog_map=ORTHOLOG_MAP, output=UNIQUE_TARGET_MAP):

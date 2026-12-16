@@ -10,7 +10,7 @@ Each record compares neem kernel extract (NeemAzal technical, nominal ppm in 0.5
 
 Libraries are quantified against GCF_032884065.1 (RS_2024_06, catalog code afran). The processed
 tables keep A. franciscana GeneIDs; `aree harmonize --mapping
-data/mappings/afran_to_mgigas_orthofinder_v8_unique_targets.tsv` translates them to Magallana gigas
+data/mappings/afran_to_mgigas_orthofinder_v9_unique_targets.tsv` translates them to Magallana gigas
 GeneIDs. That map (written by --write-unique-target-map) keeps only one-to-one and one-to-many
 orthologs whose oyster target no other A. franciscana gene shares.
 """
@@ -24,8 +24,8 @@ from aree.raw.deseq2_evidence import export_deseq2_evidence
 
 ANALYSIS_METHOD = "Salmon_2.3.4_tximport_1.38.2_DESeq2_1.50.2_unshrunk_effect"
 REFERENCE_RELEASE = "GCF_032884065.1-RS_2024_06"
-ORTHOLOG_MAP = Path("data/mappings/orthologs/afran_to_mgigas_orthofinder_v8.tsv")
-UNIQUE_TARGET_MAP = Path("data/mappings/afran_to_mgigas_orthofinder_v8_unique_targets.tsv")
+ORTHOLOG_MAP = Path("data/mappings/orthologs/afran_to_mgigas_orthofinder_v9.tsv")
+UNIQUE_TARGET_MAP = Path("data/mappings/afran_to_mgigas_orthofinder_v9_unique_targets.tsv")
 RESULTS_ROOT = "data/raw/AFRA_NEEM_RNASEQ_PRJNA1402122/deseq2"
 COMMON_FLAGS = ["raw_reanalysis", "orthology_mapped_to_mgigas", "pooled_individuals",
                 "botanical_pesticide_neem_extract", "nominal_concentration_unmeasured",

@@ -86,6 +86,7 @@ def test_committed_sswd_outputs():
     # The Vibrio study's coelomic fluid does not define the core but replicates it.
     rep = cmp_mod.replication(core)
     assert (rep["tested"], rep["sig"], rep["sig_same"]) == (197, 185, 185)
-    assert "macrophage migration inhibitory factor homolog" in set(core.mgigas_description)
+    # MIF, a core gene by its sea star pair; ortholog release v9 gives it no M. gigas match.
+    assert "POCH_M3ND50_g17246" in set(core.poch_gene)
     report = (ROOT / "reports/synthesis/synthesis_report.md").read_text()
     assert "Sea Star Wasting Records (Not Pooled)" in report

@@ -549,3 +549,42 @@ references:
       genomic_fna:
         filename: GCF_947568905.1_xbOstEdul1.1_genomic.fna.gz
         url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/947/568/905/GCF_947568905.1_xbOstEdul1.1/GCF_947568905.1_xbOstEdul1.1_genomic.fna.gz
+  GCF_032062105.1:
+    accession: GCF_032062105.1
+    species: Saccostrea cuccullata
+    species_code: scucc
+    synonyms:
+    - small rock oyster
+    ncbi_taxid: 36930
+    assembly_id: CSIRO_AGI_Scuc_v1
+    annotation_release: GCF_032062105.1-RS_2024_01
+    source_base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/
+    tx2gene_genes: 51610
+    tx2gene_transcripts: 68027
+    files:
+      rna_fna:
+        filename: GCF_032062105.1_CSIRO_AGI_Scuc_v1_rna.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/GCF_032062105.1_CSIRO_AGI_Scuc_v1_rna.fna.gz
+        md5: 4de3aff8ee221735098ea3c1cbb58d98
+        sha256: 62067bf55ce013182d941061403b4873412d832aaa9a659950d66306f6cb03f5
+      genomic_gtf:
+        filename: GCF_032062105.1_CSIRO_AGI_Scuc_v1_genomic.gtf.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/GCF_032062105.1_CSIRO_AGI_Scuc_v1_genomic.gtf.gz
+        md5: 13d8ff8b95f0303f159759bb6555c20a
+        sha256: 254c35fa192b17cba96aba39234718c195f55a6261fa4dfa2af13e465b2acf3f
+      protein_faa:
+        filename: GCF_032062105.1_CSIRO_AGI_Scuc_v1_protein.faa.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/GCF_032062105.1_CSIRO_AGI_Scuc_v1_protein.faa.gz
+        md5: 7e9defa741436e84386ef72eb2acbf17
+        sha256: c4e546fda1962f4e11210f5b98a2fc2b592a0c3948a65dee757712304d877634
+      feature_table_txt:
+        filename: GCF_032062105.1_CSIRO_AGI_Scuc_v1_feature_table.txt.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/GCF_032062105.1_CSIRO_AGI_Scuc_v1_feature_table.txt.gz
+        md5: 0c08cc285bba939f6d85835daa67078d
+        sha256: ae68ca8fd929875a1d2617301a59158abecab8edcd950ef0c7b1465c58c37bae
+      genomic_gff:
+        filename: GCF_032062105.1_CSIRO_AGI_Scuc_v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/GCF_032062105.1_CSIRO_AGI_Scuc_v1_genomic.gff.gz
+      genomic_fna:
+        filename: GCF_032062105.1_CSIRO_AGI_Scuc_v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/032/062/105/GCF_032062105.1_CSIRO_AGI_Scuc_v1/GCF_032062105.1_CSIRO_AGI_Scuc_v1_genomic.fna.gz

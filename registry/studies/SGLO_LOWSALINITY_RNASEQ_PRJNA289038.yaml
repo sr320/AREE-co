@@ -1,0 +1,49 @@
+study_id: SGLO_LOWSALINITY_RNASEQ_PRJNA289038
+doi: "10.1016/j.margen.2018.10.003"
+accessions:
+  bioproject: "PRJNA289038"
+  pmid: "30478017"
+citation: "Ertl NG, O'Connor WA, Elizur A. Molecular effects of a variable environment on Sydney rock oysters, Saccostrea glomerata: Thermal and low salinity stress, and their synergistic effect. Mar Genomics. 2019;43:19-32."
+species: "Saccostrea glomerata"
+strain_population_family: "Wild adult Sydney rock oysters from Cromarty Bay, Port Stephens, New South Wales, Australia"
+genome_assembly: "GCF_032062105.1 (Saccostrea cuccullata, sister species; S. glomerata has no public gene models)"
+annotation_version: "GCF_032062105.1-RS_2024_01"
+assay_type: "rnaseq"
+tissue: "gill_mantle_adductor_digestive_gland_pool"
+life_stage: "adult"
+experimental_treatment: "Held at 22 C and 10 ppt for one week (after four days of acclimation at 22 C and 33 ppt)"
+control_condition: "Held at 22 C and 33 ppt for the same week"
+stressor_class: "salinity"
+exposure:
+  intensity: "10 ppt against 33 ppt, both at 22 C"
+  duration: "One week"
+  timing: "Constant exposure after four days of acclimation; surviving oysters sampled at the end"
+phenotype: "salinity_tolerance"
+phenotype_direction: "7.7% of oysters died at 10 ppt against none in the controls. AREE records the transcriptional response of surviving oysters, not survival per oyster."
+phenotype_units: "percent mortality"
+resilience_classification: "stress_response"
+sample_size: 12
+biological_replication: "12 paired-end libraries, one oyster each: six treated and six controls, from a 24-library study. The same six control libraries serve SGLO_HEAT_RNASEQ_PRJNA289038 and SGLO_MULTISTRESS_RNASEQ_PRJNA289038."
+platform: "Illumina HiSeq 2000, 2 x 100 bp; TruSeq RNA v2, one flow cell, four lanes"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 24 libraries of the study (401,137,009 read pairs) were fetched as NCBI .sra archives that match NCBI's size and MD5 and converted with fastq-dump and fastp (read counts match SRA). S. glomerata has a genome but no public gene models. In a pilot of 1 M read pairs per library, more fragments mapped to the RefSeq transcripts of its sister species S. cuccullata (median 74.2%) than to those gene models lifted to the S. glomerata genome (65.7%) or to S. echinata transcripts (42.7%), so Salmon 2.3.4 quantifies against S. cuccullata with genome decoys: 66.6-73.2% of fragments map (median 70.5%). 136 rRNA genes are left out of the counts because rRNA carry-over varies between libraries. Expressed-SNP allele frequencies (pilot reads, 8,606 sites) show 24 distinct oysters. No library fails AREE's outlier rule (median VST correlation below 0.860 across all 24). ~ condition (DESeq2 1.50.2 via tximport 1.38.2, 6 v 6): of 28,903 tested genes, 1,086 reach FDR < 0.05 (300 higher and 786 lower in treated oysters). All libraries ran on one flow cell, but treatments are not balanced over its four lanes; the same contrast gives 1,704 genes with lane as a covariate (log2 fold changes correlate 0.75). The cross-check finds 1,010 genes on the S. glomerata genome; at least 99% of primary genes tested in each fit keep their direction. Leaving out any one oyster gives 693-1,178 significant genes with every primary gene keeping its direction, and 20 balanced relabelings give 2-60 (median 10). The authors report 1,473 transcripts (EBSeq, FDR 0.01, de novo assembly). The largest changes are falls: cytochrome P450 2B15-like (log2 fold change -5.8) and 2C15-like (-4.1), steroid 17-alpha-hydroxylase-like (-3.2), two excitatory amino acid transporters (-2.8 and -2.7) and a glutamine synthetase (-1.5). Increases include a serine protease inhibitor Cvsi-2-like (2.0) and a complement C1q-like gene (3.6). 10,026 of the 29,117 exported genes (576 significant: 124 higher, 452 lower) translate to M. gigas through the OrthoFinder v9 unique-target map (11,470 S. cuccullata genes)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA289038"
+    - "https://doi.org/10.1016/j.margen.2018.10.003"
+    - "https://doi.org/10.25907/00457"
+    - "https://pubmed.ncbi.nlm.nih.gov/30478017/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-15"
+limitations:
+  - "Three records of this study (this one, SGLO_HEAT_RNASEQ_PRJNA289038 and SGLO_MULTISTRESS_RNASEQ_PRJNA289038) share the same six control oysters, so their errors are correlated and they must not be treated as independent. With the controls split between treatments, fold changes barely correlate between low salinity and heat or low salinity and the combination (r = 0.02) and weakly between heat and the combination (r = 0.18), so most overlap among the three gene lists cannot be separated from chance differences in the shared controls."
+  - "The oysters at 10 ppt stayed mostly closed in a one-hour observation in the authors' thesis, so the response may reflect valve closure, reduced feeding and hypoxia as well as salinity."
+  - "Compared with Ostrea lurida at 5 ppt (OLUR_LOWSALINITY_RNASEQ_PRJNA384801) through unique M. gigas orthologs, only 38 of 221 genes significant in both studies change in the same direction. This is not evidence of opposite responses: tested with the oyster as the unit, the genome-wide correlation (Spearman -0.19) is within the range of random relabelings of the 12 oysters (exact p = 0.21). The studies also differ in salinity, duration, tissue and reference."
+  - "Each treatment had three 10 L containers with two sequenced oysters each, and the public records do not say which oysters shared a container. Container effects cannot be modelled, so p-values may be too small."
+  - "Gene identity rests on S. cuccullata gene models. Genes absent from or divergent in S. cuccullata are missed. That annotation holds 42,945 protein-coding genes, many sharing one M. gigas ortholog, so only about a third of the exported genes translate."
+  - "Each library pools equal tissue weights of gill, mantle, adductor muscle and digestive gland from one oyster, so tissue-specific and opposing responses are averaged."
+  - "Wild oysters of unrecorded sex and age from one estuary; ERCC spike-ins were added but are not used here."
