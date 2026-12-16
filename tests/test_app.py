@@ -74,3 +74,18 @@ def test_search_treats_user_text_as_literal(query):
     app.text_input[0].input(query).run()
     assert not app.exception
     assert app.dataframe[1].value.empty
+
+
+def test_full_download_is_only_written_on_request(monkeypatch):
+    import streamlit as st
+
+    if tuple(int(part) for part in st.__version__.split(".")[:2]) < (1, 52):
+        pytest.skip("deferred downloads need streamlit >= 1.52")
+    downloads = {}
+    monkeypatch.setattr(st, "download_button", lambda label, data, name, **options: downloads.update({name: data}))
+    app = AppTest.from_file(str(APP), default_timeout=60).run()
+    app.text_input[0].input("105327837").run()
+    assert not app.exception
+    data = downloads["aree_real_filtered_evidence.tsv"]
+    assert callable(data)
+    assert len(data().splitlines()) == len(app.dataframe[1].value) + 1

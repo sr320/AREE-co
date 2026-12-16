@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -15,7 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 # tops out at older Streamlit releases, so pick whichever keyword the installed version supports.
 _STREAMLIT_VERSION = tuple(int(part) for part in st.__version__.split(".")[:2])
 FULL_WIDTH = {"width": "stretch"} if _STREAMLIT_VERSION >= (1, 49) else {"use_container_width": True}
+# From 1.52 a download can be given as a function that runs only when the button is clicked.
+DEFERRED_DOWNLOADS = _STREAMLIT_VERSION >= (1, 52)
 _cache_data = getattr(st, "cache_data", lambda fn: fn)
+# cache_data hands every rerun its own copy; the evidence table is too large for that, so it is shared
+# between reruns and sessions and must never be changed in place.
+_cache_resource = getattr(st, "cache_resource", lambda fn: fn)
 MAX_DISPLAY_ROWS = 500
 REAL_EVIDENCE_DISPLAY_COLUMNS = [
     "feature_id_standardized",
@@ -63,15 +69,45 @@ def _load_tsv(path_str):
     return read_tsv(path_str)
 
 
-@_cache_data
+def _matches(column, test):
+    """Rows of a categorical column whose text passes ``test``, which runs once per distinct value."""
+    hits = np.array([test(str(value)) for value in column.cat.categories] + [False], dtype=bool)
+    return pd.Series(hits[column.cat.codes.to_numpy()], index=column.index)
+
+
+def _plain(frame):
+    """Expand categorical columns, so that a short table does not carry every category to the browser."""
+    return frame.astype({name: object for name in frame if isinstance(frame[name].dtype, pd.CategoricalDtype)})
+
+
+def _is_exploratory(text):
+    return text.startswith("Exploratory")
+
+
+def _strongest_first(evidence):
+    """Inference-eligible rows before exploratory ones, then by adjusted p-value and absolute effect.
+
+    The original index is kept, so ``sort_index`` restores study order.
+    """
+    keys = pd.DataFrame({
+        "exploratory": _matches(evidence["inference_status"], _is_exploratory),
+        "adjusted_p_value": evidence["adjusted_p_value"],
+        "abs_effect": evidence["effect_size"].abs(),
+        "feature": evidence["feature_id_standardized"],
+    })
+    order = keys.sort_values(list(keys), ascending=[True, True, False, True], na_position="last").index
+    return evidence.loc[order]
+
+
+@_cache_resource
 def _load_real_bundle(root_str):
     root = Path(root_str)
     studies = {}
     for path in sorted((root / "registry" / "studies").glob("*.yaml")):
         study = validate_study_file(path)
         studies[study["study_id"]] = study
-    evidence, summaries, highlights = load_findings(root, studies)
-    return studies, evidence, summaries, highlights
+    evidence, summaries, highlights = load_findings(root, studies, compact=True)
+    return studies, _strongest_first(evidence), summaries, highlights
 
 
 def _format_real_card(feature, rows, studies):
@@ -195,28 +231,20 @@ with tabs[1]:
             if values:
                 filtered = filtered[filtered[column].isin(values)]
         if inference == "Inference-eligible only":
-            filtered = filtered[~filtered["inference_status"].astype(str).str.startswith("Exploratory")]
+            filtered = filtered[~_matches(filtered["inference_status"], _is_exploratory)]
         elif inference == "Exploratory only":
-            filtered = filtered[filtered["inference_status"].astype(str).str.startswith("Exploratory")]
+            filtered = filtered[_matches(filtered["inference_status"], _is_exploratory)]
         if query:
+            wanted = query.lower()
             mask = pd.Series(False, index=filtered.index)
             for column in REAL_SEARCH_COLUMNS:
-                mask = mask | filtered[column].astype(str).str.contains(query, case=False, na=False, regex=False)
+                mask = mask | _matches(filtered[column], lambda text: wanted in text.lower())
             filtered = filtered[mask]
 
         if inference == "Exploratory only":
             filtered = filtered.assign(_abs_effect=filtered["effect_size"].abs()).sort_values(
                 ["_abs_effect", "feature_id_standardized"], ascending=[False, True], na_position="last"
             ).drop(columns=["_abs_effect"])
-        else:
-            filtered = filtered.assign(
-                _exploratory=filtered["inference_status"].astype(str).str.startswith("Exploratory"),
-                _abs_effect=filtered["effect_size"].abs(),
-            ).sort_values(
-                ["_exploratory", "adjusted_p_value", "_abs_effect", "feature_id_standardized"],
-                ascending=[True, True, False, True],
-                na_position="last",
-            ).drop(columns=["_exploratory", "_abs_effect"])
 
         display = filtered[REAL_EVIDENCE_DISPLAY_COLUMNS]
         total_matches = len(display)
@@ -228,12 +256,18 @@ with tabs[1]:
             )
         else:
             st.caption("{:,} matching records.".format(total_matches))
-        st.dataframe(display.head(MAX_DISPLAY_ROWS), **FULL_WIDTH)
-        st.download_button(
-            "Download filtered evidence TSV",
-            display.to_csv(sep="\t", index=False),
-            "aree_real_filtered_evidence.tsv",
-        )
+        st.dataframe(_plain(display.head(MAX_DISPLAY_ROWS)), **FULL_WIDTH)
+
+        def evidence_tsv():
+            return display.to_csv(sep="\t", index=False)
+
+        # The full table is about half a gigabyte of text, so it is only written when asked for.
+        if DEFERRED_DOWNLOADS or st.checkbox("Prepare the TSV download"):
+            st.download_button(
+                "Download filtered evidence TSV",
+                evidence_tsv if DEFERRED_DOWNLOADS else evidence_tsv(),
+                "aree_real_filtered_evidence.tsv",
+            )
     elif demo_evidence_path.exists():
         evidence = _load_tsv(str(demo_evidence_path))
         cols = st.columns(5)
@@ -276,7 +310,7 @@ with tabs[2]:
         featured_genes = sorted(highlights["feature_id_standardized"].astype(str).unique())
         if featured_genes:
             selected = st.selectbox("Real evidence card", featured_genes)
-            card_rows = evidence[evidence["feature_id_standardized"] == selected]
+            card_rows = _plain(evidence[evidence["feature_id_standardized"] == selected].sort_index())
             from aree.reporting.forest_plot import render_forest_svg
 
             plot_rows = []

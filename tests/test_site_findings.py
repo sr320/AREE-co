@@ -174,3 +174,14 @@ def test_site_build_writes_forest_plots_and_export_artifacts(tmp_path):
     assert (out / 'downloads' / 'exports' / 'aree_catalog.jsonld').exists()
     sample_card = next((out / 'evidence_cards').glob('NCBI_*.md'))
     assert '(plots/' in sample_card.read_text()
+
+
+def test_compact_evidence_holds_the_same_values_in_far_less_memory(findings):
+    studies, (evidence, _, _) = findings
+    compact, _, _ = load_findings(ROOT, studies, compact=True)
+    assert list(compact) == list(evidence)
+    for name in evidence:
+        assert compact[name].isna().equals(evidence[name].isna())
+        present = evidence[name].notna()
+        assert (compact[name][present].astype(object) == evidence[name][present].astype(object)).all()
+    assert compact.memory_usage(deep=True).sum() < 0.2 * evidence.memory_usage(deep=True).sum()

@@ -18,8 +18,20 @@ EVIDENCE_COLUMNS = [
 ]
 
 
-def load_findings(root, studies):
-    """Return all real evidence, study summaries and a reproducible featured subset."""
+def _concat_compact(tables):
+    """Concatenate one column at a time, storing text columns as categories (empties the tables)."""
+    columns = {}
+    for name in list(tables[0].columns):
+        column = pd.concat([table.pop(name) for table in tables], ignore_index=True)
+        columns[name] = column if pd.api.types.is_numeric_dtype(column) else column.astype('category')
+    return pd.DataFrame(columns)
+
+
+def load_findings(root, studies, compact=False):
+    """Return all real evidence, study summaries and a reproducible featured subset.
+
+    ``compact`` stores the evidence text columns as categories, which takes less than a tenth of the memory.
+    """
     tables, summaries, featured = [], [], []
     for study_id, study in sorted(studies.items()):
         if study['data_availability']['status'].startswith('simulated'):
@@ -71,7 +83,10 @@ def load_findings(root, studies):
     real_ids = {s for s in studies if not studies[s]['data_availability']['status'].startswith('simulated')}
     if known_files - real_ids:
         raise ValueError('Unknown or simulated study in real evidence directory')
-    evidence = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame(columns=EVIDENCE_COLUMNS + ['description', 'inference_status', 'selection_basis'])
+    if tables and compact:
+        evidence = _concat_compact(tables)
+    else:
+        evidence = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame(columns=EVIDENCE_COLUMNS + ['description', 'inference_status', 'selection_basis'])
     highlights = pd.concat(featured, ignore_index=True) if featured else evidence.copy()
     return evidence, pd.DataFrame(summaries), highlights
 
