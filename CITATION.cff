@@ -1105,3 +1105,24 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA289038
     description: BioProject PRJNA289038
+- type: article
+  authors:
+  - family-names: Ertl
+    given-names: NG
+  - family-names: O'Connor
+    given-names: WA
+  - family-names: Brooks
+    given-names: P
+  - family-names: Keats
+    given-names: M
+  - family-names: Elizur
+    given-names: A
+  title: Combined exposure to pyrene and fluoranthene and their molecular effects
+    on the Sydney rock oyster, Saccostrea glomerata
+  journal: Aquat Toxicol
+  year: 2016
+  doi: 10.1016/j.aquatox.2016.05.012
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA281433
+    description: BioProject PRJNA281433

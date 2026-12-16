@@ -1,0 +1,50 @@
+study_id: SGLO_PAH_RNASEQ_PRJNA281433
+doi: "10.1016/j.aquatox.2016.05.012"
+accessions:
+  bioproject: "PRJNA281433"
+  sra: "SRP058070"
+  pmid: "27286571"
+citation: "Ertl NG, O'Connor WA, Brooks P, Keats M, Elizur A. Combined exposure to pyrene and fluoranthene and their molecular effects on the Sydney rock oyster, Saccostrea glomerata. Aquat Toxicol. 2016;177:136-145."
+species: "Saccostrea glomerata"
+strain_population_family: "Wild adult Sydney rock oysters from Cromarty Bay, Port Stephens, New South Wales, Australia (October 2012)"
+genome_assembly: "GCF_032062105.1 (Saccostrea cuccullata, sister species; S. glomerata has no public gene models)"
+annotation_version: "GCF_032062105.1-RS_2024_01"
+assay_type: "rnaseq"
+tissue: "gill_mantle_adductor_gonad_digestive_pool"
+life_stage: "adult"
+experimental_treatment: "Fed rice flour spiked with pyrene (17.96 mg/kg) and fluoranthene (17.64 mg/kg) in dichloromethane for one week"
+control_condition: "Fed rice flour treated with dichloromethane alone for the same week"
+stressor_class: "pollutant_exposure"
+exposure:
+  intensity: "35.6 mg/kg total polycyclic aromatic hydrocarbons in the diet (20 mg flour per L per oyster, five times a day)"
+  duration: "One week"
+  timing: "After four days of acclimation; then control flour for at least 8 h before sampling"
+phenotype: "metabolic_resilience"
+phenotype_direction: "No oyster died. Exposed oysters held 155.1 ug/kg fluoranthene and 94.8 ug/kg pyrene on average, controls were below quantitation, so the exposure reached the tissues. AREE records the transcriptional response only."
+phenotype_units: null
+resilience_classification: "environmental_exposure"
+sample_size: 11
+biological_replication: "12 paired-end libraries were sequenced, one oyster each and one oyster per 5 L container, so oysters are independent replicates: six PAH-fed and six controls. The primary fit uses 6 controls and 5 PAH oysters."
+platform: "Illumina HiSeq 2000, 2 x 100 bp; TruSeq RNA v2, one flow cell, four lanes"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "All 12 libraries (206,585,658 read pairs) were fetched as NCBI .sra archives that match NCBI's size and MD5 and converted with fastq-dump and fastp (read counts match SRA). Salmon 2.3.4 quantifies against the RefSeq transcripts of the sister species S. cuccullata with genome decoys: 66.3-71.1% of fragments map (median 69.1%). 136 rRNA genes are left out of the counts. ERCC spike-ins (mix 1 in controls, mix 2 in PAH oysters) confirm all 12 treatment labels, and expressed-SNP allele frequencies (pilot reads, 5,711 sites) show 12 distinct oysters. PAH499 fails AREE's outlier rule on both references (median VST correlation 0.860 against a cut-off of 0.874) and is left out. ~ condition (DESeq2 1.50.2 via tximport 1.38.2, 6 v 5): 28 of 29,015 tested genes reach FDR < 0.05 (14 higher, 14 lower in PAH oysters), fewer than chance relabeling gives: 60 near-balanced shuffles of the labels give a median of 43.5 significant genes, and 51 of them give 28 or more. 19 of the 28 genes have 10 reads in no more than half of the oysters, the pattern of genes present in some individuals and absent in others. Asking for 10 reads in at least 8 oysters instead of 3 leaves 3 significant genes. The fit with all 12 libraries gives 27, with lane as a covariate 48 (3 shared with the primary fit), and on the S. glomerata genome 13. None of 195 tested detoxification genes (cytochrome P450, glutathione S-transferase, sulfotransferase, carbonyl and aldo-keto reductase, glucuronosyltransferase, laccase) reaches FDR < 0.05. The authors report 765 transcripts (EBSeq, FDR 0.05, de novo assembly). 10,134 of the 29,258 exported genes (3 significant) translate to M. gigas through the OrthoFinder v9 unique-target map (11,470 S. cuccullata genes)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA281433"
+    - "https://doi.org/10.1016/j.aquatox.2016.05.012"
+    - "https://doi.org/10.25907/00457"
+    - "https://pubmed.ncbi.nlm.nih.gov/27286571/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-16"
+limitations:
+  - "No treatment effect is distinguishable from chance, so the 28 significant genes are not evidence of a PAH response. With five or six oysters per group this does not show that PAH has no effect: wild oysters differ strongly from one another, and only large, consistent changes would be detected."
+  - "The authors' finding of higher cytochrome P450 and carbonyl reductase and lower glutathione S-transferase and aldo-keto reductase transcripts is not reproduced. Their analysis used a de novo assembly and EBSeq, so reference, gene definition and test all differ."
+  - "Treatment is partly confounded with sequencing lane: only lane L007 holds both treatments (4 controls, 3 PAH), so the lane-blocked fit rests on few oysters."
+  - "Oysters ate control flour for at least 8 h before sampling, so short-lived responses may have faded."
+  - "Each library pools equal weights of gill, mantle, adductor muscle, gonad and digestive tissue from one oyster. Tissue-specific responses are averaged, and gonad adds differences in sex and maturity, which are not recorded."
+  - "Gene identity rests on S. cuccullata gene models. Genes absent from or divergent in S. cuccullata are missed, and only about a third of the exported genes translate to M. gigas."
+  - "The thesis describes a medium PAH dose as well; it was not sequenced, so there is no dose response."

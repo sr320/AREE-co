@@ -1,0 +1,13 @@
+sample	label	ercc_reads	score	other_controls_mean	other_pah_mean	called
+control_C475	control	206903	0.39	0.41	-2.43	control
+control_C476	control	328554	0.22	0.29	-2.57	control
+control_C484	control	248567	0.43	0.40	-2.43	control
+control_C485	control	310703	0.44	0.40	-2.43	control
+control_C486	control	327046	0.42	0.41	-2.43	control
+control_C487	control	246772	0.39	0.41	-2.43	control
+pah_PAH481	pah	344563	-2.36	0.51	-2.33	pah
+pah_PAH482	pah	209758	-2.40	0.41	-2.43	pah
+pah_PAH490	pah	154403	-2.56	0.41	-2.40	pah
+pah_PAH492	pah	302012	-2.40	0.38	-2.50	pah
+pah_PAH499	pah	375615	-2.38	0.41	-2.44	pah
+pah_PAH500	pah	248007	-2.42	0.41	-2.43	pah
