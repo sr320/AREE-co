@@ -1,0 +1,88 @@
+sites 324429
+variable 5764
+var [0.226 0.022 0.021 0.02 ]
+NS20T1_S31             sites 315057 fixed_nonref 0.0039 het 0.0055 d_own 0.233 d_hyb 0.288 min 0.217 NS25T1_S24           PC -9.8 -1.5
+NS20T1_S32             sites 313922 fixed_nonref 0.0040 het 0.0053 d_own 0.228 d_hyb 0.300 min 0.217 NS25T1_S20           PC -11.9 4.0
+NS20T1_S33             sites 309387 fixed_nonref 0.0042 het 0.0050 d_own 0.232 d_hyb 0.308 min 0.219 PE20T1_S25           PC -12.1 -6.4
+NS20T1_S34             sites 313686 fixed_nonref 0.0042 het 0.0055 d_own 0.227 d_hyb 0.312 min 0.212 NS25T1_S21           PC -13.5 3.0
+NS20T1_S35             sites 309336 fixed_nonref 0.0043 het 0.0052 d_own 0.234 d_hyb 0.310 min 0.218 PE20T1_S30           PC -12.5 7.7
+NS20T1_S36             sites 307566 fixed_nonref 0.0041 het 0.0050 d_own 0.233 d_hyb 0.308 min 0.215 PE25T1_S14           PC -12.0 5.6
+NS25T1_S19             sites 312187 fixed_nonref 0.0040 het 0.0051 d_own 0.227 d_hyb 0.301 min 0.205 PE25T1_S14           PC -12.0 4.2
+NS25T1_S20             sites 316800 fixed_nonref 0.0042 het 0.0053 d_own 0.230 d_hyb 0.302 min 0.214 PE20T1_S25           PC -12.5 3.5
+NS25T1_S21             sites 310664 fixed_nonref 0.0043 het 0.0047 d_own 0.226 d_hyb 0.309 min 0.212 NS20T1_S34           PC -13.4 1.1
+NS25T1_S22             sites 317512 fixed_nonref 0.0042 het 0.0054 d_own 0.229 d_hyb 0.304 min 0.213 PE25T1_S17           PC -12.4 -6.7
+NS25T1_S23             sites 310441 fixed_nonref 0.0040 het 0.0052 d_own 0.236 d_hyb 0.298 min 0.212 NS25T1_S21           PC -10.9 4.4
+NS25T1_S24             sites 298313 fixed_nonref 0.0038 het 0.0051 d_own 0.232 d_hyb 0.296 min 0.217 NS20T1_S31           PC -10.2 -0.6
+PE20T1_S25             sites 313556 fixed_nonref 0.0041 het 0.0050 d_own 0.221 d_hyb 0.302 min 0.208 PE25T1_S14           PC -13.1 1.9
+PE20T1_S26             sites 310848 fixed_nonref 0.0038 het 0.0054 d_own 0.233 d_hyb 0.292 min 0.216 PE25T1_S16           PC -10.3 -8.9
+PE20T1_S27             sites 313866 fixed_nonref 0.0041 het 0.0053 d_own 0.227 d_hyb 0.299 min 0.209 PE20T1_S25           PC -11.9 -5.4
+PE20T1_S28             sites 309341 fixed_nonref 0.0041 het 0.0051 d_own 0.223 d_hyb 0.300 min 0.210 PE20T1_S25           PC -12.6 -0.3
+PE20T1_S29             sites 313484 fixed_nonref 0.0040 het 0.0054 d_own 0.229 d_hyb 0.300 min 0.219 PE25T1_S13           PC -11.6 -6.8
+PE20T1_S30             sites 312394 fixed_nonref 0.0043 het 0.0048 d_own 0.225 d_hyb 0.314 min 0.208 PE20T1_S25           PC -14.2 5.3
+PE25T1_S13             sites 311777 fixed_nonref 0.0041 het 0.0052 d_own 0.227 d_hyb 0.306 min 0.209 PE20T1_S30           PC -12.7 2.5
+PE25T1_S14             sites 316288 fixed_nonref 0.0041 het 0.0051 d_own 0.223 d_hyb 0.295 min 0.205 NS25T1_S19           PC -12.0 2.9
+PE25T1_S15             sites 317277 fixed_nonref 0.0040 het 0.0055 d_own 0.231 d_hyb 0.298 min 0.219 PE25T1_S14           PC -11.2 -0.3
+PE25T1_S16             sites 315114 fixed_nonref 0.0043 het 0.0051 d_own 0.229 d_hyb 0.304 min 0.215 PE20T1_S27           PC -12.2 -5.7
+PE25T1_S17             sites 312668 fixed_nonref 0.0039 het 0.0053 d_own 0.229 d_hyb 0.300 min 0.213 NS25T1_S22           PC -11.2 -4.4
+PE25T1_S18             sites 318328 fixed_nonref 0.0039 het 0.0052 d_own 0.228 d_hyb 0.294 min 0.215 PE20T1_S25           PC -11.3 -0.3
+e2_noise_mock_NC1      sites 265546 fixed_nonref 0.0024 het 0.0034 d_own 0.289 d_hyb 0.198 min 0.179 e2_noise_mock_NC2    PC 5.9 -1.8
+e2_noise_mock_NC2      sites 267203 fixed_nonref 0.0023 het 0.0034 d_own 0.284 d_hyb 0.196 min 0.179 e2_noise_mock_NC1    PC 5.6 -2.2
+e2_noise_mock_NC3      sites 272051 fixed_nonref 0.0023 het 0.0036 d_own 0.301 d_hyb 0.191 min 0.177 noise_mock_2N        PC 8.2 -0.4
+e2_noise_vibrio_NV1    sites 242382 fixed_nonref 0.0021 het 0.0031 d_own 0.292 d_hyb 0.201 min 0.184 e2_noise_mock_NC1    PC 5.4 -2.5
+e2_noise_vibrio_NV2    sites  97473 fixed_nonref 0.0007 het 0.0012 d_own 0.310 d_hyb 0.193 min 0.177 noise_mock_3N        PC 3.2 0.9
+e2_noise_vibrio_NV3    sites 298263 fixed_nonref 0.0026 het 0.0041 d_own 0.305 d_hyb 0.193 min 0.178 e2_noise_mock_NC3    PC 9.1 -1.2
+e2_silent_mock_CC1     sites 276691 fixed_nonref 0.0023 het 0.0038 d_own 0.309 d_hyb 0.190 min 0.179 e2_silent_vibrio_CV3 PC 8.9 1.5
+e2_silent_mock_CC2     sites 270054 fixed_nonref 0.0021 het 0.0037 d_own 0.296 d_hyb 0.188 min 0.177 e2_silent_vibrio_CV1 PC 7.5 -0.7
+e2_silent_mock_CC3     sites 279310 fixed_nonref 0.0024 het 0.0037 d_own 0.305 d_hyb 0.196 min 0.179 noise_mock_2N        PC 8.2 -2.5
+e2_silent_vibrio_CV1   sites 266057 fixed_nonref 0.0023 het 0.0037 d_own 0.300 d_hyb 0.190 min 0.176 silent_vibrio_14CV   PC 8.0 0.4
+e2_silent_vibrio_CV2   sites 277005 fixed_nonref 0.0024 het 0.0037 d_own 0.295 d_hyb 0.194 min 0.178 silent_vibrio_14CV   PC 7.2 -1.3
+e2_silent_vibrio_CV3   sites 274886 fixed_nonref 0.0023 het 0.0036 d_own 0.299 d_hyb 0.192 min 0.179 e2_silent_mock_CC1   PC 7.9 2.0
+noise_mock_1N          sites 247203 fixed_nonref 0.0020 het 0.0032 d_own 0.305 d_hyb 0.191 min 0.170 noise_mock_3N        PC 7.7 0.5
+noise_mock_2N          sites 221237 fixed_nonref 0.0019 het 0.0027 d_own 0.304 d_hyb 0.191 min 0.171 noise_mock_3N        PC 7.1 -0.1
+noise_mock_3N          sites 206259 fixed_nonref 0.0016 het 0.0026 d_own 0.301 d_hyb 0.184 min 0.170 silent_vibrio_14CV   PC 7.0 0.0
+noise_mock_4N          sites 287624 fixed_nonref 0.0027 het 0.0041 d_own 0.306 d_hyb 0.197 min 0.181 silent_vibrio_14CV   PC 8.9 1.4
+noise_mock_5N          sites 305441 fixed_nonref 0.0028 het 0.0044 d_own 0.305 d_hyb 0.196 min 0.180 silent_vibrio_14CV   PC 9.0 -2.0
+noise_mock_6N          sites 309785 fixed_nonref 0.0026 het 0.0042 d_own 0.296 d_hyb 0.189 min 0.176 noise_vibrio_15NV    PC 9.0 1.6
+noise_vibrio_11NV      sites 287964 fixed_nonref 0.0027 het 0.0040 d_own 0.307 d_hyb 0.199 min 0.181 e2_noise_vibrio_NV2  PC 8.6 -0.4
+noise_vibrio_13NV      sites 273022 fixed_nonref 0.0026 het 0.0039 d_own 0.304 d_hyb 0.199 min 0.183 noise_vibrio_15NV    PC 7.7 0.5
+noise_vibrio_14NV      sites 271603 fixed_nonref 0.0024 het 0.0037 d_own 0.298 d_hyb 0.190 min 0.173 silent_mock_2C       PC 8.0 1.6
+noise_vibrio_15NV      sites 274091 fixed_nonref 0.0024 het 0.0034 d_own 0.297 d_hyb 0.187 min 0.173 silent_mock_2C       PC 8.6 1.8
+noise_vibrio_7NV       sites 293944 fixed_nonref 0.0025 het 0.0038 d_own 0.305 d_hyb 0.191 min 0.167 silent_vibrio_14CV   PC 9.3 -0.5
+noise_vibrio_9NV       sites 303317 fixed_nonref 0.0029 het 0.0043 d_own 0.301 d_hyb 0.201 min 0.190 silent_vibrio_14CV   PC 8.3 -1.2
+silent_mock_1C         sites 257538 fixed_nonref 0.0022 het 0.0033 d_own 0.304 d_hyb 0.190 min 0.174 noise_mock_3N        PC 8.3 -0.3
+silent_mock_2C         sites 251230 fixed_nonref 0.0020 het 0.0034 d_own 0.298 d_hyb 0.188 min 0.173 noise_vibrio_15NV    PC 7.7 0.3
+silent_mock_3C         sites 246738 fixed_nonref 0.0021 het 0.0031 d_own 0.305 d_hyb 0.194 min 0.181 noise_mock_3N        PC 7.6 -1.5
+silent_mock_4C         sites 299729 fixed_nonref 0.0028 het 0.0045 d_own 0.310 d_hyb 0.208 min 0.197 silent_vibrio_14CV   PC 8.4 -0.9
+silent_mock_5C         sites 304667 fixed_nonref 0.0026 het 0.0042 d_own 0.311 d_hyb 0.195 min 0.186 silent_mock_2C       PC 10.2 -0.6
+silent_mock_6C         sites 300964 fixed_nonref 0.0026 het 0.0042 d_own 0.302 d_hyb 0.193 min 0.178 noise_mock_3N        PC 9.2 2.2
+silent_vibrio_11CV     sites 303200 fixed_nonref 0.0025 het 0.0041 d_own 0.299 d_hyb 0.190 min 0.173 noise_mock_3N        PC 9.2 0.9
+silent_vibrio_13CV     sites 295375 fixed_nonref 0.0028 het 0.0042 d_own 0.304 d_hyb 0.201 min 0.185 noise_mock_3N        PC 8.3 2.4
+silent_vibrio_14CV     sites 297773 fixed_nonref 0.0024 het 0.0040 d_own 0.297 d_hyb 0.184 min 0.167 noise_vibrio_7NV     PC 9.4 -0.3
+silent_vibrio_15CV     sites 251099 fixed_nonref 0.0023 het 0.0035 d_own 0.306 d_hyb 0.201 min 0.193 noise_vibrio_15NV    PC 7.4 1.2
+silent_vibrio_7CV      sites 287408 fixed_nonref 0.0026 het 0.0036 d_own 0.305 d_hyb 0.196 min 0.178 silent_vibrio_14CV   PC 9.1 1.0
+silent_vibrio_9CV      sites 267585 fixed_nonref 0.0025 het 0.0034 d_own 0.307 d_hyb 0.192 min 0.172 noise_mock_3N        PC 8.4 1.5
+own-only var [0.059 0.057 0.053 0.051]
+NS20T1_S31 [-3.3  7.2  1. ]
+NS20T1_S32 [ 4.2  3.  -2.1]
+NS20T1_S33 [-5.8  0.9  1.3]
+NS20T1_S34 [4.1 1.6 4.4]
+NS20T1_S35 [ 8.9 -1.7 -7.8]
+NS20T1_S36 [ 6.   1.5 10.5]
+NS25T1_S19 [ 3.7  0.8 -1.2]
+NS25T1_S20 [ 3.9 -0.1 -7. ]
+NS25T1_S21 [ 1.5  6.7 -1.8]
+NS25T1_S22 [-8.2  5.1 -6.7]
+NS25T1_S23 [ 3.1 10.6  1.3]
+NS25T1_S24 [-2.3  7.6  1.3]
+PE20T1_S25 [ 2.9 -5.1  3.1]
+PE20T1_S26 [-8.1 -6.6  2.6]
+PE20T1_S27 [-5.  -5.2  3.3]
+PE20T1_S28 [-0.1 -2.8  2.2]
+PE20T1_S29 [-5.4 -6.1 -4.5]
+PE20T1_S30 [ 7.2 -5.4 -4.3]
+PE25T1_S13 [ 4.  -6.2 -3.3]
+PE25T1_S14 [ 2.8 -3.8  5. ]
+PE25T1_S15 [-1.   2.   8.2]
+PE25T1_S16 [-7.  -3.1  1.7]
+PE25T1_S17 [-5.5  3.1 -7.3]
+PE25T1_S18 [-0.6 -3.8  0.2]

@@ -876,6 +876,23 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MEDU_HEAT_RNASEQ_PRJNA1050756.tsv",
+      "identifier": "MEDU_HEAT_RNASEQ_PRJNA1050756",
+      "name": "MEDU_HEAT_RNASEQ_PRJNA1050756 \u2014 Mytilus edulis (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1050756 (temperature; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MEDU_HEAT_RNASEQ_PRJNA1050756.tsv"
+      },
+      "variableMeasured": [
+        "temperature",
+        "thermal_tolerance",
+        "gill"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582.tsv",
       "identifier": "SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582",
       "name": "SGLO_MULTISTRESS_HEART_RNASEQ_PRJNA804582 \u2014 Saccostrea glomerata (multi_stressor_exposure)",
