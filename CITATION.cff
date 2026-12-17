@@ -825,6 +825,21 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1050756
     description: BioProject PRJNA1050756
+- type: data
+  authors:
+  - name: Dalhousie University
+  title: Thermal microenvironments drive divergent responses in Norwegian Mytilus
+    spp
+  notes: Dalhousie University. Thermal microenvironments drive divergent responses
+    in Norwegian Mytilus spp. NCBI BioProject PRJNA1369971; public 2025. Described
+    in Chapter 4 of Clarke SB. Thermal response of blue mussels (Mytilus edulis) across
+    levels of biological organization. PhD thesis, Dalhousie University, 2026 (hdl:10222/86249).
+    No journal article was found.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1369971
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1369971
+    description: BioProject PRJNA1369971
 - type: article
   authors:
   - family-names: Chapuis

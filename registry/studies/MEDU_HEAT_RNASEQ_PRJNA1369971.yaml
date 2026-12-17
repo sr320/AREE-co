@@ -1,0 +1,55 @@
+study_id: MEDU_HEAT_RNASEQ_PRJNA1369971
+doi: null
+accessions:
+  bioproject: "PRJNA1369971"
+  sra: "SRP650685"
+citation: "Dalhousie University. Thermal microenvironments drive divergent responses in Norwegian Mytilus spp. NCBI BioProject PRJNA1369971; public 2025. Described in Chapter 4 of Clarke SB. Thermal response of blue mussels (Mytilus edulis) across levels of biological organization. PhD thesis, Dalhousie University, 2026 (hdl:10222/86249). No journal article was found."
+species: "Mytilus edulis"
+strain_population_family: "Two wild Norwegian sources about 11 km apart in Vestland: Austevoll (AUS; 60.08653 N, 5.26457 E), an open coastal site (July-August 2023 mean 15.0 C, range 11.0-20.0), and Innerpollen (INN; 60.15073 N, 5.41201 E), a nearly enclosed shallow inlet (mean 19.9 C, range 13.1-26.7). Mussels of 50-65 mm were harvested by hand. Both sources are mostly M. edulis with M. edulis x M. trossulus and M. edulis x M. galloprovincialis hybrids; SRA lists every library as Mytilus sp. (taxon 61855)"
+genome_assembly: "GCF_963676685.1"
+annotation_version: "RS_2025_02"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "Mussels of both sources held at 25 C, gill sampled on day 10 (T1) and day 41 (T2); library labels AUS_25_T1, AUS_25_T2, INN_25_T1, INN_25_T2"
+control_condition: "Mussels of both sources kept at 15 C, the temperature of the 28-day acclimation and the lowest in the experiment, gill sampled on the same two days; library labels AUS_15_T1, AUS_15_T2, INN_15_T1, INN_15_T2"
+stressor_class: "temperature"
+exposure:
+  intensity: "25 C against 15 C (primary contrast; measured 25.3 and 15.5 C); a 20 C arm was also sequenced at both time points (measured 20.4 C)"
+  duration: "T1 (day 10) is about 3 days at 25 C or 6 days at 20 C; T2 (day 41) is about 34 days at 25 C or 37 days at 20 C. The 15 C group stayed at its acclimation temperature"
+  timing: "28 days of acclimation at about 15 C, then warming by 1-2 C per day from day 1: 20 C reached on day 4, 25 C on day 7, 30 C on day 10. All groups were sampled on the same days, so T1 is the day the 30 C tanks reached temperature, not an equal time at each temperature. Gill was taken over about 2 h from about 10:00"
+phenotype: "thermal_tolerance"
+phenotype_direction: "Innerpollen mussels, from the warmer site, survived longer: median lethal time 120.3 v 80.4 days at 25 C and 6.8 v 5.4 days at 30 C (the 120.3 days is extrapolated beyond the 110-day trial); mortality at 15 and 20 C averaged 1-6%. Survival was measured on separate mussels (80 per source and temperature), not on the sequenced ones. The primary contrast here is the gill response to 25 C, not the difference between sources"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 40
+biological_replication: "40 paired-end gill libraries in the planned primary contrast: 20 at 25 C and 20 at 15 C, five per source x time point in each group, one mussel per library. The study has 61 libraries (2,102,564,242 read pairs); the other 21 are the 20 C arm (AUS T1 6, AUS T2 5, INN T1 5, INN T2 5). Each temperature had four replicate 50 L holding tanks per source but only one 1,000 L header tank, which supplied both water and food. The holding tank of each library is not given in the thesis, Table S4.1 or BioSample, and five mussels from four tanks means that at least two in each cell shared a tank."
+platform: "Illumina NovaSeq X, 2 x 150 bp, stranded poly-A libraries (Novogene); 29.5-54.4 million read pairs per library"
+data_availability:
+  raw: true
+  processed: false
+  status: "public"
+quality_control_status: "not_started"
+analysis_status: "registered"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1369971"
+    - "https://www.ncbi.nlm.nih.gov/sra?term=SRP650685"
+    - "https://hdl.handle.net/10222/86249"
+    - "https://doi.org/10.1139/cjz-2026-0035"
+  curator: "AREE contributors"
+  curation_date: "2026-12-16"
+limitations:
+  - "Temperature is confounded with header tank: one header tank per temperature fed all eight holding tanks of that temperature. At that level the temperature contrast has no replication, and any difference in water or food between header tanks looks like a temperature effect."
+  - "The holding tank of each library is unknown, so tank cannot be modelled and P values from 20 v 20 mussels may be too small. The authors used tank as a random effect for physiology but describe no tank term for RNA-seq. The code in each library name (such as F6) is not explained; 60 of the 61 codes are distinct, so it is not a holding tank. Ask the authors for the tank assignments before the reanalysis."
+  - "The contrast pools two sources and two exposure lengths (about 3 and 34 days at 25 C). It should be fitted within source x time point blocks, and the response should be checked separately at T1 and T2 and in each source before it is described as one response."
+  - "T1 and T2 also differ in time in captivity, so a change between them is only interpretable against the 15 C group at the same time point."
+  - "The thesis says T2 was chosen when substantial mortality had been seen at 25 C, but its survival curve (Figure 4.1B, read by eye) shows about 95% of monitored Austevoll mussels and 94% of Innerpollen mussels alive then; Austevoll falls steeply only after about day 60. Selection of survivors at T2 is therefore probably small. Mortality among the mussels kept for RNA sampling is not reported."
+  - "The sources are not single species. Published SNP genotyping of other mussels from this experiment (181 per source, two methods that disagree) gives 60.2-80.7% M. edulis, 2.2-15.6% M. edulis x M. trossulus and 17.1-24.3% M. edulis x M. galloprovincialis in Austevoll, and 76.0-96.1%, 1.1-4.4% and 2.8-19.9% in Innerpollen. The RNA-seq mussels are not among the groups listed as genotyped, so ancestry must be called per library from expressed SNPs."
+  - "Hybrids probably map less well to the M. edulis reference. In Table S4.1 the mapping rate is 68.1-81.3% (median 78.0%) and the three low outliers are all from Austevoll: AUS_20_T1_H2_70 (SRR36271323, 68.1%), AUS_25_T1_E5_81 (SRR36271312, 71.6%) and AUS_15_T2_A3_103 (SRR36271303, 73.2%). The last two are in the primary contrast, one in each group. The thesis does not comment on them; their ancestry is untested and they should be checked before any is left out."
+  - "The sources differ in genetic background, hybrid content and field temperature history, so a source x temperature interaction cannot separate adaptation from acclimatization. It is the most resilience-relevant secondary contrast, has five mussels per cell, and would share samples with this record."
+  - "The 20 C arm is a secondary dose. 25 v 20 C matches the primary contrast of MEDU_HEAT_RNASEQ_PRJNA1050756 (Atlantic Canada) and would allow a direct comparison."
+  - "All 30 C mussels died before T2. The design figure shows 30 C sampling at T1, but no 30 C library is deposited or analysed, so nothing here covers the lethal temperature."
+  - "The authors mapped with Salmon to another M. edulis assembly (GCA_019925275.2) and tested transcripts, not genes. For 25 v 15 C within one source and time point they report 89-136 transcripts shared by edgeR and DESeq2 out of 2,724-3,227 found by DESeq2, so their counts depend heavily on the method."
+  - "Run, library name, source, temperature, time point and read count agree between SRA, BioSample and Table S4.1 for all 61 libraries. SRA experiment titles say Mytilus edulis while the sample records say Mytilus sp., and the S4.1 caption names the time points T2 or T3 where its rows say T1 and T2. BioSample gives only 2024 as the collection date."
+  - "Adult stage is inferred from shell length (group means 56.6-59.9 mm); sex and maturity are not reported."
