@@ -108,7 +108,9 @@ def run_crosscheck(output_dir):
     py_results = {}
     for cid, method, rho, df in cases:
         res = random_effects(df, method=method, shared_control_rho=rho)
-        py_results[cid] = (method, rho, res)
+        # rma.mv reports the model-based (normal) standard error, so it is compared with test="z".
+        res_z = random_effects(df, method=method, shared_control_rho=rho, test="z")
+        py_results[cid] = (method, rho, res, res_z)
         from aree.groups import dependence_groups
         dep = dependence_groups(df)
         for (_, row), g in zip(df.iterrows(), dep):
@@ -133,16 +135,19 @@ def run_crosscheck(output_dir):
         r_out = pd.read_csv(out_tsv, sep="\t")
 
     records = []
-    max_abs = {m: 0.0 for m in ("pooled_effect", "pooled_standard_error", "tau2", "q", "i2_percent")}
+    max_abs = {m: 0.0 for m in ("pooled_effect", "pooled_standard_error", "pooled_ci_low", "pooled_ci_high",
+                                "tau2", "q", "i2_percent")}
     max_rel_p = 0.0
     max_mv_diff = 0.0
 
     for row in r_out.itertuples(index=False):
         cid = row.case_id
-        method, rho, py = py_results[cid]
+        method, rho, py, py_z = py_results[cid]
         diffs = {
             "pooled_effect": abs(py["pooled_effect"] - row.r_pooled_effect),
             "pooled_standard_error": abs(py["pooled_standard_error"] - row.r_pooled_se),
+            "pooled_ci_low": abs(py["pooled_ci_low"] - row.r_ci_low),
+            "pooled_ci_high": abs(py["pooled_ci_high"] - row.r_ci_high),
             "tau2": abs(py["tau2"] - row.r_tau2),
             "q": abs(py["q"] - row.r_q),
             "i2_percent": abs(py["i2_percent"] - row.r_i2_percent),
@@ -158,7 +163,7 @@ def run_crosscheck(output_dir):
         if not pd.isna(row.r_mv_pooled_effect):
             mv_diff = max(
                 abs(py["pooled_effect"] - row.r_mv_pooled_effect),
-                abs(py["pooled_standard_error"] - row.r_mv_pooled_se),
+                abs(py_z["pooled_standard_error"] - row.r_mv_pooled_se),
                 abs(py["tau2"] - row.r_mv_tau2),
             )
             if mv_diff > max_mv_diff:
@@ -180,6 +185,10 @@ def run_crosscheck(output_dir):
             "r_q": row.r_q,
             "py_p_value": py["p_value"],
             "r_p_value": row.r_p_value,
+            "py_ci_low": py["pooled_ci_low"],
+            "r_ci_low": row.r_ci_low,
+            "py_ci_high": py["pooled_ci_high"],
+            "r_ci_high": row.r_ci_high,
             "r_mv_pooled_effect": row.r_mv_pooled_effect,
             "r_mv_pooled_se": row.r_mv_pooled_se,
             "r_mv_tau2": row.r_mv_tau2,
@@ -204,17 +213,19 @@ def run_crosscheck(output_dir):
     md = [
         "# R `metafor` Cross-Check Report",
         "",
-        "Verified Python `aree.meta_analysis.random_effects` (DL, REML, and block-covariance shared-control GLS) against R `metafor` (`rma.uni` and `rma.mv`).",
+        "Verified Python `aree.meta_analysis.random_effects` (DL, REML, block-covariance shared-control GLS, and Knapp-Hartung t-based inference) against R `metafor` (`rma.uni(test = \"adhoc\")` and `rma.mv`).",
         "",
         "- Cases tested: {} (12 synthetic edge/covariance cases + {} real-study gene groups from `data/harmonized/`).".format(
             len(out_table), len(out_table) - 12
         ),
         "- Max absolute difference in `pooled_effect`: `{:.3e}`".format(max_abs["pooled_effect"]),
-        "- Max absolute difference in `pooled_standard_error`: `{:.3e}`".format(max_abs["pooled_standard_error"]),
+        "- Max absolute difference in `pooled_standard_error` (Knapp-Hartung): `{:.3e}`".format(max_abs["pooled_standard_error"]),
+        "- Max absolute difference in 95% interval bounds: `{:.3e}`".format(
+            max(max_abs["pooled_ci_low"], max_abs["pooled_ci_high"])),
         "- Max absolute difference in `tau2`: `{:.3e}`".format(max_abs["tau2"]),
         "- Max absolute difference in `q`: `{:.3e}`".format(max_abs["q"]),
         "- Max absolute difference in `i2_percent`: `{:.3e}`".format(max_abs["i2_percent"]),
-        "- Max relative difference in `p_value`: `{:.3e}`".format(max_rel_p),
+        "- Max relative difference in `p_value` (t on independent groups - 1 df): `{:.3e}`".format(max_rel_p),
         "- Max absolute difference vs `metafor::rma.mv(yi, V, random = ~ 1 | group, method = 'REML')`: `{:.3e}`".format(max_mv_diff),
         "",
         "All checks passed within tolerance.",

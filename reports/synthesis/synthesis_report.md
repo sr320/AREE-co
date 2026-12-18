@@ -2,40 +2,42 @@
 
 **Association evidence only; not validated biomarkers.** Cross-study pooling is restricted to comparability-reviewed biological strata with at least two independent BioProjects and two independent replication groups, using `REML` random-effects meta-analysis and shared-control block covariance (`rho = 0.5`).
 
+**Two significance calls.** Pooled p-values and 95% intervals use the Knapp-Hartung t-test on (independent groups - 1) degrees of freedom, with a standard error never below the model-based one. With two or three independent groups that test has almost no power, so `pooled_fdr_lt_0_05` is expected to be zero and is reported for honesty, not ranking. `replicated` counts features where every independent group is significant on its own (max-p conjunction test, Benjamini-Hochberg FDR < 0.05 within the stratum) and all groups share a direction. Replication within a stratum of two BioProjects is evidence of a reproducible association, not of generality.
+
 ## Stratum Summary
 
-| stratum_id | n_contrasts | n_bioprojects | n_independent_groups | multi_group_pooled_features | pooled_fdr_lt_0_05 | concordant_fdr_lt_0_05 | median_i2_percent |
+| stratum_id | n_contrasts | n_bioprojects | n_independent_groups | multi_group_pooled_features | replicated | pooled_fdr_lt_0_05 | median_i2_percent |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| acute_heat_response_gill | 4 | 3 | 3 | 22313 | 415 | 371 | 10.07 |
-| thermal_protection_poms_disease_resistance | 2 | 2 | 2 | 14906 | 3899 | 3325 | 0.0 |
-| vibrio_challenge_immune_response | 4 | 2 | 2 | 20242 | 818 | 816 | 0.0 |
-| oshv1_challenge_immune_response | 2 | 2 | 2 | 14457 | 2705 | 2394 | 0.0 |
-| ocean_acidification_whole_organism | 2 | 2 | 2 | 19179 | 16 | 16 | 0.0 |
+| acute_heat_response_gill | 4 | 3 | 3 | 22313 | 2 | 0 | 10.07 |
+| thermal_protection_poms_disease_resistance | 2 | 2 | 2 | 14906 | 34 | 0 | 0.0 |
+| vibrio_challenge_immune_response | 4 | 2 | 2 | 20242 | 223 | 0 | 0.0 |
+| oshv1_challenge_immune_response | 2 | 2 | 2 | 14457 | 435 | 0 | 0.0 |
+| ocean_acidification_whole_organism | 2 | 2 | 2 | 19179 | 0 | 0 | 0.0 |
 
 ## Estimator and Covariance Sensitivity
 
-| stratum_id | method | shared_control_rho | n_fdr_lt_0_05 | n_concordant_fdr_lt_0_05 | median_i2_percent | pearson_r_vs_primary | jaccard_fdr_0_05_vs_primary |
+| stratum_id | method | shared_control_rho | n_replicated | n_pooled_fdr_lt_0_05 | median_i2_percent | pearson_r_vs_primary | jaccard_replicated_vs_primary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| acute_heat_response_gill | reml | 0.5 | 415 | 371 | 10.07 | 1.0 | 1.0 |
-| acute_heat_response_gill | dl | 0.5 | 382 | 361 | 12.98 | 0.9993 | 0.8155 |
-| acute_heat_response_gill | reml | 0.0 | 857 | 724 | 15.12 | 0.99673 | 0.4671 |
-| acute_heat_response_gill | reml | 0.8 | 341 | 306 | 9.85 | 0.98671 | 0.5429 |
-| thermal_protection_poms_disease_resistance | reml | 0.5 | 3899 | 3325 | 0.0 | 1.0 | 1.0 |
-| thermal_protection_poms_disease_resistance | dl | 0.5 | 3899 | 3325 | 0.0 | 1.0 | 1.0 |
-| thermal_protection_poms_disease_resistance | reml | 0.0 | 3899 | 3325 | 0.0 | 1.0 | 1.0 |
-| thermal_protection_poms_disease_resistance | reml | 0.8 | 3899 | 3325 | 0.0 | 1.0 | 1.0 |
-| vibrio_challenge_immune_response | reml | 0.5 | 818 | 816 | 0.0 | 1.0 | 1.0 |
-| vibrio_challenge_immune_response | dl | 0.5 | 818 | 816 | 0.0 | 1.0 | 1.0 |
-| vibrio_challenge_immune_response | reml | 0.0 | 1282 | 1281 | 11.77 | 0.99623 | 0.6216 |
-| vibrio_challenge_immune_response | reml | 0.8 | 689 | 687 | 0.0 | 0.98534 | 0.7382 |
-| oshv1_challenge_immune_response | reml | 0.5 | 2705 | 2394 | 0.0 | 1.0 | 1.0 |
-| oshv1_challenge_immune_response | dl | 0.5 | 2705 | 2394 | 0.0 | 1.0 | 1.0 |
-| oshv1_challenge_immune_response | reml | 0.0 | 2705 | 2394 | 0.0 | 1.0 | 1.0 |
-| oshv1_challenge_immune_response | reml | 0.8 | 2705 | 2394 | 0.0 | 1.0 | 1.0 |
-| ocean_acidification_whole_organism | reml | 0.5 | 16 | 16 | 0.0 | 1.0 | 1.0 |
-| ocean_acidification_whole_organism | dl | 0.5 | 16 | 16 | 0.0 | 1.0 | 1.0 |
-| ocean_acidification_whole_organism | reml | 0.0 | 16 | 16 | 0.0 | 1.0 | 1.0 |
-| ocean_acidification_whole_organism | reml | 0.8 | 16 | 16 | 0.0 | 1.0 | 1.0 |
+| acute_heat_response_gill | reml | 0.5 | 2 | 0 | 10.07 | 1.0 | 1.0 |
+| acute_heat_response_gill | dl | 0.5 | 2 | 0 | 12.98 | 0.9993 | 1.0 |
+| acute_heat_response_gill | reml | 0.0 | 2 | 0 | 15.12 | 0.99673 | 1.0 |
+| acute_heat_response_gill | reml | 0.8 | 2 | 0 | 9.85 | 0.98671 | 1.0 |
+| thermal_protection_poms_disease_resistance | reml | 0.5 | 34 | 0 | 0.0 | 1.0 | 1.0 |
+| thermal_protection_poms_disease_resistance | dl | 0.5 | 34 | 0 | 0.0 | 1.0 | 1.0 |
+| thermal_protection_poms_disease_resistance | reml | 0.0 | 34 | 0 | 0.0 | 1.0 | 1.0 |
+| thermal_protection_poms_disease_resistance | reml | 0.8 | 34 | 0 | 0.0 | 1.0 | 1.0 |
+| vibrio_challenge_immune_response | reml | 0.5 | 223 | 0 | 0.0 | 1.0 | 1.0 |
+| vibrio_challenge_immune_response | dl | 0.5 | 223 | 0 | 0.0 | 1.0 | 1.0 |
+| vibrio_challenge_immune_response | reml | 0.0 | 409 | 0 | 11.77 | 0.99623 | 0.5452 |
+| vibrio_challenge_immune_response | reml | 0.8 | 161 | 0 | 0.0 | 0.98534 | 0.6916 |
+| oshv1_challenge_immune_response | reml | 0.5 | 435 | 0 | 0.0 | 1.0 | 1.0 |
+| oshv1_challenge_immune_response | dl | 0.5 | 435 | 0 | 0.0 | 1.0 | 1.0 |
+| oshv1_challenge_immune_response | reml | 0.0 | 435 | 0 | 0.0 | 1.0 | 1.0 |
+| oshv1_challenge_immune_response | reml | 0.8 | 435 | 0 | 0.0 | 1.0 | 1.0 |
+| ocean_acidification_whole_organism | reml | 0.5 | 0 | 0 | 0.0 | 1.0 | 1.0 |
+| ocean_acidification_whole_organism | dl | 0.5 | 0 | 0 | 0.0 | 1.0 | 1.0 |
+| ocean_acidification_whole_organism | reml | 0.0 | 0 | 0 | 0.0 | 1.0 | 1.0 |
+| ocean_acidification_whole_organism | reml | 0.8 | 0 | 0 | 0.0 | 1.0 | 1.0 |
 
 ## Acute heat response in gill (`acute_heat_response_gill`)
 
@@ -46,20 +48,20 @@ All four contrasts measure acute elevated-temperature exposure (30-35 C seawater
 - Exposure durations span 2 h to 24 h and temperatures span 30 C to 35 C; residual heterogeneity (I2) reflects exposure-time and population differences.
 - Measures transcriptional heat response (stress_response), not individual survival outcomes.
 
-### Top 10 pooled associations (concordant signals prioritized)
+### Top 10 pooled associations (replicated signals first)
 
-| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_standard_error | adjusted_p_value | i2_percent | direction_concordant |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCBI:GeneID:105331566 | transcription factor MafK | 4 | 3 | 0.6326462569239821 | 0.04342221189376567 | 9.776561768982055e-44 | 0.0 | True |
-| NCBI:GeneID:105340538 | protein hook homolog | 4 | 3 | 1.2668957182634502 | 0.11672667487355362 | 2.1407377494798957e-23 | 38.507006047252254 | True |
-| NCBI:GeneID:105322994 | E3 SUMO-protein ligase EGR2 | 4 | 3 | 1.0375943457179386 | 0.10415841009848852 | 1.6675723310587705e-19 | 0.0 | True |
-| NCBI:GeneID:105328771 | uncharacterized LOC105328771 | 4 | 3 | -1.0492610059586673 | 0.11749836346346071 | 2.3762701605202824e-15 | 0.0 | True |
-| NCBI:GeneID:105322434 | uncharacterized LOC105322434 | 3 | 2 | 1.3799550374708385 | 0.16887835795529266 | 1.3615136246076878e-12 | 0.0 | True |
-| NCBI:GeneID:105344453 | band 4.1-like protein 1 | 4 | 3 | -0.20103589575486744 | 0.024765188728012293 | 1.767103327183415e-12 | 0.0 | True |
-| NCBI:GeneID:105345498 | semaphorin-1A | 4 | 3 | -0.1970885001976883 | 0.025249111160974006 | 1.8852594703458865e-11 | 0.0 | True |
-| NCBI:GeneID:105333367 | uncharacterized LOC105333367 | 4 | 3 | -0.26337921322554275 | 0.034890720066988096 | 1.2262654495478557e-10 | 0.0 | True |
-| NCBI:GeneID:105341538 | cyclin-dependent kinase-like 1 | 4 | 3 | -0.30284409046015726 | 0.04092691396255141 | 3.385693059935698e-10 | 0.0 | True |
-| NCBI:GeneID:105322510 | innexin unc-9 | 4 | 3 | -0.19760411599738648 | 0.028319225912170162 | 6.693277556775131e-09 | 0.0 | True |
+| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_ci_low | pooled_ci_high | replication_adjusted_p_value | i2_percent | replicated |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCBI:GeneID:105343216 | heat shock protein Hsp-16.48/Hsp-16.49 | 4 | 3 | 3.8741219687916204 | 0.3687289963285836 | 7.379514941254657 | 0.02612025357527679 | 85.2413739314844 | True |
+| NCBI:GeneID:117691913 | alpha-crystallin A chain-like | 4 | 3 | 3.817507434997346 | 0.011930835213547208 | 7.6230840347811455 | 0.033350998035268295 | 87.73753604204502 | True |
+| NCBI:GeneID:105343215 | alpha-crystallin A chain | 4 | 3 | 1.025815548824994 | -0.6574803534238787 | 2.7091114510738667 | 0.4764643736809928 | 89.35419237170875 | False |
+| NCBI:GeneID:117690579 | small nucleolar RNA U3 | 4 | 3 | 3.3864723452349925 | -1.7914478351311511 | 8.564392525601136 | 0.4764643736809928 | 94.9877270348933 | False |
+| NCBI:GeneID:105322996 | nuclear protein AMMECR1 | 4 | 3 | -1.5076414870281625 | -4.570820177044546 | 1.5555372029882204 | 0.6344325385099474 | 97.37215499435018 | False |
+| NCBI:GeneID:105331566 | transcription factor MafK | 4 | 3 | 0.6326462569239821 | 0.4458155583766328 | 0.8194769554713315 | 0.6549456319998118 | 0.0 | False |
+| NCBI:GeneID:105340538 | protein hook homolog | 4 | 3 | 1.2668957182634502 | 0.6783486735639802 | 1.85544276296292 | 0.6748459547787085 | 38.507006047252254 | False |
+| NCBI:GeneID:105317051 | uncharacterized LOC105317051 | 4 | 3 | 1.0580222619833164 | 0.2473883142498141 | 1.8686562097168187 | 0.999988858966 | 0.0 | False |
+| NCBI:GeneID:105317056 | uncharacterized LOC105317056 | 4 | 3 | 0.1967991541781862 | -0.26735795079749913 | 0.6609562591538716 | 0.999988858966 | 92.03555810552821 | False |
+| NCBI:GeneID:105317057 | wings apart-like protein homolog | 4 | 3 | 0.10794859346034247 | -0.14384676566397836 | 0.3597439525846633 | 0.999988858966 | 73.17770076452649 | False |
 
 ## Warm acclimation protecting against POMS / OsHV-1 (`thermal_protection_poms_disease_resistance`)
 
@@ -69,20 +71,20 @@ Both contrasts compare warm-acclimated oysters (29-30 C) with permissive-tempera
 - PRJEB86646 sampled spat pools at 0 h pre-cohabitation, whereas PRJNA593309 sampled individual juveniles (n = 5) at 12 h post-cohabitation.
 - With k = 2 independent studies, between-study tau2 and I2 have wide uncertainty; concordant direction is more informative than exact pooled magnitude.
 
-### Top 10 pooled associations (concordant signals prioritized)
+### Top 10 pooled associations (replicated signals first)
 
-| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_standard_error | adjusted_p_value | i2_percent | direction_concordant |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCBI:GeneID:105327837 | uncharacterized LOC105327837 | 2 | 2 | -3.790125045186602 | 0.18136022920679432 | 8.266390171462884e-93 | 0.0 | True |
-| NCBI:GeneID:105337015 | uncharacterized LOC105337015 | 2 | 2 | 1.415145255082775 | 0.08465480278459445 | 7.387925250521933e-59 | 0.0 | True |
-| NCBI:GeneID:105345603 | putative peptidyl-prolyl cis-trans isomerase | 2 | 2 | -1.8288986799066633 | 0.12160851174846335 | 2.0184346263753953e-47 | 0.0 | True |
-| NCBI:GeneID:105323167 | small ribosomal subunit protein eS27-like | 2 | 2 | 0.5734421876023709 | 0.03954480988007745 | 4.444603954145585e-44 | 0.0 | True |
-| NCBI:GeneID:105329390 | asparagine synthetase [glutamine-hydrolyzing] | 2 | 2 | -2.1274179047160184 | 0.14826275018806748 | 3.2235613216648405e-43 | 0.0 | True |
-| NCBI:GeneID:105347892 | hillarin | 2 | 2 | 2.786515576231872 | 0.21494450295235715 | 4.870869474768184e-35 | 0.0 | True |
-| NCBI:GeneID:105327885 | GTP-binding nuclear protein Ran | 2 | 2 | 0.6476660027938647 | 0.050044344775104936 | 5.563955374321165e-35 | 0.0 | True |
-| NCBI:GeneID:105343175 | F-box only protein 43 | 2 | 2 | 3.2411253101850317 | 0.25731178764653667 | 4.133473909567877e-33 | 0.0 | True |
-| NCBI:GeneID:105341700 | glutamine--fructose-6-phosphate aminotransferase [isomerizing] 2 | 2 | 2 | -0.872029851578285 | 0.0733278657584372 | 2.151992028891422e-29 | 0.0 | True |
-| NCBI:GeneID:105325905 | developmentally-regulated GTP-binding protein 1 | 2 | 2 | 0.715791200300656 | 0.060579453626573014 | 4.824746665466134e-29 | 0.0 | True |
+| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_ci_low | pooled_ci_high | replication_adjusted_p_value | i2_percent | replicated |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCBI:GeneID:105336969 | uncharacterized LOC105336969 | 2 | 2 | -2.440756592317841 | -9.711968961557789 | 4.830455776922108 | 7.265756641667932e-16 | 88.7301821655655 | True |
+| NCBI:GeneID:105327353 | natterin-4-like | 2 | 2 | -2.6045693534759735 | -15.209632985848712 | 10.000494278896765 | 3.7225303005682128e-09 | 93.03477572858438 | True |
+| NCBI:GeneID:117684150 | uncharacterized LOC117684150 | 2 | 2 | -2.679621562247572 | -24.773668625855606 | 19.414425501360462 | 8.120192501220674e-08 | 96.35903321127822 | True |
+| NCBI:GeneID:105337884 | uncharacterized LOC105337884 | 2 | 2 | -1.4736037896231573 | -10.6191982879651 | 7.671990708718786 | 1.1366555947310719e-05 | 92.41367952089095 | True |
+| NCBI:GeneID:105346137 | von Willebrand factor D and EGF domain-containing protein | 2 | 2 | -3.254122362087936 | -23.571581271577166 | 17.063336547401292 | 1.9404219455837562e-05 | 92.20511376418465 | True |
+| NCBI:GeneID:136269524 | uncharacterized LOC136269524 | 2 | 2 | -5.179128178944664 | -44.48976813579651 | 34.13151177790718 | 1.9404219455837562e-05 | 94.22254959007374 | True |
+| NCBI:GeneID:117681312 | uncharacterized LOC117681312 | 2 | 2 | -2.291130404953499 | -13.08316355028504 | 8.500902740378041 | 3.506067900621686e-05 | 87.36993771789055 | True |
+| NCBI:GeneID:117688787 | spidroin-1-like | 2 | 2 | -2.879463276566895 | -7.2467801179089575 | 1.4878535647751674 | 0.00026564204654123025 | 0.0 | True |
+| NCBI:GeneID:136272199 | uncharacterized LOC136272199 | 2 | 2 | -3.2017243183399877 | -14.00982575147932 | 7.606377114799345 | 0.00049021988237094 | 76.19006282458461 | True |
+| NCBI:GeneID:117680298 | uncharacterized LOC117680298 | 2 | 2 | -2.62097363442398 | -20.726461563284843 | 15.484514294436885 | 0.0007846939194799965 | 94.50833710529078 | True |
 
 ## Acute Vibrio challenge immune response (`vibrio_challenge_immune_response`)
 
@@ -92,20 +94,20 @@ Four acute Vibrio challenge contrasts across two independent BioProjects. Within
 - PRJNA515169 assayed whole spat 8 h after intramuscular injection of characterized virulent strains, whereas PRJNA852380 assayed juvenile digestive gland at 12 h and 24 h with unrecorded Vibrio species/route.
 - Represents pathogen-challenge response (disease_associated), not survival resistance between families.
 
-### Top 10 pooled associations (concordant signals prioritized)
+### Top 10 pooled associations (replicated signals first)
 
-| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_standard_error | adjusted_p_value | i2_percent | direction_concordant |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCBI:GeneID:136273704 | coadhesin-like | 4 | 2 | 3.1332106114374008 | 0.1264444574006656 | 3.030757243479142e-131 | 0.0 | True |
-| NCBI:GeneID:136276560 | uncharacterized LOC136276560 | 4 | 2 | 3.8441904918212795 | 0.20987436136548598 | 6.171421116686859e-71 | 0.0 | True |
-| NCBI:GeneID:105322542 | interleukin 17-like protein | 4 | 2 | 3.7115056168660656 | 0.22081094571903523 | 1.0696706055654979e-59 | 0.0 | True |
-| NCBI:GeneID:105329610 | FMRFamide receptor | 4 | 2 | 2.2273306883851687 | 0.13245602157487227 | 1.0696706055654979e-59 | 0.0 | True |
-| NCBI:GeneID:136276180 | uncharacterized LOC136276180 | 4 | 2 | 1.7200769902054767 | 0.11443975941905853 | 1.878839974873769e-47 | 0.0 | True |
-| NCBI:GeneID:105332146 | serum amyloid A-5 protein | 4 | 2 | 2.642329855162873 | 0.18123023314168124 | 1.270955040731381e-44 | 0.0 | True |
-| NCBI:GeneID:105321692 | cytochrome P450 2C31-like | 4 | 2 | 2.339426814090576 | 0.17559196483619907 | 4.914054957613966e-37 | 45.567072588916325 | True |
-| NCBI:GeneID:117683663 | uncharacterized LOC117683663 | 4 | 2 | 1.0996075292420548 | 0.08314960977877175 | 1.604244677309764e-36 | 0.0 | True |
-| NCBI:GeneID:105344708 | deleted in malignant brain tumors 1 protein | 4 | 2 | 1.4904853864091516 | 0.11327289685242387 | 3.426746697210382e-36 | 0.0 | True |
-| NCBI:GeneID:105342093 | zinc metalloproteinase nas-13 | 4 | 2 | 1.3166013827803804 | 0.10669789039513491 | 1.1230586620470353e-31 | 0.0 | True |
+| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_ci_low | pooled_ci_high | replication_adjusted_p_value | i2_percent | replicated |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCBI:GeneID:105321376 | EF-hand calcium-binding domain-containing protein 1 | 4 | 2 | 4.13520925766924 | -4.536572196149919 | 12.8069907114884 | 6.001638524567236e-36 | 92.16779462020828 | True |
+| NCBI:GeneID:105318026 | tumor necrosis factor receptor superfamily member 11A | 4 | 2 | 3.2563396439324848 | -2.514721310712444 | 9.027400598577414 | 1.855357935407096e-34 | 86.90122767550451 | True |
+| NCBI:GeneID:105347306 | myeloid differentiation primary response protein MyD88-like | 4 | 2 | 3.104798189896632 | -5.035582663532072 | 11.245179043325336 | 5.334793180301463e-24 | 90.2453734701197 | True |
+| NCBI:GeneID:105334682 | kelch-like protein 24 | 4 | 2 | 1.2372436049547082 | -0.8834132000289288 | 3.3579004099383454 | 3.1408691109042387e-22 | 75.44676336229547 | True |
+| NCBI:GeneID:105342241 | hypothetical protein | 3 | 2 | 5.596807383583691 | -7.29994623866766 | 18.49356100583504 | 3.1007587568588083e-21 | 88.25257010809354 | True |
+| NCBI:GeneID:105321692 | cytochrome P450 2C31-like | 4 | 2 | 2.339426814090576 | 0.1083193581829498 | 4.570534269998202 | 5.88111825293704e-20 | 45.567072588916325 | True |
+| NCBI:GeneID:136276180 | uncharacterized LOC136276180 | 4 | 2 | 1.7200769902054767 | 0.26598197663057555 | 3.174172003780378 | 7.569828849640569e-19 | 0.0 | True |
+| NCBI:GeneID:136273331 | scavenger receptor class A member 5-like | 4 | 2 | 2.8016109178019133 | -2.0868949029155357 | 7.690116738519363 | 1.6506580798554557e-16 | 76.41403953210384 | True |
+| NCBI:GeneID:117683663 | uncharacterized LOC117683663 | 4 | 2 | 1.0996075292420548 | 0.043091563341874695 | 2.156123495142235 | 9.74335370074868e-16 | 0.0 | True |
+| NCBI:GeneID:136273704 | coadhesin-like | 4 | 2 | 3.1332106114374008 | 1.5265814474663355 | 4.739839775408466 | 5.47136207364017e-15 | 0.0 | True |
 
 ## Acute OsHV-1 infection immune response (`oshv1_challenge_immune_response`)
 
@@ -115,20 +117,20 @@ Two independent BioProjects measuring acute whole-animal transcriptional respons
 - PRJNA1329250 pools 42 spat libraries across three OsHV-1 strains and two lineages, whereas PRJNA593309 compares n = 6 juveniles (48 h vs 0 h cohabitation at 21 C).
 - Reflects active viral infection response (disease_associated), not baseline genetic resistance.
 
-### Top 10 pooled associations (concordant signals prioritized)
+### Top 10 pooled associations (replicated signals first)
 
-| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_standard_error | adjusted_p_value | i2_percent | direction_concordant |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCBI:GeneID:105341146 | uncharacterized LOC105341146 | 2 | 2 | 3.077050020767415 | 0.23859655823587397 | 6.813251912634402e-34 | 0.0 | True |
-| NCBI:GeneID:105343525 | myb-like protein X | 2 | 2 | 3.187447044609969 | 0.251336852434381 | 5.380521324792489e-33 | 0.0 | True |
-| NCBI:GeneID:105336469 | NFX1-type zinc finger-containing protein 1 | 2 | 2 | 2.4824808892117667 | 0.21635689011356377 | 8.58783274302935e-27 | 0.0 | True |
-| NCBI:GeneID:136269423 | uncharacterized LOC136269423 | 2 | 2 | 3.226979785642594 | 0.2905117954942618 | 3.8759750406628565e-25 | 10.739652843250234 | True |
-| NCBI:GeneID:136275502 | uncharacterized LOC136275502 | 2 | 2 | 3.1445371371388213 | 0.28344314264590115 | 3.8759750406628565e-25 | 0.0 | True |
-| NCBI:GeneID:105342383 | rhamnose-binding lectin | 2 | 2 | 3.1954082954190257 | 0.29130291237825806 | 1.2926285341997427e-24 | 0.0 | True |
-| NCBI:GeneID:105340146 | 3'-5' exoribonuclease HELZ2 | 2 | 2 | 2.576459988555412 | 0.23704885162135994 | 3.3487775949524186e-24 | 0.0 | True |
-| NCBI:GeneID:105338468 | uncharacterized LOC105338468 | 2 | 2 | 2.355737167879546 | 0.22029655020908354 | 1.9732558338373914e-23 | 0.0 | True |
-| NCBI:GeneID:136276032 | uncharacterized LOC136276032 | 2 | 2 | 2.8297462426253115 | 0.26563989488305056 | 2.724753554320027e-23 | 0.0 | True |
-| NCBI:GeneID:136269478 | uncharacterized LOC136269478 | 2 | 2 | 3.4111876278422453 | 0.32159763902491734 | 3.996936674554497e-23 | 0.0 | True |
+| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_ci_low | pooled_ci_high | replication_adjusted_p_value | i2_percent | replicated |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCBI:GeneID:105345480 | probable ATP-dependent RNA helicase DDX46 | 2 | 2 | 4.026249414702373 | -8.01080768553948 | 16.063306514944223 | 5.291504932204089e-20 | 92.46634168232218 | True |
+| NCBI:GeneID:105319712 | interferon-induced helicase C domain-containing protein 1 | 2 | 2 | 3.713020342516565 | -9.85389389367482 | 17.27993457870795 | 8.95749499066158e-19 | 93.53760808417186 | True |
+| NCBI:GeneID:105341146 | uncharacterized LOC105341146 | 2 | 2 | 3.077050020767415 | 0.0453933015630672 | 6.108706739971764 | 1.20140916810888e-13 | 0.0 | True |
+| NCBI:GeneID:105323546 | 3'-5' exoribonuclease HELZ2 | 2 | 2 | 3.460281798573302 | -4.2008406229245745 | 11.121404220071177 | 2.7213150256881573e-13 | 79.05769366339739 | True |
+| NCBI:GeneID:105317843 | uncharacterized LOC105317843 | 2 | 2 | 3.555937743031081 | -3.940956363172076 | 11.052831849234238 | 7.712327278495596e-12 | 70.70466108131001 | True |
+| NCBI:GeneID:105337045 | centrosome-associated protein CEP250 | 2 | 2 | 4.205880078465432 | -8.790830164694816 | 17.202590321625678 | 8.12527536608987e-12 | 87.95644174313367 | True |
+| NCBI:GeneID:105320376 | uncharacterized LOC105320376 | 2 | 2 | 5.417804788579893 | -8.734078479888076 | 19.569688057047863 | 1.2483997218888348e-11 | 79.85277217773003 | True |
+| NCBI:GeneID:105334011 | suppressor of cytokine signaling 2 | 2 | 2 | 3.5068051588148017 | -2.232623783657887 | 9.24623410128749 | 1.2483997218888348e-11 | 55.543357506569336 | True |
+| NCBI:GeneID:105343805 | interferon regulatory factor 2 | 2 | 2 | 3.9519234167911823 | -8.529235638507652 | 16.433082472090017 | 1.7132696439651868e-11 | 92.54159311960446 | True |
+| NCBI:GeneID:105338367 | interferon-induced protein 44-like | 2 | 2 | 3.4790254606503144 | -8.612250190327337 | 15.570301111627966 | 1.838508638985183e-11 | 87.75756142299595 | True |
 
 ## Whole-organism ocean acidification exposure (`ocean_acidification_whole_organism`)
 
@@ -138,24 +140,24 @@ Two independent whole-organism ocean acidification BioProjects unlocked by tank-
 - PRJNA298285 contrasts larval pools at pH 7.9 vs 8.1 (with unlinked publication), whereas PRJNA735889 contrasts 5-month-old juveniles at pHT 6.5-6.8 vs 7.4-7.8 without an ambient pH 8.0 reference.
 - Excludes CGIG_OA_RNASEQ_PRJNA826964 (adult hepatopancreas, metabolic_resilience, resequenced RNA pools).
 
-### Top 10 pooled associations (concordant signals prioritized)
+### Top 10 pooled associations (replicated signals first)
 
-| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_standard_error | adjusted_p_value | i2_percent | direction_concordant |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCBI:GeneID:105342907 | uncharacterized LOC105342907 | 2 | 2 | -0.7067692538857896 | 0.10936592886167144 | 1.976153146123122e-06 | 0.0 | True |
-| NCBI:GeneID:105334837 | uncharacterized LOC105334837 | 2 | 2 | 0.6887465295890975 | 0.1290850736974865 | 0.0009131915159118832 | 0.0 | True |
-| NCBI:GeneID:105331904 | uncharacterized LOC105331904 | 2 | 2 | 0.3659296604945886 | 0.07330782504626918 | 0.003826494014539236 | 0.0 | True |
-| NCBI:GeneID:105340879 | mucin-2 | 2 | 2 | -0.5419301555922267 | 0.11244884484432414 | 0.005660312263075116 | 0.0 | True |
-| NCBI:GeneID:105346061 | uncharacterized LOC105346061 | 2 | 2 | 0.49988003771172307 | 0.10382792406760785 | 0.005660312263075116 | 0.0 | True |
-| NCBI:GeneID:105325527 | uncharacterized LOC105325527 | 2 | 2 | -0.4699010981143479 | 0.09838115696167969 | 0.005706433193556226 | 0.0 | True |
-| NCBI:GeneID:105345814 | CCAAT/enhancer-binding protein beta | 2 | 2 | 0.33835230376105063 | 0.07131689403518121 | 0.005731149514411478 | 0.0 | True |
-| NCBI:GeneID:105318255 | NF-kappa-B inhibitor epsilon-like | 2 | 2 | 0.37582753322000295 | 0.08185304421914043 | 0.009061762205452099 | 0.0 | True |
-| NCBI:GeneID:105324334 | carnosine synthase 1 | 2 | 2 | 0.30970897743991427 | 0.0677290631905193 | 0.009061762205452099 | 0.0 | True |
-| NCBI:GeneID:105326720 | uncharacterized LOC105326720 | 2 | 2 | 0.3065084438420973 | 0.06710319962724628 | 0.009061762205452099 | 0.0 | True |
+| feature_id_standardized | description | n_studies | n_independent_groups | pooled_effect | pooled_ci_low | pooled_ci_high | replication_adjusted_p_value | i2_percent | replicated |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCBI:GeneID:105317043 | uncharacterized LOC105317043 | 2 | 2 | 0.0825475179414174 | -1.2287520518007717 | 1.3938470876836067 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317052 | uncharacterized LOC105317052 | 2 | 2 | -0.08281392890886433 | -1.7111793395773223 | 1.5455514817595937 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317056 | uncharacterized LOC105317056 | 2 | 2 | -0.013923864639824575 | -0.4992785480613681 | 0.47143081878171894 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317059 | uncharacterized LOC105317059 | 2 | 2 | 0.18712651482825954 | -1.7521234264637133 | 2.1263764561202323 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317071 | uncharacterized LOC105317071 | 2 | 2 | -0.6782223171816918 | -4.221215951848456 | 2.864771317485072 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317076 | DNA-dependent protein kinase catalytic subunit | 2 | 2 | -0.024539189204254592 | -0.8965694196077465 | 0.8474910411992373 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317077 | mitogen-activated protein kinase kinase kinase kinase 4 | 2 | 2 | -0.2437092594568094 | -1.403208022434739 | 0.9157895035211202 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317092 | uncharacterized LOC105317092 | 2 | 2 | 0.4309081391622731 | -1.923502470089016 | 2.7853187484135624 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317098 | polyglutamine-binding protein 1 | 2 | 2 | 0.09580455553497849 | -1.037670659701778 | 1.229279770771735 | 0.9999774212079999 | 0.0 | False |
+| NCBI:GeneID:105317101 | UPF0489 protein C5orf22 homolog | 2 | 2 | 0.08279487989349578 | -2.342514584579137 | 2.5081043443661284 | 0.9999774212079999 | 0.0 | False |
 
 ## Cross-Context Comparison: Acute Heat Gill Meta-Analysis vs PRJNA694496 Constitutive Selection (Not Pooled)
 
-Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across 17,283 common genes: Pearson $r = 0.1034$, Spearman $\rho = 0.1313$; 182 genes reach FDR < 0.05 in both (128 same direction, 54 opposite direction).
+Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across 17,283 common genes: Pearson $r = 0.1034$, Spearman $\rho = 0.1313$; 1 genes are replicated in the acute stratum and reach FDR < 0.05 in the selection study (1 same direction, 0 opposite direction).
 
 ## Cross-Study Comparison: Sea Star Wasting Records (Not Pooled)
 

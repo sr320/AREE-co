@@ -30,6 +30,8 @@ SYNTHESIS_COLUMNS = [
     *RESULT_COLUMNS,
     "adjusted_p_value",
     "direction_concordant",
+    "replication_adjusted_p_value",
+    "replicated",
 ]
 
 
@@ -193,9 +195,14 @@ def synthesize_stratum(
     else:
         frame["adjusted_p_value"] = benjamini_hochberg(frame["p_value"].tolist())
         frame["direction_concordant"] = frame["direction_consistency"] == 1.0
+        # Replication call: every independent group significant on its own (max-p conjunction
+        # test, BH-adjusted across the stratum) and all in the same direction. With two or three
+        # groups the pooled t-test has almost no power, so this is the call the reports lead with.
+        frame["replication_adjusted_p_value"] = benjamini_hochberg(frame["replication_p_value"].tolist())
+        frame["replicated"] = (frame["replication_adjusted_p_value"] < 0.05) & frame["direction_concordant"]
         frame["_abs_effect"] = frame["pooled_effect"].abs()
         frame = frame.sort_values(
-            ["adjusted_p_value", "_abs_effect", "feature_id_standardized"],
+            ["replication_adjusted_p_value", "_abs_effect", "feature_id_standardized"],
             ascending=[True, False, True],
             na_position="last",
         ).drop(columns=["_abs_effect"])
@@ -215,24 +222,24 @@ def _sensitivity_metrics(primary_df, alt_df, method, rho):
         on="feature_id_standardized",
         suffixes=("_primary", "_alt"),
     )
-    prim_sig = set(primary_df.loc[primary_df["adjusted_p_value"] < 0.05, "feature_id_standardized"])
     alt_sig = set(alt_df.loc[alt_df["adjusted_p_value"] < 0.05, "feature_id_standardized"])
-    union = prim_sig | alt_sig
-    jaccard = len(prim_sig & alt_sig) / len(union) if union else 1.0
-    alt_concordant = int(((alt_df["adjusted_p_value"] < 0.05) & alt_df["direction_concordant"]).sum())
+    prim_rep = set(primary_df.loc[primary_df["replicated"], "feature_id_standardized"])
+    alt_rep = set(alt_df.loc[alt_df["replicated"], "feature_id_standardized"])
+    union = prim_rep | alt_rep
+    jaccard = len(prim_rep & alt_rep) / len(union) if union else 1.0
     return {
         "stratum_id": str(primary_df["stratum_id"].iloc[0]),
         "method": method,
         "shared_control_rho": rho,
         "n_pooled": len(alt_df),
-        "n_fdr_lt_0_05": len(alt_sig),
-        "n_concordant_fdr_lt_0_05": alt_concordant,
+        "n_replicated": len(alt_rep),
+        "n_pooled_fdr_lt_0_05": len(alt_sig),
         "median_i2_percent": round(float(alt_df["i2_percent"].median()), 2) if len(alt_df) else float("nan"),
         "median_se": round(float(alt_df["pooled_standard_error"].median()), 4) if len(alt_df) else float("nan"),
         "pearson_r_vs_primary": round(
             float(merged["pooled_effect_primary"].corr(merged["pooled_effect_alt"])), 5
         ) if len(merged) > 1 else float("nan"),
-        "jaccard_fdr_0_05_vs_primary": round(jaccard, 4),
+        "jaccard_replicated_vs_primary": round(jaccard, 4),
         "median_se_ratio_vs_primary": round(
             float((merged["pooled_standard_error_alt"] / merged["pooled_standard_error_primary"]).median()), 4
         ) if len(merged) else float("nan"),
@@ -322,12 +329,12 @@ def _cross_context_heat_vs_selection(acute_heat_df, evidence):
     })
     merged = acute_heat_df[[
         "feature_id_standardized", "description", "pooled_effect", "pooled_standard_error",
-        "adjusted_p_value", "direction_concordant", "i2_percent",
+        "replication_adjusted_p_value", "replicated", "i2_percent",
     ]].merge(sel, on="feature_id_standardized", how="inner")
     valid = merged.dropna(subset=["pooled_effect", "selection_log2fc"])
     pearson = float(valid["pooled_effect"].corr(valid["selection_log2fc"], method="pearson"))
     spearman = float(valid["pooled_effect"].rank().corr(valid["selection_log2fc"].rank(), method="pearson"))
-    both_sig = merged[(merged["adjusted_p_value"] < 0.05) & (merged["selection_padj"] < 0.05)]
+    both_sig = merged[merged["replicated"] & (merged["selection_padj"] < 0.05)]
     same_dir = both_sig[(both_sig["pooled_effect"] * both_sig["selection_log2fc"]) > 0]
     opp_dir = both_sig[(both_sig["pooled_effect"] * both_sig["selection_log2fc"]) < 0]
     return {
@@ -337,7 +344,7 @@ def _cross_context_heat_vs_selection(acute_heat_df, evidence):
         "both_fdr_lt_0_05": len(both_sig),
         "both_sig_same_direction": len(same_dir),
         "both_sig_opposite_direction": len(opp_dir),
-        "top_concordant": same_dir.sort_values("adjusted_p_value").head(15),
+        "top_concordant": same_dir.sort_values("replication_adjusted_p_value").head(15),
     }
 
 
@@ -382,7 +389,7 @@ def run_real_synthesis(
         dep_groups = set(dependence_groups(sub_ev))
         bioprojects = {(studies[sid].get("accessions") or {}).get("bioproject") for sid in stratum["study_ids"]}
         sig = primary_df[primary_df["adjusted_p_value"] < 0.05]
-        concordant_sig = sig[sig["direction_concordant"]]
+        replicated = primary_df[primary_df["replicated"]]
 
         stratum_summaries.append({
             "stratum_id": stratum["id"],
@@ -395,10 +402,10 @@ def run_real_synthesis(
             "total_features_seen": coverage["total_features_seen"],
             "multi_group_pooled_features": coverage["multi_group_pooled_features"],
             "single_group_only_features": coverage["single_group_only_features"],
+            "replicated": len(replicated),
+            "replicated_positive": int((replicated["pooled_effect"] > 0).sum()),
+            "replicated_negative": int((replicated["pooled_effect"] < 0).sum()),
             "pooled_fdr_lt_0_05": len(sig),
-            "concordant_fdr_lt_0_05": len(concordant_sig),
-            "concordant_positive": int((concordant_sig["pooled_effect"] > 0).sum()),
-            "concordant_negative": int((concordant_sig["pooled_effect"] < 0).sum()),
             "median_i2_percent": round(float(primary_df["i2_percent"].median()), 2) if len(primary_df) else float("nan"),
             "study_ids": ";".join(stratum["study_ids"]),
         })
@@ -419,11 +426,14 @@ def run_real_synthesis(
                 )
                 sensitivity_rows.append(_sensitivity_metrics(primary_df, alt_df, alt_m, alt_r))
 
-        # Bounded top 25 pooled associations per stratum (prioritizing concordant FDR < 0.05 first)
-        top = primary_df.assign(_concordant=primary_df["direction_concordant"].astype(int)).sort_values(
-            ["_concordant", "adjusted_p_value", "feature_id_standardized"],
-            ascending=[False, True, True],
-        ).drop(columns=["_concordant"]).head(25)
+        # Bounded top 25 pooled associations per stratum (replicated first, then concordant)
+        top = primary_df.assign(
+            _replicated=primary_df["replicated"].astype(int),
+            _concordant=primary_df["direction_concordant"].astype(int),
+        ).sort_values(
+            ["_replicated", "_concordant", "replication_adjusted_p_value", "feature_id_standardized"],
+            ascending=[False, False, True, True],
+        ).drop(columns=["_replicated", "_concordant"]).head(25)
         top_tables.append(top)
 
     summary_df = pd.DataFrame(stratum_summaries)
@@ -447,18 +457,20 @@ def run_real_synthesis(
             method.upper(), shared_control_rho
         ),
         "",
+        "**Two significance calls.** Pooled p-values and 95% intervals use the Knapp-Hartung t-test on (independent groups - 1) degrees of freedom, with a standard error never below the model-based one. With two or three independent groups that test has almost no power, so `pooled_fdr_lt_0_05` is expected to be zero and is reported for honesty, not ranking. `replicated` counts features where every independent group is significant on its own (max-p conjunction test, Benjamini-Hochberg FDR < 0.05 within the stratum) and all groups share a direction. Replication within a stratum of two BioProjects is evidence of a reproducible association, not of generality.",
+        "",
         "## Stratum Summary",
         "",
         dataframe_to_markdown(summary_df[[
             "stratum_id", "n_contrasts", "n_bioprojects", "n_independent_groups",
-            "multi_group_pooled_features", "pooled_fdr_lt_0_05", "concordant_fdr_lt_0_05", "median_i2_percent",
+            "multi_group_pooled_features", "replicated", "pooled_fdr_lt_0_05", "median_i2_percent",
         ]]),
         "",
         "## Estimator and Covariance Sensitivity",
         "",
         dataframe_to_markdown(sensitivity_df[[
-            "stratum_id", "method", "shared_control_rho", "n_fdr_lt_0_05",
-            "n_concordant_fdr_lt_0_05", "median_i2_percent", "pearson_r_vs_primary", "jaccard_fdr_0_05_vs_primary",
+            "stratum_id", "method", "shared_control_rho", "n_replicated",
+            "n_pooled_fdr_lt_0_05", "median_i2_percent", "pearson_r_vs_primary", "jaccard_replicated_vs_primary",
         ]]),
         "",
     ]
@@ -474,11 +486,12 @@ def run_real_synthesis(
             "**Limitations:**",
             *("- " + lim for lim in stratum["limitations"]),
             "",
-            "### Top 10 pooled associations (concordant signals prioritized)",
+            "### Top 10 pooled associations (replicated signals first)",
             "",
             dataframe_to_markdown(sub_top[[
                 "feature_id_standardized", "description", "n_studies", "n_independent_groups",
-                "pooled_effect", "pooled_standard_error", "adjusted_p_value", "i2_percent", "direction_concordant",
+                "pooled_effect", "pooled_ci_low", "pooled_ci_high", "replication_adjusted_p_value",
+                "i2_percent", "replicated",
             ]]),
             "",
         ])
@@ -487,7 +500,7 @@ def run_real_synthesis(
         md_parts.extend([
             "## Cross-Context Comparison: Acute Heat Gill Meta-Analysis vs PRJNA694496 Constitutive Selection (Not Pooled)",
             "",
-            "Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across {:,} common genes: Pearson $r = {:.4f}$, Spearman $\\rho = {:.4f}$; {:,} genes reach FDR < 0.05 in both ({:,} same direction, {:,} opposite direction).".format(
+            "Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across {:,} common genes: Pearson $r = {:.4f}$, Spearman $\\rho = {:.4f}$; {:,} genes are replicated in the acute stratum and reach FDR < 0.05 in the selection study ({:,} same direction, {:,} opposite direction).".format(
                 heat_cmp["n_common"], heat_cmp["pearson_r"], heat_cmp["spearman_r"],
                 heat_cmp["both_fdr_lt_0_05"], heat_cmp["both_sig_same_direction"], heat_cmp["both_sig_opposite_direction"],
             ),

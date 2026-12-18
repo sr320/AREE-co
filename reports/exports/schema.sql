@@ -77,8 +77,8 @@ CREATE TABLE IF NOT EXISTS synthesis_strata (
     n_bioprojects INTEGER,
     n_independent_groups INTEGER,
     multi_group_pooled_features INTEGER,
+    replicated INTEGER,
     pooled_fdr_lt_0_05 INTEGER,
-    concordant_fdr_lt_0_05 INTEGER,
     median_i2_percent REAL
 );
 
@@ -96,7 +96,12 @@ CREATE TABLE IF NOT EXISTS synthesis_meta (
     pooled_ci_low REAL,
     pooled_ci_high REAL,
     p_value REAL,
+    inference_test TEXT,
+    inference_df REAL,
     adjusted_p_value REAL,
+    replication_p_value REAL,
+    replication_adjusted_p_value REAL,
+    replicated TEXT,
     i2_percent REAL,
     tau2 REAL,
     direction_concordant TEXT,

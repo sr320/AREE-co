@@ -345,8 +345,10 @@ with tabs[3]:
         st.info("Switch to 'Real public studies' mode above to browse curated real-study synthesis strata.")
     elif stratum_summary_path.exists():
         st.caption(
-            "Pooled random-effects estimates (REML with shared-control block covariance rho=0.5) "
-            "across comparability-reviewed biological strata only. Association evidence only; not validated biomarkers."
+            "Pooled random-effects estimates (REML with shared-control block covariance rho=0.5, Knapp-Hartung "
+            "t-based intervals) across comparability-reviewed biological strata only. 'Replicated' means every "
+            "independent group is significant on its own in the same direction. Association evidence only; "
+            "not validated biomarkers."
         )
         stratum_summary = _load_tsv(str(stratum_summary_path))
         st.dataframe(stratum_summary, **FULL_WIDTH)
@@ -360,6 +362,9 @@ with tabs[3]:
                 only_concordant = st.checkbox("Direction-concordant across independent groups only", value=False)
                 if only_concordant and "direction_concordant" in display_pooled.columns:
                     display_pooled = display_pooled[display_pooled["direction_concordant"].astype(str).str.lower() == "true"]
+                only_replicated = st.checkbox("Replicated in every independent group only", value=False)
+                if only_replicated and "replicated" in display_pooled.columns:
+                    display_pooled = display_pooled[display_pooled["replicated"].astype(str).str.lower() == "true"]
                 st.caption("{:,} multi-group pooled genes (showing top {:,}).".format(len(display_pooled), min(len(display_pooled), MAX_DISPLAY_ROWS)))
                 if not display_pooled.empty:
                     from aree.reporting.forest_plot import render_forest_svg
@@ -369,7 +374,10 @@ with tabs[3]:
                             "label": str(r.feature_id_standardized),
                             "effect": float(r.pooled_effect),
                             "se": float(r.pooled_standard_error),
-                            "subtext": "I2={:.0f}% FDR={:.2g}".format(float(r.i2_percent), float(r.adjusted_p_value)),
+                            "ci_low": float(r.pooled_ci_low),
+                            "ci_high": float(r.pooled_ci_high),
+                            "subtext": "I2={:.0f}% repl. FDR={:.2g}".format(
+                                float(r.i2_percent), float(r.replication_adjusted_p_value)),
                         }
                         for r in display_pooled.head(10).itertuples(index=False)
                     ]

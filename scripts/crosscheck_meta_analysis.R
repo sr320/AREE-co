@@ -1,5 +1,7 @@
 #!/usr/bin/env Rscript
 # Cross-check AREE Python random-effects pooling against R metafor::rma.uni and metafor::rma.mv.
+# rma.uni uses test = "adhoc" (Knapp-Hartung, standard error never below the model-based one), the
+# test the Python engine applies; rma.mv is compared on the estimate and tau2 only.
 # Usage: Rscript crosscheck_meta_analysis.R INPUT_TSV OUTPUT_TSV
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -52,7 +54,8 @@ for (idx in seq_along(case_ids)) {
       yb <- c(yb, as.numeric(t(ones) %*% Vg_inv %*% yi[g_idx]) / wg)
       vb <- c(vb, 1 / wg)
     }
-    fit_uni <- rma.uni(yb, vb, method = toupper(method), control = list(threshold = 1e-10, maxiter = 1000))
+    fit_uni <- rma.uni(yb, vb, method = toupper(method), test = "adhoc",
+                       control = list(threshold = 1e-10, maxiter = 1000))
     if (toupper(method) == "REML") {
       fit_mv <- rma.mv(yi, V, random = ~ 1 | grp, method = "REML")
       mv_beta <- as.numeric(fit_mv$beta[1])
@@ -70,6 +73,8 @@ for (idx in seq_along(case_ids)) {
       r_pooled_effect = as.numeric(fit_uni$beta[1]),
       r_pooled_se = as.numeric(fit_uni$se[1]),
       r_p_value = as.numeric(fit_uni$pval[1]),
+      r_ci_low = as.numeric(fit_uni$ci.lb[1]),
+      r_ci_high = as.numeric(fit_uni$ci.ub[1]),
       r_q = as.numeric(fit_uni$QE),
       r_i2_percent = as.numeric(fit_uni$I2),
       r_tau2 = as.numeric(fit_uni$tau2),
@@ -80,12 +85,15 @@ for (idx in seq_along(case_ids)) {
       stringsAsFactors = FALSE
     )
   } else {
-    fit <- rma.uni(yi, sei^2, method = toupper(method), control = list(threshold = 1e-10, maxiter = 1000))
+    fit <- rma.uni(yi, sei^2, method = toupper(method), test = "adhoc",
+                   control = list(threshold = 1e-10, maxiter = 1000))
     rows[[idx]] <- data.frame(
       case_id = cid,
       r_pooled_effect = as.numeric(fit$beta[1]),
       r_pooled_se = as.numeric(fit$se[1]),
       r_p_value = as.numeric(fit$pval[1]),
+      r_ci_low = as.numeric(fit$ci.lb[1]),
+      r_ci_high = as.numeric(fit$ci.ub[1]),
       r_q = as.numeric(fit$QE),
       r_i2_percent = as.numeric(fit$I2),
       r_tau2 = as.numeric(fit$tau2),

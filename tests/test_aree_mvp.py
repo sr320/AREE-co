@@ -239,8 +239,10 @@ def test_meta_analysis_p_value_keeps_precision_for_large_effects():
     import pandas as pd
 
     group = pd.DataFrame({"effect_size": [10.0, 10.0], "standard_error": [0.5, 0.5], "study_id": ["A", "B"]})
-    p_value = random_effects(group)["p_value"]
+    p_value = random_effects(group, test="z")["p_value"]
     assert 0.0 < p_value < 1e-150
+    # The default t-test on one degree of freedom cannot be that confident about two studies.
+    assert random_effects(group)["p_value"] == pytest.approx(0.0224985, abs=1e-6)
 
 
 def test_demo_meta_analysis_and_scoring(tmp_path):

@@ -1,4 +1,5 @@
 import math
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -14,7 +15,12 @@ RESULT_COLUMNS = [
     "n_independent_groups",
     "pooled_effect",
     "pooled_standard_error",
+    "pooled_ci_low",
+    "pooled_ci_high",
     "p_value",
+    "inference_test",
+    "inference_df",
+    "replication_p_value",
     "q",
     "i2_percent",
     "tau2",
@@ -32,6 +38,82 @@ def _two_sided_p(z):
     # digits absorbs last-ulp differences between platform libm implementations, so written
     # outputs are identical on macOS and Linux.
     return float("{:.12g}".format(math.erfc(abs(z) / math.sqrt(2.0))))
+
+
+def _beta_continued_fraction(a, b, x):
+    """Continued fraction for the incomplete beta function (modified Lentz)."""
+    tiny = 1e-300
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c = 1.0
+    d = 1.0 - qab * x / qap
+    d = 1.0 / (d if abs(d) > tiny else tiny)
+    h = d
+    for m in range(1, 1000):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > tiny else tiny)
+        c = 1.0 + aa / c
+        c = c if abs(c) > tiny else tiny
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > tiny else tiny)
+        c = 1.0 + aa / c
+        c = c if abs(c) > tiny else tiny
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < 1e-15:
+            break
+    return h
+
+
+def _regularized_incomplete_beta(a, b, x):
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    log_front = (math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+                 + a * math.log(x) + b * math.log1p(-x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return math.exp(log_front) * _beta_continued_fraction(a, b, x) / a
+    return 1.0 - math.exp(log_front) * _beta_continued_fraction(b, a, 1.0 - x) / b
+
+
+def _t_sf_two_sided(t, df):
+    """Unrounded two-sided tail probability of Student's t: I_{df/(df+t^2)}(df/2, 1/2)."""
+    return _regularized_incomplete_beta(df / 2.0, 0.5, df / (df + t * t))
+
+
+def _two_sided_t_p(t, df):
+    return float("{:.12g}".format(_t_sf_two_sided(t, df)))
+
+
+@lru_cache(maxsize=None)
+def _t_critical(df, alpha=0.05):
+    """Two-sided critical value of Student's t by bisection (12.706 for 1 df, 4.303 for 2)."""
+    lo, hi = 0.0, 1e7
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if _t_sf_two_sided(mid, df) > alpha:
+            lo = mid
+        else:
+            hi = mid
+    return float("{:.10g}".format(0.5 * (lo + hi)))
+
+
+Z_CRITICAL = 1.959963984540054
+VALID_TESTS = ("knha", "z")
+
+
+def _replication_p(group_y, group_v):
+    """Max-p conjunction test: the largest two-sided normal p-value among the independent groups.
+
+    It is a valid p-value for the null that at least one group has no effect, so a small value
+    means every independent group shows the association on its own. Direction is checked
+    separately (``direction_consistency``).
+    """
+    return max(_two_sided_p(y / math.sqrt(v)) for y, v in zip(group_y, group_v))
 
 
 EXPLORATORY_FLAG = "exploratory_tank_clustering_unmodeled"
@@ -173,8 +255,15 @@ def _reml_tau2(yi, vi, tau2_init):
     return tau2
 
 
-def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups=None, method="dl", shared_control_rho=None):
+def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups=None, method="dl",
+          shared_control_rho=None, test="knha"):
     """Random-effects pooling (DL or REML), with optional shared-control covariance modeling.
+
+    With ``test="knha"`` (default) the pooled effect is tested against Student's t on ``m - 1``
+    degrees of freedom with the Knapp-Hartung standard error, never smaller than the model-based
+    one (the "ad hoc" modification, ``metafor`` ``test="adhoc"``). A normal test treats the
+    heterogeneity variance as known, which is anti-conservative with the two or three independent
+    groups real strata have. ``test="z"`` keeps the normal test for comparison.
 
     When ``shared_control_rho`` is ``None`` and multiple usable effects share a dependence group,
     pooling fails closed with ``dependent_effects_require_covariance``. When ``shared_control_rho``
@@ -182,6 +271,8 @@ def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups
     block-covariance GLS before random-effects synthesis across independent groups.
     """
     rho = _validate_pooling_options(method, shared_control_rho)
+    if test not in VALID_TESTS:
+        raise ValueError("Unsupported test {!r}; expected one of {}".format(test, VALID_TESTS))
     usable = [
         not is_missing(effect) and not is_missing(se) and se > 0
         for effect, se in zip(effects, standard_errors)
@@ -231,6 +322,18 @@ def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups
         pooled = group_y[0]
         se = math.sqrt(group_v[0])
         z = pooled / se if se > 0 else 0.0
+        # One independent group: its own sampling error is all there is, so the test is normal
+        # and nothing is replicated.
+        single = {
+            "pooled_effect": pooled,
+            "pooled_standard_error": se,
+            "pooled_ci_low": pooled - Z_CRITICAL * se,
+            "pooled_ci_high": pooled + Z_CRITICAL * se,
+            "p_value": _two_sided_p(z),
+            "inference_test": "z",
+            "inference_df": float("nan"),
+            "replication_p_value": float("nan"),
+        }
         if has_shared_group:
             # Correlated contrasts within a single replication group cannot establish
             # between-study heterogeneity or independent directional replication.
@@ -238,9 +341,7 @@ def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups
                 "n_effects": k,
                 "n_studies": len(studies),
                 "n_independent_groups": 1,
-                "pooled_effect": pooled,
-                "pooled_standard_error": se,
-                "p_value": _two_sided_p(z),
+                **single,
                 "q": float("nan"),
                 "i2_percent": float("nan"),
                 "tau2": float("nan"),
@@ -253,9 +354,7 @@ def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups
             "n_effects": 1,
             "n_studies": len(studies),
             "n_independent_groups": 1,
-            "pooled_effect": pooled,
-            "pooled_standard_error": se,
-            "p_value": _two_sided_p(z),
+            **single,
             "q": 0.0,
             "i2_percent": 0.0,
             "tau2": 0.0,
@@ -282,14 +381,30 @@ def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups
     sum_re = sum(rei)
     pooled = sum(r * y for r, y in zip(rei, group_y)) / sum_re
     se = math.sqrt(1.0 / sum_re)
-    z = pooled / se if se > 0 else 0.0
+    if test == "knha":
+        # Knapp-Hartung: scale the variance by the weighted residual mean square, floored at 1 so
+        # groups that happen to agree closely cannot make the interval narrower than the model's.
+        df = m - 1
+        residual_ms = sum(r * (y - pooled) * (y - pooled) for r, y in zip(rei, group_y)) / df
+        se = se * math.sqrt(max(1.0, residual_ms))
+        critical = _t_critical(df)
+        p_value = _two_sided_t_p(pooled / se, df) if se > 0 else 1.0
+    else:
+        df = float("nan")
+        critical = Z_CRITICAL
+        p_value = _two_sided_p(pooled / se if se > 0 else 0.0)
     return {
         "n_effects": k,
         "n_studies": len(studies),
         "n_independent_groups": m,
         "pooled_effect": pooled,
         "pooled_standard_error": se,
-        "p_value": _two_sided_p(z),
+        "pooled_ci_low": pooled - critical * se,
+        "pooled_ci_high": pooled + critical * se,
+        "p_value": p_value,
+        "inference_test": test,
+        "inference_df": df,
+        "replication_p_value": _replication_p(group_y, group_v),
         "q": q,
         "i2_percent": i2,
         "tau2": tau2,
@@ -300,7 +415,7 @@ def _pool(effects, standard_errors, study_ids, eligible=None, replication_groups
     }
 
 
-def random_effects(group, method="dl", shared_control_rho=None):
+def random_effects(group, method="dl", shared_control_rho=None, test="knha"):
     """Random-effects pooling of one group, reporting any effects that could not be pooled."""
     return _pool(
         group["effect_size"].to_numpy(), group["standard_error"].to_numpy(), group["study_id"].to_numpy(),
@@ -308,6 +423,7 @@ def random_effects(group, method="dl", shared_control_rho=None):
         dependence_groups(group),
         method=method,
         shared_control_rho=shared_control_rho,
+        test=test,
     )
 
 

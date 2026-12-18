@@ -435,6 +435,10 @@ def synthesis_page(out, real_cards):
         '**Real-study synthesis — association evidence only; not validated biomarkers.** '
         'Cross-study random-effects pooling is restricted to comparability-reviewed strata with at least two independent BioProjects and two independent replication groups, '
         'using REML estimation and shared-control block-covariance GLS (`rho = 0.5`). No global cross-context biomarker score is presented.\n:::\n',
+        '**Two significance calls.** Pooled p-values and 95% intervals use the Knapp-Hartung t-test on (independent groups − 1) degrees of freedom. '
+        'With the two or three independent groups each stratum has, that test has almost no power, so the pooled FDR count is expected to be zero. '
+        '*Replicated* features are those where every independent group is significant on its own (max-p conjunction test, FDR < 0.05 within the stratum) '
+        'and all groups share a direction: evidence of a reproducible association between these particular studies, not of generality.\n',
         '[Download stratum summary](downloads/synthesis/stratum_summary.tsv) · '
         '[Download sensitivity summary](downloads/synthesis/sensitivity_summary.tsv) · '
         '[Download top pooled associations](downloads/synthesis/top_pooled_associations.tsv) · '
@@ -444,8 +448,8 @@ def synthesis_page(out, real_cards):
     ]
     summary_display = summary[[
         "stratum_id", "title", "phenotype", "stressor", "n_contrasts", "n_bioprojects",
-        "n_independent_groups", "multi_group_pooled_features", "pooled_fdr_lt_0_05",
-        "concordant_fdr_lt_0_05", "median_i2_percent",
+        "n_independent_groups", "multi_group_pooled_features", "replicated",
+        "pooled_fdr_lt_0_05", "median_i2_percent",
     ]].copy()
     summary_display["stratum_id"] = ["[{}](#{})".format(s, s.lower()) for s in summary_display["stratum_id"]]
     parts.append(md_table(summary_display) + "\n")
@@ -456,8 +460,8 @@ def synthesis_page(out, real_cards):
             "Each stratum is evaluated under REML and DerSimonian-Laird (DL), and across shared-control correlations `rho` in `{0.0, 0.5, 0.8}`.\n"
         )
         parts.append(md_table(sensitivity[[
-            "stratum_id", "method", "shared_control_rho", "n_fdr_lt_0_05",
-            "n_concordant_fdr_lt_0_05", "median_i2_percent", "pearson_r_vs_primary", "jaccard_fdr_0_05_vs_primary",
+            "stratum_id", "method", "shared_control_rho", "n_replicated",
+            "n_pooled_fdr_lt_0_05", "median_i2_percent", "pearson_r_vs_primary", "jaccard_replicated_vs_primary",
         ]]) + "\n")
 
     if crosscheck_path.exists():
@@ -489,16 +493,20 @@ def synthesis_page(out, real_cards):
                     feat = "[{}](evidence_cards/{})".format(r.feature_id_standardized, card_filename(r.feature_id_standardized)) if r.feature_id_standardized in card_set else r.feature_id_standardized
                     rows.append([
                         feat, r.description, int(r.n_studies), int(r.n_independent_groups),
-                        "{:.4g}".format(r.pooled_effect), "{:.3g}".format(r.pooled_standard_error),
-                        "{:.3g}".format(r.adjusted_p_value), "{:.1f}".format(r.i2_percent),
-                        "yes" if str(r.direction_concordant).lower() == "true" else "no",
+                        "{:.4g}".format(r.pooled_effect),
+                        "{:.3g} to {:.3g}".format(r.pooled_ci_low, r.pooled_ci_high),
+                        "{:.3g}".format(r.replication_adjusted_p_value), "{:.1f}".format(r.i2_percent),
+                        "yes" if str(r.replicated).lower() == "true" else "no",
                     ])
                     if len(plot_rows) < 10:
                         plot_rows.append({
                             "label": "{} ({})".format(r.feature_id_standardized, str(r.description)[:18]),
                             "effect": float(r.pooled_effect),
                             "se": float(r.pooled_standard_error),
-                            "subtext": "I2={:.0f}% FDR={:.2g}".format(float(r.i2_percent), float(r.adjusted_p_value)),
+                            "ci_low": float(r.pooled_ci_low),
+                            "ci_high": float(r.pooled_ci_high),
+                            "subtext": "I2={:.0f}% repl. FDR={:.2g}".format(
+                                float(r.i2_percent), float(r.replication_adjusted_p_value)),
                         })
                 if plot_rows:
                     svg_rel = "synthesis_plots/{}_top_pooled.svg".format(sid)
@@ -511,7 +519,7 @@ def synthesis_page(out, real_cards):
                     parts.append("![Top pooled RE effects for {}]({})\n".format(sid, svg_rel))
                 parts.append(md_table(pd.DataFrame(rows, columns=[
                     "Feature", "RefSeq description", "Contrasts", "Indep. groups",
-                    "Pooled log2FC", "SE", "Adjusted p", "I2 (%)", "Concordant",
+                    "Pooled log2FC", "95% CI (Knapp-Hartung)", "Replication adj. p", "I2 (%)", "Replicated",
                 ])) + "\n")
 
     if heat_cmp_path.exists():
@@ -519,11 +527,11 @@ def synthesis_page(out, real_cards):
         parts.extend([
             "## Cross-context comparison: acute gill heat vs constitutive selection (`PRJNA694496`)\n",
             "Constitutive larval expression in thermotolerance-selected oysters ([CGIG_THERMOTOL_RNASEQ_PRJNA694496](studies/CGIG_THERMOTOL_RNASEQ_PRJNA694496.qmd)) "
-            "is **not** pooled with acute gill heat shock. Genes reaching FDR < 0.05 in both contexts with the same direction ({:,} highlighted below) represent cross-context convergence hypotheses, not a pooled heat effect.\n".format(len(heat_cmp)),
+            "is **not** pooled with acute gill heat shock. Genes replicated in the acute stratum that also reach FDR < 0.05 in the selection study with the same direction ({:,} highlighted below) represent cross-context convergence hypotheses, not a pooled heat effect.\n".format(len(heat_cmp)),
         ])
         if not heat_cmp.empty:
             parts.append(md_table(heat_cmp[[
-                "feature_id_standardized", "description", "pooled_effect", "adjusted_p_value",
+                "feature_id_standardized", "description", "pooled_effect", "replication_adjusted_p_value",
                 "selection_log2fc", "selection_padj",
             ]].head(10)) + "\n")
 

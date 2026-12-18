@@ -930,7 +930,7 @@
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
-      "description": "REML + shared-control block-GLS cross-study synthesis across 4 contrasts and 3 BioProjects (371 concordant FDR < 0.05).",
+      "description": "REML + shared-control block-GLS cross-study synthesis across 4 contrasts and 3 BioProjects (2 features replicated in every independent group).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
@@ -942,7 +942,7 @@
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/thermal_protection_poms_disease_resistance_meta.tsv",
       "identifier": "thermal_protection_poms_disease_resistance",
       "name": "Synthesis stratum: Warm acclimation protecting against POMS / OsHV-1",
-      "description": "REML + shared-control block-GLS cross-study synthesis across 2 contrasts and 2 BioProjects (3325 concordant FDR < 0.05).",
+      "description": "REML + shared-control block-GLS cross-study synthesis across 2 contrasts and 2 BioProjects (34 features replicated in every independent group).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
@@ -954,7 +954,7 @@
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/vibrio_challenge_immune_response_meta.tsv",
       "identifier": "vibrio_challenge_immune_response",
       "name": "Synthesis stratum: Acute Vibrio challenge immune response",
-      "description": "REML + shared-control block-GLS cross-study synthesis across 4 contrasts and 2 BioProjects (816 concordant FDR < 0.05).",
+      "description": "REML + shared-control block-GLS cross-study synthesis across 4 contrasts and 2 BioProjects (223 features replicated in every independent group).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
@@ -966,7 +966,7 @@
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/oshv1_challenge_immune_response_meta.tsv",
       "identifier": "oshv1_challenge_immune_response",
       "name": "Synthesis stratum: Acute OsHV-1 infection immune response",
-      "description": "REML + shared-control block-GLS cross-study synthesis across 2 contrasts and 2 BioProjects (2394 concordant FDR < 0.05).",
+      "description": "REML + shared-control block-GLS cross-study synthesis across 2 contrasts and 2 BioProjects (435 features replicated in every independent group).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
@@ -978,7 +978,7 @@
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/ocean_acidification_whole_organism_meta.tsv",
       "identifier": "ocean_acidification_whole_organism",
       "name": "Synthesis stratum: Whole-organism ocean acidification exposure",
-      "description": "REML + shared-control block-GLS cross-study synthesis across 2 contrasts and 2 BioProjects (16 concordant FDR < 0.05).",
+      "description": "REML + shared-control block-GLS cross-study synthesis across 2 contrasts and 2 BioProjects (0 features replicated in every independent group).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",

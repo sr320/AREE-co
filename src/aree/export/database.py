@@ -95,8 +95,8 @@ CREATE TABLE IF NOT EXISTS synthesis_strata (
     n_bioprojects INTEGER,
     n_independent_groups INTEGER,
     multi_group_pooled_features INTEGER,
+    replicated INTEGER,
     pooled_fdr_lt_0_05 INTEGER,
-    concordant_fdr_lt_0_05 INTEGER,
     median_i2_percent REAL
 );
 
@@ -114,7 +114,12 @@ CREATE TABLE IF NOT EXISTS synthesis_meta (
     pooled_ci_low REAL,
     pooled_ci_high REAL,
     p_value REAL,
+    inference_test TEXT,
+    inference_df REAL,
     adjusted_p_value REAL,
+    replication_p_value REAL,
+    replication_adjusted_p_value REAL,
+    replicated TEXT,
     i2_percent REAL,
     tau2 REAL,
     direction_concordant TEXT,
@@ -293,8 +298,10 @@ def export_sqlite(
             cur_cols = [info[1] for info in conn.execute("PRAGMA table_info({})".format(name)).fetchall()]
             usable_cols = [c for c in df.columns if c in cur_cols]
             sub = df[usable_cols].copy()
-            if name == "synthesis_meta" and "direction_concordant" in sub.columns:
-                sub["direction_concordant"] = sub["direction_concordant"].astype(str)
+            if name == "synthesis_meta":
+                for flag in ("direction_concordant", "replicated"):
+                    if flag in sub.columns:
+                        sub[flag] = sub[flag].astype(str)
             sub.to_sql(name, conn, if_exists="append", index=False)
             counts[name] = int(len(sub))
         conn.commit()
@@ -424,8 +431,8 @@ def export_jsonld_catalog(
                 "@id": "{}/blob/main/data/synthesis/{}_meta.tsv".format(REPO_URL, row.stratum_id),
                 "identifier": row.stratum_id,
                 "name": "Synthesis stratum: {}".format(row.title),
-                "description": "REML + shared-control block-GLS cross-study synthesis across {} contrasts and {} BioProjects ({} concordant FDR < 0.05).".format(
-                    int(row.n_contrasts), int(row.n_bioprojects), int(row.concordant_fdr_lt_0_05)
+                "description": "REML + shared-control block-GLS cross-study synthesis across {} contrasts and {} BioProjects ({} features replicated in every independent group).".format(
+                    int(row.n_contrasts), int(row.n_bioprojects), int(row.replicated)
                 ),
                 "distribution": {
                     "@type": "DataDownload",

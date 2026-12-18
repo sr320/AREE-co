@@ -60,7 +60,11 @@ def test_block_gls_covariance_matches_explicit_matrix_solution():
     expected_mu = float((ones @ inv_y) / (ones @ inv_ones))
     expected_se = math.sqrt(1.0 / float(ones @ inv_ones))
     assert res["pooled_effect"] == pytest.approx(expected_mu, abs=1e-12)
-    assert res["pooled_standard_error"] == pytest.approx(expected_se, abs=1e-12)
+    # The explicit matrix gives the model-based standard error; the default Knapp-Hartung one is
+    # that value scaled by the residual mean square, never below it.
+    res_z = random_effects(df, method="reml", shared_control_rho=rho, test="z")
+    assert res_z["pooled_standard_error"] == pytest.approx(expected_se, abs=1e-12)
+    assert res["pooled_standard_error"] >= expected_se
 
 
 def test_reml_and_dl_match_metafor_reference_values():
@@ -94,10 +98,63 @@ def test_reml_and_dl_match_metafor_reference_values():
     ])
     mv_reml = random_effects(shared, method="reml", shared_control_rho=0.5)
     assert mv_reml["pooled_effect"] == pytest.approx(0.6467132, abs=1e-6)
-    assert mv_reml["pooled_standard_error"] == pytest.approx(0.4845994, abs=1e-6)
+    # Knapp-Hartung ("adhoc") standard error, t-test and interval on m - 1 = 2 df:
+    # metafor::rma.uni(test = "adhoc").
+    assert mv_reml["pooled_standard_error"] == pytest.approx(0.489133, abs=1e-6)
+    assert mv_reml["inference_test"] == "knha" and mv_reml["inference_df"] == 2
+    assert mv_reml["pooled_ci_low"] == pytest.approx(-1.457858, abs=1e-6)
+    assert mv_reml["pooled_ci_high"] == pytest.approx(2.751284, abs=1e-6)
     assert mv_reml["tau2"] == pytest.approx(0.6567358, abs=1e-6)
     assert mv_reml["i2_percent"] == pytest.approx(93.70709, abs=1e-4)
-    assert mv_reml["p_value"] == pytest.approx(0.1820297, abs=1e-6)
+    assert mv_reml["p_value"] == pytest.approx(0.317067, abs=1e-6)
+    # The model-based normal test stays available for comparison (metafor::rma.mv).
+    mv_z = random_effects(shared, method="reml", shared_control_rho=0.5, test="z")
+    assert mv_z["pooled_standard_error"] == pytest.approx(0.4845994, abs=1e-6)
+    assert mv_z["p_value"] == pytest.approx(0.1820297, abs=1e-6)
+    with pytest.raises(ValueError, match="Unsupported test"):
+        random_effects(shared, method="reml", shared_control_rho=0.5, test="wald")
+
+
+def test_student_t_tail_and_critical_values():
+    from aree.meta_analysis.random_effects import _t_critical, _two_sided_t_p
+
+    assert _t_critical(1) == pytest.approx(12.7062047, abs=1e-6)
+    assert _t_critical(2) == pytest.approx(4.30265273, abs=1e-7)
+    assert _t_critical(10) == pytest.approx(2.22813885, abs=1e-7)
+    for t in (0.5, 3.0, 40.0, 1e6):
+        assert _two_sided_t_p(t, 1) == pytest.approx(2 / math.pi * math.atan2(1, t), rel=1e-10)
+        assert _two_sided_t_p(t, 2) == pytest.approx(1 - t / math.sqrt(t * t + 2), rel=1e-6)
+    assert _two_sided_t_p(0.0, 3) == 1.0
+
+
+def test_two_group_pooling_is_not_overconfident():
+    # Two studies with large z-scores in opposite directions: the normal test on the pooled mean
+    # used to call this significant; the t-test and the replication call must not.
+    opposed = _frame([
+        {"study_id": "A", "effect_size": 2.0, "standard_error": 0.2},
+        {"study_id": "B", "effect_size": -0.6, "standard_error": 0.1},
+    ])
+    res = random_effects(opposed, method="reml")
+    assert res["p_value"] > 0.5
+    assert res["pooled_ci_low"] < 0 < res["pooled_ci_high"]
+    assert res["direction_consistency"] == 0.5
+    # Two studies that agree: still one degree of freedom, so the interval stays wide, and the
+    # Knapp-Hartung standard error never drops below the model-based one.
+    agree = _frame([
+        {"study_id": "A", "effect_size": 1.0, "standard_error": 0.2},
+        {"study_id": "B", "effect_size": 1.0, "standard_error": 0.2},
+    ])
+    res, res_z = random_effects(agree, method="reml"), random_effects(agree, method="reml", test="z")
+    assert res["pooled_standard_error"] == pytest.approx(res_z["pooled_standard_error"])
+    assert res["p_value"] > res_z["p_value"] * 1e6
+    assert res["pooled_ci_high"] - res["pooled_ci_low"] > 6 * (res_z["pooled_ci_high"] - res_z["pooled_ci_low"])
+    # Replication p-value is the weakest group's own p-value.
+    assert res["replication_p_value"] == pytest.approx(5.7330314e-07, rel=1e-6)
+    weak = _frame([
+        {"study_id": "A", "effect_size": 3.0, "standard_error": 0.2},
+        {"study_id": "B", "effect_size": 0.2, "standard_error": 0.2},
+    ])
+    assert random_effects(weak, method="reml")["replication_p_value"] == pytest.approx(0.317310507863, rel=1e-9)
 
 
 def test_single_independent_group_never_reports_pooled_or_replication():
@@ -157,6 +214,16 @@ def test_synthesized_stratum_excludes_single_group_features_and_keeps_guardrails
     assert coverage["multi_group_pooled_features"] == 1
     assert coverage["single_group_only_features"] == 1
     assert bool(pooled["direction_concordant"].iloc[0]) is True
+    row = pooled.iloc[0]
+    assert bool(row["replicated"]) is True and row["replication_adjusted_p_value"] < 1e-5
+    assert row["adjusted_p_value"] > 0.05  # one degree of freedom: pooled t-test is not significant
+
+    # Significant in both studies but in opposite directions, or in only one study: not replicated.
+    for b_effect in (-1.5, 0.1):
+        ev2 = ev.copy()
+        ev2.loc[(ev2.study_id == "B"), "effect_size"] = b_effect
+        other, _ = synthesize_stratum(ev2, stratum, method="reml", shared_control_rho=0.5)
+        assert bool(other["replicated"].iloc[0]) is False
 
 
 def test_synthesis_strata_yaml_accounts_for_all_harmonized_studies():
