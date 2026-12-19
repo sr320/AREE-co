@@ -1,0 +1,46 @@
+primary sig 6421 
+source x temperature interaction sig 62
+time x temperature interaction sig 415
+mapping rate v temperature: r = 0.50
+mapping_rate_covariate	sig=4742	of_primary_sig: same_dir=0.999 still_sig=0.654
+without_AUS15T1_D3_55	sig=6282	of_primary_sig: same_dir=1.000 still_sig=0.943
+without_AUS15T1_D4_58	sig=6278	of_primary_sig: same_dir=1.000 still_sig=0.943
+without_AUS15T1_D8_59	sig=6303	of_primary_sig: same_dir=1.000 still_sig=0.944
+without_AUS15T1_F3_57	sig=6256	of_primary_sig: same_dir=1.000 still_sig=0.942
+without_AUS15T1_F8_56	sig=6228	of_primary_sig: same_dir=1.000 still_sig=0.939
+without_INN15T1_A4_54	sig=6255	of_primary_sig: same_dir=1.000 still_sig=0.942
+without_INN15T1_B4_52	sig=6372	of_primary_sig: same_dir=1.000 still_sig=0.952
+without_INN15T1_C8_53	sig=6257	of_primary_sig: same_dir=1.000 still_sig=0.940
+without_INN15T1_F6_50	sig=6259	of_primary_sig: same_dir=1.000 still_sig=0.944
+without_INN15T1_G3_51	sig=6337	of_primary_sig: same_dir=1.000 still_sig=0.950
+without_AUS15T2_A3_103	sig=6396	of_primary_sig: same_dir=1.000 still_sig=0.947
+without_AUS15T2_A5_107	sig=6193	of_primary_sig: same_dir=1.000 still_sig=0.934
+without_AUS15T2_C7_104	sig=6276	of_primary_sig: same_dir=1.000 still_sig=0.942
+without_AUS15T2_E6_105	sig=6120	of_primary_sig: same_dir=1.000 still_sig=0.926
+without_AUS15T2_E8_106	sig=6592	of_primary_sig: same_dir=1.000 still_sig=0.959
+without_INN15T2_A1_100	sig=6273	of_primary_sig: same_dir=1.000 still_sig=0.946
+without_INN15T2_B6_101	sig=6156	of_primary_sig: same_dir=1.000 still_sig=0.935
+without_INN15T2_G9_102	sig=6503	of_primary_sig: same_dir=1.000 still_sig=0.951
+without_INN15T2_H3_98	sig=6215	of_primary_sig: same_dir=1.000 still_sig=0.938
+without_INN15T2_H7_99	sig=6315	of_primary_sig: same_dir=1.000 still_sig=0.948
+without_AUS25T1_E3_82B	sig=6265	of_primary_sig: same_dir=1.000 still_sig=0.938
+without_AUS25T1_E5_81	sig=6397	of_primary_sig: same_dir=1.000 still_sig=0.948
+without_AUS25T1_E9_83	sig=6433	of_primary_sig: same_dir=1.000 still_sig=0.952
+without_AUS25T1_F1_79	sig=6225	of_primary_sig: same_dir=1.000 still_sig=0.921
+without_AUS25T1_G2_80	sig=6318	of_primary_sig: same_dir=1.000 still_sig=0.948
+without_INN25T1_A9_74	sig=6255	of_primary_sig: same_dir=1.000 still_sig=0.943
+without_INN25T1_B9_78	sig=6343	of_primary_sig: same_dir=1.000 still_sig=0.946
+without_INN25T1_C9_75	sig=6396	of_primary_sig: same_dir=1.000 still_sig=0.949
+without_INN25T1_D6_77	sig=6203	of_primary_sig: same_dir=1.000 still_sig=0.931
+without_INN25T1_F7_76	sig=6425	of_primary_sig: same_dir=1.000 still_sig=0.957
+without_AUS25T2_B7_129	sig=6216	of_primary_sig: same_dir=1.000 still_sig=0.934
+without_AUS25T2_C3_127	sig=6203	of_primary_sig: same_dir=1.000 still_sig=0.929
+without_AUS25T2_D2_131	sig=6374	of_primary_sig: same_dir=1.000 still_sig=0.949
+without_AUS25T2_F3_130	sig=6375	of_primary_sig: same_dir=1.000 still_sig=0.942
+without_AUS25T2_H8_128	sig=6418	of_primary_sig: same_dir=1.000 still_sig=0.952
+without_INN25T2_A2_126	sig=6376	of_primary_sig: same_dir=1.000 still_sig=0.955
+without_INN25T2_C1_125	sig=6229	of_primary_sig: same_dir=1.000 still_sig=0.938
+without_INN25T2_C4_124	sig=6244	of_primary_sig: same_dir=1.000 still_sig=0.942
+without_INN25T2_G4_123	sig=6343	of_primary_sig: same_dir=1.000 still_sig=0.951
+without_INN25T2_H4_122	sig=6280	of_primary_sig: same_dir=1.000 still_sig=0.941
+shuffles (30, within block): 14 16 17 18 18 20 20 25 25 27 27 27 30 30 31 31 31 32 33 33 34 36 38 39 41 41 45 46 47 51 

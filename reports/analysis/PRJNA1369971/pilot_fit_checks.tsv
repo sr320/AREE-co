@@ -1,0 +1,8 @@
+check	libraries	significant	higher	lower	note
+primary_25_v_15	40	2800	1273	1527	21373 genes tested; ~ source x time block + temperature
+mapping_rate_as_covariate		1898	880	1018	1621 also in the primary list
+block_AUS_T1	10	532	225	307	437 also in the primary list; 2742 of 2800 shared in the same direction
+block_AUS_T2	10	214	91	123	179 also in the primary list; 2726 of 2800 shared in the same direction
+block_INN_T1	10	590	307	283	463 also in the primary list; 2687 of 2800 shared in the same direction
+block_INN_T2	10	594	283	311	476 also in the primary list; 2700 of 2800 shared in the same direction
+label_shuffles_within_block	40	15			largest of 20 shuffles; median 1; counts 0,0,0,0,0,0,0,0,1,1,1,1,1,2,3,3,3,5,7,15
