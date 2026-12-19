@@ -15,5 +15,6 @@ nextflow run workflows/metabolomics/main.nf -profile test \
   --abundance_table /tmp/aree_metab_test/metabolomics_abundance.tsv \
   --design /tmp/aree_metab_test/design.csv \
   --test_level heat --reference_level control \
+  --reference_release synthetic_test_release \
   --outdir /tmp/aree_metab_out
 ```

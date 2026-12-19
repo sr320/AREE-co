@@ -15,5 +15,6 @@ nextflow run workflows/methylation/main.nf -profile test \
   --coverage_table /tmp/aree_meth_test/methylation_coverage.tsv \
   --design /tmp/aree_meth_test/design.csv \
   --test_level heat --reference_level control \
+  --reference_release synthetic_test_release \
   --outdir /tmp/aree_meth_out
 ```

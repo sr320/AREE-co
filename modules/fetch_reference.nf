@@ -35,6 +35,7 @@ process FETCH_REFERENCE {
     stub:
     """
     mkdir -p ref
-    touch ref/transcripts.fa.gz ref/genomic.gff.gz ref/tx2gene.tsv ref/reference_manifest.json ref/decoys.txt
+    touch ref/transcripts.fa.gz ref/genomic.gff.gz ref/tx2gene.tsv ref/decoys.txt
+    echo '{"annotation_release": "stub_annotation_release"}' > ref/reference_manifest.json
     """
 }

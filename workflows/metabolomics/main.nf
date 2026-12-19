@@ -74,6 +74,7 @@ process EXPORT_METABOLOMICS_EVIDENCE {
 workflow {
     required('study_id')
     required('test_level')
+    required('reference_release')
     abund = file(required('abundance_table'), checkIfExists: true)
     design = file(required('design'), checkIfExists: true)
 

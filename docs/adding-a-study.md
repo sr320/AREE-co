@@ -50,6 +50,8 @@ Studies from one BioProject usually share animals, controls or pools, so give th
 
 Each evidence row's `analysis_method` names the tool versions that produced it. The Nextflow workflow fills it in from the versions that ran. A per-study `prepare_*_evidence.py` script types it by hand, so the export checks it: `run_salmon_tximport_deseq2.R` writes `tool_versions.tsv` (Salmon, tximport, DESeq2, R) and `sessionInfo.txt` beside the DESeq2 results, and the export stops if the string names a different Salmon, tximport, DESeq2 or limma version. Runs made before `tool_versions.tsv` existed have only `sessionInfo.txt`, so their Salmon version is not checked.
 
+The mapping and annotation tables record the assembly and annotation release of the reference the reads were quantified against. There is no default: `aree export-deseq2-evidence`, `export_deseq2_evidence(...)` and the Nextflow workflows all require `reference_release` to be named, so a run on one species cannot be labelled with another species' release. The RNA-seq workflow fills it in from `config/references.yaml` only when `--reference_accession` supplies both the tx2gene map and the GFF.
+
 Write real-study evidence outside the synthetic demo directory:
 
 ```bash

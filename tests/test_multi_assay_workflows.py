@@ -64,6 +64,7 @@ def test_methylation_workflow_end_to_end(tmp_path):
             "--coverage_table", str(data_dir / "methylation_coverage.tsv"),
             "--design", str(data_dir / "design.csv"),
             "--test_level", "heat",
+            "--reference_release", "synthetic_test_release",
         ],
         cwd=tmp_path,
         capture_output=True,
@@ -95,6 +96,7 @@ def test_proteomics_workflow_end_to_end(tmp_path):
             "--abundance_table", str(data_dir / "proteomics_abundance.tsv"),
             "--design", str(data_dir / "design.csv"),
             "--test_level", "heat",
+            "--reference_release", "synthetic_test_release",
         ],
         cwd=tmp_path,
         capture_output=True,
@@ -125,6 +127,7 @@ def test_metabolomics_workflow_end_to_end(tmp_path):
             "--abundance_table", str(data_dir / "metabolomics_abundance.tsv"),
             "--design", str(data_dir / "design.csv"),
             "--test_level", "heat",
+            "--reference_release", "synthetic_test_release",
         ],
         cwd=tmp_path,
         capture_output=True,
@@ -268,3 +271,15 @@ def test_metabolomics_fit_treats_undetected_metabolites_as_missing(tmp_path):
     assert gap["p_value"] > 0.05
     assert "THIN:1" not in out.index
     assert len(out) == 25
+
+
+@needs_nextflow
+@pytest.mark.parametrize("workflow", ["methylation", "proteomics", "metabolomics"])
+def test_assay_workflows_require_a_reference_release(workflow, tmp_path):
+    res = subprocess.run(
+        [NEXTFLOW, "-q", "run", str(ROOT / "workflows" / workflow / "main.nf"), "-profile", "test",
+         "--study_id", "SYNTH", "--test_level", "heat"],
+        cwd=tmp_path, capture_output=True, text=True, timeout=600,
+    )
+    assert res.returncode != 0
+    assert "--reference_release" in res.stdout + res.stderr

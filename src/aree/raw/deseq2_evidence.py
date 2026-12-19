@@ -21,7 +21,8 @@ ANNOTATION_FIELDS = [
     "annotation_release",
 ]
 REQUIRED_RESULT_COLUMNS = {"feature_id_standardized", "log2FoldChange", "lfcSE", "pvalue", "padj"}
-REFSEQ_RELEASE = "GCF_963853765.1-RS_2024_06"
+# Pacific oyster (Magallana gigas) RefSeq release. Not a default: every export names its release.
+CGIGAS_REFSEQ_RELEASE = "GCF_963853765.1-RS_2024_06"
 REFSEQ_GENE_ID = r"NCBI:GeneID:\d+"
 ANALYSIS_METHOD = "Salmon_1.10.3_tximport_1.30.0_DESeq2_1.42.0_unshrunk_effect"
 
@@ -83,7 +84,7 @@ def export_deseq2_evidence(
     annotation_path,
     sample_comparison,
     quality_flags,
-    reference_release=REFSEQ_RELEASE,
+    reference_release,
     analysis_method=ANALYSIS_METHOD,
     identifier_pattern=REFSEQ_GENE_ID,
     annotations=None,

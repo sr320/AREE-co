@@ -51,7 +51,8 @@ def study(tmp_path_factory):
     return data
 
 
-def run_pipeline(study, workdir, *extra, study_id="SIM_HEAT", samplesheet=None, design=None):
+def run_pipeline(study, workdir, *extra, study_id="SIM_HEAT", samplesheet=None, design=None,
+                 reference_release="SIM_REFERENCE-RS_2026_01", check=True):
     command = [
         NEXTFLOW, "-q", "run", str(PIPELINE), "-profile", "test",
         "--study_id", study_id, "--test_level", "heat",
@@ -61,9 +62,21 @@ def run_pipeline(study, workdir, *extra, study_id="SIM_HEAT", samplesheet=None, 
         "--transcripts", str(study / "transcripts.fa"), "--quality_flags", "raw_reanalysis,synthetic_test_data",
         *extra,
     ]
+    if reference_release:
+        command += ["--reference_release", reference_release]
     result = subprocess.run(command, cwd=workdir, capture_output=True, text=True, timeout=1800)
+    if not check:
+        return result
     assert result.returncode == 0, result.stdout + result.stderr
     return workdir / "results" / "rnaseq" / study_id
+
+
+@needs_nextflow
+def test_pipeline_refuses_to_guess_the_reference_release(study, tmp_path):
+    # A user-supplied reference has no release the workflow could know; it must be named.
+    result = run_pipeline(study, tmp_path, "-stub-run", reference_release=None, check=False)
+    assert result.returncode != 0
+    assert "--reference_release" in result.stdout + result.stderr
 
 
 @needs_nextflow
@@ -143,6 +156,10 @@ def test_pipeline_recovers_simulated_expression_changes(study, tmp_path):
     )
     harmonized = pd.read_csv(evidence, sep="\t")
     assert len(harmonized) == len(table)
+    mapping = pd.read_csv(results / "evidence" / "SIM_HEAT_mapping.tsv", sep="\t")
+    annotations = pd.read_csv(results / "evidence" / "SIM_HEAT_annotations.tsv", sep="\t")
+    assert set(mapping["mapping_release"]) == {"SIM_REFERENCE-RS_2026_01"}
+    assert set(annotations["annotation_release"]) == {"SIM_REFERENCE-RS_2026_01"}
     assert set(harmonized["mapping_confidence"]) == {"exact"}
     # analysis_method records the tool versions that actually ran, not a hard-coded default.
     method = (results / "deseq2" / "analysis_method.txt").read_text().strip()

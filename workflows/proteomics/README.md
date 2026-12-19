@@ -15,5 +15,6 @@ nextflow run workflows/proteomics/main.nf -profile test \
   --abundance_table /tmp/aree_prot_test/proteomics_abundance.tsv \
   --design /tmp/aree_prot_test/design.csv \
   --test_level heat --reference_level control \
+  --reference_release synthetic_test_release \
   --outdir /tmp/aree_prot_out
 ```

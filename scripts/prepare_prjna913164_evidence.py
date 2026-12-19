@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from aree.raw.deseq2_evidence import export_deseq2_evidence, merge_annotations
+from aree.raw.deseq2_evidence import CGIGAS_REFSEQ_RELEASE, export_deseq2_evidence, merge_annotations
 
 
 ANALYSIS_METHOD = "Salmon_2.3.4_noLengthCorrection_tximport_1.30.0_DESeq2_1.42.1_tagseq_counts_unshrunk_effect"
@@ -32,7 +32,7 @@ def prepare(contrast, results_path, gff_path, processed_path, mapping_path, anno
     export_deseq2_evidence(
         results_path, gff_path, processed_path, mapping_path, annotation_path,
         sample_comparison=spec["sample_comparison"], quality_flags=spec["quality_flags"],
-        analysis_method=ANALYSIS_METHOD,
+        analysis_method=ANALYSIS_METHOD, reference_release=CGIGAS_REFSEQ_RELEASE,
     )
 
 

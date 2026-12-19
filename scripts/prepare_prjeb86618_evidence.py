@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from aree.raw.deseq2_evidence import export_deseq2_evidence
+from aree.raw.deseq2_evidence import CGIGAS_REFSEQ_RELEASE, export_deseq2_evidence
 
 
 SAMPLE_COMPARISON = "starved_vs_fed_ad_libitum_16d_before_oshv1"
@@ -15,7 +15,7 @@ def prepare(results_path, gff_path, processed_path, mapping_path, annotation_pat
     export_deseq2_evidence(
         results_path, gff_path, processed_path, mapping_path, annotation_path,
         sample_comparison=SAMPLE_COMPARISON, quality_flags=QUALITY_FLAGS,
-        analysis_method=ANALYSIS_METHOD,
+        analysis_method=ANALYSIS_METHOD, reference_release=CGIGAS_REFSEQ_RELEASE,
     )
 
 

@@ -185,6 +185,7 @@ process EXPORT_EVIDENCE {
     path results
     path analysis_method
     path gff
+    val reference_release
 
     output:
     path "${params.study_id}_rnaseq.tsv", emit: processed
@@ -198,7 +199,7 @@ process EXPORT_EVIDENCE {
     aree export-deseq2-evidence --results ${results} --gff ${gff} \\
         --processed ${params.study_id}_rnaseq.tsv --mapping ${params.study_id}_mapping.tsv \\
         --annotations ${params.study_id}_annotations.tsv --sample-comparison ${shQuote(comparison)} \\
-        --reference-release ${shQuote(params.reference_release)} --analysis-method "\$(cat ${analysis_method})" ${flags}
+        --reference-release ${shQuote(reference_release)} --analysis-method "\$(cat ${analysis_method})" ${flags}
     """
 
     stub:
@@ -236,6 +237,15 @@ workflow {
         }
     design = file(required('design'), checkIfExists: true)
 
+    // The release label must describe the reference actually used. The catalog can only vouch
+    // for it when both the tx2gene map and the GFF come from the catalog entry.
+    def release_from_catalog = needs_ref_fetch && !params.tx2gene && !params.gff
+    if (!params.reference_release && !release_from_catalog) {
+        error "Missing required parameter --reference_release: name the assembly and annotation release " +
+            "of the reference you supplied (e.g. GCF_963853765.1-RS_2024_06). It is only filled in " +
+            "automatically when --reference_accession provides both the tx2gene map and the GFF."
+    }
+
     if (needs_ref_fetch) {
         def catalog = params.reference_catalog ? file(params.reference_catalog, checkIfExists: true) : file('NO_CATALOG')
         fetched = FETCH_REFERENCE(params.reference_accession, catalog)
@@ -261,7 +271,10 @@ workflow {
     quant = SALMON_QUANT(reads, index).collect()
     SALMON_QC(quant, design)
     DESEQ2(quant, design, tx2gene)
-    EXPORT_EVIDENCE(DESEQ2.out.results, DESEQ2.out.analysis_method, gff)
+    reference_release = params.reference_release
+        ? Channel.value(params.reference_release)
+        : fetched.manifest.map { new groovy.json.JsonSlurper().parse(it.toFile()).annotation_release }
+    EXPORT_EVIDENCE(DESEQ2.out.results, DESEQ2.out.analysis_method, gff, reference_release)
     if (params.validate_evidence) {
         VALIDATE_EVIDENCE(
             EXPORT_EVIDENCE.out.processed,

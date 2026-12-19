@@ -255,6 +255,7 @@ def test_merge_annotations_and_clean_r_na_strings(tmp_path):
     export_deseq2_evidence(
         results, gff, processed, tmp_path / "map.tsv", tmp_path / "ann.tsv",
         sample_comparison="test_vs_ctrl", quality_flags=["raw_reanalysis"],
+        reference_release="GCF_TEST.1-RS_2026_01",
     )
     with processed.open(newline="") as handle:
         row = next(csv.DictReader(handle, delimiter="\t"))
@@ -273,3 +274,17 @@ def test_scripts_do_not_import_sibling_scripts():
             if stripped.startswith("from scripts.") or stripped.startswith("import scripts."):
                 offenders.append(f"{path.name}: {stripped}")
     assert not offenders
+
+
+def test_deseq2_export_requires_a_named_reference_release():
+    from typer.testing import CliRunner
+
+    from aree.cli import app
+
+    # No species-specific default: an export that omits the release must not be labelled as oyster.
+    result = CliRunner().invoke(app, [
+        "export-deseq2-evidence", "--results", "r.tsv", "--gff", "g.gff.gz", "--processed", "p.tsv",
+        "--mapping", "m.tsv", "--annotations", "a.tsv", "--sample-comparison", "test_vs_ctrl",
+    ])
+    assert result.exit_code != 0
+    assert "--reference-release" in result.output

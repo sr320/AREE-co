@@ -25,11 +25,12 @@ AREE reanalyses of PRJNA694496 and PRJNA516762. Tested with Nextflow 26.04 using
 | `--gff` | Gzipped RefSeq GFF of the same release, for gene annotations. |
 | `--transcripts` [+ `--decoys`] or `--salmon_index` | Gentrome and decoy list to index, or a prebuilt index. |
 | `--test_level` | Design condition compared against `--reference_level` (default `control`). |
+| `--reference_release` | Assembly and annotation release of the reference, e.g. `GCF_963853765.1-RS_2024_06`; recorded in the mapping and annotation tables. Not needed when `--reference_accession` supplies both the tx2gene map and the GFF: the release then comes from the reference catalog. |
 
 Optional: `--replicates` (exact count per condition; default 0 = any ≥ 2), `--min_samples` (default 3),
 `--covariate` (blocking factor(s) joined with `+`), `--collapse_by` (design column(s) joined with `+` to sum technical replicates per pool),
 `--tag_seq` (`true` for 3' tag-seq/QuantSeq: Salmon `--noLengthCorrection` and DESeq2 `--tag-seq=yes`),
-`--quality_flags` (comma-separated study flags), `--sample_comparison`, `--reference_release`,
+`--quality_flags` (comma-separated study flags), `--sample_comparison`,
 `--skip_fastqc`, `--outdir` (default `results/rnaseq/<study_id>`).
 
 ## Example: PRJNA516762 heat shock
@@ -45,6 +46,7 @@ nextflow run workflows/rnaseq -profile micromamba \
   --decoys data/reference/GCF_963853765.1/GCF_963853765.1_decoys.txt \
   --tx2gene data/reference/GCF_963853765.1/GCF_963853765.1_tx2gene.tsv \
   --gff data/reference/GCF_963853765.1/GCF_963853765.1_xbMagGiga1.1_genomic.gff.gz \
+  --reference_release GCF_963853765.1-RS_2024_06 \
   --quality_flags raw_reanalysis,acute_heat_response,pooled_libraries \
   --sample_comparison heat_35C_2h_vs_control_12C \
   --ma_title "Heat shock versus control"

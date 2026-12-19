@@ -172,6 +172,7 @@ process EXPORT_METHYLATION_EVIDENCE {
 workflow {
     required('study_id')
     required('test_level')
+    required('reference_release')
     design = file(required('design'), checkIfExists: true)
 
     if (params.coverage_table) {

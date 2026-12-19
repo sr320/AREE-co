@@ -24,7 +24,7 @@ from aree.meta_analysis.synthesis import run_real_synthesis
 from aree.prioritize.scoring import score_candidates
 from aree.raw.assay_evidence import export_assay_evidence as export_assay_table
 from aree.raw.assay_evidence import validate_processed_table
-from aree.raw.deseq2_evidence import ANALYSIS_METHOD, REFSEQ_RELEASE
+from aree.raw.deseq2_evidence import ANALYSIS_METHOD
 from aree.raw.deseq2_evidence import export_deseq2_evidence as export_evidence
 from aree.raw.reference import fetch_reference as fetch_ref_bundle
 from aree.raw.reference import list_references as list_ref_catalog
@@ -85,7 +85,7 @@ def export_deseq2_evidence(
     annotations: Path = typer.Option(..., help="RefSeq gene annotation TSV to write."),
     sample_comparison: str = typer.Option(..., help="Contrast label, e.g. heat_vs_control."),
     quality_flag: List[str] = typer.Option(["raw_reanalysis"], help="Study-level quality flag; repeat for several."),
-    reference_release: str = typer.Option(REFSEQ_RELEASE, help="Reference assembly and annotation release."),
+    reference_release: str = typer.Option(..., help="Assembly and annotation release of the reference the reads were quantified against, e.g. GCF_963853765.1-RS_2024_06."),
     analysis_method: str = typer.Option(ANALYSIS_METHOD, help="Tool chain recorded on every evidence row."),
 ):
     """Turn one DESeq2 contrast on a RefSeq reference into AREE processed evidence and mappings."""

@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from aree.raw.deseq2_evidence import export_deseq2_evidence
+from aree.raw.deseq2_evidence import CGIGAS_REFSEQ_RELEASE, export_deseq2_evidence
 
 
 SAMPLE_COMPARISON = "thermotolerance_selected_vs_nonselected_control"
@@ -17,7 +17,7 @@ QUALITY_FLAGS = [
 def prepare(results_path, gff_path, processed_path, mapping_path, annotation_path):
     export_deseq2_evidence(
         results_path, gff_path, processed_path, mapping_path, annotation_path,
-        sample_comparison=SAMPLE_COMPARISON, quality_flags=QUALITY_FLAGS,
+        sample_comparison=SAMPLE_COMPARISON, quality_flags=QUALITY_FLAGS, reference_release=CGIGAS_REFSEQ_RELEASE,
     )
 
 
