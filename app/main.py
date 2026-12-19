@@ -120,7 +120,8 @@ def _format_real_card(feature, rows, studies):
             "Differential expression alone does not establish a resilience marker; higher expression "
             "does not necessarily mean greater resilience. All available harmonized study rows for "
             "this feature are shown below, including nonsignificant and exploratory results. "
-            "No cross-study score or pooled effect is calculated."
+            "No cross-study score or pooled effect is calculated on this card; pooled effects exist only "
+            "for the comparability-reviewed strata in the cross-study synthesis."
         ),
         "",
         "## Study-Specific Effects",
@@ -303,7 +304,7 @@ with tabs[2]:
         st.subheader("Real-Study Findings & Evidence Cards")
         st.caption(
             "Up to ten displayed findings per harmonized study for browsing; no global biomarker score "
-            "or cross-study pooled effect is calculated."
+            "is calculated, and effects are pooled only in the cross-study synthesis tab."
         )
         st.dataframe(summaries, **FULL_WIDTH)
         st.dataframe(highlights[HIGHLIGHT_COLUMNS], **FULL_WIDTH)

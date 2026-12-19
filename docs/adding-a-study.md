@@ -60,7 +60,7 @@ aree score-candidates --evidence data/harmonized --output results/candidate_scor
 aree build-evidence-cards --evidence data/harmonized --scores results/candidate_scores.tsv --output-dir results/evidence_cards
 ```
 
-Before using these commands on real evidence, review contrast comparability and shared samples. The meta-analysis engine groups by feature, scale, phenotype and stressor; it does not model covariance from shared controls. The public real-study site therefore presents study-level results without pooled effects or a global score.
+Before using these commands on real evidence, review contrast comparability and shared samples. The meta-analysis engine groups by feature, scale, phenotype and stressor; contrasts that share controls are pooled only when a shared-control correlation is supplied (`--shared-control-rho`). The public real-study site therefore presents study-level results without a global score, and pools effects only within the comparability-reviewed strata listed in `config/synthesis_strata.yaml`.
 
 Scoring recomputes heterogeneity from the evidence it scores, so `meta_analysis.tsv` is for inspection only and a filtered or stale copy cannot change the ranking. Effects are pooled and summarized only within one `effect_size_type`; candidates remain one row per feature so cross-context and multi-omics convergence still count. Use `--phenotype`/`--stressor` on `score-candidates` for a context-specific ranking.
 

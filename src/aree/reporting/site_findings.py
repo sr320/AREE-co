@@ -112,7 +112,7 @@ def real_card(feature, rows, studies, md_table, plot_relpath=None):
              '**Real public-study evidence. Association evidence only; not a validated biomarker.**\n',
              '[How to interpret expression as evidence for resilience](../docs/interpreting-evidence.md#how-expression-findings-relate-to-resilience). Differential expression alone does not establish a resilience marker; higher expression does not necessarily mean greater resilience.\n',
              'This feature was selected among up to ten displayed findings in at least one study. All available rows for it are shown below, including nonsignificant and exploratory results. '
-             'Presence in multiple datasets does not establish independent replication: exposures, tissues, life stages, and phenotype meanings differ. No cross-study score or pooled effect is calculated.\n',
+             'Presence in multiple datasets does not establish independent replication: exposures, tissues, life stages, and phenotype meanings differ. No cross-study score or pooled effect is calculated on this card; pooled effects exist only for the comparability-reviewed strata in the [cross-study synthesis](../meta-analysis.qmd).\n',
              '[Guide to effect sizes, uncertainty and gene descriptions](../docs/methods.md#reading-the-results).\n',
              '## Study-specific effects\n']
     effect_rows = []
@@ -187,7 +187,7 @@ def write_real_findings(out, evidence, summaries, highlights, studies, md_table,
              'Findings are reported within each study. For inference-eligible studies, up to ten genes are selected from adjusted p < 0.05, ordered by adjusted p-value, then absolute effect and feature ID. '
              'For exploratory studies with unmodeled tank clustering, up to ten descriptive effects are ordered by absolute effect; nominal FDR is not used for selection. '
              'These are browsing selections, not global biomarker rankings. Full harmonized tables are linked for every available study. '
-             'No cross-study effect pooling is presented because matching effect scales and broad phenotype labels alone do not establish comparable contrasts.\n',
+             'Effects are not pooled on this page because matching effect scales and broad phenotype labels alone do not establish comparable contrasts; the [cross-study synthesis](meta-analysis.qmd) pools only strata whose contrasts were reviewed for comparability.\n',
              '[How do expression findings relate to resilience?](docs/interpreting-evidence.md#how-expression-findings-relate-to-resilience) Differential expression identifies molecular differences; linking them to survival, performance or recovery requires outcome evidence and independent validation. Higher expression does not necessarily mean greater resilience.\n',
              '[Guide to effect sizes, uncertainty and gene descriptions](docs/methods.md#reading-the-results).\n',
              '[Download displayed findings](downloads/real_findings.tsv) · [Download study summary](downloads/real_study_summary.tsv)\n']
