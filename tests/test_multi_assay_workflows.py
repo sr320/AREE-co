@@ -185,3 +185,86 @@ def test_methylation_fit_treats_uncovered_samples_as_missing(tmp_path):
     # One covered control sample is not a group to compare against.
     assert "THIN:1" not in out.index
     assert len(out) == 25
+
+
+def _run_proteomics_fit(tmp_path, values, *extra):
+    return _run_abundance_fit(
+        tmp_path, "workflows/proteomics/scripts/run_proteomics_limma.R",
+        "heat_vs_control_differential_proteins.tsv", values, *extra)
+
+
+def _run_abundance_fit(tmp_path, script, result_name, values, *extra):
+    """Fit 8 samples (4 control, 4 heat); values(feature, sample_index) gives each abundance."""
+    samples = [(f"{cond}_{rep}", cond) for cond in ("control", "heat") for rep in "ABCD"]
+    (tmp_path / "design.csv").write_text(
+        "sample,condition\n" + "".join(f"{name},{cond}\n" for name, cond in samples)
+    )
+    features = [f"FILL:{idx}" for idx in range(24)] + ["GAP:1", "THIN:1"]
+    lines = ["\t".join(["feature_id"] + [name for name, _ in samples])]
+    for feature in features:
+        lines.append("\t".join([feature] + [str(values(feature, i)) for i in range(len(samples))]))
+    (tmp_path / "abundance.tsv").write_text("\n".join(lines) + "\n")
+    res = subprocess.run(
+        ["Rscript", str(ROOT / script),
+         str(tmp_path / "abundance.tsv"), str(tmp_path / "design.csv"), str(tmp_path / "dp"),
+         "--test=heat", *extra],
+        capture_output=True, text=True, timeout=300,
+    )
+    assert res.returncode == 0, res.stdout + res.stderr
+    out = pd.read_csv(tmp_path / "dp" / result_name, sep="\t")
+    return out.set_index("feature_id")
+
+
+@needs_limma
+def test_proteomics_fit_treats_undetected_proteins_as_missing(tmp_path):
+    def values(feature, i):
+        if feature == "GAP:1":
+            # Same abundance wherever detected; undetected in two heat samples.
+            return 0 if i in (6, 7) else 5000 + 40 * (i % 3)
+        if feature == "THIN:1":
+            # Detected in only one control sample.
+            return 0 if i in (1, 2, 3) else 5000
+        return 4000 + 150 * ((int(feature.split(":")[1]) * 7 + i * 3) % 9)
+
+    out = _run_proteomics_fit(tmp_path, values)
+    # Fitted as real zeros, the two undetected heat samples would give a log2
+    # fold change near -6.
+    gap = out.loc["GAP:1"]
+    assert (gap["n_reference"], gap["n_test"]) == (4, 2)
+    assert abs(gap["effect_size"]) < 0.2
+    assert gap["p_value"] > 0.05
+    assert "THIN:1" not in out.index
+    assert len(out) == 25
+
+
+@needs_limma
+def test_proteomics_fit_keeps_negative_log2_abundances(tmp_path):
+    def values(feature, i):
+        base = {"GAP:1": -2.0, "THIN:1": -3.0}.get(feature, 0.4)
+        return round(base + 0.05 * ((len(feature) * 5 + i * 3) % 7), 3)
+
+    out = _run_proteomics_fit(tmp_path, values, "--log2-transformed=yes")
+    # Negative log2 values are measurements, not missing data.
+    assert {"GAP:1", "THIN:1"} <= set(out.index)
+    assert len(out) == 26
+    assert (out["n_reference"] == 4).all() and (out["n_test"] == 4).all()
+
+
+@needs_limma
+def test_metabolomics_fit_treats_undetected_metabolites_as_missing(tmp_path):
+    def values(feature, i):
+        if feature == "GAP:1":
+            return 0 if i in (6, 7) else 5000 + 40 * (i % 3)
+        if feature == "THIN:1":
+            return 0 if i in (1, 2, 3) else 5000
+        return 4000 + 150 * ((int(feature.split(":")[1]) * 7 + i * 3) % 9)
+
+    out = _run_abundance_fit(
+        tmp_path, "workflows/metabolomics/scripts/run_metabolomics_diff.R",
+        "heat_vs_control_differential_metabolites.tsv", values)
+    gap = out.loc["GAP:1"]
+    assert (gap["n_reference"], gap["n_test"]) == (4, 2)
+    assert abs(gap["effect_size"]) < 0.2
+    assert gap["p_value"] > 0.05
+    assert "THIN:1" not in out.index
+    assert len(out) == 25

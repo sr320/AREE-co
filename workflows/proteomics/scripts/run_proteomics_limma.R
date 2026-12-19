@@ -1,6 +1,6 @@
 usage <- paste(
   "usage: Rscript run_proteomics_limma.R ABUNDANCE.tsv DESIGN.csv OUTPUT_DIR",
-  "[--reference=control] [--test=heat] [--min-samples=3] [--log2-transformed=no] [--covariate=COL[+COL...]]"
+  "[--reference=control] [--test=heat] [--min-samples=3] [--min-per-group=2] [--log2-transformed=no] [--covariate=COL[+COL...]]"
 )
 args <- commandArgs(trailingOnly = TRUE)
 is_opt <- grepl("^--", args)
@@ -9,6 +9,7 @@ options <- list(
   reference = "control",
   test = "heat",
   min_samples = "3",
+  min_per_group = "2",
   log2_transformed = "no",
   covariate = NA
 )
@@ -36,6 +37,7 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 reference <- options$reference
 test <- options$test
 min_samples <- as.integer(options$min_samples)
+min_per_group <- as.integer(options$min_per_group)
 already_log2 <- identical(tolower(options$log2_transformed), "yes")
 covariates <- if (is.na(options$covariate) || !nzchar(options$covariate)) character() else
   strsplit(options$covariate, "+", fixed = TRUE)[[1]]
@@ -60,13 +62,27 @@ if (!all(samples$sample %in% colnames(df))) {
 
 mat <- as.matrix(df[, samples$sample, drop = FALSE])
 mode(mat) <- "numeric"
-keep <- rowSums(!is.na(mat) & mat > 0) >= min_samples
+if (!already_log2) {
+  # On the raw scale a zero (or negative) abundance means the protein was not
+  # detected in that sample. Leave it missing rather than fitting it as a real,
+  # very low measurement.
+  mat[!is.na(mat) & mat <= 0] <- NA
+  mat <- log2(mat + 1)
+}
+# On the log2 scale zero and negative values are ordinary measurements, so
+# detection is simply "not missing".
+mat[!is.finite(mat)] <- NA
+detected <- !is.na(mat)
+n_reference <- rowSums(detected[, samples$condition == reference, drop = FALSE])
+n_test <- rowSums(detected[, samples$condition == test, drop = FALSE])
+keep <- rowSums(detected) >= min_samples & n_reference >= min_per_group & n_test >= min_per_group
+if (!any(keep)) {
+  stop("no protein is detected in enough samples of both conditions")
+}
 df <- df[keep, , drop = FALSE]
 mat <- mat[keep, , drop = FALSE]
-
-if (!already_log2) {
-  mat <- log2(pmax(mat, 0) + 1)
-}
+n_reference <- n_reference[keep]
+n_test <- n_test[keep]
 # Sample-wise median centering preserves fold-change direction while removing loading bias
 sample_medians <- apply(mat, 2, median, na.rm = TRUE)
 global_median <- median(sample_medians, na.rm = TRUE)
@@ -95,11 +111,16 @@ out <- data.frame(
   standard_error = se_vec,
   p_value = tt$P.Value,
   adjusted_p_value = tt$adj.P.Val,
+  n_reference = n_reference,
+  n_test = n_test,
   gene_symbol = if ("gene_symbol" %in% colnames(df)) df$gene_symbol else df$feature_id,
   description = if ("description" %in% colnames(df)) df$description else paste("Protein", df$feature_id),
   feature_id_standardized = if ("feature_id_standardized" %in% colnames(df)) df$feature_id_standardized else df$feature_id,
   stringsAsFactors = FALSE
 )
+# Missing samples can leave the contrast inestimable for a protein (for example
+# when a covariate level is lost); such proteins carry no evidence.
+out <- out[!is.na(out$effect_size) & !is.na(out$p_value), ]
 out <- out[order(out$p_value), ]
 
 res_file <- file.path(output_dir, paste0(test, "_vs_", reference, "_differential_proteins.tsv"))

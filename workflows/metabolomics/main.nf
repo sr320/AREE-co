@@ -34,6 +34,7 @@ process METABOLOMICS_DIFF {
         --reference=${params.reference_level} \\
         --test=${params.test_level} \\
         --min-samples=${params.min_samples} \\
+        --min-per-group=${params.min_per_group} \\
         ${covArg}
     """
 }

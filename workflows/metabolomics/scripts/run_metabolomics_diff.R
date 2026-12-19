@@ -1,6 +1,6 @@
 usage <- paste(
   "usage: Rscript run_metabolomics_diff.R ABUNDANCE.tsv DESIGN.csv OUTPUT_DIR",
-  "[--reference=control] [--test=heat] [--min-samples=3] [--covariate=COL[+COL...]]"
+  "[--reference=control] [--test=heat] [--min-samples=3] [--min-per-group=2] [--covariate=COL[+COL...]]"
 )
 args <- commandArgs(trailingOnly = TRUE)
 is_opt <- grepl("^--", args)
@@ -9,6 +9,7 @@ options <- list(
   reference = "control",
   test = "heat",
   min_samples = "3",
+  min_per_group = "2",
   covariate = NA
 )
 for (arg in args[is_opt]) {
@@ -35,6 +36,7 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 reference <- options$reference
 test <- options$test
 min_samples <- as.integer(options$min_samples)
+min_per_group <- as.integer(options$min_per_group)
 covariates <- if (is.na(options$covariate) || !nzchar(options$covariate)) character() else
   strsplit(options$covariate, "+", fixed = TRUE)[[1]]
 
@@ -58,9 +60,21 @@ if (!all(samples$sample %in% colnames(df))) {
 
 mat <- as.matrix(df[, samples$sample, drop = FALSE])
 mode(mat) <- "numeric"
-keep <- rowSums(!is.na(mat) & mat > 0) >= min_samples
+# A zero (or negative) intensity means the metabolite was not detected in that
+# sample. Leave it missing rather than fitting it as a real, very low
+# measurement; it is also left out of the normalization medians below.
+mat[!is.finite(mat) | mat <= 0] <- NA
+detected <- !is.na(mat)
+n_reference <- rowSums(detected[, samples$condition == reference, drop = FALSE])
+n_test <- rowSums(detected[, samples$condition == test, drop = FALSE])
+keep <- rowSums(detected) >= min_samples & n_reference >= min_per_group & n_test >= min_per_group
+if (!any(keep)) {
+  stop("no metabolite is detected in enough samples of both conditions")
+}
 df <- df[keep, , drop = FALSE]
-mat <- pmax(mat[keep, , drop = FALSE], 0)
+mat <- mat[keep, , drop = FALSE]
+n_reference <- n_reference[keep]
+n_test <- n_test[keep]
 
 # Probabilistic Quotient Normalization (PQN) against median spectrum
 ref_spec <- apply(mat, 1, median, na.rm = TRUE)
@@ -101,11 +115,16 @@ out <- data.frame(
   p_value = tt$P.Value,
   adjusted_p_value = tt$adj.P.Val,
   wilcox_p_value = wilcox_p,
+  n_reference = n_reference,
+  n_test = n_test,
   gene_symbol = if ("gene_symbol" %in% colnames(df)) df$gene_symbol else df$feature_id,
   description = if ("description" %in% colnames(df)) df$description else paste("Metabolite", df$feature_id),
   feature_id_standardized = if ("feature_id_standardized" %in% colnames(df)) df$feature_id_standardized else df$feature_id,
   stringsAsFactors = FALSE
 )
+# Missing samples can leave the contrast inestimable for a metabolite (for
+# example when a covariate level is lost); such metabolites carry no evidence.
+out <- out[!is.na(out$effect_size) & !is.na(out$p_value), ]
 out <- out[order(out$p_value), ]
 
 res_file <- file.path(output_dir, paste0(test, "_vs_", reference, "_differential_metabolites.tsv"))
