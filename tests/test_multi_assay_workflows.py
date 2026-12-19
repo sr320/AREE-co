@@ -137,3 +137,51 @@ def test_metabolomics_workflow_end_to_end(tmp_path):
     assert set(proc["feature_type"]) == {"metabolite"}
     assert (proc["adjusted_p_value"] < 0.05).sum() >= 16
     assert json.loads((ev_dir / "validation_report.json").read_text())["status"] == "valid"
+
+
+@needs_limma
+def test_methylation_fit_treats_uncovered_samples_as_missing(tmp_path):
+    samples = [(f"{cond}_{rep}", cond) for cond in ("control", "heat") for rep in "ABCD"]
+    (tmp_path / "design.csv").write_text(
+        "sample,condition\n" + "".join(f"{name},{cond}\n" for name, cond in samples)
+    )
+
+    def site(feature_id, counts):
+        return [feature_id] + [str(value) for name, _ in samples for value in counts(name)]
+
+    rows = []
+    for idx in range(24):
+        # Filler sites: evenly methylated, fully covered, no condition effect.
+        rows.append(site(f"FILL:{idx}", lambda name, idx=idx: (
+            18 + (idx + len(name) + ord(name[-1])) % 5, 20 + (idx * 3 + ord(name[-1])) % 4)))
+    # Heavily methylated in every covered sample; two heat samples have no reads.
+    rows.append(site("GAP:1", lambda name: (0, 0) if name in ("heat_C", "heat_D")
+                     else (38 + ord(name[-1]) % 2, 2)))
+    # Only one control sample reaches the coverage threshold.
+    rows.append(site("THIN:1", lambda name: (30, 10) if name == "control_A" or name.startswith("heat")
+                     else (1, 1)))
+    header = ["feature_id"] + [f"{name}_{suffix}" for name, _ in samples for suffix in ("M", "U")]
+    (tmp_path / "coverage.tsv").write_text(
+        "\n".join("\t".join(row) for row in [header] + rows) + "\n"
+    )
+
+    res = subprocess.run(
+        ["Rscript", str(ROOT / "workflows/methylation/scripts/run_methylation_limma.R"),
+         str(tmp_path / "coverage.tsv"), str(tmp_path / "design.csv"), str(tmp_path / "dm"),
+         "--test=heat"],
+        capture_output=True, text=True, timeout=300,
+    )
+    assert res.returncode == 0, res.stdout + res.stderr
+    out = pd.read_csv(tmp_path / "dm/heat_vs_control_differential_methylation.tsv", sep="\t")
+    out = out.set_index("feature_id")
+
+    # Scored as 50% methylated, the two empty heat samples would make this site
+    # look strongly hypomethylated (delta beta near -0.2).
+    gap = out.loc["GAP:1"]
+    assert (gap["n_reference"], gap["n_test"]) == (4, 2)
+    assert abs(gap["delta_beta"]) < 0.02
+    assert abs(gap["effect_size"]) < 0.5
+    assert gap["p_value"] > 0.05
+    # One covered control sample is not a group to compare against.
+    assert "THIN:1" not in out.index
+    assert len(out) == 25

@@ -1,7 +1,7 @@
 usage <- paste(
   "usage: Rscript run_methylation_limma.R COVERAGE.tsv DESIGN.csv OUTPUT_DIR",
   "[--reference=control] [--test=heat] [--feature-type=cpg_site]",
-  "[--min-coverage=5] [--min-samples=3] [--covariate=COL[+COL...]]"
+  "[--min-coverage=5] [--min-samples=3] [--min-per-group=2] [--covariate=COL[+COL...]]"
 )
 args <- commandArgs(trailingOnly = TRUE)
 is_opt <- grepl("^--", args)
@@ -12,6 +12,7 @@ options <- list(
   feature_type = "cpg_site",
   min_coverage = "5",
   min_samples = "3",
+  min_per_group = "2",
   covariate = NA
 )
 for (arg in args[is_opt]) {
@@ -39,6 +40,7 @@ reference <- options$reference
 test <- options$test
 min_cov <- as.numeric(options$min_coverage)
 min_samples <- as.integer(options$min_samples)
+min_per_group <- as.integer(options$min_per_group)
 covariates <- if (is.na(options$covariate) || !nzchar(options$covariate)) character() else
   strsplit(options$covariate, "+", fixed = TRUE)[[1]]
 
@@ -61,27 +63,37 @@ m_cols <- paste0(samples$sample, "_M")
 u_cols <- paste0(samples$sample, "_U")
 beta_cols <- paste0(samples$sample, "_beta")
 
+ctrl_idx <- samples$condition == reference
+test_idx <- samples$condition == test
+
 if (all(m_cols %in% colnames(cov_df)) && all(u_cols %in% colnames(cov_df))) {
   M_mat <- as.matrix(cov_df[, m_cols, drop = FALSE])
   U_mat <- as.matrix(cov_df[, u_cols, drop = FALSE])
   tot_mat <- M_mat + U_mat
-  keep <- rowSums(tot_mat >= min_cov, na.rm = TRUE) >= min_samples
-  cov_df <- cov_df[keep, , drop = FALSE]
-  M_mat <- M_mat[keep, , drop = FALSE]
-  U_mat <- U_mat[keep, , drop = FALSE]
-  beta_mat <- (M_mat + 0.5) / (M_mat + U_mat + 1.0)
-  colnames(beta_mat) <- samples$sample
+  beta_mat <- (M_mat + 0.5) / (tot_mat + 1.0)
+  # A sample below the coverage threshold has no usable measurement at that
+  # site. Leave it missing: the pseudocount alone would score it as 50%.
+  beta_mat[is.na(tot_mat) | tot_mat < min_cov] <- NA
 } else {
   target_cols <- if (all(beta_cols %in% colnames(cov_df))) beta_cols else samples$sample
   if (!all(target_cols %in% colnames(cov_df))) {
     stop("coverage table missing sample methylation columns")
   }
   beta_mat <- as.matrix(cov_df[, target_cols, drop = FALSE])
-  colnames(beta_mat) <- samples$sample
-  keep <- rowSums(!is.na(beta_mat)) >= min_samples
-  cov_df <- cov_df[keep, , drop = FALSE]
-  beta_mat <- beta_mat[keep, , drop = FALSE]
 }
+colnames(beta_mat) <- samples$sample
+
+covered <- !is.na(beta_mat)
+n_reference <- rowSums(covered[, ctrl_idx, drop = FALSE])
+n_test <- rowSums(covered[, test_idx, drop = FALSE])
+keep <- rowSums(covered) >= min_samples & n_reference >= min_per_group & n_test >= min_per_group
+if (!any(keep)) {
+  stop("no site has enough covered samples in both conditions")
+}
+cov_df <- cov_df[keep, , drop = FALSE]
+beta_mat <- beta_mat[keep, , drop = FALSE]
+n_reference <- n_reference[keep]
+n_test <- n_test[keep]
 
 beta_clamped <- pmin(pmax(beta_mat, 1e-4), 1 - 1e-4)
 mval_mat <- log2(beta_clamped / (1 - beta_clamped))
@@ -103,8 +115,6 @@ fit <- eBayes(fit, robust = TRUE)
 tt <- topTable(fit, coef = coef_name, number = Inf, sort.by = "none")
 se_vec <- sqrt(fit$s2.post) * fit$stdev.unscaled[, coef_name]
 
-ctrl_idx <- samples$condition == reference
-test_idx <- samples$condition == test
 delta_beta <- rowMeans(beta_mat[, test_idx, drop = FALSE], na.rm = TRUE) -
   rowMeans(beta_mat[, ctrl_idx, drop = FALSE], na.rm = TRUE)
 
@@ -115,11 +125,16 @@ out <- data.frame(
   p_value = tt$P.Value,
   adjusted_p_value = tt$adj.P.Val,
   delta_beta = delta_beta,
+  n_reference = n_reference,
+  n_test = n_test,
   gene_symbol = if ("gene_symbol" %in% colnames(cov_df)) cov_df$gene_symbol else cov_df$feature_id,
   description = if ("description" %in% colnames(cov_df)) cov_df$description else paste("Methylation locus", cov_df$feature_id),
   feature_id_standardized = if ("feature_id_standardized" %in% colnames(cov_df)) cov_df$feature_id_standardized else cov_df$feature_id,
   stringsAsFactors = FALSE
 )
+# Missing samples can leave the contrast inestimable at a site (for example
+# when a covariate level is lost); such sites carry no evidence.
+out <- out[!is.na(out$effect_size) & !is.na(out$p_value), ]
 out <- out[order(out$p_value), ]
 
 res_file <- file.path(output_dir, paste0(test, "_vs_", reference, "_differential_methylation.tsv"))

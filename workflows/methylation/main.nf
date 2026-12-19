@@ -132,6 +132,7 @@ process LIMMA_DM {
         --feature-type=${params.feature_type} \\
         --min-coverage=${params.min_coverage} \\
         --min-samples=${params.min_samples} \\
+        --min-per-group=${params.min_per_group} \\
         ${covArg}
     """
 }
