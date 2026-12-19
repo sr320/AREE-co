@@ -750,3 +750,38 @@ def test_analysis_method_is_checked_against_recorded_tool_versions(tmp_path):
     with pytest.raises(ValueError, match="Salmon 2.3.4 but the run recorded 2.8.0"):
         check_analysis_method(method, recorded)
     check_analysis_method("Salmon_2.8.0_tximport_1.30.0_limma_3.58.1_dream_1.32.5", recorded)
+
+
+def test_real_study_harmonization_requires_an_explicit_mapping(tmp_path):
+    source = ROOT / "data/processed/CGIG_THERMOTOL_RNASEQ_PRJNA694496_rnaseq.tsv"
+    with pytest.raises(ValueError, match="explicit identifier mapping"):
+        harmonize_processed("CGIG_THERMOTOL_RNASEQ_PRJNA694496", source, tmp_path / "evidence.tsv")
+    assert not (tmp_path / "evidence.tsv").exists()
+
+
+def test_numeric_identifiers_stay_text_through_harmonization(tmp_path):
+    source = pd.read_csv(ROOT / "data/demo/processed/CGIG_HEAT_RNASEQ_001_rnaseq.tsv", sep="\t").head(3)
+    # Bare numeric IDs with a blank row: pandas would read the column as float (105327837.0).
+    source["feature_id_original"] = ["105327837", "105327838", None]
+    processed = tmp_path / "processed.tsv"
+    source.to_csv(processed, sep="\t", index=False)
+    mapping_path = tmp_path / "mapping.tsv"
+    pd.DataFrame([
+        {"feature_id_original": "105327837", "feature_id_standardized": "4000001", "ortholog_reference": "",
+         "mapping_confidence": "exact"},
+        {"feature_id_original": "", "feature_id_standardized": "4000002", "ortholog_reference": "",
+         "mapping_confidence": "exact"},
+    ]).to_csv(mapping_path, sep="\t", index=False)
+
+    output = harmonize_processed("CGIG_HEAT_RNASEQ_001", processed, tmp_path / "evidence.tsv", mapping_path)
+    written = pd.read_csv(output, sep="\t", dtype=str, keep_default_na=False)
+    assert list(written["feature_id_original"][:2]) == ["105327837", "105327838"]
+    assert written["feature_id_standardized"][0] == "4000001"
+    assert written["mapping_confidence"][0] == "exact"
+    assert written["feature_id_standardized"][1] == "105327838"
+    assert written["mapping_confidence"][1] == "unresolved"
+
+    from aree.io import read_evidence
+    evidence = read_evidence(output)
+    assert evidence["feature_id_standardized"][0] == "4000001"
+    assert evidence["feature_id_original"][0] == "105327837"

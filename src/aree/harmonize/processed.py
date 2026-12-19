@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 from aree import __version__
-from aree.io import read_tsv
+from aree.io import read_identifier_tsv, read_tsv
 from aree.harmonize.identifiers import load_mapping, map_identifiers
 from aree.intake.registry import load_study
 from aree.paths import project_root, root_path
@@ -89,7 +89,13 @@ def harmonize_processed(study_id, input_path, output_path=None, mapping_path=Non
             "{} is not a simulated demo study; pass an explicit output path "
             "(e.g. data/harmonized) so real evidence stays out of the demo table".format(study_id)
         )
-    table = read_tsv(input_path)
+    if mapping_path is None and not is_simulated(study):
+        raise ValueError(
+            "{} is not a simulated demo study; pass an explicit identifier mapping "
+            "(e.g. data/mappings/MAPPING_RELEASE.tsv). Without one the synthetic demo map would be "
+            "used and every feature would be written as unresolved".format(study_id)
+        )
+    table = read_identifier_tsv(input_path)
     missing = [column for column in REQUIRED_PROCESSED_COLUMNS if column not in table.columns]
     if missing:
         raise ValueError("Processed result table is missing columns: {}".format(", ".join(missing)))

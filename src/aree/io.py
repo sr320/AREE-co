@@ -15,6 +15,17 @@ def read_tsv(path, **kwargs):
     return pd.read_csv(path, sep="\t", **kwargs)
 
 
+# Identifier columns are always text: a column of bare numeric IDs would otherwise be read as
+# integers (floats if any row is blank, so 105327837 becomes 105327837.0) and miss every lookup.
+IDENTIFIER_DTYPES = {"feature_id_original": str, "feature_id_standardized": str}
+
+
+def read_identifier_tsv(path, **kwargs):
+    """``read_tsv`` with the feature identifier columns kept as text."""
+    kwargs.setdefault("dtype", IDENTIFIER_DTYPES)
+    return read_tsv(path, **kwargs)
+
+
 def evidence_files(path):
     """The TSVs behind an evidence path: the file itself, or every per-study ``*.tsv`` in a directory."""
     path = Path(path)
@@ -28,5 +39,5 @@ def evidence_files(path):
 
 def read_evidence(path, **kwargs):
     """Read harmonized evidence from one TSV or from a directory of per-study TSVs (concatenated)."""
-    tables = [read_tsv(file, **kwargs) for file in evidence_files(path)]
+    tables = [read_identifier_tsv(file, **kwargs) for file in evidence_files(path)]
     return tables[0] if len(tables) == 1 else pd.concat(tables, ignore_index=True)

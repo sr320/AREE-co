@@ -1,6 +1,6 @@
 import pandas as pd
 
-from aree.io import read_tsv
+from aree.io import read_identifier_tsv
 from aree.paths import root_path
 
 
@@ -15,8 +15,9 @@ CONFIDENCE_ORDER = {
 
 
 def load_mapping(path=None):
+    """Read an identifier map; with no path, the synthetic demo map (simulated studies only)."""
     path = path or root_path("data", "mappings", "demo_identifier_map.tsv")
-    return read_tsv(path)
+    return read_identifier_tsv(path)
 
 
 def _unresolved(original_id):
