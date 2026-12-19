@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from aree.io import read_evidence
-from aree.meta_analysis.random_effects import random_effects
+from aree.meta_analysis.random_effects import _gls_weights, random_effects
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,6 +67,17 @@ def _build_synthetic_cases():
     ])
     cases.append(("syn_shared3_rho05_reml", "reml", 0.5, shared3))
     cases.append(("syn_shared3_rho05_dl", "dl", 0.5, shared3))
+    # 7. Shared group where unconstrained GLS would give the imprecise contrasts negative weights
+    negative = pd.DataFrame([
+        {"study_id": "A1", "effect_size": 0.6, "standard_error": 0.20, "quality_flags": "dependence_group=G1"},
+        {"study_id": "A2", "effect_size": 1.9, "standard_error": 0.60, "quality_flags": "dependence_group=G1"},
+        {"study_id": "B1", "effect_size": 0.5, "standard_error": 0.21, "quality_flags": "dependence_group=G2"},
+        {"study_id": "B2", "effect_size": 0.9, "standard_error": 0.24, "quality_flags": "dependence_group=G2"},
+        {"study_id": "B3", "effect_size": 2.4, "standard_error": 0.90, "quality_flags": "dependence_group=G2"},
+        {"study_id": "C1", "effect_size": 1.1, "standard_error": 0.25, "quality_flags": "none"},
+    ])
+    cases.append(("syn_negative_weight_rho05_reml", "reml", 0.5, negative))
+    cases.append(("syn_negative_weight_rho08_dl", "dl", 0.8, negative))
     return cases
 
 
@@ -106,6 +117,7 @@ def run_crosscheck(output_dir):
 
     r_input_rows = []
     py_results = {}
+    constrained_cases = []
     for cid, method, rho, df in cases:
         res = random_effects(df, method=method, shared_control_rho=rho)
         # rma.mv reports the model-based (normal) standard error, so it is compared with test="z".
@@ -113,7 +125,20 @@ def run_crosscheck(output_dir):
         py_results[cid] = (method, rho, res, res_z)
         from aree.groups import dependence_groups
         dep = dependence_groups(df)
-        for (_, row), g in zip(df.iterrows(), dep):
+        # R fits unconstrained GLS, so it is given only the contrasts the engine retains after
+        # dropping negative-weight ones; a group left with one contrast is then that contrast.
+        kept = set(range(len(df)))
+        if rho is not None:
+            ses = [float(value) for value in df["standard_error"]]
+            for g in set(dep):
+                members = [i for i, value in enumerate(dep) if value == g]
+                retained, _ = _gls_weights([ses[i] for i in members], rho)
+                kept -= {members[i] for i in range(len(members)) if i not in retained}
+        if len(kept) < len(df):
+            constrained_cases.append(cid)
+        for position, ((_, row), g) in enumerate(zip(df.iterrows(), dep)):
+            if position not in kept:
+                continue
             r_input_rows.append({
                 "case_id": cid,
                 "method": method,
@@ -215,8 +240,8 @@ def run_crosscheck(output_dir):
         "",
         "Verified Python `aree.meta_analysis.random_effects` (DL, REML, block-covariance shared-control GLS, and Knapp-Hartung t-based inference) against R `metafor` (`rma.uni(test = \"adhoc\")` and `rma.mv`).",
         "",
-        "- Cases tested: {} (12 synthetic edge/covariance cases + {} real-study gene groups from `data/harmonized/`).".format(
-            len(out_table), len(out_table) - 12
+        "- Cases tested: {} (14 synthetic edge/covariance cases + {} real-study gene groups from `data/harmonized/`).".format(
+            len(out_table), len(out_table) - 14
         ),
         "- Max absolute difference in `pooled_effect`: `{:.3e}`".format(max_abs["pooled_effect"]),
         "- Max absolute difference in `pooled_standard_error` (Knapp-Hartung): `{:.3e}`".format(max_abs["pooled_standard_error"]),
@@ -227,6 +252,8 @@ def run_crosscheck(output_dir):
         "- Max absolute difference in `i2_percent`: `{:.3e}`".format(max_abs["i2_percent"]),
         "- Max relative difference in `p_value` (t on independent groups - 1 df): `{:.3e}`".format(max_rel_p),
         "- Max absolute difference vs `metafor::rma.mv(yi, V, random = ~ 1 | group, method = 'REML')`: `{:.3e}`".format(max_mv_diff),
+        "- Cases where the engine dropped a negative-weight shared-control contrast (R was given the retained contrasts): {}".format(
+            len(constrained_cases)),
         "",
         "All checks passed within tolerance.",
         "",

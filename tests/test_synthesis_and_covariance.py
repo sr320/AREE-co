@@ -234,3 +234,27 @@ def test_synthesis_strata_yaml_accounts_for_all_harmonized_studies():
     for s in config["strata"]:
         bioprojects = {(studies[sid].get("accessions") or {}).get("bioproject") for sid in s["study_ids"]}
         assert len(bioprojects) >= 2
+
+
+def test_shared_control_summary_stays_within_its_contrasts():
+    from aree.meta_analysis.random_effects import _collapse_dependent_groups, _gls_weights
+
+    # SE ratio 3 exceeds 1 / rho = 2, so unconstrained GLS weights the imprecise contrast negatively
+    # and extrapolates below both effects, here to the opposite sign.
+    effects, ses, groups = [0.1, 1.9], [0.2, 0.6], ["G1", "G1"]
+    free_y, free_v, _ = _collapse_dependent_groups(effects, ses, groups, 0.5, nonnegative=False)
+    assert free_y[0] < 0
+    y, v, sizes = _collapse_dependent_groups(effects, ses, groups, 0.5)
+    assert y == pytest.approx([0.1]) and v == pytest.approx([0.04]) and sizes == [2]
+    assert v[0] >= free_v[0]
+    assert _gls_weights(ses, 0.5) == ([0], [pytest.approx(25.0)])
+
+    # Three contrasts: only the imprecise one is dropped; the other two keep their GLS weights.
+    retained, weights = _gls_weights([0.21, 0.24, 0.9], 0.5)
+    assert retained == [0, 1] and min(weights) > 0
+    y3, _, _ = _collapse_dependent_groups([0.5, 0.9, 2.4], [0.21, 0.24, 0.9], ["G"] * 3, 0.5)
+    assert 0.5 <= y3[0] <= 0.9
+
+    # Comparable standard errors are untouched.
+    assert _collapse_dependent_groups([1.2, 1.6], [0.2, 0.25], ["G", "G"], 0.5) == \
+        _collapse_dependent_groups([1.2, 1.6], [0.2, 0.25], ["G", "G"], 0.5, nonnegative=False)

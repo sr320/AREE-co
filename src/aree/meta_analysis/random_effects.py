@@ -166,14 +166,36 @@ def _solve_linear_system(matrix, rhs):
     return sol
 
 
-def _collapse_dependent_groups(effects, standard_errors, groups, rho):
-    """Reduce each dependence group to its exact GLS summary ``(y_bar_g, v_tilde_g)``.
+def _gls_weights(standard_errors, rho, nonnegative=True):
+    """GLS weights ``V^-1 1`` for contrasts that share controls: ``(retained indices, weights)``.
 
-    For a group with ``r`` contrasts sharing controls with sampling correlation ``rho``,
-    the ``r x r`` sampling covariance block ``V_g`` has ``V_aa = SE_a^2`` and
-    ``V_ab = rho * SE_a * SE_b``. Under ``Sigma(tau^2) = V + tau^2 Z Z^T``, GLS
-    and REML over all ``k`` contrasts are mathematically equivalent to univariate
-    random-effects synthesis over these ``m`` independent group summaries.
+    ``V_aa = SE_a^2`` and ``V_ab = rho * SE_a * SE_b``. Unconstrained GLS gives a contrast a
+    negative weight when its standard error exceeds another's by more than ``1 / rho``, which puts
+    the group summary outside the range of its own contrasts and can reverse its sign. ``rho`` is
+    assumed, not estimated, so that extrapolation is not trusted: with ``nonnegative`` the contrast
+    with the most negative weight is dropped and the rest refitted until no weight is negative.
+    """
+    retained = list(range(len(standard_errors)))
+    while True:
+        ses = [standard_errors[i] for i in retained]
+        r = len(ses)
+        if r == 1:
+            return retained, [1.0 / (ses[0] * ses[0])]
+        cov = [[(ses[i] * ses[i]) if i == j else (rho * ses[i] * ses[j]) for j in range(r)] for i in range(r)]
+        weights = _solve_linear_system(cov, [1.0] * r)
+        lowest = min(range(r), key=weights.__getitem__)
+        if not nonnegative or weights[lowest] >= 0:
+            return retained, weights
+        del retained[lowest]
+
+
+def _collapse_dependent_groups(effects, standard_errors, groups, rho, nonnegative=True):
+    """Reduce each dependence group to its GLS summary ``(y_bar_g, v_tilde_g)``.
+
+    Under ``Sigma(tau^2) = V + tau^2 Z Z^T``, GLS and REML over all ``k`` contrasts are
+    mathematically equivalent to univariate random-effects synthesis over these ``m`` independent
+    group summaries. Each summary is the GLS estimate over the contrasts ``_gls_weights`` retains,
+    with that estimate's variance; ``group_sizes`` counts every contrast, retained or not.
     """
     grouped = {}
     for effect, se, group in zip(effects, standard_errors, groups):
@@ -181,26 +203,18 @@ def _collapse_dependent_groups(effects, standard_errors, groups, rho):
     summary_y, summary_v, group_sizes = [], [], []
     for group in sorted(grouped):
         items = grouped[group]
-        r = len(items)
-        group_sizes.append(r)
-        if r == 1:
-            y0, se0 = items[0]
-            summary_y.append(y0)
-            summary_v.append(se0 * se0)
+        group_sizes.append(len(items))
+        retained, weights = _gls_weights([se for _, se in items], rho, nonnegative)
+        if len(retained) == 1:
+            effect, se = items[retained[0]]
+            summary_y.append(effect)
+            summary_v.append(se * se)
         else:
-            cov = [
-                [
-                    (items[i][1] * items[i][1]) if i == j else (rho * items[i][1] * items[j][1])
-                    for j in range(r)
-                ]
-                for i in range(r)
-            ]
-            ones = [1.0] * r
-            ys = [item[0] for item in items]
-            v_inv_1 = _solve_linear_system(cov, ones)
-            v_inv_y = _solve_linear_system(cov, ys)
-            precision = sum(v_inv_1)
-            summary_y.append(sum(v_inv_y) / precision)
+            ses = [items[i][1] for i in retained]
+            r = len(ses)
+            cov = [[(ses[i] * ses[i]) if i == j else (rho * ses[i] * ses[j]) for j in range(r)] for i in range(r)]
+            precision = sum(weights)
+            summary_y.append(sum(_solve_linear_system(cov, [items[i][0] for i in retained])) / precision)
             summary_v.append(1.0 / precision)
     return summary_y, summary_v, group_sizes
 

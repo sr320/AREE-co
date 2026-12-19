@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | acute_heat_response_gill | 4 | 3 | 3 | 22313 | 2 | 0 | 10.07 |
 | thermal_protection_poms_disease_resistance | 2 | 2 | 2 | 14906 | 34 | 0 | 0.0 |
-| vibrio_challenge_immune_response | 4 | 2 | 2 | 20242 | 223 | 0 | 0.0 |
+| vibrio_challenge_immune_response | 4 | 2 | 2 | 20242 | 224 | 0 | 0.0 |
 | oshv1_challenge_immune_response | 2 | 2 | 2 | 14457 | 435 | 0 | 0.0 |
 | ocean_acidification_whole_organism | 2 | 2 | 2 | 19179 | 0 | 0 | 0.0 |
 
@@ -19,17 +19,17 @@
 | stratum_id | method | shared_control_rho | n_replicated | n_pooled_fdr_lt_0_05 | median_i2_percent | pearson_r_vs_primary | jaccard_replicated_vs_primary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | acute_heat_response_gill | reml | 0.5 | 2 | 0 | 10.07 | 1.0 | 1.0 |
-| acute_heat_response_gill | dl | 0.5 | 2 | 0 | 12.98 | 0.9993 | 1.0 |
-| acute_heat_response_gill | reml | 0.0 | 2 | 0 | 15.12 | 0.99673 | 1.0 |
-| acute_heat_response_gill | reml | 0.8 | 2 | 0 | 9.85 | 0.98671 | 1.0 |
+| acute_heat_response_gill | dl | 0.5 | 2 | 0 | 12.93 | 0.9993 | 1.0 |
+| acute_heat_response_gill | reml | 0.0 | 2 | 0 | 15.12 | 0.99677 | 1.0 |
+| acute_heat_response_gill | reml | 0.8 | 2 | 0 | 8.96 | 0.99134 | 1.0 |
 | thermal_protection_poms_disease_resistance | reml | 0.5 | 34 | 0 | 0.0 | 1.0 | 1.0 |
 | thermal_protection_poms_disease_resistance | dl | 0.5 | 34 | 0 | 0.0 | 1.0 | 1.0 |
 | thermal_protection_poms_disease_resistance | reml | 0.0 | 34 | 0 | 0.0 | 1.0 | 1.0 |
 | thermal_protection_poms_disease_resistance | reml | 0.8 | 34 | 0 | 0.0 | 1.0 | 1.0 |
-| vibrio_challenge_immune_response | reml | 0.5 | 223 | 0 | 0.0 | 1.0 | 1.0 |
-| vibrio_challenge_immune_response | dl | 0.5 | 223 | 0 | 0.0 | 1.0 | 1.0 |
-| vibrio_challenge_immune_response | reml | 0.0 | 409 | 0 | 11.77 | 0.99623 | 0.5452 |
-| vibrio_challenge_immune_response | reml | 0.8 | 161 | 0 | 0.0 | 0.98534 | 0.6916 |
+| vibrio_challenge_immune_response | reml | 0.5 | 224 | 0 | 0.0 | 1.0 | 1.0 |
+| vibrio_challenge_immune_response | dl | 0.5 | 224 | 0 | 0.0 | 1.0 | 1.0 |
+| vibrio_challenge_immune_response | reml | 0.0 | 409 | 0 | 11.77 | 0.99655 | 0.5477 |
+| vibrio_challenge_immune_response | reml | 0.8 | 160 | 0 | 0.0 | 0.99252 | 0.7067 |
 | oshv1_challenge_immune_response | reml | 0.5 | 435 | 0 | 0.0 | 1.0 | 1.0 |
 | oshv1_challenge_immune_response | dl | 0.5 | 435 | 0 | 0.0 | 1.0 | 1.0 |
 | oshv1_challenge_immune_response | reml | 0.0 | 435 | 0 | 0.0 | 1.0 | 1.0 |
@@ -57,7 +57,7 @@ All four contrasts measure acute elevated-temperature exposure (30-35 C seawater
 | NCBI:GeneID:105343215 | alpha-crystallin A chain | 4 | 3 | 1.025815548824994 | -0.6574803534238787 | 2.7091114510738667 | 0.4764643736809928 | 89.35419237170875 | False |
 | NCBI:GeneID:117690579 | small nucleolar RNA U3 | 4 | 3 | 3.3864723452349925 | -1.7914478351311511 | 8.564392525601136 | 0.4764643736809928 | 94.9877270348933 | False |
 | NCBI:GeneID:105322996 | nuclear protein AMMECR1 | 4 | 3 | -1.5076414870281625 | -4.570820177044546 | 1.5555372029882204 | 0.6344325385099474 | 97.37215499435018 | False |
-| NCBI:GeneID:105331566 | transcription factor MafK | 4 | 3 | 0.6326462569239821 | 0.4458155583766328 | 0.8194769554713315 | 0.6549456319998118 | 0.0 | False |
+| NCBI:GeneID:105331566 | transcription factor MafK | 4 | 3 | 0.6440612409657424 | 0.4545754110571725 | 0.8335470708743122 | 0.6549456319998118 | 0.0 | False |
 | NCBI:GeneID:105340538 | protein hook homolog | 4 | 3 | 1.2668957182634502 | 0.6783486735639802 | 1.85544276296292 | 0.6748459547787085 | 38.507006047252254 | False |
 | NCBI:GeneID:105317051 | uncharacterized LOC105317051 | 4 | 3 | 1.0580222619833164 | 0.2473883142498141 | 1.8686562097168187 | 0.999988858966 | 0.0 | False |
 | NCBI:GeneID:105317056 | uncharacterized LOC105317056 | 4 | 3 | 0.1967991541781862 | -0.26735795079749913 | 0.6609562591538716 | 0.999988858966 | 92.03555810552821 | False |
@@ -101,13 +101,13 @@ Four acute Vibrio challenge contrasts across two independent BioProjects. Within
 | NCBI:GeneID:105321376 | EF-hand calcium-binding domain-containing protein 1 | 4 | 2 | 4.13520925766924 | -4.536572196149919 | 12.8069907114884 | 6.001638524567236e-36 | 92.16779462020828 | True |
 | NCBI:GeneID:105318026 | tumor necrosis factor receptor superfamily member 11A | 4 | 2 | 3.2563396439324848 | -2.514721310712444 | 9.027400598577414 | 1.855357935407096e-34 | 86.90122767550451 | True |
 | NCBI:GeneID:105347306 | myeloid differentiation primary response protein MyD88-like | 4 | 2 | 3.104798189896632 | -5.035582663532072 | 11.245179043325336 | 5.334793180301463e-24 | 90.2453734701197 | True |
-| NCBI:GeneID:105334682 | kelch-like protein 24 | 4 | 2 | 1.2372436049547082 | -0.8834132000289288 | 3.3579004099383454 | 3.1408691109042387e-22 | 75.44676336229547 | True |
+| NCBI:GeneID:105334682 | kelch-like protein 24 | 4 | 2 | 1.2582982156817981 | -0.5795632162634865 | 3.0961596476270827 | 3.1408691109042387e-22 | 66.76379178684466 | True |
 | NCBI:GeneID:105342241 | hypothetical protein | 3 | 2 | 5.596807383583691 | -7.29994623866766 | 18.49356100583504 | 3.1007587568588083e-21 | 88.25257010809354 | True |
 | NCBI:GeneID:105321692 | cytochrome P450 2C31-like | 4 | 2 | 2.339426814090576 | 0.1083193581829498 | 4.570534269998202 | 5.88111825293704e-20 | 45.567072588916325 | True |
 | NCBI:GeneID:136276180 | uncharacterized LOC136276180 | 4 | 2 | 1.7200769902054767 | 0.26598197663057555 | 3.174172003780378 | 7.569828849640569e-19 | 0.0 | True |
-| NCBI:GeneID:136273331 | scavenger receptor class A member 5-like | 4 | 2 | 2.8016109178019133 | -2.0868949029155357 | 7.690116738519363 | 1.6506580798554557e-16 | 76.41403953210384 | True |
+| NCBI:GeneID:136273331 | scavenger receptor class A member 5-like | 4 | 2 | 2.8015430412835483 | -2.0878991318464455 | 7.690985214413542 | 1.6682275890836125e-16 | 76.4215502067439 | True |
 | NCBI:GeneID:117683663 | uncharacterized LOC117683663 | 4 | 2 | 1.0996075292420548 | 0.043091563341874695 | 2.156123495142235 | 9.74335370074868e-16 | 0.0 | True |
-| NCBI:GeneID:136273704 | coadhesin-like | 4 | 2 | 3.1332106114374008 | 1.5265814474663355 | 4.739839775408466 | 5.47136207364017e-15 | 0.0 | True |
+| NCBI:GeneID:136273704 | coadhesin-like | 4 | 2 | 3.1312876832498096 | 1.5227387800296057 | 4.739836586470013 | 1.6169633179078016e-14 | 0.0 | True |
 
 ## Acute OsHV-1 infection immune response (`oshv1_challenge_immune_response`)
 
@@ -157,7 +157,7 @@ Two independent whole-organism ocean acidification BioProjects unlocked by tank-
 
 ## Cross-Context Comparison: Acute Heat Gill Meta-Analysis vs PRJNA694496 Constitutive Selection (Not Pooled)
 
-Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across 17,283 common genes: Pearson $r = 0.1034$, Spearman $\rho = 0.1313$; 1 genes are replicated in the acute stratum and reach FDR < 0.05 in the selection study (1 same direction, 0 opposite direction).
+Consistent with AREC's biological boundaries, constitutive larval expression in thermotolerance-selected oysters (`CGIG_THERMOTOL_RNASEQ_PRJNA694496`) is **not** pooled with acute adult/juvenile gill heat-shock responses (`acute_heat_response_gill`). Across 17,283 common genes: Pearson $r = 0.1036$, Spearman $\rho = 0.1314$; 1 genes are replicated in the acute stratum and reach FDR < 0.05 in the selection study (1 same direction, 0 opposite direction).
 
 ## Cross-Study Comparison: Sea Star Wasting Records (Not Pooled)
 
