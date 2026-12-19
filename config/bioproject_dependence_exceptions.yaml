@@ -1,0 +1,10 @@
+# Harmonized studies from one BioProject are expected to share one dependence group, because they
+# usually share animals, controls or pools and must not count as independent replication.
+# tests/test_dependence_groups.py fails for any BioProject whose studies are in different groups
+# unless it is listed here with every study named and the reason their samples are disjoint.
+exceptions:
+  - bioproject: PRJEB58194
+    study_ids:
+      - CGIG_PESTO_F0_RNASEQ_PRJEB58194
+      - CGIG_PESTO_F1DIRECT_RNASEQ_PRJEB58194
+    reason: "The F0 record uses the 36 F0 libraries and the F1 direct-exposure record uses 12 F1 libraries (6 TT and 6 TE), so no library is in both. PRJEB58194_F1_TT ties the F1 record to the unharmonized parental-exposure record that tests against the same six TT libraries. F1 animals are offspring of the F0 cohort, and neither record is pooled."
