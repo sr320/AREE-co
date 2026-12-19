@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from aree.groups import column_groups, dependence_groups, is_missing
+from aree.groups import column_groups, dependence_groups, is_missing, parse_flags
 from aree.io import read_evidence
 from aree.paths import root_path
 
@@ -122,9 +122,7 @@ EXPLORATORY_FLAG = "exploratory_tank_clustering_unmodeled"
 def inference_eligible(evidence):
     if "quality_flags" not in evidence:
         return pd.Series(True, index=evidence.index)
-    return ~evidence["quality_flags"].fillna("").str.split(";").map(
-        lambda flags: EXPLORATORY_FLAG in flags
-    ).astype(bool)
+    return ~evidence["quality_flags"].map(lambda flags: EXPLORATORY_FLAG in parse_flags(flags)).astype(bool)
 
 
 def poolable(evidence):

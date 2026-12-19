@@ -258,3 +258,22 @@ def test_shared_control_summary_stays_within_its_contrasts():
     # Comparable standard errors are untouched.
     assert _collapse_dependent_groups([1.2, 1.6], [0.2, 0.25], ["G", "G"], 0.5) == \
         _collapse_dependent_groups([1.2, 1.6], [0.2, 0.25], ["G", "G"], 0.5, nonnegative=False)
+
+
+def test_quality_flags_are_recognised_despite_stray_whitespace():
+    from aree.groups import dependence_group, parse_flags
+    from aree.meta_analysis.random_effects import EXPLORATORY_FLAG, inference_eligible
+    from aree.prioritize.scoring import has_quality_caveat
+
+    assert parse_flags(" a ; b;; c ") == ["a", "b", "c"]
+    assert parse_flags(None) == [] and parse_flags(float("nan")) == [] and parse_flags("") == []
+    assert dependence_group("S1", "none; dependence_group=G1 ") == "group:G1"
+    assert dependence_group("S1", "none") == "study:S1"
+    with pytest.raises(ValueError):
+        dependence_group("S1", "dependence_group=G1; dependence_group=G2")
+    with pytest.raises(ValueError):
+        dependence_group("S1", "dependence_group= ")
+
+    flags = pd.Series(["none", "fdr_lt_0.05; " + EXPLORATORY_FLAG, EXPLORATORY_FLAG + " ", None])
+    assert list(inference_eligible(pd.DataFrame({"quality_flags": flags}))) == [True, False, False, True]
+    assert not has_quality_caveat("none; dependence_group=G1;")

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from aree.groups import column_groups, dependence_group, is_missing, present
+from aree.groups import column_groups, dependence_group, is_missing, parse_flags, present
 from aree.harmonize.identifiers import mapping_score
 from aree.io import read_evidence
 from aree.meta_analysis.random_effects import EXPLORATORY_FLAG, meta_analysis_table
@@ -154,8 +154,7 @@ def has_quality_caveat(flags):
     """Return True if quality_flags contains any limitation or caveat beyond provenance/context tags."""
     if is_missing(flags):
         return False
-    tokens = [token.strip() for token in str(flags).split(";")]
-    return any(not _is_non_penalty_flag(token) for token in tokens)
+    return any(not _is_non_penalty_flag(token) for token in parse_flags(flags))
 
 
 def _collapse_by_group(dep_groups, effects, types):
@@ -199,7 +198,7 @@ def score_table(evidence, method="dl", shared_control_rho=None):
             effects, types = _collapse_by_group(group["_dependence_group"], effects, types)
         effect_magnitude, _ = _typed_effect_summary_arrays(effects, types)
 
-        eligible = [EXPLORATORY_FLAG not in str(flags).split(";") for flags in group["quality_flags"]]
+        eligible = [EXPLORATORY_FLAG not in parse_flags(flags) for flags in group["quality_flags"]]
         eligible_studies = len(set(present([s for s, ok in zip(group["study_id"], eligible) if ok])))
         eligible_groups = {dep for dep, ok in zip(group["_dependence_group"], eligible) if ok}
         n_eligible_independent = len(eligible_groups)

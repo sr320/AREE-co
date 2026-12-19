@@ -1,9 +1,19 @@
 import math
 
 
+def parse_flags(flags):
+    """Split a ``quality_flags`` string on ";" into trimmed, non-empty flags; missing gives ``[]``.
+
+    Every reader goes through this so that a flag written as ``"a; b"`` is still recognised.
+    """
+    if is_missing(flags):
+        return []
+    return [flag.strip() for flag in str(flags).split(";") if flag.strip()]
+
+
 def dependence_group(study_id, flags):
     """Explicit replication groups travel with evidence outside the checkout."""
-    groups = {flag.split("=", 1)[1] for flag in str(flags).split(";")
+    groups = {flag.split("=", 1)[1].strip() for flag in parse_flags(flags)
               if flag.startswith("dependence_group=")}
     if len(groups) > 1 or "" in groups:
         raise ValueError("Invalid dependence group for {}".format(study_id))
