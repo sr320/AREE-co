@@ -727,3 +727,26 @@ def test_summarize_salmon_qc_handles_zero_processed_reads(tmp_path):
     with out.open(newline="") as handle:
         row = next(csv.DictReader(handle, delimiter="\t"))
     assert row["decoy_rate_percent"] == "0.000000"
+
+
+def test_analysis_method_is_checked_against_recorded_tool_versions(tmp_path):
+    from aree.raw.deseq2_evidence import check_analysis_method, recorded_tool_versions
+
+    method = "Salmon_2.3.4_tximport_1.30.0_DESeq2_1.42.1_unshrunk_effect"
+    assert recorded_tool_versions(tmp_path) == {}
+    check_analysis_method(method, {})
+
+    (tmp_path / "sessionInfo.txt").write_text(
+        "other attached packages:\n[1] tximport_1.30.0  DESeq2_1.42.1  SummarizedExperiment_1.32.0\n"
+    )
+    assert recorded_tool_versions(tmp_path) == {"tximport": {"1.30.0"}, "DESeq2": {"1.42.1"}}
+    check_analysis_method(method, recorded_tool_versions(tmp_path))
+
+    (tmp_path / "tool_versions.tsv").write_text(
+        "tool\tversion\nR\t4.3.3\nDESeq2\t1.42.1\ntximport\t1.30.0\nSalmon\t2.8.0\n"
+    )
+    recorded = recorded_tool_versions(tmp_path)
+    assert recorded["Salmon"] == {"2.8.0"}
+    with pytest.raises(ValueError, match="Salmon 2.3.4 but the run recorded 2.8.0"):
+        check_analysis_method(method, recorded)
+    check_analysis_method("Salmon_2.8.0_tximport_1.30.0_limma_3.58.1_dream_1.32.5", recorded)

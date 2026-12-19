@@ -26,6 +26,48 @@ REFSEQ_GENE_ID = r"NCBI:GeneID:\d+"
 ANALYSIS_METHOD = "Salmon_1.10.3_tximport_1.30.0_DESeq2_1.42.0_unshrunk_effect"
 
 
+CHECKED_TOOLS = ("Salmon", "tximport", "DESeq2", "limma")
+
+
+def recorded_tool_versions(run_dir):
+    """Tool versions a run wrote beside its results: ``{tool: {versions}}``, empty if none.
+
+    Reads ``tool_versions.tsv`` (written by run_salmon_tximport_deseq2.R; several Salmon versions
+    are joined with ";") and, for the R packages, falls back to ``sessionInfo.txt``.
+    """
+    run_dir = Path(run_dir)
+    recorded = {}
+    versions_path = run_dir / "tool_versions.tsv"
+    if versions_path.is_file():
+        with versions_path.open(newline="") as handle:
+            for row in csv.DictReader(handle, delimiter="\t"):
+                if row["tool"] in CHECKED_TOOLS and row["version"] != "unrecorded":
+                    recorded[row["tool"]] = set(row["version"].split(";"))
+    session_path = run_dir / "sessionInfo.txt"
+    if session_path.is_file():
+        text = session_path.read_text()
+        for tool in CHECKED_TOOLS:
+            found = set(re.findall(r"(?<![A-Za-z0-9.])%s_(\d+(?:\.\d+)+)" % tool, text))
+            if found and tool not in recorded:
+                recorded[tool] = found
+    return recorded
+
+
+def check_analysis_method(analysis_method, recorded):
+    """Raise ValueError if ``analysis_method`` names a tool version the run did not record.
+
+    Only tools named in the string as ``Tool_x.y.z`` and present in ``recorded`` are compared, so a
+    run with no version record passes unchecked.
+    """
+    for tool, versions in sorted(recorded.items()):
+        match = re.search(r"(?<![A-Za-z0-9])%s_(\d+(?:\.\d+)+)" % tool, analysis_method)
+        if match and match.group(1) not in versions:
+            raise ValueError(
+                "analysis_method says {} {} but the run recorded {}".format(
+                    tool, match.group(1), ", ".join(sorted(versions)))
+            )
+
+
 def _clean_numeric(value):
     if value is None:
         return ""
@@ -53,10 +95,14 @@ def export_deseq2_evidence(
     ``deseq2_significance_unavailable`` are added per gene. Every tested GeneID must be present
     in the GFF; otherwise a ValueError names the first missing one.
 
+    ``analysis_method`` is checked against the tool versions recorded beside ``results_path``
+    (``tool_versions.tsv`` or ``sessionInfo.txt``); a mismatch raises ValueError.
+
     A non-RefSeq reference passes its own ``identifier_pattern``, precomputed ``annotations``
     (keyed by gene ID, with the ANNOTATION_FIELDS) and ``mapping_evidence``; ``gff_path`` is then
     ignored.
     """
+    check_analysis_method(analysis_method, recorded_tool_versions(Path(results_path).parent))
     with results_path.open(newline="") as handle:
         results = list(csv.DictReader(handle, delimiter="\t"))
     if not results or not REQUIRED_RESULT_COLUMNS.issubset(results[0]):

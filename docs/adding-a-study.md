@@ -46,6 +46,8 @@ After changing the primary analysis or its registry count, rerun harmonization w
 
 Use raw-data reanalysis when public FASTQ, spectra, or feature-level raw files are available and licensing permits reuse. Use processed-results harmonization when only publication supplements or repository-derived result tables are available.
 
+Each evidence row's `analysis_method` names the tool versions that produced it. The Nextflow workflow fills it in from the versions that ran. A per-study `prepare_*_evidence.py` script types it by hand, so the export checks it: `run_salmon_tximport_deseq2.R` writes `tool_versions.tsv` (Salmon, tximport, DESeq2, R) and `sessionInfo.txt` beside the DESeq2 results, and the export stops if the string names a different Salmon, tximport, DESeq2 or limma version. Runs made before `tool_versions.tsv` existed have only `sessionInfo.txt`, so their Salmon version is not checked.
+
 Write real-study evidence outside the synthetic demo directory:
 
 ```bash

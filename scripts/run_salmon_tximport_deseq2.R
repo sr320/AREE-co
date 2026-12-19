@@ -267,3 +267,25 @@ if (requireNamespace("apeglm", quietly = TRUE)) {
 
 saveRDS(dds, file.path(output_dir, paste0(contrast, "_dds.rds")))
 writeLines(capture.output(sessionInfo()), file.path(output_dir, "sessionInfo.txt"))
+
+# Versions that actually ran, checked against the evidence rows' analysis_method at export.
+# Salmon's comes from each library's cmd_info.json, read without requiring jsonlite.
+salmon_versions <- unique(unlist(lapply(file.path(dirname(quant_files), "cmd_info.json"), function(path) {
+  if (!file.exists(path)) return(NA_character_)
+  lines <- readLines(path, warn = FALSE)
+  hit <- regmatches(lines, regexec('"salmon_version"[[:space:]]*:[[:space:]]*"([^"]+)"', lines))
+  found <- unlist(lapply(hit, function(match) if (length(match) == 2) match[[2]] else NULL))
+  if (length(found)) found[[1]] else NA_character_
+})))
+write.table(
+  data.frame(
+    tool = c("R", "DESeq2", "tximport", "Salmon"),
+    version = c(
+      paste(R.version$major, R.version$minor, sep = "."),
+      as.character(packageVersion("DESeq2")),
+      as.character(packageVersion("tximport")),
+      if (anyNA(salmon_versions)) "unrecorded" else paste(sort(salmon_versions), collapse = ";")
+    )
+  ),
+  file.path(output_dir, "tool_versions.tsv"), sep = "\t", quote = FALSE, row.names = FALSE
+)
