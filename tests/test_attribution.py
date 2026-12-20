@@ -296,3 +296,15 @@ def test_cli_cite_results(tmp_path):
     save_contributors(_sample_data(), contrib_path)
     res = runner.invoke(app, ["cite", "--results", "--contributors-file", str(contrib_path)])
     assert res.exit_code != 0
+
+
+def test_cited_results_version_names_the_current_ortholog_release():
+    """The results citation is versioned by ortholog release, so it must follow the release in use."""
+    from aree.harmonize.orthologs import RELEASE_VERSION
+
+    root = Path(__file__).resolve().parents[1]
+    results = yaml.safe_load((root / "contributors.yaml").read_text())["project"]["results"]
+    assert results["version"] == "ortholog-release-" + RELEASE_VERSION
+    assert "OrthoFinder %s ortholog map" % RELEASE_VERSION in " ".join(results["description"].split())
+    cff = yaml.safe_load((root / "CITATION.cff").read_text())
+    assert cff["references"][0]["version"] == results["version"]

@@ -20,11 +20,11 @@ project:
       for the repository and its outputs.
   results:
     title: 'AREC cross-study reanalysis results: harmonized differential expression evidence, candidate scores and syntheses'
-    version: ortholog-release-v6
-    date_released: '2026-12-12'
+    version: ortholog-release-v9
+    date_released: '2026-12-15'
     description: >-
       Harmonized per-study differential-expression evidence from public raw-data reanalyses,
-      translated to M. gigas genes through the OrthoFinder v6 ortholog map, with the candidate
+      translated to M. gigas genes through the OrthoFinder v9 ortholog map, with the candidate
       scores, cross-study syntheses and evidence cards built from it.
     url: https://sr320.github.io/AREE-co/
     doi: 10.5281/zenodo.25161827

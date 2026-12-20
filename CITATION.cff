@@ -22,14 +22,14 @@ references:
     given-names: Steven
     affiliation: University of Washington
     email: sr320@uw.edu
-  version: ortholog-release-v6
-  date-released: '2026-12-12'
+  version: ortholog-release-v9
+  date-released: '2026-12-15'
   year: 2026
   doi: 10.5281/zenodo.25161827
   url: https://sr320.github.io/AREE-co/
   repository-code: https://github.com/sr320/AREE-co
   abstract: Harmonized per-study differential-expression evidence from public raw-data
-    reanalyses, translated to M. gigas genes through the OrthoFinder v6 ortholog map,
+    reanalyses, translated to M. gigas genes through the OrthoFinder v9 ortholog map,
     with the candidate scores, cross-study syntheses and evidence cards built from
     it.
 - type: data
