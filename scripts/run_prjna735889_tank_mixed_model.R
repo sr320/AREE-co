@@ -123,16 +123,44 @@ param <- if (threads > 1) SnowParam(threads, "FORK", progressbar = FALSE) else S
 # 1. Primary model: dream ~ gametogenesis + condition + (1 | tank)
 form_primary <- ~ gametogenesis + condition + (1 | tank)
 design_fixed <- model.matrix(~ gametogenesis + condition, data = samples)
+# The fit takes long enough to be worth caching, but a cached fit is only reused when it was
+# built from exactly these counts, samples, library sizes, model and package versions.
+# Without that check a rerun after re-quantifying, editing the design sheet or changing the
+# filter would silently report the previous run's statistics.
+md5_of <- function(object) {
+  path <- tempfile()
+  on.exit(unlink(path))
+  writeBin(serialize(object, NULL, version = 2), path)
+  unname(tools::md5sum(path))
+}
+fit_fingerprint <- list(
+  counts = md5_of(counts_mat),
+  samples = md5_of(samples[, c("sample", "condition", "tank", "gametogenesis")]),
+  lib_size = md5_of(eff_lib),
+  formula = paste(deparse(form_primary), collapse = " "),
+  versions = vapply(
+    c("limma", "variancePartition", "lme4"),
+    function(pkg) as.character(utils::packageVersion(pkg)), character(1)
+  )
+)
 cached_fit_path <- file.path(output_dir, "dream_fit_primary.rds")
+fit_primary <- NULL
 if (file.exists(cached_fit_path)) {
-  cat("Loading cached dream fit:", cached_fit_path, "\n")
-  fit_primary <- readRDS(cached_fit_path)
-} else {
+  cached <- readRDS(cached_fit_path)
+  if (is.list(cached) && identical(cached$fingerprint, fit_fingerprint)) {
+    cat("Loading cached dream fit:", cached_fit_path, "\n")
+    fit_primary <- cached$fit
+  } else {
+    cat("Ignoring cached dream fit built from different inputs:", cached_fit_path, "\n")
+  }
+  rm(cached)
+}
+if (is.null(fit_primary)) {
   t0 <- proc.time()[3]
   vobj_primary <- limma::voom(counts_mat, design_fixed, lib.size = eff_lib)
   fit_primary <- dream(vobj_primary, form_primary, samples, BPPARAM = param, quiet = TRUE)
   fit_primary <- variancePartition::eBayes(fit_primary, robust = TRUE)
-  saveRDS(fit_primary, cached_fit_path)
+  saveRDS(list(fingerprint = fit_fingerprint, fit = fit_primary), cached_fit_path)
   cat(sprintf("Completed primary dream fit in %.1f s\n", proc.time()[3] - t0))
 }
 
