@@ -1,6 +1,7 @@
 import csv
 import gzip
 import hashlib
+import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -285,6 +286,8 @@ def test_deseq2_export_requires_a_named_reference_release():
     result = CliRunner().invoke(app, [
         "export-deseq2-evidence", "--results", "r.tsv", "--gff", "g.gff.gz", "--processed", "p.tsv",
         "--mapping", "m.tsv", "--annotations", "a.tsv", "--sample-comparison", "test_vs_ctrl",
-    ])
-    assert result.exit_code != 0
-    assert "--reference-release" in result.output
+    ], env={"NO_COLOR": "1", "TERM": "dumb", "COLUMNS": "200"})
+    assert result.exit_code == 2  # usage error, raised before any file is read
+    # CI renders the message in colour, which puts escape codes inside the option name.
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
+    assert "reference-release" in plain
