@@ -18,3 +18,5 @@ Primary fit: `~ source + condition`, 12 v 12 libraries (`scripts/run_prjna105075
 - **Not interpretable as a fold change:** GeneID 139523464 (perivitellin-2 67 kDa subunit-like, log2 change -26) is detected in 7 of 12 mussels at 20 °C and none at 25 °C.
 
 Files: `salmon_qc_T1.tsv` (mapping), `sensitivity_T1.txt` (refits), `ancestry.txt` (expressed-SNP distances beside the PRJEB91724 hybrids), `refseq_gene_annotations.tsv`.
+
+Cross-study comparison with the other blue mussel heat record: `reports/analysis/medu_heat_cross_study/` (99.2% of 740 genes significant in both 25 v 20 °C T1 contrasts move the same way).

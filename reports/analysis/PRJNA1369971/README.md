@@ -13,6 +13,7 @@ Primary fit: `~ block + condition`, block = source x time point, 20 v 20 librari
 | Innerpollen T2 | 5 v 5 | 2,072 | 1,020 | 1,052 | 96.1% |
 | Without the three possible hybrids | 18 v 19 | 6,097 | 2,916 | 3,181 | 100% |
 | 25 v 20 °C (secondary arm) | 20 v 21 | 4,584 | 2,183 | 2,401 | 97.4% |
+| 25 v 20 °C at T1 (for the cross-study comparison) | 10 v 11 | 2,131 | 1,145 | 986 | — |
 
 - **Signal:** endoplasmic reticulum chaperones rise (BiP log2 +1.57, SIL1 +1.72) and tubulins, splicing factors and nucleolin fall, as in PRJNA1050756.
 - **Shuffled labels:** 14-51 genes in 30 shuffles within block, against 6,421.
@@ -26,3 +27,5 @@ Primary fit: `~ block + condition`, block = source x time point, 20 v 20 librari
 - **Not interpretable as fold changes:** 18 significant genes with |log2 change| > 8, detected in some mussels and absent from others.
 
 Files: `salmon_qc.tsv` (all 61 libraries), `sensitivity.txt` (interactions, mapping-rate covariate, leave-one-out, shuffles), `ancestry.txt`, `pilot_*.tsv` (1 M read-pair pilot: library checks, design associations, fit checks, top genes), `refseq_gene_annotations.tsv`.
+
+Cross-study comparison with the other blue mussel heat record: `reports/analysis/medu_heat_cross_study/` (99.2% of 740 genes significant in both 25 v 20 °C T1 contrasts move the same way).

@@ -1,0 +1,5 @@
+norway_fit	norway_contrast	shared_genes	spearman	significant_atlantic	significant_norway	significant_both	same_direction	genes_in_test	spearman_mean_log_counts	relabelings	relabelings_at_least_as_correlated	relabeling_spearman_max	balanced_relabelings	balanced_relabeling_spearman_mean	balanced_relabeling_spearman_max
+arm20_T1	T25_vs_T20	24733	0.3075	2370	2081	740	734	2.402e+04	0.3095	2000	0	0.293	1587	0.01162	0.214
+arm20_25_v_20	T25_vs_T20	25511	0.3414	2388	4423	1229	1218								
+primary	T25_vs_T15	25484	0.3559	2387	6186	1466	1460								
+T2	T25_vs_T15	24556	0.3048	2370	3727	956	950								

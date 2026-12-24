@@ -8,6 +8,7 @@
 #   without_hybrids/    primary without the three Austevoll libraries the expressed-SNP check sets apart
 #                       (AUS_15_T2_A3_103, AUS_25_T1_E5_81, AUS_25_T2_C3_127)
 #   arm20_25_v_20/      25 v 20 C, ~ block + condition, 20 v 21 (the contrast of MEDU_HEAT_RNASEQ_PRJNA1050756)
+#   arm20_T1/           25 v 20 C at T1 only, ~ source + condition, 10 v 11 (for scripts/compare_medu_heat_records.py)
 # Run scripts/run_prjna1369971_salmon.sh first.
 set -euo pipefail
 ANALYSIS_ROOT="${1:?usage: run_prjna1369971_deseq2.sh ANALYSIS_ROOT [REFERENCE_DIR]}"
@@ -29,6 +30,7 @@ pick T2 '$c["condition"]!="T20" && $c["time"]=="T2"'
 for block in AUS_T1 AUS_T2 INN_T1 INN_T2; do pick "$block" '$c["condition"]!="T20" && $c["block"]=="'"$block"'"'; done
 grep -vE '^(AUS15T2_A3_103|AUS25T1_E5_81|AUS25T2_C3_127),' "$RESULTS/design_primary.csv" > "$RESULTS/design_without_hybrids.csv"
 pick arm20_25_v_20 '$c["condition"]!="T15"'
+pick arm20_T1 '$c["condition"]!="T15" && $c["time"]=="T1"'
 
 python "$SCRIPT_DIR/summarize_salmon_qc.py" --quant-dir "$ANALYSIS_ROOT/salmon" --design-sheet "$RESULTS/design_all.csv" \
   --output "$RESULTS/salmon_qc.tsv"
@@ -44,4 +46,5 @@ fit T2 T15 10 --covariate=source
 for block in AUS_T1 AUS_T2 INN_T1 INN_T2; do fit "$block" T15 5; done
 fit without_hybrids T15 0 --covariate=block
 fit arm20_25_v_20 T20 0 --covariate=block
+fit arm20_T1 T20 0 --covariate=source
 Rscript "$SCRIPT_DIR/check_prjna1369971_sensitivity.R" "$RESULTS" | tee "$RESULTS/sensitivity.txt"
