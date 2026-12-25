@@ -1,0 +1,56 @@
+study_id: MEDU_HEAT_30C_RNASEQ_PRJNA1050756
+doi: "10.1016/j.marenvres.2025.107356"
+accessions:
+  bioproject: "PRJNA1050756"
+  sra: "SRP477149"
+  pmid: "40694997"
+citation: "Clarke SB, Ignatz EH, Hori TS, Comeau LA, Filgueira R. Turning up the heat: Differential responses of blue mussels (Mytilus edulis) in Atlantic Canada to thermal stress. Mar Environ Res. 2025;211:107356."
+species: "Mytilus edulis"
+strain_population_family: "Two Atlantic Canada sources: Sober Island Pond, Nova Scotia (NS), a 0.9 km2 lagoon with limited ocean exchange (July-August mean 21.3 C, maximum 28.5 C), and St. Peters Bay, Prince Edward Island (PE), a larger inlet used for mussel culture (mean 19.7 C, maximum 24.8 C). Subtidal mussels of 50-65 mm were collected at both from suspended gear in January 2022 and originated from wild spat"
+genome_assembly: "GCF_963676685.1"
+annotation_version: "RS_2025_02"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "Mussels of both sources raised from 20 C to 30 C at 2 C per day, gill sampled on the day all tanks had reached their target temperature (T1; library labels NS30T1, PE30T1)"
+control_condition: "Mussels of both sources kept at the common 20 C holding temperature (tank mean 20.6 C), the lowest temperature of the experiment, gill sampled on the same day (NS20T1, PE20T1). These are the controls of MEDU_HEAT_RNASEQ_PRJNA1050756"
+stressor_class: "temperature"
+exposure:
+  intensity: "30 C against 20 C at T1, close to the lethal temperature (LT50 at 30 C 4.3-4.8 d). The same experiment's 25 v 20 C contrasts are MEDU_HEAT_RNASEQ_PRJNA1050756 (T1) and MEDU_HEAT_34D_RNASEQ_PRJNA1050756 (T2, 34 days)"
+  duration: "The day all tanks reached 30 C after a 2 C per day ramp from 20 C (about five days of warming), so at most a few days above 25 C"
+  timing: "7-8 d at about 5 C, then 2 C per day to 20 C, two weeks held at 20 C with feeding, then 2 C per day to target. Constant temperature, submerged, fed throughout; sampling at about 09:00. No 30 C mussels were left by T2"
+phenotype: "thermal_tolerance"
+phenotype_direction: "NS mussels survived slightly longer than PE mussels at 30 C (LT50 4.8 v 4.3 d), and none were left by T2 (34 days later); about 10% of each source died at 20 C over the experiment. Survival was measured on other mussels in the same tanks, not on the sequenced ones, and the contrast here is the gill response on reaching 30 C, not the difference between sources"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 23
+biological_replication: "23 paired-end gill libraries, 11 at 30 C (NS30T1 6, PE30T1 5) and 12 at 20 C (NS20T1 6, PE20T1 6), one mussel per library. S4 (PE30T1) failed the authors' sequencing quality control and was not deposited. Each temperature had 6 replicate tanks holding both sources and one mussel per source was taken from each tank, so the tank is the independent unit for temperature and most tanks contribute two libraries, one per source. Tank identity per library is not published."
+platform: "Illumina NovaSeq X Plus per SRA, 2 x 101 bp (SRA reports 202 bp per spot); stranded paired-end libraries made at Genome Quebec, kit not stated. The deposited reads are already trimmed: SRA read counts equal the authors' post-Trimmomatic counts"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "The 23 libraries (42.1-74.8 M read pairs each) were fetched one at a time as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.3.4 against GCF_963676685.1 (RS_2025_02) with the genome as decoys (scripts/run_prjna1050756_other_arms.sh); every library is stranded reverse (ISR). The 12 20 C libraries were quantified with Salmon 2.8.0 against an earlier build of the same index for MEDU_HEAT_RNASEQ_PRJNA1050756; the two quantifications agree to within 0.004 percentage points of mapping rate and 2,144 mapped fragments. 20 C libraries map at 55.1-61.2%; 30 C libraries spread more widely, 46.0-72.3% (mean 56.0% against 58.1%, r = -0.19 with the 30 C label). The 30 C response dominates the expression data, so AREE's outlier rule over all 23 libraries flags 9 of the 11 30 C libraries as a group; applied within each temperature it flags none (lowest median VST correlation 0.880 against 0.876 at 20 C and 0.859 against 0.852 at 30 C). An expressed-SNP check (1M read pairs per library, Salmon --writeMappings pileup; scripts/run_prjna1050756_other_arms_ancestry.sh) finds no 30 C library apart from the others (mean distances 0.225-0.254). 30 C libraries cover fewer sites at depth (79,000-106,000 against about 110,000), as expected when expression shifts this much. ~ source + condition (DESeq2 1.50.2 via tximport 1.38.2): 15,501 genes reach FDR < 0.05 (7,251 higher at 30 C, 8,250 lower). 9,583 of them (6,702 significant) translate to M. gigas through the OrthoFinder v9 unique-target map."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1050756"
+    - "https://www.ncbi.nlm.nih.gov/sra?term=SRP477149"
+    - "https://doi.org/10.1016/j.marenvres.2025.107356"
+    - "https://pubmed.ncbi.nlm.nih.gov/40694997/"
+    - "https://doi.org/10.2139/ssrn.5212292"
+    - "https://dal.scholaris.ca/handle/10222/86249"
+  curator: "AREE contributors"
+  curation_date: "2026-12-25"
+limitations:
+  - "Methods were read in Chapter 3 of the first author's open-access thesis (Clarke 2026, Dalhousie University, hdl 10222/86249) and its supplementary table S3.1, not in the paywalled journal article, which may differ in detail."
+  - "30 C is close to lethal: LT50 was 4-5 days, and these mussels were sampled on the day the target was reached. Most tested genes change (15,501 at FDR < 0.05), which is consistent with a near-lethal response but also means the gill may have been failing, so individual effect sizes describe a collapsing as much as a responding tissue."
+  - "The 20 C controls are the same 12 libraries as in MEDU_HEAT_RNASEQ_PRJNA1050756 (shared_control_group), so the two T1 records are not independent; both are in dependence group PRJNA1050756_dalhousie_heat with MEDU_HEAT_34D_RNASEQ_PRJNA1050756."
+  - "Tanks, not mussels, are the replicates of temperature (6 per temperature). The fit pools both sources and so holds two libraries per tank for most tanks; without tank labels that correlation cannot be fitted and its p-values may be too small. Fitted alone, NS (6 v 6) has 11,635 and PE (5 v 6) 11,193 genes at FDR < 0.05; 97.5-97.8% of the genes significant in one source have the same direction in the other, and 8,610 of the 8,629 significant in both agree. A source x temperature interaction reaches FDR < 0.05 for 157 genes."
+  - "With temperature labels shuffled within source (30 shuffles that keep about half of each source's labels) 7-48 genes are significant. Leave-one-out refits give 15,167-15,494 genes and every significant gene keeps its direction; with a mapping-rate covariate 15,645 are significant and 96.3% of the 15,501 stay so."
+  - "Mapping rates of the 30 C libraries range from 46.0% to 72.3%. The spread is not related to the temperature label overall (r = -0.19), but it may reflect how far each mussel had declined."
+  - "The response agrees in direction with the 25 C T1 record but is much larger: across 24,936 genes tested in both, the Spearman correlation of log2 fold changes is 0.41, and 1,749 of the 1,911 genes significant in both have the same direction."
+  - "79 significant genes change by more than 8 log2; the largest, GeneID 139506177 (26.3 log2), is silent in all 12 mussels at 20 C and expressed in 5 of 11 at 30 C. Presence-absence gene variation between individual Mytilus may contribute, and these effect sizes are not fold changes."
+  - "20 C is the lowest temperature tested, not an unstressed control; it is near the summer mean of both sites and the authors suggest PE mussels may already be stressed there."
+  - "Species was checked with 69 SNPs on 96 other mussels per site, not on the sequenced ones: PE pure M. edulis, NS 97.7% M. edulis and 2.3% M. trossulus. No library here stands apart in the expressed-SNP check, but no M. trossulus reference was used, so the check finds odd libraries without identifying species."
+  - "The sources differ in both genetic background and field thermal history, and only two weeks at 20 C were shared, so a source x temperature interaction cannot separate adaptation from acclimatization."

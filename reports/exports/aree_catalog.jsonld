@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 68 real study entries, 5 synthesis strata, and 14 RefSeq reference assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 70 real study entries, 5 synthesis strata, and 14 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -944,6 +944,40 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MEDU_HEAT_30C_RNASEQ_PRJNA1050756.tsv",
+      "identifier": "MEDU_HEAT_30C_RNASEQ_PRJNA1050756",
+      "name": "MEDU_HEAT_30C_RNASEQ_PRJNA1050756 \u2014 Mytilus edulis (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1050756 (temperature; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MEDU_HEAT_30C_RNASEQ_PRJNA1050756.tsv"
+      },
+      "variableMeasured": [
+        "temperature",
+        "thermal_tolerance",
+        "gill"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MEDU_HEAT_34D_RNASEQ_PRJNA1050756.tsv",
+      "identifier": "MEDU_HEAT_34D_RNASEQ_PRJNA1050756",
+      "name": "MEDU_HEAT_34D_RNASEQ_PRJNA1050756 \u2014 Mytilus edulis (temperature)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1050756 (temperature; thermal_tolerance).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MEDU_HEAT_34D_RNASEQ_PRJNA1050756.tsv"
+      },
+      "variableMeasured": [
+        "temperature",
+        "thermal_tolerance",
+        "gill"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/acute_heat_response_gill_meta.tsv",
       "identifier": "acute_heat_response_gill",
       "name": "Synthesis stratum: Acute heat response in gill",
@@ -971,7 +1005,7 @@
       "@id": "https://github.com/sr320/AREE-co/blob/main/data/synthesis/vibrio_challenge_immune_response_meta.tsv",
       "identifier": "vibrio_challenge_immune_response",
       "name": "Synthesis stratum: Acute Vibrio challenge immune response",
-      "description": "REML + shared-control block-GLS cross-study synthesis across 4 contrasts and 2 BioProjects (223 features replicated in every independent group).",
+      "description": "REML + shared-control block-GLS cross-study synthesis across 4 contrasts and 2 BioProjects (224 features replicated in every independent group).",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",

@@ -1,0 +1,57 @@
+study_id: MEDU_HEAT_34D_RNASEQ_PRJNA1050756
+doi: "10.1016/j.marenvres.2025.107356"
+accessions:
+  bioproject: "PRJNA1050756"
+  sra: "SRP477149"
+  pmid: "40694997"
+citation: "Clarke SB, Ignatz EH, Hori TS, Comeau LA, Filgueira R. Turning up the heat: Differential responses of blue mussels (Mytilus edulis) in Atlantic Canada to thermal stress. Mar Environ Res. 2025;211:107356."
+species: "Mytilus edulis"
+strain_population_family: "Two Atlantic Canada sources: Sober Island Pond, Nova Scotia (NS), a 0.9 km2 lagoon with limited ocean exchange (July-August mean 21.3 C, maximum 28.5 C), and St. Peters Bay, Prince Edward Island (PE), a larger inlet used for mussel culture (mean 19.7 C, maximum 24.8 C). Subtidal mussels of 50-65 mm were collected at both from suspended gear in January 2022 and originated from wild spat"
+genome_assembly: "GCF_963676685.1"
+annotation_version: "RS_2025_02"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "Mussels of both sources raised from 20 C to 25 C at 2 C per day (tank mean 25.2 C) and held there, gill sampled 34 days after all tanks had reached their target temperature (T2; library labels NS25T2, PE25T2)"
+control_condition: "Mussels of both sources kept at the common 20 C holding temperature (tank mean 20.6 C), the lowest temperature of the experiment, gill sampled on the same day (NS20T2, PE20T2)"
+stressor_class: "temperature"
+exposure:
+  intensity: "25 C against 20 C at T2. The same experiment's T1 contrast (25 v 20 C on the day of reaching target) is MEDU_HEAT_RNASEQ_PRJNA1050756 and its 30 v 20 C T1 contrast is MEDU_HEAT_30C_RNASEQ_PRJNA1050756"
+  duration: "34 days at 25 C after a 2 C per day ramp from 20 C, chosen as approximately the LT50 of PE mussels at 25 C"
+  timing: "7-8 d at about 5 C, then 2 C per day to 20 C, two weeks held at 20 C with feeding, then 2 C per day to target and 34 days there. Constant temperature, submerged, fed throughout; sampling at about 09:00"
+phenotype: "thermal_tolerance"
+phenotype_direction: "NS mussels survived longer than PE mussels: LT50 71.4 v 44.7 d at 25 C; about 10% of each source died at 20 C over the experiment. By T2 roughly half of the PE mussels at 25 C had died, so the sequenced 25 C mussels are survivors. Survival was measured on other mussels in the same tanks, not on the sequenced ones, and the contrast here is the gill response after 34 days at 25 C, not the difference between sources"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 22
+biological_replication: "22 paired-end gill libraries, 12 at 25 C (NS25T2 6, PE25T2 6) and 10 at 20 C (NS20T2 4, PE20T2 6), one mussel per library. NS20T2_S49 (SRR27164128) was sequenced but is left out (see quality control), and S51 (NS20T2) failed the authors' sequencing quality control and was not deposited. Each temperature had 6 replicate tanks holding both sources and one mussel per source was taken from each tank, so the tank is the independent unit for temperature and most tanks contribute two libraries, one per source. Tank identity per library is not published."
+platform: "Illumina NovaSeq X Plus per SRA, 2 x 101 bp (SRA reports 202 bp per spot); stranded paired-end libraries made at Genome Quebec, kit not stated. The deposited reads are already trimmed: SRA read counts equal the authors' post-Trimmomatic counts"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "The 23 deposited T2 libraries (48.3-66.9 M read pairs each) were fetched one at a time as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.3.4 against GCF_963676685.1 (RS_2025_02) with the genome as decoys (scripts/run_prjna1050756_other_arms.sh); every library is stranded reverse (ISR). The T1 record used Salmon 2.8.0 against an earlier build of the same index; its 12 T1 20 C libraries, quantified again here for the 30 C record, agree to within 0.004 percentage points of mapping rate and 2,144 mapped fragments. 53.6-70.6% of fragments map, higher at 25 C (mean 65.9%) than at 20 C (59.3% without S49). NS20T2_S49, the library the authors flagged for a low pseudoalignment rate (63.1% against 76.4-84.9%), maps at 53.6%, fails AREE's outlier rule (median VST correlation 0.854 against a cut-off of 0.880 over all T2 libraries, and 0.860 against 0.887 within 20 C) and stands apart in an expressed-SNP check (1M read pairs per library, Salmon --writeMappings pileup over target transcripts chosen from these libraries; scripts/run_prjna1050756_other_arms_ancestry.sh): twice the fixed non-reference site rate of the other 45 libraries checked (0.0074 against 0.0023-0.0040), the largest mean distance to them (0.321 against 0.225-0.255) and normal heterozygosity (0.0038). That fits a mussel of another Mytilus lineage, such as the M. trossulus found at 2.3% in the NS source, better than a hybrid; with no M. trossulus reference the species is not identified. It is left out of the fit. The other 22 T2 libraries form one cluster with the T1 libraries. Within 25 C NS25T2_S37 is marginally below the outlier cut-off (0.895 against 0.903) and is kept; without it 3,537 genes are significant and all keep their direction. ~ source + condition (DESeq2 1.50.2 via tximport 1.38.2): 3,525 genes reach FDR < 0.05 (1,588 higher at 25 C, 1,937 lower). 9,564 of them (1,708 significant) translate to M. gigas through the OrthoFinder v9 unique-target map."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1050756"
+    - "https://www.ncbi.nlm.nih.gov/sra?term=SRP477149"
+    - "https://doi.org/10.1016/j.marenvres.2025.107356"
+    - "https://pubmed.ncbi.nlm.nih.gov/40694997/"
+    - "https://doi.org/10.2139/ssrn.5212292"
+    - "https://dal.scholaris.ca/handle/10222/86249"
+  curator: "AREE contributors"
+  curation_date: "2026-12-25"
+limitations:
+  - "Methods were read in Chapter 3 of the first author's open-access thesis (Clarke 2026, Dalhousie University, hdl 10222/86249) and its supplementary table S3.1, not in the paywalled journal article, which may differ in detail."
+  - "Mapping rate is strongly confounded with temperature at T2 (r = 0.81 with the 25 C label, against 0.50 in the T1 record). With it in the model only 523 genes are significant: 9.8% of the 3,525 stay at FDR < 0.05, although 96.4% keep their direction. Ribosomal RNA does not explain it: rRNA takes 0.3-3.7% of reads, more at 25 C, and without it mapping is still about 65% against 58.5%. Higher mapping at 25 C may itself come from the heat response (more reads from well-annotated, highly expressed genes), and an adjustment for a covariate this correlated with temperature removes real signal, so a technical contribution can be neither shown nor excluded. Effect sizes should be read with this in mind."
+  - "T2 at 25 C samples survivors. It was timed to about the LT50 of PE mussels at 25 C, while about 10% died at 20 C over the whole experiment and NS mussels lost fewer. The 25 v 20 C difference, and any source difference in it, can reflect which mussels were still alive as well as the response to temperature."
+  - "Tanks, not mussels, are the replicates of temperature (6 per temperature). The fit pools both sources and so holds two libraries per tank for most tanks; without tank labels that correlation cannot be fitted and its p-values may be too small. Fitted alone, NS (without S49; 6 v 4) has 1,503 and PE (6 v 6) 1,493 genes at FDR < 0.05; 86-87% of the genes significant in one source have the same direction in the other, and 278 of the 280 significant in both agree. The sources shared tanks, so this is not fully independent replication. A source x temperature interaction reaches FDR < 0.05 for 203 genes."
+  - "With temperature labels shuffled within source (30 shuffles that keep about half of each source's labels) 12-83 genes are significant, against 3,525 with the true labels. Leave-one-out refits give 2,905-3,731 genes and every significant gene keeps its direction. This shows that the groups differ, not that tank effects are absent."
+  - "Including NS20T2_S49 gives 3,638 genes (T2_both in the analysis directory). Its exclusion rests on the outlier rule and the expressed-SNP check together; the authors kept it."
+  - "BioSample SAMN38750334 (SRR27164135, library NS25T2_S42) gives St. Peters Bay as its location although its label says NS. The authors' table S3.1 also lists it as NS25T2 and its number falls in that block, so the label is followed. Expressed SNPs do not separate the two sources, so they cannot confirm it; without S42, 3,244 genes are significant and all keep their direction."
+  - "Nine significant genes change by more than 8 log2. They are expressed in some mussels of both groups and absent from others (for example GeneID 139504776, -9.9 log2, in 4 of 10 at 20 C and 2 of 12 at 25 C), as expected from the presence-absence gene variation of Mytilus genomes, so their effect sizes are not fold changes."
+  - "20 C is the lowest temperature tested, not an unstressed control; it is near the summer mean of both sites and the authors suggest PE mussels may already be stressed there, so the 25 C contrast may understate the response to warming."
+  - "The response overlaps the T1 record's but is not the same: across 24,938 genes tested in both, the Spearman correlation of log2 fold changes is 0.30, and 761 of the 767 genes significant in both have the same direction. The T1 and T2 mussels also differ in time in captivity, so the two contrasts must not be pooled."
+  - "Shares the 20 C tanks, laboratory and dependence group (PRJNA1050756_dalhousie_heat) with MEDU_HEAT_RNASEQ_PRJNA1050756 and MEDU_HEAT_30C_RNASEQ_PRJNA1050756. None of its libraries is used by those records, which share their T1 20 C libraries with each other."
+  - "The sources differ in both genetic background and field thermal history, and only two weeks at 20 C were shared, so a source x temperature interaction cannot separate adaptation from acclimatization."

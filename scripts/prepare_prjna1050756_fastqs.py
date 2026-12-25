@@ -76,6 +76,7 @@ def main():
     parser.add_argument("--convert", metavar="RUN", help="stream one verified archive to a FASTQ pair")
     parser.add_argument("--samplesheets", action="store_true", help="write the design sheets")
     parser.add_argument("--list", action="store_true", help="print run and sample name in processing order")
+    parser.add_argument("--runs", help="comma-separated run accessions: limit --fetch to these runs")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--fastq-dump", default="fastq-dump")
@@ -100,7 +101,9 @@ def main():
                                  extra_columns=DESIGN_COLUMNS)
     if args.fetch:
         with ThreadPoolExecutor(max_workers=args.workers) as executor:
-            jobs = [executor.submit(fetch, row, locations[row["run_accession"]], sra_dir) for row in rows]
+            wanted = set(args.runs.split(",")) if args.runs else None
+            jobs = [executor.submit(fetch, row, locations[row["run_accession"]], sra_dir)
+                    for row in rows if wanted is None or row["run_accession"] in wanted]
         failures = [str(job.exception()) for job in jobs if job.exception()]
         if failures:
             print("\n".join(failures), file=sys.stderr)

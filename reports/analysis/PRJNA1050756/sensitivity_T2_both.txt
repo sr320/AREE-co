@@ -1,0 +1,31 @@
+T2_both T25 v T20: 23 libraries, 3638 genes at FDR < 0.05 (1587 up, 2051 down)
+median VST correlation: min 0.854 (NS20T2_S49), cut-off 0.880, outliers: NS20T2_S49
+  within T20: min 0.860 (NS20T2_S49), cut-off 0.887, outliers: NS20T2_S49
+  within T25: min 0.895 (NS25T2_S37), cut-off 0.902, outliers: NS25T2_S37
+source x temperature interaction sig 207 
+mapping rate: 65.9% (T25) v 58.8% (T20); r with T25 label = 0.81
+mapping_rate_covariate	sig=532	of_full_sig: same_dir=0.962 still_sig=0.097
+without_NS20T2_S49	sig=3534	of_full_sig: same_dir=1.000 still_sig=0.856
+without_NS25T2_S37	sig=3504	of_full_sig: same_dir=1.000 still_sig=0.884
+without_PE20T2_S55	sig=3422	of_full_sig: same_dir=1.000 still_sig=0.878
+without_PE25T2_S43	sig=3481	of_full_sig: same_dir=1.000 still_sig=0.879
+without_NS20T2_S50	sig=3448	of_full_sig: same_dir=1.000 still_sig=0.884
+without_NS25T2_S38	sig=3477	of_full_sig: same_dir=1.000 still_sig=0.890
+without_PE20T2_S56	sig=3562	of_full_sig: same_dir=1.000 still_sig=0.902
+without_PE25T2_S44	sig=3090	of_full_sig: same_dir=1.000 still_sig=0.812
+without_NS20T2_S52	sig=3201	of_full_sig: same_dir=1.000 still_sig=0.835
+without_NS25T2_S39	sig=3409	of_full_sig: same_dir=1.000 still_sig=0.879
+without_PE20T2_S57	sig=3743	of_full_sig: same_dir=1.000 still_sig=0.902
+without_PE25T2_S45	sig=3296	of_full_sig: same_dir=1.000 still_sig=0.856
+without_NS20T2_S53	sig=3116	of_full_sig: same_dir=1.000 still_sig=0.818
+without_NS25T2_S40	sig=3405	of_full_sig: same_dir=1.000 still_sig=0.873
+without_PE20T2_S58	sig=3160	of_full_sig: same_dir=1.000 still_sig=0.833
+without_PE25T2_S46	sig=3511	of_full_sig: same_dir=1.000 still_sig=0.892
+without_NS20T2_S54	sig=3626	of_full_sig: same_dir=1.000 still_sig=0.897
+without_NS25T2_S41	sig=3424	of_full_sig: same_dir=1.000 still_sig=0.882
+without_PE20T2_S59	sig=3431	of_full_sig: same_dir=1.000 still_sig=0.870
+without_PE25T2_S47	sig=3329	of_full_sig: same_dir=1.000 still_sig=0.859
+without_NS25T2_S42	sig=3148	of_full_sig: same_dir=1.000 still_sig=0.828
+without_PE20T2_S60	sig=3226	of_full_sig: same_dir=1.000 still_sig=0.839
+without_PE25T2_S48	sig=3688	of_full_sig: same_dir=1.000 still_sig=0.906
+shuffles (30, balanced within source): 3 10 12 13 13 13 14 15 15 16 16 17 17 19 19 20 22 22 23 24 26 27 28 28 28 29 31 31 33 56 
