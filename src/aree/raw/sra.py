@@ -161,3 +161,67 @@ def convert_run(row, sra_dir, output_dir, threads, fastq_dump, fastp, keep_sra):
     if not keep_sra:
         archive.unlink()
     print("converted {}".format(run), flush=True)
+
+
+def fetch_archive(row, location, sra_dir, attempts=8):
+    """Download one ``.sra`` archive, resuming partial files, and name it only once its size and MD5 match."""
+    run = row["run_accession"]
+    target = sra_path(sra_dir, run)
+    if target.exists():
+        print("have {}".format(run), flush=True)
+        return
+    partial = target.with_suffix(".sra.partial")
+    size = int(location["sra_size"])
+    for _ in range(attempts):
+        if not partial.exists() or partial.stat().st_size < size:
+            subprocess.run(
+                ["curl", "-sS", "-f", "-L", "-C", "-", "--speed-limit", "20000", "--speed-time", "90",
+                 "-o", str(partial), location["sra_url"]], check=False)
+        if partial.exists() and partial.stat().st_size >= size:
+            if partial.stat().st_size == size and md5sum(partial) == location["sra_md5"]:
+                partial.rename(target)
+                print("verified {}".format(run), flush=True)
+                return
+            partial.unlink()
+    raise RuntimeError("{}: could not fetch a complete archive".format(run))
+
+
+def convert_single_end_run(row, sra_dir, output_dir, threads, fastq_dump, fastp):
+    """Stream one single-end ``.sra`` archive to gzipped FASTQ, checking the read count against the manifest."""
+    run = row["run_accession"]
+    target = fastq_path(output_dir, run, "1")
+    if target.exists():
+        print("skip {} (already converted)".format(run), flush=True)
+        return
+    archive = sra_path(sra_dir, run)
+    if not archive.exists():
+        raise FileNotFoundError("Missing SRA archive for {}: {}".format(run, archive))
+    # Staged under the real name in a subdirectory: fastp picks gzip output from the .gz suffix.
+    staging = Path(output_dir) / ".staging"
+    staging.mkdir(exist_ok=True)
+    staged = staging / target.name
+    report = staging / "{}.fastp.json".format(run)
+    dump = subprocess.Popen([fastq_dump, "--skip-technical", "--stdout", str(archive)], stdout=subprocess.PIPE)
+    split = subprocess.Popen(
+        [fastp, "--stdin", "--out1", str(staged), "--disable_adapter_trimming", "--disable_quality_filtering",
+         "--disable_length_filtering", "--disable_trim_poly_g", "--compression", "4", "--thread", str(threads),
+         "--json", str(report), "--html", "/dev/null"],
+        stdin=dump.stdout,
+    )
+    dump.stdout.close()
+    split_code, dump_code = split.wait(), dump.wait()
+    try:
+        if dump_code != 0 or split_code != 0:
+            raise RuntimeError("{}: fastq-dump exited {}, fastp exited {}".format(run, dump_code, split_code))
+        with staged.open("rb") as handle:
+            if handle.read(2) != b"\x1f\x8b":
+                raise RuntimeError("{} is not gzip".format(staged))
+        total = json.loads(report.read_text())["summary"]["before_filtering"]["total_reads"]
+        if total != int(row["read_count"]):
+            raise RuntimeError("{}: wrote {} reads, SRA reports {} spots".format(run, total, row["read_count"]))
+    except Exception:
+        discard([staged, report])
+        raise
+    report.unlink()
+    staged.rename(target)
+    print("converted {}".format(run), flush=True)

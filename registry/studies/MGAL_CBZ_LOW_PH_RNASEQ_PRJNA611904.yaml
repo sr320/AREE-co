@@ -1,0 +1,48 @@
+study_id: MGAL_CBZ_LOW_PH_RNASEQ_PRJNA611904
+doi: 10.1016/j.envint.2020.106269
+accessions:
+  bioproject: PRJNA611904
+  sra: SRP252319
+  pmid: '33248345'
+citation: 'Mezzelani M, Nardi A, Bernardini I, Milan M, Peruzza L, d''Errico G, Fattorini D, Gorbi S, Patarnello T, Regoli F. Environmental pharmaceuticals and climate change: The case study of carbamazepine in M. galloprovincialis under ocean acidification scenario. Environ Int. 2021;146:106269.'
+species: Mytilus galloprovincialis
+strain_population_family: Adults of 6.0 +- 0.5 cm shell length from a shellfish farm in an unpolluted area of the central Adriatic Sea, obtained March 2019 and acclimated 10 days in artificial seawater at salinity 35, 13 C and pH 8.10 (Ancona)
+genome_assembly: GCF_965363235.1
+annotation_version: RS_2025_08
+assay_type: rnaseq
+tissue: digestive_gland
+life_stage: adult
+experimental_treatment: 1 ug/L carbamazepine at pH 7.6 (pCO2 about 1,700 uatm) for 28 days in duplicate tanks (library labels CBZ_plusPH_201-205)
+control_condition: Clean artificial seawater at pH 8.10 (pCO2 about 400 uatm) in duplicate tanks for 28 days, sampled at the same time (library labels CTL_171-175)
+stressor_class: multi_stressor_exposure
+exposure:
+  intensity: 1 ug/L carbamazepine and pH 7.6 together, against controls at pH 8.10 without the drug; the single stressors are MGAL_CBZ_RNASEQ_PRJNA611904 and MGAL_LOW_PH_RNASEQ_PRJNA611904
+  duration: 28 days of exposure; RNA was taken at day 28, before the 10-day depuration phase
+  timing: Artificial seawater at 13 C and salinity 35, changed every other day with the drug redosed; mussels fed 12 h before each water change
+phenotype: acidification_tolerance
+phenotype_direction: No organismal phenotype was measured on the sequenced mussels; the paper reports biomarker and histological responses on other mussels of the same groups. AREE records the digestive gland transcriptional response, not a resilience outcome
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 10
+biological_replication: 10 single-end libraries, 5 per group, each RNA from a pool of 5 mussel digestive glands. Each treatment ran in 2 tanks of 57 mussels; which tank each pool came from is not published, so tanks cannot be modelled.
+platform: Illumina HiSeq 4000, single-end 101 bp; stranded reverse (SR) libraries
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'The 10 libraries (7.1-54.6 M reads each) were fetched one at a time as NCBI .sra archives that match NCBI''s size and MD5 and quantified with Salmon 2.3.4 against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_mgal_toxicant_salmon.sh); 0.4-9.6 M fragments map per library. An expressed-SNP check (1M reads per library; scripts/run_mgal_toxicant_genotype.sh) is only partly informative at this depth: no site is covered in all 20 libraries, 118 of 190 pairs share 20 or more sites and differ by 0.170-0.470 (no duplicate RNA), and four libraries share too few sites with any other to be compared. Pools of 5 mussels would in any case average their genotypes. ~ condition (DESeq2 1.50.2 via tximport 1.38.2, scripts/run_mgal_toxicant_deseq2.sh, a design sheet holding only these two groups): 155 genes reach FDR < 0.05 (113 higher with the treatment, 42 lower). AREE''s outlier rule (median VST correlation below the median minus 3 MAD) flags carbamazepine_low_ph_205 over all libraries (lowest median VST correlation 0.744, carbamazepine_low_ph_205, against a cut-off of 0.748); carbamazepine_low_ph_203 within carbamazepine_low_ph (0.776 against 0.786); no library is left out, and the leave-one-out refits below cover them. Sensitivity (scripts/check_mgal_toxicant_sensitivity.R): mapping rate 2.9-20.9% (mean 13.4% treated against 8.3% control; r = 0.45 with the treatment label); with mapping rate as a covariate 18 genes are significant, 9.0% of the 155 stay significant and 100.0% keep their direction; leave-one-out refits give 25-356 genes (fewest without carbamazepine_low_ph_205) and every gene significant in both keeps its direction; 20 label shuffles that swap about half of each group give 20-1 genes (median 410) against 46 with the true labels. 8,466 of the 15,630 genes tested (73 significant) translate to M. gigas through the OrthoFinder v9 unique-target map.'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA611904
+  - https://www.ncbi.nlm.nih.gov/sra?term=SRP252319
+  - https://doi.org/10.1016/j.envint.2020.106269
+  - https://pubmed.ncbi.nlm.nih.gov/33248345/
+  curator: AREE contributors
+  curation_date: '2026-12-26'
+limitations:
+- 'Weak evidence: the 155 significant genes lie within the range of 20 balanced label shuffles (1-410, median 46), so this many genes can arise from group differences unrelated to the treatment; the effect sizes are kept for synthesis, but the gene list alone should not be read as a treatment response.'
+- 'Most reads are mitochondrial rRNA, which is not in the RefSeq transcripts or decoys: only 2.9-41.5% of reads map (0.4-16.3 M per library), so low-expressed genes are poorly measured and depth differs about 40-fold between libraries.'
+- Each treatment had 2 tanks but the tank of each pool is not published, so tanks are not modelled and p-values may be too small.
+- Shares its 5 control pools with the other two records of PRJNA611904 (dependence group PRJNA611904_ancona_carbamazepine_ph); the carbamazepine-at-pH-7.6 against pH-7.6 fit (48 genes) is kept in the analysis directory and not recorded.
+- Mapping rate is higher in the combined group (mean 13.4% against 8.3%); with it as a covariate only 18 genes stay significant (9% of 155), so this contrast is not robust to depth.

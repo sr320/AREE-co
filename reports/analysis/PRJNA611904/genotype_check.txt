@@ -1,0 +1,21 @@
+compare (all-library sites): no sites met min_depth=30 and min_pooled_minor=0.15 across 20 libraries at 0.4-16M mapped reads
+
+68 candidate sites; covered sites per library 7-68
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  25 0.221-0.417 median 0.304
+  between  pairs=  93 0.170-0.470 median 0.317
+  carbamazepine_181: no pair with >= 20 shared sites
+  carbamazepine_182: nearest library low_ph_194 (0.244) is from another group
+  carbamazepine_183: nearest library low_ph_192 (0.230) is from another group
+  carbamazepine_184: nearest library carbamazepine_low_ph_202 (0.247) is from another group
+  carbamazepine_185: nearest library control_175 (0.261) is from another group
+  carbamazepine_low_ph_201: nearest library low_ph_192 (0.208) is from another group
+  carbamazepine_low_ph_202: nearest library carbamazepine_184 (0.247) is from another group
+  carbamazepine_low_ph_205: nearest library low_ph_192 (0.170) is from another group
+  control_171: no pair with >= 20 shared sites
+  control_173: nearest library low_ph_194 (0.209) is from another group
+  control_175: nearest library low_ph_194 (0.237) is from another group
+  low_ph_191: no pair with >= 20 shared sites
+  low_ph_192: nearest library carbamazepine_low_ph_205 (0.170) is from another group
+  low_ph_193: no pair with >= 20 shared sites
+  low_ph_194: nearest library control_173 (0.209) is from another group

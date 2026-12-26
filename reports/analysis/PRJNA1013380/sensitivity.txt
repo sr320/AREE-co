@@ -1,0 +1,56 @@
+ce v ctrl: 10 libraries (5 v 5), design ~condition, 39 genes at FDR < 0.05 (16 up, 23 down)
+median VST correlation: min 0.810 (ce_3), cut-off 0.851, outliers: ce_3
+  within ce: min 0.833 (ce_3), cut-off 0.864, outliers: ce_3
+  within ctrl: min 0.878 (ctrl_2), cut-off 0.848, outliers: none
+mapping rate: 40.6-67.2%, mean 58.4% (ce) v 59.8% (ctrl); r with the ce label = -0.09
+with mapping rate as a covariate: 128 genes, 41.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 25-311 genes (fewest without ctrl_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-234 genes (median 17) against 39 with the true labels
+mbi v ctrl: 10 libraries (5 v 5), design ~condition, 78 genes at FDR < 0.05 (50 up, 28 down)
+median VST correlation: min 0.873 (mbi_5), cut-off 0.862, outliers: none
+  within mbi: min 0.861 (mbi_5), cut-off 0.880, outliers: mbi_5
+  within ctrl: min 0.893 (ctrl_2), cut-off 0.876, outliers: none
+mapping rate: 40.6-67.2%, mean 60.5% (mbi) v 59.8% (ctrl); r with the mbi label = 0.04
+with mapping rate as a covariate: 189 genes, 92.3% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 45-1287 genes (fewest without ctrl_5); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 2-293 genes (median 19) against 78 with the true labels
+mbv v ctrl: 10 libraries (5 v 5), design ~condition, 18 genes at FDR < 0.05 (11 up, 7 down)
+median VST correlation: min 0.868 (mbv_4), cut-off 0.865, outliers: none
+  within mbv: min 0.865 (mbv_4), cut-off 0.874, outliers: mbv_4
+  within ctrl: min 0.891 (ctrl_2), cut-off 0.872, outliers: none
+mapping rate: 40.6-67.2%, mean 55.6% (mbv) v 59.8% (ctrl); r with the mbv label = -0.28
+with mapping rate as a covariate: 57 genes, 83.3% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 4-81 genes (fewest without mbv_5); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 8-435 genes (median 27) against 18 with the true labels
+pcli v ctrl: 10 libraries (5 v 5), design ~condition, 941 genes at FDR < 0.05 (743 up, 198 down)
+median VST correlation: min 0.821 (pcli_5), cut-off 0.851, outliers: pcli_5
+  within pcli: min 0.848 (pcli_5), cut-off 0.860, outliers: pcli_5
+  within ctrl: min 0.879 (ctrl_2), cut-off 0.854, outliers: none
+mapping rate: 40.6-67.2%, mean 56.4% (pcli) v 59.8% (ctrl); r with the pcli label = -0.21
+with mapping rate as a covariate: 1301 genes, 94.7% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 451-1274 genes (fewest without pcli_5); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 5-60 genes (median 13) against 941 with the true labels
+pclv v ctrl: 10 libraries (5 v 5), design ~condition, 207 genes at FDR < 0.05 (72 up, 135 down)
+median VST correlation: min 0.877 (ctrl_2), cut-off 0.883, outliers: ctrl_2
+  within pclv: min 0.894 (pclv_2), cut-off 0.886, outliers: none
+  within ctrl: min 0.883 (ctrl_2), cut-off 0.853, outliers: none
+mapping rate: 40.6-67.2%, mean 62.0% (pclv) v 59.8% (ctrl); r with the pclv label = 0.15
+with mapping rate as a covariate: 219 genes, 86.5% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 118-433 genes (fewest without ctrl_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 13-306 genes (median 37) against 207 with the true labels
+pei v ctrl: 10 libraries (5 v 5), design ~condition, 112 genes at FDR < 0.05 (57 up, 55 down)
+median VST correlation: min 0.870 (ctrl_2), cut-off 0.881, outliers: ctrl_2
+  within pei: min 0.877 (pei_1), cut-off 0.869, outliers: none
+  within ctrl: min 0.885 (ctrl_2), cut-off 0.861, outliers: none
+mapping rate: 40.6-67.2%, mean 63.0% (pei) v 59.8% (ctrl); r with the pei label = 0.22
+with mapping rate as a covariate: 126 genes, 79.5% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 56-273 genes (fewest without pei_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 8-174 genes (median 27) against 112 with the true labels
+pev v ctrl: 10 libraries (5 v 5), design ~condition, 59 genes at FDR < 0.05 (21 up, 38 down)
+median VST correlation: min 0.866 (ctrl_2), cut-off 0.877, outliers: ctrl_2,pev_4
+  within pev: min 0.881 (pev_4), cut-off 0.865, outliers: none
+  within ctrl: min 0.881 (ctrl_2), cut-off 0.853, outliers: none
+mapping rate: 40.6-68.4%, mean 62.3% (pev) v 59.8% (ctrl); r with the pev label = 0.17
+with mapping rate as a covariate: 74 genes, 94.9% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 46-314 genes (fewest without ctrl_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-188 genes (median 29) against 59 with the true labels

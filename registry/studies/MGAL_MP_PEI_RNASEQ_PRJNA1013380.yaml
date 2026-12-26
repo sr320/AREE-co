@@ -1,0 +1,47 @@
+study_id: MGAL_MP_PEI_RNASEQ_PRJNA1013380
+doi: 10.1016/j.jhazmat.2024.133819
+accessions:
+  bioproject: PRJNA1013380
+  sra: SRP458716
+  pmid: '38402680'
+citation: Limonta G, Panti C, Fossi MC, Nardi F, Baini M. Exposure to virgin and marine incubated microparticles of biodegradable and conventional polymers modulates the hepatopancreas transcriptome of Mytilus galloprovincialis. J Hazard Mater. 2024;468:133819.
+species: Mytilus galloprovincialis
+strain_population_family: Adults of 5.82 +- 0.43 cm shell length from a mussel farm in La Spezia, Italy, acclimated 10 days in synthetic seawater (University of Siena)
+genome_assembly: GCF_965363235.1
+annotation_version: RS_2025_08
+assay_type: rnaseq
+tissue: digestive_gland
+life_stage: adult
+experimental_treatment: Microparticles of polyethylene incubated 60 days in the sea before use at 0.1 mg/L (15.4 +- 3.7 particles/L) added with the algal food for 21 days; hepatopancreas sampled at the end of exposure (library labels LIB_PEI1-5)
+control_condition: Mussels fed the algal food alone for 21 days in 5 tanks, sampled at the same time (LIB_CTRL1-5)
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 0.1 mg/L microparticles of additive-free polyethylene incubated 60 days in the sea before use. The experiment's 7 particle groups share these controls (MGAL_MP_*_RNASEQ_PRJNA1013380)
+  duration: 21 days
+  timing: 10 mussels per 10 L aquarium of synthetic seawater, water changed entirely every 3 days before feeding with particles in the algal food
+phenotype: metabolic_resilience
+phenotype_direction: No organismal phenotype was measured on the sequenced mussels; the paper reports biomarker and histological responses on other mussels of the same groups. AREE records the digestive gland transcriptional response, not a resilience outcome
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 10
+biological_replication: 10 paired-end libraries, 5 per group. Each library is RNA pooled from the hepatopancreas of 3 mussels of one tank, and each group had 5 tanks, so the library is the tank and tanks are the replicates.
+platform: Illumina NovaSeq 6000, paired-end 150 bp; Illumina TruSeq Stranded mRNA libraries (stranded reverse, ISR)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'The 10 libraries (11.4-17.1 M read pairs each) were fetched one at a time as NCBI .sra archives that match NCBI''s size and MD5 and quantified with Salmon 2.3.4 against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_mgal_toxicant_salmon.sh); 5.1-11.5 M fragments map per library. Expressed-SNP allele frequencies (1M read pairs per library, Salmon --writeMappings pileup over well-expressed single-isoform transcripts; scripts/run_mgal_toxicant_genotype.sh) show 40 distinct tank pools: at 236 sites covered in every library the closest pair differs by 0.184 in mean allele frequency against 0.037 expected for one RNA sequenced twice. ~ condition (DESeq2 1.50.2 via tximport 1.38.2, scripts/run_mgal_toxicant_deseq2.sh, a design sheet holding only these two groups): 112 genes reach FDR < 0.05 (57 higher with the treatment, 55 lower). AREE''s outlier rule (median VST correlation below the median minus 3 MAD) flags ctrl_2 over all libraries (lowest median VST correlation 0.870, ctrl_2, against a cut-off of 0.881); no library is left out, and the leave-one-out refits below cover them. Sensitivity (scripts/check_mgal_toxicant_sensitivity.R): mapping rate 40.6-67.2% (mean 63.0% treated against 59.8% control; r = 0.22 with the treatment label); with mapping rate as a covariate 126 genes are significant, 79.5% of the 112 stay significant and 100.0% keep their direction; leave-one-out refits give 56-273 genes (fewest without pei_2) and every gene significant in both keeps its direction; 20 label shuffles that swap about half of each group give 20-8 genes (median 174) against 27 with the true labels. 9,565 of the 21,318 genes tested (29 significant) translate to M. gigas through the OrthoFinder v9 unique-target map.'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1013380
+  - https://www.ncbi.nlm.nih.gov/sra?term=SRP458716
+  - https://doi.org/10.1016/j.jhazmat.2024.133819
+  - https://pubmed.ncbi.nlm.nih.gov/38402680/
+  curator: AREE contributors
+  curation_date: '2026-12-26'
+limitations:
+- 'Weak evidence: the 112 significant genes lie within the range of 20 balanced label shuffles (8-174, median 27), so this many genes can arise from group differences unrelated to the treatment; the effect sizes are kept for synthesis, but the gene list alone should not be read as a treatment response.'
+- Shares its 5 control pools with the other six microparticle records of PRJNA1013380 (dependence group PRJNA1013380_siena_microparticles); they must not be pooled as independent.
+- Particle concentration is by mass (0.1 mg/L); particle number, size and surface differ between polymers and between virgin and sea-incubated forms, so polymers are not compared at equal particle number.
+- The authors mapped reads to a de novo hepatopancreas assembly and counted 972 genes changed in at least one group; AREE's RefSeq-based counts follow the same ranking of polymers but differ in number.

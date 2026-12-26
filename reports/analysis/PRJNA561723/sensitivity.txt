@@ -1,0 +1,27 @@
+ampa_d21 v ctrl_d21: 12 libraries (6 v 6), design ~sex + condition, 43 genes at FDR < 0.05 (5 up, 38 down)
+median VST correlation: min 0.815 (ampa_d21_3), cut-off 0.829, outliers: ampa_d21_3
+  within ampa_d21: min 0.820 (ampa_d21_3), cut-off 0.830, outliers: ampa_d21_3
+  within ctrl_d21: min 0.852 (ctrl_d21_4), cut-off 0.860, outliers: ctrl_d21_4
+mapping rate: 46.5-61.1%, mean 54.1% (ampa_d21) v 55.5% (ctrl_d21); r with the ampa_d21 label = -0.18
+with mapping rate as a covariate: 74 genes, 90.7% of the primary significant genes stay significant, 100.0% keep their direction 
+without sex: 47 genes, 34.9% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 18-87 genes (fewest without ampa_d21_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 12-438 genes (median 63) against 43 with the true labels
+gly_d21 v ctrl_d21: 12 libraries (6 v 6), design ~sex + condition, 229 genes at FDR < 0.05 (84 up, 145 down)
+median VST correlation: min 0.841 (gly_d21_3), cut-off 0.834, outliers: none
+  within gly_d21: min 0.845 (gly_d21_6), cut-off 0.820, outliers: none
+  within ctrl_d21: min 0.846 (ctrl_d21_4), cut-off 0.858, outliers: ctrl_d21_4
+mapping rate: 46.5-63.2%, mean 56.2% (gly_d21) v 55.5% (ctrl_d21); r with the gly_d21 label = 0.07
+with mapping rate as a covariate: 227 genes, 73.4% of the primary significant genes stay significant, 100.0% keep their direction 
+without sex: 88 genes, 25.3% of the primary significant genes stay significant, 96.1% keep their direction 
+leave-one-out: 136-335 genes (fewest without gly_d21_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 7-163 genes (median 73) against 229 with the true labels
+mix_d21 v ctrl_d21: 12 libraries (6 v 6), design ~sex + condition, 95 genes at FDR < 0.05 (22 up, 73 down)
+median VST correlation: min 0.849 (mix_d21_4), cut-off 0.835, outliers: none
+  within mix_d21: min 0.847 (mix_d21_4), cut-off 0.829, outliers: none
+  within ctrl_d21: min 0.852 (ctrl_d21_4), cut-off 0.864, outliers: ctrl_d21_4
+mapping rate: 46.5-61.1%, mean 56.1% (mix_d21) v 55.5% (ctrl_d21); r with the mix_d21 label = 0.09
+with mapping rate as a covariate: 89 genes, 72.6% of the primary significant genes stay significant, 100.0% keep their direction 
+without sex: 66 genes, 41.1% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 67-175 genes (fewest without ctrl_d21_6); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 13-260 genes (median 47) against 95 with the true labels

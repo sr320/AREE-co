@@ -1,0 +1,48 @@
+study_id: MGAL_GLYPHOSATE_D21_RNASEQ_PRJNA561723
+doi: 10.1016/j.envres.2019.108984
+accessions:
+  bioproject: PRJNA561723
+  sra: SRP219152
+  pmid: '31830695'
+citation: Iori S, Dalla Rovere G, Ezzat L, Smits M, Ferraresso SS, Babbucci M, Marin MG, Masiero L, Fabrello J, Garro E, Carraro L, Cardazzo B, Patarnello T, Matozzo V, Bargelloni L, Milan M. The effects of glyphosate and AMPA on the mediterranean mussel Mytilus galloprovincialis and its microbiota. Environ Res. 2020;182:108984.
+species: Mytilus galloprovincialis
+strain_population_family: Adults of about 5-6 cm shell length from a licensed bivalve culture area in the Lagoon of Venice, Italy, acclimated one week at salinity 35 and 18 C (experiment of October 2017 at the University of Padova, also reported by Matozzo et al. 2019)
+genome_assembly: GCF_965363235.1
+annotation_version: RS_2025_08
+assay_type: rnaseq
+tissue: digestive_gland
+life_stage: adult
+experimental_treatment: 100 ug/L glyphosate in seawater for 21 days, renewed every two days; digestive gland of 6 mussels sampled at the end of exposure (library labels gly_d21_1-6)
+control_condition: Mussels in the same seawater without added compound for 21 days, sampled at the same time (ctrl_d21_1-6)
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 100 ug/L glyphosate; nominal concentrations, verified analytically in earlier studies of the same design. The other treatments of the experiment are MGAL_AMPA_D21_RNASEQ_PRJNA561723 (AMPA), MGAL_GLYPHOSATE_AMPA_D21_RNASEQ_PRJNA561723 (both)
+  duration: 21 days; the same experiment also sampled each group at 7 days (fits kept in the analysis directory, not recorded)
+  timing: Continuous waterborne exposure at 18 C, salinity 35, fed daily with Isochrysis galbana; water, compound and food renewed every two days
+phenotype: metabolic_resilience
+phenotype_direction: No organismal phenotype was measured on the sequenced mussels; the paper reports biomarker and histological responses on other mussels of the same groups. AREE records the digestive gland transcriptional response, not a resilience outcome
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 12
+biological_replication: '12 single-end digestive gland libraries, 6 exposed and 6 control, one mussel per library. 70 mussels were held per treatment; the tank layout is not reported, so the treatment may be confounded with a single tank. Sex was determined by microscopy: the controls are 1 female and 5 males, the gly group 3 females and 3 males.'
+platform: Illumina HiSeq 4000, single-end 101 bp; Agilent SureSelect strand-specific mRNA libraries (stranded reverse, SR)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'The 12 libraries (13.2-54.1 M reads each) were fetched one at a time as NCBI .sra archives that match NCBI''s size and MD5 and quantified with Salmon 2.3.4 against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_mgal_toxicant_salmon.sh); 7.4-33.0 M fragments map per library. Expressed-SNP allele frequencies (1M reads per library, Salmon --writeMappings pileup over well-expressed single-isoform transcripts; scripts/run_mgal_toxicant_genotype.sh) show 48 distinct mussels: the closest pair of libraries differs by 0.177 in mean allele frequency against 0.031 expected for one RNA sequenced twice. ~ sex + condition (DESeq2 1.50.2 via tximport 1.38.2, scripts/run_mgal_toxicant_deseq2.sh, a design sheet holding only these two groups): 229 genes reach FDR < 0.05 (84 higher with the treatment, 145 lower). AREE''s outlier rule (median VST correlation below the median minus 3 MAD) flags ctrl_d21_4 within ctrl_d21 (0.846 against 0.858); no library is left out, and the leave-one-out refits below cover them. Sensitivity (scripts/check_mgal_toxicant_sensitivity.R): mapping rate 46.5-63.2% (mean 56.2% treated against 55.5% control; r = 0.07 with the treatment label); with mapping rate as a covariate 227 genes are significant, 73.4% of the 229 stay significant and 100.0% keep their direction; without sex in the model 88 genes are significant, 25.3% of the 229 stay significant and 96.1% keep their direction; leave-one-out refits give 136-335 genes (fewest without gly_d21_2) and every gene significant in both keeps its direction; 20 label shuffles that swap about half of each group give 20-7 genes (median 163) against 73 with the true labels. 9,949 of the 23,670 genes tested (55 significant) translate to M. gigas through the OrthoFinder v9 unique-target map.'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA561723
+  - https://www.ncbi.nlm.nih.gov/sra?term=SRP219152
+  - https://doi.org/10.1016/j.envres.2019.108984
+  - https://pubmed.ncbi.nlm.nih.gov/31830695/
+  curator: AREE contributors
+  curation_date: '2026-12-26'
+limitations:
+- The true labels give more significant genes (229) than any of 20 balanced label shuffles (7-163).
+- Sex separates the libraries on the first principal component (digestive gland carries gonad), and the day-21 controls are 5 males and 1 female, so the fit carries sex as a covariate; without it most genes change status (see quality control). ctrl_d21_4, the only female control, fails the outlier rule within the controls and is kept because it is the only one.
+- 'The tank layout is not reported: 70 mussels were held per treatment, possibly in a single tank, so treatment and tank may be confounded.'
+- Shares its 6 controls with the other two day-21 records of PRJNA561723 (dependence group PRJNA561723_padova_glyphosate); the three must not be pooled as independent.
+- The authors' analysis mapped reads to a de novo digestive gland transcriptome; AREE's counts come from the RefSeq gene models, so gene numbers differ from the paper's.

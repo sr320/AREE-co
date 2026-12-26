@@ -865,6 +865,101 @@ references:
     description: BioProject PRJEB91724
 - type: article
   authors:
+  - family-names: Iori
+    given-names: S
+  - family-names: Dalla Rovere
+    given-names: G
+  - family-names: Ezzat
+    given-names: L
+  - family-names: Smits
+    given-names: M
+  - family-names: Ferraresso
+    given-names: SS
+  - family-names: Babbucci
+    given-names: M
+  - family-names: Marin
+    given-names: MG
+  - family-names: Masiero
+    given-names: L
+  - family-names: Fabrello
+    given-names: J
+  - family-names: Garro
+    given-names: E
+  - family-names: Carraro
+    given-names: L
+  - family-names: Cardazzo
+    given-names: B
+  - family-names: Patarnello
+    given-names: T
+  - family-names: Matozzo
+    given-names: V
+  - family-names: Bargelloni
+    given-names: L
+  - family-names: Milan
+    given-names: M
+  title: The effects of glyphosate and AMPA on the mediterranean mussel Mytilus galloprovincialis
+    and its microbiota
+  journal: Environ Res
+  year: 2020
+  doi: 10.1016/j.envres.2019.108984
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA561723
+    description: BioProject PRJNA561723
+- type: article
+  authors:
+  - family-names: Mezzelani
+    given-names: M
+  - family-names: Nardi
+    given-names: A
+  - family-names: Bernardini
+    given-names: I
+  - family-names: Milan
+    given-names: M
+  - family-names: Peruzza
+    given-names: L
+  - family-names: d'Errico
+    given-names: G
+  - family-names: Fattorini
+    given-names: D
+  - family-names: Gorbi
+    given-names: S
+  - family-names: Patarnello
+    given-names: T
+  - family-names: Regoli
+    given-names: F
+  title: 'Environmental pharmaceuticals and climate change: The case study of carbamazepine
+    in M. galloprovincialis under ocean acidification scenario'
+  journal: Environ Int
+  year: 2021
+  doi: 10.1016/j.envint.2020.106269
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA611904
+    description: BioProject PRJNA611904
+- type: article
+  authors:
+  - family-names: Limonta
+    given-names: G
+  - family-names: Panti
+    given-names: C
+  - family-names: Fossi
+    given-names: MC
+  - family-names: Nardi
+    given-names: F
+  - family-names: Baini
+    given-names: M
+  title: Exposure to virgin and marine incubated microparticles of biodegradable and
+    conventional polymers modulates the hepatopancreas transcriptome of Mytilus galloprovincialis
+  journal: J Hazard Mater
+  year: 2024
+  doi: 10.1016/j.jhazmat.2024.133819
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1013380
+    description: BioProject PRJNA1013380
+- type: article
+  authors:
   - family-names: Saco
     given-names: A
   - family-names: Rey-Campos

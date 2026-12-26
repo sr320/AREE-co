@@ -1,0 +1,24 @@
+carbamazepine v control: 10 libraries (5 v 5), design ~condition, 57 genes at FDR < 0.05 (28 up, 29 down)
+median VST correlation: min 0.709 (carbamazepine_183), cut-off 0.678, outliers: none
+  within carbamazepine: min 0.700 (carbamazepine_183), cut-off 0.705, outliers: carbamazepine_183
+  within control: min 0.734 (control_171), cut-off 0.700, outliers: none
+mapping rate: 2.9-28.7%, mean 11.8% (carbamazepine) v 8.3% (control); r with the carbamazepine label = 0.24
+with mapping rate as a covariate: 79 genes, 86.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 14-129 genes (fewest without carbamazepine_182); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-329 genes (median 17) against 57 with the true labels
+carbamazepine_low_ph v control: 10 libraries (5 v 5), design ~condition, 155 genes at FDR < 0.05 (113 up, 42 down)
+median VST correlation: min 0.744 (carbamazepine_low_ph_205), cut-off 0.748, outliers: carbamazepine_low_ph_205
+  within carbamazepine_low_ph: min 0.776 (carbamazepine_low_ph_203), cut-off 0.786, outliers: carbamazepine_low_ph_203
+  within control: min 0.748 (control_171), cut-off 0.713, outliers: none
+mapping rate: 2.9-20.9%, mean 13.4% (carbamazepine_low_ph) v 8.3% (control); r with the carbamazepine_low_ph label = 0.45
+with mapping rate as a covariate: 18 genes, 9.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 25-356 genes (fewest without carbamazepine_low_ph_205); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-410 genes (median 46) against 155 with the true labels
+low_ph v control: 10 libraries (5 v 5), design ~condition, 226 genes at FDR < 0.05 (181 up, 45 down)
+median VST correlation: min 0.677 (low_ph_192), cut-off 0.629, outliers: none
+  within low_ph: min 0.687 (low_ph_192), cut-off 0.686, outliers: none
+  within control: min 0.735 (control_171), cut-off 0.704, outliers: none
+mapping rate: 2.9-41.5%, mean 14.0% (low_ph) v 8.3% (control); r with the low_ph label = 0.27
+with mapping rate as a covariate: 231 genes, 69.9% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 1-347 genes (fewest without low_ph_195); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-190 genes (median 26) against 226 with the true labels
