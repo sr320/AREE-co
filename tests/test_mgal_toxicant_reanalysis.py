@@ -1,8 +1,11 @@
 import csv
+from pathlib import Path
 
+import numpy as np
 import yaml
 
-from scripts.prepare_mgal_toxicant_evidence import ANALYSIS_METHOD, CONTRASTS
+from scripts.check_replicate_genotypes import compare_pairwise
+from scripts.prepare_mgal_toxicant_evidence import ANALYSIS_METHOD, CONTRASTS, TAG_SEQ_METHOD, analysis_method
 from scripts.prepare_mgal_toxicant_fastqs import STUDIES, load_manifest
 
 
@@ -21,11 +24,28 @@ EXPECTED = {
     "MGAL_MP_PCLI_RNASEQ_PRJNA1013380": (10, 20846, 941, 9476),
     "MGAL_MP_PEV_RNASEQ_PRJNA1013380": (10, 21150, 59, 9538),
     "MGAL_MP_PEI_RNASEQ_PRJNA1013380": (10, 21318, 112, 9565),
+    # 3' tag-seq, end of exposure
+    "MGAL_IBUPROFEN_D30_RNASEQ_PRJNA1018856": (10, 12371, 26, 7108),
+    "MGAL_PAROXETINE_D30_RNASEQ_PRJNA1018856": (10, 12440, 27, 7238),
+    "MGAL_IBUPROFEN_PAROXETINE_D30_RNASEQ_PRJNA1018856": (10, 11437, 755, 6755),
+    "MGAL_GEMFIBROZIL_D30_RNASEQ_PRJNA1018482": (8, 10138, 34, 6165),
+    "MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482": (8, 11321, 86, 6649),
+    "MGAL_RAMIPRIL_D30_RNASEQ_PRJNA1018482": (8, 9904, 88, 6200),
+    "MGAL_VENLAFAXINE_D30_RNASEQ_PRJNA1018482": (8, 9846, 41, 5912),
+    "MGAL_FOUR_PHARMA_MIX_D30_RNASEQ_PRJNA1018482": (8, 11432, 79, 6885),
+    "MGAL_CBZ_D14_RNASEQ_PRJNA851736": (10, 14243, 74, 7748),
+    "MGAL_VALSARTAN_D14_RNASEQ_PRJNA851736": (10, 14152, 34, 7539),
+    "MGAL_CBZ_VALSARTAN_D14_RNASEQ_PRJNA851736": (10, 14343, 52, 7650),
 }
+# Fitted but held: expressed SNPs show libraries that are not the mussels their labels say.
+HELD = ("PRJNA1018444", "PRJNA1018470")
 DEPENDENCE = {
     "PRJNA561723": "PRJNA561723_padova_glyphosate",
     "PRJNA611904": "PRJNA611904_ancona_carbamazepine_ph",
     "PRJNA1013380": "PRJNA1013380_siena_microparticles",
+    "PRJNA1018856": "PRJNA1018856_ancona_ibuprofen_paroxetine",
+    "PRJNA1018482": "PRJNA1018482_ancona_four_pharmaceuticals",
+    "PRJNA851736": "PRJNA851736_ancona_carbamazepine_valsartan",
 }
 
 
@@ -76,6 +96,38 @@ def test_records_are_unpooled_and_share_a_dependence_group_per_bioproject():
     assert _record("MGAL_CBZ_LOW_PH_RNASEQ_PRJNA611904")["stressor_class"] == "multi_stressor_exposure"
     assert "cellulose" in _record("MGAL_MP_CE_RNASEQ_PRJNA1013380")["experimental_treatment"]
     assert "sex" in str(CONTRASTS["MGAL_GLYPHOSATE_D21_RNASEQ_PRJNA561723"][2])
+    # Only end-of-exposure tag-seq contrasts are recorded; recovery fits stay in the analysis directories.
+    assert all("end_of_exposure" in flags for flags in (CONTRASTS[s][2] for s in CONTRASTS if "tag_seq_3prime" in CONTRASTS[s][2]))
+    assert "one_tank_per_treatment" in CONTRASTS["MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482"][2]
+
+
+def test_held_projects_have_no_records_but_explain_why():
+    studies = [p.name for p in Path("registry/studies").glob("*.yaml")]
+    for bioproject in HELD:
+        assert not [name for name in studies if bioproject in name]
+        assert not list(Path("data/harmonized").glob("*{}*".format(bioproject)))
+        readme = Path("reports/analysis/{}/README.md".format(bioproject)).read_text()
+        assert "AREE does not record this study" in readme
+        assert Path("reports/analysis/{}/genotype_check.txt".format(bioproject)).exists()
+    assert "cocaine_d28_1: ctl_d28_2 0.061" in Path("reports/analysis/PRJNA1018470/genotype_check.txt").read_text()
+
+
+def test_pairwise_genotypes_list_a_repeated_animal_as_nearest(tmp_path, capsys):
+    rng = np.random.default_rng(0)
+    genotypes = rng.choice([0.0, 0.5, 1.0], size=(4, 200))
+    genotypes[3] = genotypes[0]  # one animal sequenced twice, under another group's label
+    paths = []
+    for name, genotype in zip(["ctl_1", "ctl_2", "trt_1", "trt_2"], genotypes):
+        counts = np.zeros((200, 4), dtype=np.int32)
+        counts[:, 0] = np.round(40 * (1 - genotype))
+        counts[:, 1] = np.round(40 * genotype)
+        path = tmp_path / "{}.npz".format(name)
+        np.savez_compressed(path, tx=counts)
+        paths.append(str(path))
+    compare_pairwise(paths, min_libraries=4, nearest_count=1)
+    out = capsys.readouterr().out
+    assert "ctl_1: nearest library trt_2 (0.000) is from another group" in out
+    assert "  trt_2: ctl_1 0.000 (" in out
 
 
 def test_weak_contrasts_say_so():
@@ -93,7 +145,9 @@ def test_harmonized_counts():
         assert len(rows) == count
         assert {row["sample_comparison"] for row in rows} == {CONTRASTS[study_id][1]}
         assert all(int(row["sample_size"]) == sample_size for row in rows)
-        assert all(row["analysis_method"] == ANALYSIS_METHOD for row in rows)
+        method = TAG_SEQ_METHOD if "tag_seq_3prime" in CONTRASTS[study_id][2] else ANALYSIS_METHOD
+        assert analysis_method(study_id) == method
+        assert all(row["analysis_method"] == method for row in rows)
         significant = [row for row in rows if row["adjusted_p_value"] and float(row["adjusted_p_value"]) < 0.05]
         assert len(significant) == significant_count
         assert len([row for row in rows if row["mapping_confidence"] != "unresolved"]) == mapped_count

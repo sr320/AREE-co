@@ -3,7 +3,7 @@
   "@type": "DataCatalog",
   "@id": "https://github.com/sr320/AREE-co",
   "name": "Aquaculture Resilience Evidence Companion (AREC)",
-  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 83 real study entries, 5 synthesis strata, and 14 RefSeq reference assemblies.",
+  "description": "Curated, provenance-tracked molecular aquaculture resilience evidence catalog covering 94 real study entries, 5 synthesis strata, and 14 RefSeq reference assemblies.",
   "url": "https://sr320.github.io/AREE-co/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": [
@@ -1190,6 +1190,193 @@
         "@type": "DataDownload",
         "encodingFormat": "text/tab-separated-values",
         "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_MP_PEV_RNASEQ_PRJNA1013380.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_CBZ_D14_RNASEQ_PRJNA851736.tsv",
+      "identifier": "MGAL_CBZ_D14_RNASEQ_PRJNA851736",
+      "name": "MGAL_CBZ_D14_RNASEQ_PRJNA851736 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA851736 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_CBZ_D14_RNASEQ_PRJNA851736.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_CBZ_VALSARTAN_D14_RNASEQ_PRJNA851736.tsv",
+      "identifier": "MGAL_CBZ_VALSARTAN_D14_RNASEQ_PRJNA851736",
+      "name": "MGAL_CBZ_VALSARTAN_D14_RNASEQ_PRJNA851736 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA851736 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_CBZ_VALSARTAN_D14_RNASEQ_PRJNA851736.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_FOUR_PHARMA_MIX_D30_RNASEQ_PRJNA1018482.tsv",
+      "identifier": "MGAL_FOUR_PHARMA_MIX_D30_RNASEQ_PRJNA1018482",
+      "name": "MGAL_FOUR_PHARMA_MIX_D30_RNASEQ_PRJNA1018482 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018482 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_FOUR_PHARMA_MIX_D30_RNASEQ_PRJNA1018482.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_GEMFIBROZIL_D30_RNASEQ_PRJNA1018482.tsv",
+      "identifier": "MGAL_GEMFIBROZIL_D30_RNASEQ_PRJNA1018482",
+      "name": "MGAL_GEMFIBROZIL_D30_RNASEQ_PRJNA1018482 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018482 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_GEMFIBROZIL_D30_RNASEQ_PRJNA1018482.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_IBUPROFEN_D30_RNASEQ_PRJNA1018856.tsv",
+      "identifier": "MGAL_IBUPROFEN_D30_RNASEQ_PRJNA1018856",
+      "name": "MGAL_IBUPROFEN_D30_RNASEQ_PRJNA1018856 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018856 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_IBUPROFEN_D30_RNASEQ_PRJNA1018856.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_IBUPROFEN_PAROXETINE_D30_RNASEQ_PRJNA1018856.tsv",
+      "identifier": "MGAL_IBUPROFEN_PAROXETINE_D30_RNASEQ_PRJNA1018856",
+      "name": "MGAL_IBUPROFEN_PAROXETINE_D30_RNASEQ_PRJNA1018856 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018856 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_IBUPROFEN_PAROXETINE_D30_RNASEQ_PRJNA1018856.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482.tsv",
+      "identifier": "MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482",
+      "name": "MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018482 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_PAROXETINE_D30_RNASEQ_PRJNA1018856.tsv",
+      "identifier": "MGAL_PAROXETINE_D30_RNASEQ_PRJNA1018856",
+      "name": "MGAL_PAROXETINE_D30_RNASEQ_PRJNA1018856 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018856 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_PAROXETINE_D30_RNASEQ_PRJNA1018856.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_RAMIPRIL_D30_RNASEQ_PRJNA1018482.tsv",
+      "identifier": "MGAL_RAMIPRIL_D30_RNASEQ_PRJNA1018482",
+      "name": "MGAL_RAMIPRIL_D30_RNASEQ_PRJNA1018482 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018482 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_RAMIPRIL_D30_RNASEQ_PRJNA1018482.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_VALSARTAN_D14_RNASEQ_PRJNA851736.tsv",
+      "identifier": "MGAL_VALSARTAN_D14_RNASEQ_PRJNA851736",
+      "name": "MGAL_VALSARTAN_D14_RNASEQ_PRJNA851736 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA851736 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_VALSARTAN_D14_RNASEQ_PRJNA851736.tsv"
+      },
+      "variableMeasured": [
+        "pollutant_exposure",
+        "metabolic_resilience",
+        "digestive_gland"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/sr320/AREE-co/blob/main/data/harmonized/MGAL_VENLAFAXINE_D30_RNASEQ_PRJNA1018482.tsv",
+      "identifier": "MGAL_VENLAFAXINE_D30_RNASEQ_PRJNA1018482",
+      "name": "MGAL_VENLAFAXINE_D30_RNASEQ_PRJNA1018482 \u2014 Mytilus galloprovincialis (pollutant_exposure)",
+      "description": "Harmonized differential molecular association table for BioProject PRJNA1018482 (pollutant_exposure; metabolic_resilience).",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/tab-separated-values",
+        "contentUrl": "https://github.com/sr320/AREE-co/raw/main/data/harmonized/MGAL_VENLAFAXINE_D30_RNASEQ_PRJNA1018482.tsv"
       },
       "variableMeasured": [
         "pollutant_exposure",

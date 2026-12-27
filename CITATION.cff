@@ -910,6 +910,29 @@ references:
   authors:
   - family-names: Mezzelani
     given-names: M
+  - family-names: Peruzza
+    given-names: L
+  - family-names: d'Errico
+    given-names: G
+  - family-names: Milan
+    given-names: M
+  - family-names: Gorbi
+    given-names: S
+  - family-names: Regoli
+    given-names: F
+  title: 'Mixtures of environmental pharmaceuticals in marine organisms: Mechanistic
+    evidence of carbamazepine and valsartan effects on Mytilus galloprovincialis'
+  journal: Sci Total Environ
+  year: 2023
+  doi: 10.1016/j.scitotenv.2022.160465
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA851736
+    description: BioProject PRJNA851736
+- type: article
+  authors:
+  - family-names: Mezzelani
+    given-names: M
   - family-names: Nardi
     given-names: A
   - family-names: Bernardini
@@ -937,6 +960,82 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA611904
     description: BioProject PRJNA611904
+- type: article
+  authors:
+  - family-names: Bernardini
+    given-names: I
+  - family-names: Mezzelani
+    given-names: M
+  - family-names: Panni
+    given-names: M
+  - family-names: Dalla Rovere
+    given-names: G
+  - family-names: Nardi
+    given-names: A
+  - family-names: El Idrissi
+    given-names: O
+  - family-names: Peruzza
+    given-names: L
+  - family-names: Gorbi
+    given-names: S
+  - family-names: Ferraresso
+    given-names: S
+  - family-names: Bargelloni
+    given-names: L
+  - family-names: Patarnello
+    given-names: T
+  - family-names: Regoli
+    given-names: F
+  - family-names: Milan
+    given-names: M
+  title: Transcriptional modulation in Mediterranean Mussel Mytilus galloprovincialis
+    following exposure to four pharmaceuticals widely distributed in coastal areas
+  journal: Aquat Toxicol
+  year: 2025
+  doi: 10.1016/j.aquatox.2025.107255
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1018482
+    description: BioProject PRJNA1018482
+- type: article
+  authors:
+  - family-names: Mezzelani
+    given-names: M
+  - family-names: El Idrissi
+    given-names: O
+  - family-names: Panni
+    given-names: M
+  - family-names: d'Errico
+    given-names: G
+  - family-names: Nardi
+    given-names: A
+  - family-names: Benedetti
+    given-names: M
+  - family-names: Di Carlo
+    given-names: M
+  - family-names: Fattorini
+    given-names: D
+  - family-names: Ferraresso
+    given-names: S
+  - family-names: Dalla Rovere
+    given-names: G
+  - family-names: Bernardini
+    given-names: I
+  - family-names: Milan
+    given-names: M
+  - family-names: Gorbi
+    given-names: S
+  - family-names: Regoli
+    given-names: F
+  title: Mechanisms of cellular and molecular responses in Mytilus galloprovincialis
+    exposed to human pharmaceuticals ibuprofen, paroxetine and their mixture
+  journal: Environ Res
+  year: 2025
+  doi: 10.1016/j.envres.2025.122239
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1018856
+    description: BioProject PRJNA1018856
 - type: article
   authors:
   - family-names: Limonta

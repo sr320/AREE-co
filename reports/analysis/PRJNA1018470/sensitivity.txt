@@ -1,0 +1,54 @@
+== caffeine_d28
+caffeine_d28 v ctl_d28: 8 libraries (4 v 4), design ~condition, 19 genes at FDR < 0.05 (12 up, 7 down)
+median VST correlation: min 0.810 (ctl_d28_2), cut-off 0.827, outliers: caffeine_d28_4,ctl_d28_1,ctl_d28_2
+  within caffeine_d28: min 0.822 (caffeine_d28_4), cut-off 0.835, outliers: caffeine_d28_4
+  within ctl_d28: min 0.810 (ctl_d28_2), cut-off 0.809, outliers: none
+mapping rate: 23.6-37.8%, mean 28.2% (caffeine_d28) v 28.6% (ctl_d28); r with the caffeine_d28 label = -0.04
+with mapping rate as a covariate: 42 genes, 94.7% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 7-61 genes (fewest without caffeine_d28_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 11-242 genes (median 45) against 19 with the true labels
+== cocaine_d28
+cocaine_d28 v ctl_d28: 8 libraries (4 v 4), design ~condition, 3 genes at FDR < 0.05 (2 up, 1 down)
+median VST correlation: min 0.794 (cocaine_d28_4), cut-off 0.769, outliers: none
+  within cocaine_d28: min 0.785 (cocaine_d28_4), cut-off 0.729, outliers: none
+  within ctl_d28: min 0.800 (ctl_d28_2), cut-off 0.813, outliers: ctl_d28_2
+mapping rate: 21.1-37.8%, mean 28.5% (cocaine_d28) v 28.6% (ctl_d28); r with the cocaine_d28 label = -0.01
+with mapping rate as a covariate: 3 genes, 100.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 2-14 genes (fewest without cocaine_d28_4); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-777 genes (median 31) against 3 with the true labels
+== mix_d28
+mix_d28 v ctl_d28: 8 libraries (4 v 4), design ~condition, 75 genes at FDR < 0.05 (50 up, 25 down)
+median VST correlation: min 0.783 (ctl_d28_2), cut-off 0.759, outliers: none
+  within mix_d28: min 0.808 (mix_d28_2), cut-off 0.805, outliers: none
+  within ctl_d28: min 0.793 (ctl_d28_2), cut-off 0.789, outliers: none
+mapping rate: 23.6-38.5%, mean 34.7% (mix_d28) v 28.6% (ctl_d28); r with the mix_d28 label = 0.54
+with mapping rate as a covariate: 29 genes, 26.7% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 40-581 genes (fewest without mix_d28_4); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 12-229 genes (median 41) against 75 with the true labels
+== caffeine_d42
+caffeine_d42 v ctl_d42: 8 libraries (4 v 4), design ~condition, 133 genes at FDR < 0.05 (33 up, 100 down)
+median VST correlation: min 0.732 (caffeine_d42_4), cut-off 0.779, outliers: caffeine_d42_4
+  within caffeine_d42: min 0.729 (caffeine_d42_4), cut-off 0.805, outliers: caffeine_d42_4
+  within ctl_d42: min 0.824 (ctl_d42_3), cut-off 0.802, outliers: none
+mapping rate: 27.2-41.1%, mean 33.2% (caffeine_d42) v 37.3% (ctl_d42); r with the caffeine_d42 label = -0.37
+with mapping rate as a covariate: 155 genes, 79.7% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 103-154 genes (fewest without ctl_d42_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 19-266 genes (median 31) against 133 with the true labels
+== cocaine_d42
+cocaine_d42 v ctl_d42: 8 libraries (4 v 4), design ~condition, 324 genes at FDR < 0.05 (124 up, 200 down)
+median VST correlation: min 0.825 (cocaine_d42_3), cut-off 0.820, outliers: none
+  within cocaine_d42: min 0.841 (cocaine_d42_1), cut-off 0.830, outliers: none
+  within ctl_d42: min 0.832 (ctl_d42_3), cut-off 0.807, outliers: none
+mapping rate: 28.8-40.7%, mean 32.6% (cocaine_d42) v 37.3% (ctl_d42); r with the cocaine_d42 label = -0.53
+with mapping rate as a covariate: 122 genes, 29.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 146-598 genes (fewest without cocaine_d42_4); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 2-123 genes (median 38) against 324 with the true labels
+== mix_d42
+mix_d42 v ctl_d42: 8 libraries (4 v 4), design ~condition, 499 genes at FDR < 0.05 (155 up, 344 down)
+median VST correlation: min 0.798 (mix_d42_1), cut-off 0.814, outliers: mix_d42_1,mix_d42_4
+  within mix_d42: min 0.809 (mix_d42_4), cut-off 0.799, outliers: none
+  within ctl_d42: min 0.834 (ctl_d42_3), cut-off 0.809, outliers: none
+mapping rate: 23.8-40.7%, mean 27.1% (mix_d42) v 37.3% (ctl_d42); r with the mix_d42 label = -0.82
+with mapping rate as a covariate: 35 genes, 3.6% of the primary significant genes stay significant, 95.8% keep their direction 
+leave-one-out: 228-825 genes (fewest without ctl_d42_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 9-145 genes (median 31) against 499 with the true labels

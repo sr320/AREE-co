@@ -1,0 +1,47 @@
+study_id: MGAL_IBUPROFEN_PAROXETINE_D30_RNASEQ_PRJNA1018856
+doi: 10.1016/j.envres.2025.122239
+accessions:
+  bioproject: PRJNA1018856
+  sra: SRP461934
+  pmid: '40602515'
+citation: Mezzelani M, El Idrissi O, Panni M, d'Errico G, Nardi A, Benedetti M, Di Carlo M, Fattorini D, Ferraresso S, Dalla Rovere G, Bernardini I, Milan M, Gorbi S, Regoli F. Mechanisms of cellular and molecular responses in Mytilus galloprovincialis exposed to human pharmaceuticals ibuprofen, paroxetine and their mixture. Environ Res. 2025;284:122239.
+species: Mytilus galloprovincialis
+strain_population_family: Adults of 5.5 +- 1.0 cm shell length from a shellfish farm in Senigallia (Adriatic Sea), acclimated 7 days in artificial seawater at 18 +- 1 C, salinity 35 and pH 8.20 (Ancona)
+genome_assembly: GCF_965363235.1
+annotation_version: RS_2025_08
+assay_type: rnaseq
+tissue: digestive_gland
+life_stage: adult
+experimental_treatment: 1 ug/L ibuprofen plus 1 ug/L paroxetine in seawater for 30 days in one 17 L tank of 60 mussels; digestive gland pools sampled at the end of exposure
+control_condition: Mussels in seawater with the 0.003% methanol carrier alone in one tank for 30 days, sampled at the same time
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 1 ug/L ibuprofen plus 1 ug/L paroxetine, a representative environmental concentration; the other treatments of the experiment are MGAL_IBUPROFEN_D30_RNASEQ_PRJNA1018856, MGAL_PAROXETINE_D30_RNASEQ_PRJNA1018856
+  duration: 30 days of exposure; the same experiment sampled every group again after 14 days of depuration (fits kept in the analysis directory, not recorded)
+  timing: Continuous waterborne exposure at 18 +- 1 C, salinity 35 and pH 8.20 in aerated artificial seawater
+phenotype: metabolic_resilience
+phenotype_direction: No organismal phenotype was measured on the sequenced mussels; the paper reports bioaccumulation, biomarker or microbiota responses in the same groups. AREE records the transcriptional response, not a resilience outcome
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 10
+biological_replication: 10 single-end QuantSeq libraries, 5 per group, each RNA from a pool of 3 mussel digestive glands. Each treatment ran in a single tank, so the 5 pools of a group share one tank.
+platform: Illumina NovaSeq 6000, single-end 75 bp; Lexogen QuantSeq 3' mRNA-Seq FWD libraries (sense-strand reads near the 3' end, SF)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'The 10 libraries (5.2-7.2 M reads each) were fetched one at a time as NCBI .sra archives that match NCBI''s size and MD5 and quantified with Salmon 2.3.4 --noLengthCorrection against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_mgal_toxicant_salmon.sh); 0.2-3.1 M reads map per library. Expressed-SNP allele frequencies (1M reads per library, compared pairwise on shared sites because tag-seq depth leaves no site covered in every library; scripts/run_mgal_toxicant_genotype.sh and check_replicate_genotypes.py compare --pairwise) show no repeated pool among the day-30 libraries (nearest pairs 0.165 or more, against 0.04-0.10 for one animal sequenced twice); mix_d30_1 and paroxetine_d30_1 are too shallow to compare. Two day-44 pairs, not used here, are one pool each (ctl_d44_1 and ctl_d44_2; ibuprofen_d44_4 and paroxetine_d44_3). ~ condition (DESeq2 1.50.2 via tximport 1.38.2 without a transcript-length offset, --tag-seq=yes; scripts/run_mgal_toxicant_deseq2.sh, a design sheet holding only these two groups): 755 genes reach FDR < 0.05 (190 higher with the treatment, 565 lower). AREE''s outlier rule (median VST correlation below the median minus 3 MAD) flags ctl_d30_3 and mix_d30_1 and mix_d30_4 over all libraries (lowest median VST correlation 0.734, ctl_d30_3, against a cut-off of 0.767); no library is left out, and the leave-one-out refits below cover them. Sensitivity (scripts/check_mgal_toxicant_sensitivity.R): mapping rate 3.5-43.6% (mean 17.7% treated against 25.2% control; r = -0.35 with the treatment label); with mapping rate as a covariate 1763 genes are significant, 96.7% of the 755 stay significant and 100.0% keep their direction; leave-one-out refits give 415-876 genes (fewest without ctl_d30_5) and every gene significant in both keeps its direction; 20 label shuffles that swap about half of each group give 20-0 genes (median 781) against 8 with the true labels. 6,755 of the 11,437 genes tested (499 significant) translate to M. gigas through the OrthoFinder v9 unique-target map.'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1018856
+  - https://www.ncbi.nlm.nih.gov/sra?term=SRP461934
+  - https://doi.org/10.1016/j.envres.2025.122239
+  - https://pubmed.ncbi.nlm.nih.gov/40602515/
+  curator: AREE contributors
+  curation_date: '2026-12-26'
+limitations:
+- 'Weak evidence: the 755 significant genes lie within the range of 20 balanced label shuffles (0-781, median 8), so this many genes can arise from group differences unrelated to the treatment; the effect sizes are kept for synthesis, but the gene list alone should not be read as a treatment response.'
+- 'Each treatment ran in a single tank, so treatment and tank are confounded: any tank difference is read as a treatment effect.'
+- Shares its control libraries with the other records of PRJNA1018856 (dependence group PRJNA1018856_ancona_ibuprofen_paroxetine); they must not be pooled as independent.
+- 3' tag-seq counts reads near transcript 3' ends; genes whose RefSeq 3' end is misplaced or that share a 3' end with a neighbour are undercounted, and only 0.2-4.5 M reads per library map, so low-expressed genes are poorly measured.

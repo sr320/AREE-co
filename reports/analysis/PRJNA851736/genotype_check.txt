@@ -1,0 +1,83 @@
+# scripts/check_replicate_genotypes.py compare --pairwise --min-libraries 10 --nearest 2 (min depth 10, >= 20 shared sites); no site reaches depth 30 in every library at tag-seq depth
+296 candidate sites; covered sites per library 131-205
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  80 0.197-0.387 median 0.290
+  between  pairs= 700 0.172-0.410 median 0.289
+  carbamazepine_d14_71: nearest library carbamazepine_d28_111 (0.172) is from another group
+  carbamazepine_d14_72: nearest library mix_d14_92 (0.238) is from another group
+  carbamazepine_d14_73: nearest library mix_d14_93 (0.208) is from another group
+  carbamazepine_d14_74: nearest library mix_d14_91 (0.274) is from another group
+  carbamazepine_d14_75: nearest library valsartan_d14_81 (0.256) is from another group
+  carbamazepine_d28_111: nearest library carbamazepine_d14_71 (0.172) is from another group
+  carbamazepine_d28_112: nearest library mix_d14_94 (0.218) is from another group
+  carbamazepine_d28_113: nearest library valsartan_d28_121 (0.282) is from another group
+  carbamazepine_d28_114: nearest library mix_d14_94 (0.250) is from another group
+  carbamazepine_d28_115: nearest library carbamazepine_d14_73 (0.220) is from another group
+  ctl_d14_61: nearest library valsartan_d28_121 (0.224) is from another group
+  ctl_d14_62: nearest library carbamazepine_d14_71 (0.251) is from another group
+  ctl_d14_63: nearest library valsartan_d14_83 (0.206) is from another group
+  ctl_d14_64: nearest library mix_d14_93 (0.231) is from another group
+  ctl_d14_65: nearest library mix_d14_94 (0.198) is from another group
+  ctl_d28_101: nearest library carbamazepine_d14_72 (0.254) is from another group
+  ctl_d28_102: nearest library carbamazepine_d28_111 (0.234) is from another group
+  ctl_d28_104: nearest library mix_d14_92 (0.200) is from another group
+  ctl_d28_105: nearest library ctl_d14_65 (0.221) is from another group
+  mix_d14_91: nearest library mix_d28_135 (0.197) is from another group
+  mix_d14_93: nearest library carbamazepine_d14_73 (0.208) is from another group
+  mix_d14_95: nearest library valsartan_d14_82 (0.253) is from another group
+  mix_d28_131: nearest library valsartan_d28_121 (0.287) is from another group
+  mix_d28_132: nearest library mix_d14_92 (0.250) is from another group
+  mix_d28_133: nearest library carbamazepine_d28_115 (0.268) is from another group
+  mix_d28_134: nearest library valsartan_d14_82 (0.254) is from another group
+  mix_d28_135: nearest library mix_d14_91 (0.197) is from another group
+  valsartan_d14_81: nearest library mix_d14_91 (0.236) is from another group
+  valsartan_d14_82: nearest library valsartan_d28_124 (0.241) is from another group
+  valsartan_d14_83: nearest library ctl_d14_63 (0.206) is from another group
+  valsartan_d14_84: nearest library mix_d14_91 (0.204) is from another group
+  valsartan_d14_85: nearest library mix_d14_92 (0.232) is from another group
+  valsartan_d28_121: nearest library mix_d14_92 (0.222) is from another group
+  valsartan_d28_122: nearest library ctl_d14_64 (0.304) is from another group
+  valsartan_d28_123: nearest library mix_d14_94 (0.240) is from another group
+  valsartan_d28_124: nearest library valsartan_d14_82 (0.241) is from another group
+  valsartan_d28_125: nearest library mix_d14_94 (0.236) is from another group
+nearest 2 libraries (distance, shared sites):
+  carbamazepine_d14_71: carbamazepine_d28_111 0.172 (108) mix_d14_92 0.227 (95)
+  carbamazepine_d14_72: mix_d14_92 0.238 (120) carbamazepine_d28_115 0.241 (121)
+  carbamazepine_d14_73: mix_d14_93 0.208 (121) carbamazepine_d28_115 0.220 (121)
+  carbamazepine_d14_74: mix_d14_91 0.274 (119) ctl_d14_65 0.285 (116)
+  carbamazepine_d14_75: valsartan_d14_81 0.256 (157) carbamazepine_d28_111 0.262 (151)
+  carbamazepine_d28_111: carbamazepine_d14_71 0.172 (108) mix_d14_92 0.216 (130)
+  carbamazepine_d28_112: mix_d14_94 0.218 (140) valsartan_d28_121 0.222 (127)
+  carbamazepine_d28_113: valsartan_d28_121 0.282 (130) mix_d14_92 0.283 (125)
+  carbamazepine_d28_114: mix_d14_94 0.250 (144) mix_d14_91 0.250 (121)
+  carbamazepine_d28_115: carbamazepine_d14_73 0.220 (121) carbamazepine_d14_71 0.230 (90)
+  ctl_d14_61: valsartan_d28_121 0.224 (127) mix_d14_91 0.268 (98)
+  ctl_d14_62: carbamazepine_d14_71 0.251 (84) mix_d14_93 0.255 (100)
+  ctl_d14_63: valsartan_d14_83 0.206 (130) ctl_d14_65 0.230 (128)
+  ctl_d14_64: mix_d14_93 0.231 (128) valsartan_d28_121 0.237 (125)
+  ctl_d14_65: mix_d14_94 0.198 (140) mix_d14_91 0.206 (111)
+  ctl_d28_101: carbamazepine_d14_72 0.254 (123) mix_d14_91 0.262 (111)
+  ctl_d28_102: carbamazepine_d28_111 0.234 (144) mix_d14_91 0.239 (116)
+  ctl_d28_103: ctl_d28_104 0.205 (150) mix_d14_92 0.219 (147)
+  ctl_d28_104: mix_d14_92 0.200 (125) ctl_d28_103 0.205 (150)
+  ctl_d28_105: ctl_d14_65 0.221 (109) mix_d14_94 0.229 (128)
+  mix_d14_91: mix_d28_135 0.197 (113) valsartan_d14_84 0.204 (110)
+  mix_d14_92: mix_d14_94 0.197 (136) ctl_d28_104 0.200 (125)
+  mix_d14_93: carbamazepine_d14_73 0.208 (121) mix_d28_135 0.219 (114)
+  mix_d14_94: mix_d14_92 0.197 (136) ctl_d14_65 0.198 (140)
+  mix_d14_95: valsartan_d14_82 0.253 (127) valsartan_d28_124 0.258 (140)
+  mix_d28_131: valsartan_d28_121 0.287 (136) mix_d14_93 0.300 (120)
+  mix_d28_132: mix_d14_92 0.250 (106) carbamazepine_d28_112 0.254 (114)
+  mix_d28_133: carbamazepine_d28_115 0.268 (136) ctl_d28_104 0.274 (138)
+  mix_d28_134: valsartan_d14_82 0.254 (106) carbamazepine_d28_111 0.256 (121)
+  mix_d28_135: mix_d14_91 0.197 (113) ctl_d28_104 0.218 (131)
+  valsartan_d14_81: mix_d14_91 0.236 (126) ctl_d14_65 0.240 (139)
+  valsartan_d14_82: valsartan_d28_124 0.241 (117) ctl_d28_105 0.253 (114)
+  valsartan_d14_83: ctl_d14_63 0.206 (130) valsartan_d28_121 0.231 (135)
+  valsartan_d14_84: mix_d14_91 0.204 (110) mix_d14_92 0.229 (126)
+  valsartan_d14_85: mix_d14_92 0.232 (123) carbamazepine_d14_73 0.246 (119)
+  valsartan_d28_121: mix_d14_92 0.222 (128) carbamazepine_d28_112 0.222 (127)
+  valsartan_d28_122: ctl_d14_64 0.304 (154) mix_d28_135 0.309 (126)
+  valsartan_d28_123: mix_d14_94 0.240 (151) mix_d14_93 0.244 (130)
+  valsartan_d28_124: valsartan_d14_82 0.241 (117) mix_d14_92 0.243 (127)
+  valsartan_d28_125: mix_d14_94 0.236 (138) mix_d28_135 0.238 (121)

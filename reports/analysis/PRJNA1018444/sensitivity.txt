@@ -1,0 +1,54 @@
+== vpm_dg
+vpm_dg v ctl_dg: 8 libraries (4 v 4), design ~condition, 143 genes at FDR < 0.05 (94 up, 49 down)
+median VST correlation: min 0.825 (ctl_dg_4), cut-off 0.810, outliers: none
+  within vpm_dg: min 0.831 (vpm_dg_4), cut-off 0.841, outliers: vpm_dg_4
+  within ctl_dg: min 0.825 (ctl_dg_4), cut-off 0.827, outliers: ctl_dg_4
+mapping rate: 21.5-35.2%, mean 27.3% (vpm_dg) v 27.5% (ctl_dg); r with the vpm_dg label = -0.02
+with mapping rate as a covariate: 192 genes, 83.9% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 61-244 genes (fewest without vpm_dg_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-39 genes (median 1) against 143 with the true labels
+== epm_dg
+epm_dg v ctl_dg: 8 libraries (4 v 4), design ~condition, 31 genes at FDR < 0.05 (15 up, 16 down)
+median VST correlation: min 0.801 (epm_dg_3), cut-off 0.802, outliers: epm_dg_3
+  within epm_dg: min 0.816 (epm_dg_3), cut-off 0.803, outliers: none
+  within ctl_dg: min 0.814 (ctl_dg_4), cut-off 0.821, outliers: ctl_dg_4
+mapping rate: 17.7-42.0%, mean 28.4% (epm_dg) v 27.5% (ctl_dg); r with the epm_dg label = 0.06
+with mapping rate as a covariate: 36 genes, 77.4% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 22-41 genes (fewest without epm_dg_3); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 4-292 genes (median 18) against 31 with the true labels
+== rtr_dg
+rtr_dg v ctl_dg: 8 libraries (4 v 4), design ~condition, 98 genes at FDR < 0.05 (28 up, 70 down)
+median VST correlation: min 0.818 (rtr_dg_4), cut-off 0.804, outliers: none
+  within rtr_dg: min 0.813 (rtr_dg_3), cut-off 0.824, outliers: rtr_dg_3
+  within ctl_dg: min 0.828 (ctl_dg_4), cut-off 0.830, outliers: ctl_dg_4
+mapping rate: 20.4-37.8%, mean 29.1% (rtr_dg) v 27.5% (ctl_dg); r with the rtr_dg label = 0.14
+with mapping rate as a covariate: 95 genes, 76.5% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 54-114 genes (fewest without ctl_dg_3); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 8-315 genes (median 27) against 98 with the true labels
+== vpm_gi
+vpm_gi v ctl_gi: 8 libraries (4 v 4), design ~condition, 30 genes at FDR < 0.05 (16 up, 14 down)
+median VST correlation: min 0.720 (ctl_gi_2), cut-off 0.791, outliers: ctl_gi_2
+  within vpm_gi: min 0.814 (vpm_gi_1), cut-off 0.812, outliers: none
+  within ctl_gi: min 0.715 (ctl_gi_2), cut-off 0.796, outliers: ctl_gi_2
+mapping rate: 32.2-42.2%, mean 40.7% (vpm_gi) v 38.1% (ctl_gi); r with the vpm_gi label = 0.42
+with mapping rate as a covariate: 23 genes, 40.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 15-43 genes (fewest without ctl_gi_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 16-68 genes (median 33) against 30 with the true labels
+== epm_gi
+epm_gi v ctl_gi: 8 libraries (4 v 4), design ~condition, 24 genes at FDR < 0.05 (8 up, 16 down)
+median VST correlation: min 0.595 (epm_gi_4), cut-off 0.751, outliers: ctl_gi_2,epm_gi_4
+  within epm_gi: min 0.614 (epm_gi_4), cut-off 0.791, outliers: epm_gi_4
+  within ctl_gi: min 0.703 (ctl_gi_2), cut-off 0.794, outliers: ctl_gi_2
+mapping rate: 29.1-42.2%, mean 35.9% (epm_gi) v 38.1% (ctl_gi); r with the epm_gi label = -0.27
+with mapping rate as a covariate: 30 genes, 70.8% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 19-55 genes (fewest without ctl_gi_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 16-60 genes (median 28) against 24 with the true labels
+== rtr_gi
+rtr_gi v ctl_gi: 8 libraries (4 v 4), design ~condition, 50 genes at FDR < 0.05 (33 up, 17 down)
+median VST correlation: min 0.748 (ctl_gi_2), cut-off 0.840, outliers: ctl_gi_2
+  within rtr_gi: min 0.851 (rtr_gi_4), cut-off 0.850, outliers: none
+  within ctl_gi: min 0.748 (ctl_gi_2), cut-off 0.827, outliers: ctl_gi_2
+mapping rate: 32.2-42.2%, mean 40.1% (rtr_gi) v 38.1% (ctl_gi); r with the rtr_gi label = 0.32
+with mapping rate as a covariate: 50 genes, 62.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 47-57 genes (fewest without ctl_gi_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 18-51 genes (median 30) against 50 with the true labels

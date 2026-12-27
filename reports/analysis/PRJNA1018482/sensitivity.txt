@@ -1,0 +1,90 @@
+== gemfibrozil_d30
+gemfibrozil_d30 v ctl_d30: 8 libraries (4 v 4), design ~condition, 34 genes at FDR < 0.05 (8 up, 26 down)
+median VST correlation: min 0.765 (gemfibrozil_d30_3), cut-off 0.726, outliers: none
+  within gemfibrozil_d30: min 0.779 (gemfibrozil_d30_2), cut-off 0.784, outliers: gemfibrozil_d30_2
+  within ctl_d30: min 0.730 (ctl_d30_3), cut-off 0.693, outliers: none
+mapping rate: 5.7-32.0%, mean 21.9% (gemfibrozil_d30) v 19.6% (ctl_d30); r with the gemfibrozil_d30 label = 0.13
+with mapping rate as a covariate: 47 genes, 85.3% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 18-57 genes (fewest without gemfibrozil_d30_3); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-21 genes (median 8) against 34 with the true labels
+== metformin_d30
+metformin_d30 v ctl_d30: 8 libraries (4 v 4), design ~condition, 86 genes at FDR < 0.05 (53 up, 33 down)
+median VST correlation: min 0.712 (ctl_d30_1), cut-off 0.702, outliers: none
+  within metformin_d30: min 0.756 (metformin_d30_1), cut-off 0.835, outliers: metformin_d30_1
+  within ctl_d30: min 0.749 (ctl_d30_3), cut-off 0.710, outliers: none
+mapping rate: 5.7-38.7%, mean 31.1% (metformin_d30) v 19.6% (ctl_d30); r with the metformin_d30 label = 0.55
+with mapping rate as a covariate: 86 genes, 50.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 47-231 genes (fewest without metformin_d30_4); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-33 genes (median 12) against 86 with the true labels
+== mix_d30
+mix_d30 v ctl_d30: 8 libraries (4 v 4), design ~condition, 79 genes at FDR < 0.05 (39 up, 40 down)
+median VST correlation: min 0.717 (mix_d30_2), cut-off 0.688, outliers: none
+  within mix_d30: min 0.724 (mix_d30_2), cut-off 0.731, outliers: mix_d30_2
+  within ctl_d30: min 0.749 (ctl_d30_3), cut-off 0.729, outliers: none
+mapping rate: 5.7-32.4%, mean 30.8% (mix_d30) v 19.6% (ctl_d30); r with the mix_d30 label = 0.59
+with mapping rate as a covariate: 114 genes, 46.8% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 24-193 genes (fewest without ctl_d30_4); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-219 genes (median 11) against 79 with the true labels
+== ramipril_d30
+ramipril_d30 v ctl_d30: 8 libraries (4 v 4), design ~condition, 88 genes at FDR < 0.05 (50 up, 38 down)
+median VST correlation: min 0.656 (ramipril_d30_4), cut-off 0.675, outliers: ramipril_d30_4
+  within ramipril_d30: min 0.704 (ramipril_d30_4), cut-off 0.720, outliers: ramipril_d30_4
+  within ctl_d30: min 0.735 (ctl_d30_3), cut-off 0.696, outliers: none
+mapping rate: 5.7-32.0%, mean 20.4% (ramipril_d30) v 19.6% (ctl_d30); r with the ramipril_d30 label = 0.05
+with mapping rate as a covariate: 153 genes, 96.6% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 25-230 genes (fewest without ctl_d30_4); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 3-283 genes (median 19) against 88 with the true labels
+== venlafaxine_d30
+venlafaxine_d30 v ctl_d30: 8 libraries (4 v 4), design ~condition, 41 genes at FDR < 0.05 (29 up, 12 down)
+median VST correlation: min 0.741 (ctl_d30_1), cut-off 0.733, outliers: none
+  within venlafaxine_d30: min 0.744 (venlafaxine_d30_4), cut-off 0.771, outliers: venlafaxine_d30_4
+  within ctl_d30: min 0.740 (ctl_d30_3), cut-off 0.707, outliers: none
+mapping rate: 5.7-32.4%, mean 23.0% (venlafaxine_d30) v 19.6% (ctl_d30); r with the venlafaxine_d30 label = 0.17
+with mapping rate as a covariate: 98 genes, 87.8% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 27-87 genes (fewest without venlafaxine_d30_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 6-46 genes (median 15) against 41 with the true labels
+== gemfibrozil_d44
+gemfibrozil_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 119 genes at FDR < 0.05 (57 up, 62 down)
+median VST correlation: min 0.791 (gemfibrozil_d44_6), cut-off 0.809, outliers: gemfibrozil_d44_6
+  within gemfibrozil_d44: min 0.793 (gemfibrozil_d44_6), cut-off 0.813, outliers: gemfibrozil_d44_6
+  within ctl_d44: min 0.823 (ctl_d44_7), cut-off 0.823, outliers: none
+mapping rate: 22.0-37.5%, mean 30.7% (gemfibrozil_d44) v 27.9% (ctl_d44); r with the gemfibrozil_d44 label = 0.30
+with mapping rate as a covariate: 138 genes, 78.2% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 98-153 genes (fewest without gemfibrozil_d44_10); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 3-31 genes (median 17) against 119 with the true labels
+== metformin_d44
+metformin_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 497 genes at FDR < 0.05 (126 up, 371 down)
+median VST correlation: min 0.765 (metformin_d44_10), cut-off 0.746, outliers: none
+  within metformin_d44: min 0.779 (metformin_d44_7), cut-off 0.754, outliers: none
+  within ctl_d44: min 0.804 (ctl_d44_7), cut-off 0.804, outliers: ctl_d44_7
+mapping rate: 10.7-33.3%, mean 19.8% (metformin_d44) v 27.9% (ctl_d44); r with the metformin_d44 label = -0.65
+with mapping rate as a covariate: 48 genes, 7.6% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 233-1193 genes (fewest without ctl_d44_9); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-116 genes (median 17) against 497 with the true labels
+== mix_d44
+mix_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 101 genes at FDR < 0.05 (36 up, 65 down)
+median VST correlation: min 0.717 (mix_d44_9), cut-off 0.806, outliers: mix_d44_6,mix_d44_9,mix_d44_10
+  within mix_d44: min 0.721 (mix_d44_9), cut-off 0.619, outliers: none
+  within ctl_d44: min 0.819 (ctl_d44_7), cut-off 0.813, outliers: none
+mapping rate: 22.0-33.3%, mean 27.5% (mix_d44) v 27.9% (ctl_d44); r with the mix_d44 label = -0.06
+with mapping rate as a covariate: 98 genes, 84.2% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 57-180 genes (fewest without mix_d44_7); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 8-119 genes (median 28) against 101 with the true labels
+== ramipril_d44
+ramipril_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 112 genes at FDR < 0.05 (28 up, 84 down)
+median VST correlation: min 0.804 (ramipril_d44_10), cut-off 0.786, outliers: none
+  within ramipril_d44: min 0.803 (ramipril_d44_10), cut-off 0.793, outliers: none
+  within ctl_d44: min 0.809 (ctl_d44_7), cut-off 0.809, outliers: ctl_d44_7
+mapping rate: 17.5-35.4%, mean 24.3% (ramipril_d44) v 27.9% (ctl_d44); r with the ramipril_d44 label = -0.33
+with mapping rate as a covariate: 107 genes, 68.8% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 63-211 genes (fewest without ramipril_d44_9); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-99 genes (median 3) against 112 with the true labels
+== venlafaxine_d44
+venlafaxine_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 1083 genes at FDR < 0.05 (587 up, 496 down)
+median VST correlation: min 0.753 (venlafaxine_d44_6), cut-off 0.711, outliers: none
+  within venlafaxine_d44: min 0.769 (venlafaxine_d44_9), cut-off 0.775, outliers: venlafaxine_d44_9
+  within ctl_d44: min 0.804 (ctl_d44_7), cut-off 0.815, outliers: ctl_d44_7
+mapping rate: 10.1-33.3%, mean 18.0% (venlafaxine_d44) v 27.9% (ctl_d44); r with the venlafaxine_d44 label = -0.73
+with mapping rate as a covariate: 176 genes, 9.7% of the primary significant genes stay significant, 99.6% keep their direction 
+leave-one-out: 561-1480 genes (fewest without ctl_d44_9); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 3-58 genes (median 10) against 1083 with the true labels

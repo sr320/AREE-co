@@ -1,0 +1,68 @@
+# scripts/check_replicate_genotypes.py compare --pairwise --min-libraries 8 --nearest 3 (min depth 10, >= 20 shared sites)
+253 candidate sites; covered sites per library 73-166
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  48 0.053-0.495 median 0.323
+  between  pairs= 448 0.037-0.566 median 0.328
+  ctl_dg_1: nearest library ctl_gi_1 (0.051) is from another group
+  ctl_dg_2: nearest library ctl_gi_2 (0.103) is from another group
+  ctl_dg_3: nearest library ctl_gi_3 (0.067) is from another group
+  ctl_dg_4: nearest library ctl_gi_4 (0.051) is from another group
+  ctl_gi_1: nearest library ctl_dg_1 (0.051) is from another group
+  ctl_gi_2: nearest library ctl_dg_2 (0.103) is from another group
+  ctl_gi_3: nearest library ctl_dg_3 (0.067) is from another group
+  ctl_gi_4: nearest library ctl_dg_4 (0.051) is from another group
+  epm_dg_1: nearest library epm_gi_2 (0.053) is from another group
+  epm_dg_2: nearest library epm_gi_1 (0.037) is from another group
+  epm_dg_3: nearest library epm_gi_3 (0.054) is from another group
+  epm_dg_4: nearest library vpm_gi_3 (0.044) is from another group
+  epm_gi_1: nearest library epm_dg_2 (0.037) is from another group
+  epm_gi_2: nearest library epm_dg_1 (0.053) is from another group
+  epm_gi_3: nearest library epm_dg_3 (0.054) is from another group
+  epm_gi_4: nearest library vpm_dg_3 (0.175) is from another group
+  rtr_dg_1: nearest library vpm_gi_2 (0.062) is from another group
+  rtr_dg_2: nearest library rtr_gi_1 (0.062) is from another group
+  rtr_dg_3: nearest library rtr_gi_3 (0.040) is from another group
+  rtr_dg_4: nearest library rtr_gi_4 (0.051) is from another group
+  rtr_gi_1: nearest library rtr_dg_2 (0.062) is from another group
+  rtr_gi_2: nearest library vpm_gi_3 (0.328) is from another group
+  rtr_gi_3: nearest library rtr_dg_3 (0.040) is from another group
+  rtr_gi_4: nearest library rtr_dg_4 (0.051) is from another group
+  vpm_dg_3: nearest library epm_gi_4 (0.175) is from another group
+  vpm_dg_4: nearest library vpm_gi_4 (0.055) is from another group
+  vpm_gi_1: nearest library vpm_dg_2 (0.053) is from another group
+  vpm_gi_2: nearest library rtr_dg_1 (0.062) is from another group
+  vpm_gi_3: nearest library epm_dg_4 (0.044) is from another group
+  vpm_gi_4: nearest library vpm_dg_4 (0.055) is from another group
+nearest 3 libraries (distance, shared sites):
+  ctl_dg_1: ctl_gi_1 0.051 (72) rtr_dg_1 0.225 (79) vpm_gi_1 0.265 (64)
+  ctl_dg_2: ctl_gi_2 0.103 (51) ctl_dg_3 0.275 (64) ctl_gi_3 0.280 (54)
+  ctl_dg_3: ctl_gi_3 0.067 (82) epm_gi_2 0.234 (68) epm_gi_4 0.269 (83)
+  ctl_dg_4: ctl_gi_4 0.051 (74) epm_gi_2 0.247 (58) vpm_gi_3 0.255 (69)
+  ctl_gi_1: ctl_dg_1 0.051 (72) vpm_gi_1 0.232 (121) rtr_dg_1 0.243 (72)
+  ctl_gi_2: ctl_dg_2 0.103 (51) vpm_dg_3 0.293 (40) ctl_gi_4 0.306 (82)
+  ctl_gi_3: ctl_dg_3 0.067 (82) epm_dg_1 0.236 (47) epm_gi_4 0.275 (64)
+  ctl_gi_4: ctl_dg_4 0.051 (74) epm_dg_1 0.272 (48) epm_gi_4 0.284 (66)
+  epm_dg_1: epm_gi_2 0.053 (54) epm_gi_4 0.226 (59) ctl_gi_3 0.236 (47)
+  epm_dg_2: epm_gi_1 0.037 (70) rtr_dg_4 0.281 (87) epm_gi_4 0.281 (80)
+  epm_dg_3: epm_gi_3 0.054 (82) vpm_gi_1 0.255 (64) vpm_dg_4 0.258 (96)
+  epm_dg_4: vpm_gi_3 0.044 (68) epm_gi_4 0.193 (83) rtr_dg_1 0.261 (73)
+  epm_gi_1: epm_dg_2 0.037 (70) vpm_dg_3 0.275 (45) vpm_dg_4 0.276 (65)
+  epm_gi_2: epm_dg_1 0.053 (54) ctl_dg_3 0.234 (68) ctl_dg_4 0.247 (58)
+  epm_gi_3: epm_dg_3 0.054 (82) vpm_dg_1 0.242 (54) vpm_dg_2 0.246 (66)
+  epm_gi_4: vpm_dg_3 0.175 (82) epm_dg_4 0.193 (83) vpm_gi_3 0.202 (66)
+  rtr_dg_1: vpm_gi_2 0.062 (81) ctl_dg_1 0.225 (79) ctl_gi_1 0.243 (72)
+  rtr_dg_2: rtr_gi_1 0.062 (59) rtr_dg_1 0.272 (67) vpm_gi_1 0.283 (48)
+  rtr_dg_3: rtr_gi_3 0.040 (96) rtr_gi_4 0.230 (80) rtr_dg_4 0.250 (98)
+  rtr_dg_4: rtr_gi_4 0.051 (73) rtr_gi_3 0.239 (73) rtr_dg_3 0.250 (98)
+  rtr_gi_1: rtr_dg_2 0.062 (59) vpm_dg_2 0.234 (62) epm_gi_4 0.272 (59)
+  rtr_gi_2: vpm_gi_3 0.328 (131) epm_dg_4 0.336 (68) rtr_gi_1 0.345 (124)
+  rtr_gi_3: rtr_dg_3 0.040 (96) rtr_dg_4 0.239 (73) rtr_gi_4 0.261 (115)
+  rtr_gi_4: rtr_dg_4 0.051 (73) rtr_dg_3 0.230 (80) rtr_gi_3 0.261 (115)
+  vpm_dg_1: vpm_dg_2 0.053 (94) vpm_gi_1 0.058 (62) epm_gi_3 0.242 (54)
+  vpm_dg_2: vpm_dg_1 0.053 (94) vpm_gi_1 0.053 (72) rtr_gi_1 0.234 (62)
+  vpm_dg_3: epm_gi_4 0.175 (82) vpm_gi_4 0.232 (56) vpm_dg_4 0.274 (84)
+  vpm_dg_4: vpm_gi_4 0.055 (88) vpm_gi_1 0.221 (73) epm_dg_3 0.258 (96)
+  vpm_gi_1: vpm_dg_2 0.053 (72) vpm_dg_1 0.058 (62) vpm_dg_4 0.221 (73)
+  vpm_gi_2: rtr_dg_1 0.062 (81) epm_dg_4 0.282 (61) vpm_gi_1 0.299 (113)
+  vpm_gi_3: epm_dg_4 0.044 (68) epm_gi_4 0.202 (66) ctl_dg_4 0.255 (69)
+  vpm_gi_4: vpm_dg_4 0.055 (88) vpm_dg_3 0.232 (56) vpm_gi_1 0.240 (124)

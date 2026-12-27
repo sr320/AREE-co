@@ -1,0 +1,54 @@
+== carbamazepine_d14
+carbamazepine_d14 v ctl_d14: 10 libraries (5 v 5), design ~condition, 74 genes at FDR < 0.05 (27 up, 47 down)
+median VST correlation: min 0.814 (carbamazepine_d14_71), cut-off 0.855, outliers: carbamazepine_d14_71,carbamazepine_d14_74,ctl_d14_62
+  within carbamazepine_d14: min 0.829 (carbamazepine_d14_71), cut-off 0.805, outliers: none
+  within ctl_d14: min 0.818 (ctl_d14_62), cut-off 0.856, outliers: ctl_d14_62
+mapping rate: 35.6-51.3%, mean 47.8% (carbamazepine_d14) v 45.0% (ctl_d14); r with the carbamazepine_d14 label = 0.33
+with mapping rate as a covariate: 65 genes, 54.1% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 39-303 genes (fewest without ctl_d14_65); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-73 genes (median 17) against 74 with the true labels
+== mix_d14
+mix_d14 v ctl_d14: 10 libraries (5 v 5), design ~condition, 52 genes at FDR < 0.05 (39 up, 13 down)
+median VST correlation: min 0.798 (mix_d14_91), cut-off 0.841, outliers: ctl_d14_62,mix_d14_91
+  within mix_d14: min 0.810 (mix_d14_91), cut-off 0.846, outliers: mix_d14_91
+  within ctl_d14: min 0.827 (ctl_d14_62), cut-off 0.865, outliers: ctl_d14_62
+mapping rate: 35.6-51.2%, mean 44.3% (mix_d14) v 45.0% (ctl_d14); r with the mix_d14 label = -0.09
+with mapping rate as a covariate: 76 genes, 96.2% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 39-93 genes (fewest without mix_d14_93); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-62 genes (median 15) against 52 with the true labels
+== valsartan_d14
+valsartan_d14 v ctl_d14: 10 libraries (5 v 5), design ~condition, 34 genes at FDR < 0.05 (21 up, 13 down)
+median VST correlation: min 0.821 (ctl_d14_62), cut-off 0.844, outliers: ctl_d14_62
+  within valsartan_d14: min 0.866 (valsartan_d14_84), cut-off 0.867, outliers: valsartan_d14_84
+  within ctl_d14: min 0.823 (ctl_d14_62), cut-off 0.864, outliers: ctl_d14_62
+mapping rate: 35.6-51.2%, mean 44.3% (valsartan_d14) v 45.0% (ctl_d14); r with the valsartan_d14 label = -0.08
+with mapping rate as a covariate: 75 genes, 88.2% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 33-48 genes (fewest without ctl_d14_63); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 2-50 genes (median 27) against 34 with the true labels
+== carbamazepine_d28
+carbamazepine_d28 v ctl_d28: 10 libraries (5 v 5), design ~condition, 20 genes at FDR < 0.05 (5 up, 15 down)
+median VST correlation: min 0.853 (carbamazepine_d28_112), cut-off 0.853, outliers: carbamazepine_d28_112
+  within carbamazepine_d28: min 0.852 (carbamazepine_d28_111), cut-off 0.839, outliers: none
+  within ctl_d28: min 0.867 (ctl_d28_105), cut-off 0.855, outliers: none
+mapping rate: 40.1-50.3%, mean 45.6% (carbamazepine_d28) v 45.5% (ctl_d28); r with the carbamazepine_d28 label = 0.01
+with mapping rate as a covariate: 38 genes, 95.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 19-49 genes (fewest without ctl_d28_101); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 4-110 genes (median 15) against 20 with the true labels
+== mix_d28
+mix_d28 v ctl_d28: 10 libraries (5 v 5), design ~condition, 27 genes at FDR < 0.05 (8 up, 19 down)
+median VST correlation: min 0.833 (mix_d28_134), cut-off 0.848, outliers: mix_d28_134
+  within mix_d28: min 0.832 (mix_d28_134), cut-off 0.852, outliers: mix_d28_134
+  within ctl_d28: min 0.873 (ctl_d28_105), cut-off 0.859, outliers: none
+mapping rate: 38.1-50.3%, mean 42.3% (mix_d28) v 45.5% (ctl_d28); r with the mix_d28 label = -0.40
+with mapping rate as a covariate: 31 genes, 44.4% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 11-45 genes (fewest without ctl_d28_101); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 6-69 genes (median 21) against 27 with the true labels
+== valsartan_d28
+valsartan_d28 v ctl_d28: 10 libraries (5 v 5), design ~condition, 44 genes at FDR < 0.05 (21 up, 23 down)
+median VST correlation: min 0.849 (valsartan_d28_123), cut-off 0.853, outliers: valsartan_d28_123
+  within valsartan_d28: min 0.850 (valsartan_d28_123), cut-off 0.850, outliers: none
+  within ctl_d28: min 0.867 (ctl_d28_105), cut-off 0.854, outliers: none
+mapping rate: 40.1-50.3%, mean 45.5% (valsartan_d28) v 45.5% (ctl_d28); r with the valsartan_d28 label = 0.00
+with mapping rate as a covariate: 59 genes, 95.5% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 35-82 genes (fewest without ctl_d28_101); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 7-111 genes (median 11) against 44 with the true labels

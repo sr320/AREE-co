@@ -1,0 +1,47 @@
+study_id: MGAL_VALSARTAN_D14_RNASEQ_PRJNA851736
+doi: 10.1016/j.scitotenv.2022.160465
+accessions:
+  bioproject: PRJNA851736
+  sra: SRP383062
+  pmid: '36427727'
+citation: 'Mezzelani M, Peruzza L, d''Errico G, Milan M, Gorbi S, Regoli F. Mixtures of environmental pharmaceuticals in marine organisms: Mechanistic evidence of carbamazepine and valsartan effects on Mytilus galloprovincialis. Sci Total Environ. 2023;860:160465.'
+species: Mytilus galloprovincialis
+strain_population_family: Adults of 5.3 +- 0.5 cm shell length obtained in June 2020 from a shellfish farm in a reference area of the central Adriatic Sea, acclimated 10 days in artificial seawater at salinity 35, 23 C and pH 8.20 (Ancona)
+genome_assembly: GCF_965363235.1
+annotation_version: RS_2025_08
+assay_type: rnaseq
+tissue: digestive_gland
+life_stage: adult
+experimental_treatment: 0.5 ug/L valsartan in seawater for 14 days in duplicate 20 L tanks of 60 mussels, water changed and redosed every other day; digestive gland pools sampled at the end of exposure
+control_condition: Mussels in clean seawater in duplicate tanks for 14 days, sampled at the same time
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 0.5 ug/L valsartan, an environmental level; the other treatments of the experiment are MGAL_CBZ_D14_RNASEQ_PRJNA851736, MGAL_CBZ_VALSARTAN_D14_RNASEQ_PRJNA851736
+  duration: 14 days of exposure; the same experiment sampled every group again after 14 days of depuration, at day 28 (fits kept in the analysis directory, not recorded)
+  timing: Continuous waterborne exposure at 23 C, salinity 35 and pH 8.20, fed zooplankton 12 h before each water change
+phenotype: metabolic_resilience
+phenotype_direction: No organismal phenotype was measured on the sequenced mussels; the paper reports bioaccumulation, biomarker or microbiota responses in the same groups. AREE records the transcriptional response, not a resilience outcome
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 10
+biological_replication: 10 single-end QuantSeq libraries, 5 per group, each RNA from a pool of 3 mussel digestive glands. Mussels of the 2 tanks per treatment were mixed before pooling.
+platform: Illumina NovaSeq 6000, single-end 75 bp; Lexogen QuantSeq 3' mRNA-Seq FWD libraries (sense-strand reads near the 3' end, SF)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'The 10 libraries (5.5-6.6 M reads each) were fetched one at a time as NCBI .sra archives that match NCBI''s size and MD5 and quantified with Salmon 2.3.4 --noLengthCorrection against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_mgal_toxicant_salmon.sh); 2.1-3.1 M reads map per library. Expressed-SNP allele frequencies (1M reads per library, Salmon --writeMappings pileup over well-expressed single-isoform transcripts, compared pairwise on shared sites because tag-seq depth leaves no site covered in every library; scripts/run_mgal_toxicant_genotype.sh and check_replicate_genotypes.py compare --pairwise) show 40 distinct pools: pairs differ by 0.172-0.410 in mean allele frequency, against 0.04-0.10 for one animal sequenced twice. ~ condition (DESeq2 1.50.2 via tximport 1.38.2 without a transcript-length offset, --tag-seq=yes; scripts/run_mgal_toxicant_deseq2.sh, a design sheet holding only these two groups): 34 genes reach FDR < 0.05 (21 higher with the treatment, 13 lower). AREE''s outlier rule (median VST correlation below the median minus 3 MAD) flags ctl_d14_62 over all libraries (lowest median VST correlation 0.821, ctl_d14_62, against a cut-off of 0.844); valsartan_d14_84 within valsartan_d14 (0.866 against 0.867); ctl_d14_62 within ctl_d14 (0.823 against 0.864); no library is left out, and the leave-one-out refits below cover them. Sensitivity (scripts/check_mgal_toxicant_sensitivity.R): mapping rate 35.6-51.2% (mean 44.3% treated against 45.0% control; r = -0.08 with the treatment label); with mapping rate as a covariate 75 genes are significant, 88.2% of the 34 stay significant and 100.0% keep their direction; leave-one-out refits give 33-48 genes (fewest without ctl_d14_63) and every gene significant in both keeps its direction; 20 label shuffles that swap about half of each group give 20-2 genes (median 50) against 27 with the true labels. 7,539 of the 14,152 genes tested (7 significant) translate to M. gigas through the OrthoFinder v9 unique-target map.'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA851736
+  - https://www.ncbi.nlm.nih.gov/sra?term=SRP383062
+  - https://doi.org/10.1016/j.scitotenv.2022.160465
+  - https://pubmed.ncbi.nlm.nih.gov/36427727/
+  curator: AREE contributors
+  curation_date: '2026-12-26'
+limitations:
+- 'Weak evidence: the 34 significant genes lie within the range of 20 balanced label shuffles (2-50, median 27), so this many genes can arise from group differences unrelated to the treatment; the effect sizes are kept for synthesis, but the gene list alone should not be read as a treatment response.'
+- Mussels from the duplicate tanks were mixed before pooling, so tanks cannot be modelled.
+- Shares its control libraries with the other records of PRJNA851736 (dependence group PRJNA851736_ancona_carbamazepine_valsartan); they must not be pooled as independent.
+- 3' tag-seq counts reads near transcript 3' ends; genes whose RefSeq 3' end is misplaced or that share a 3' end with a neighbour are undercounted, and only 0.2-4.5 M reads per library map, so low-expressed genes are poorly measured.

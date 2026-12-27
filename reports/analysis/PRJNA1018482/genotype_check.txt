@@ -1,0 +1,114 @@
+# scripts/check_replicate_genotypes.py compare --pairwise --min-libraries 15 --nearest 2 (min depth 10, >= 20 shared sites); no site reaches depth 30 in every library at tag-seq depth
+150 candidate sites; covered sites per library 16-117
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  93 0.052-0.461 median 0.326
+  between  pairs=1613 0.098-0.504 median 0.326
+  ctl_d30_1: no pair with >= 20 shared sites
+  ctl_d30_2: nearest library mix_d30_2 (0.260) is from another group
+  ctl_d30_3: nearest library gemfibrozil_d44_9 (0.216) is from another group
+  ctl_d30_4: nearest library ctl_day_unresolved_5 (0.098) is from another group
+  ctl_d44_10: nearest library venlafaxine_d44_9 (0.209) is from another group
+  ctl_d44_6: nearest library ramipril_d30_3 (0.217) is from another group
+  ctl_d44_7: nearest library gemfibrozil_d30_2 (0.269) is from another group
+  ctl_d44_9: nearest library venlafaxine_d44_9 (0.230) is from another group
+  ctl_day_unresolved_5: nearest library ctl_d30_4 (0.098) is from another group
+  gemfibrozil_d30_1: nearest library ctl_d44_10 (0.252) is from another group
+  gemfibrozil_d30_2: nearest library ramipril_d30_1 (0.228) is from another group
+  gemfibrozil_d30_3: nearest library mix_d44_9 (0.196) is from another group
+  gemfibrozil_d44_10: nearest library metformin_d44_8 (0.224) is from another group
+  gemfibrozil_d44_6: nearest library metformin_d30_1 (0.241) is from another group
+  gemfibrozil_d44_7: nearest library ramipril_d44_8 (0.243) is from another group
+  gemfibrozil_d44_8: nearest library venlafaxine_day_unresolved_5 (0.216) is from another group
+  gemfibrozil_d44_9: nearest library ctl_d30_3 (0.216) is from another group
+  gemfibrozil_day_unresolved_5: nearest library ramipril_d30_1 (0.228) is from another group
+  metformin_d30_1: nearest library metformin_d44_8 (0.240) is from another group
+  metformin_d30_2: nearest library metformin_d44_8 (0.166) is from another group
+  metformin_d30_3: nearest library venlafaxine_d44_9 (0.205) is from another group
+  metformin_d30_4: nearest library mix_d30_1 (0.235) is from another group
+  metformin_d44_10: nearest library ramipril_d30_4 (0.195) is from another group
+  metformin_d44_6: nearest library metformin_day_unresolved_5 (0.212) is from another group
+  metformin_d44_7: nearest library venlafaxine_d30_4 (0.228) is from another group
+  metformin_day_unresolved_5: nearest library metformin_d44_6 (0.212) is from another group
+  mix_d30_2: nearest library gemfibrozil_d44_8 (0.220) is from another group
+  mix_d30_3: nearest library ramipril_d44_9 (0.240) is from another group
+  mix_d44_6: nearest library gemfibrozil_d44_10 (0.248) is from another group
+  mix_d44_8: nearest library metformin_d44_9 (0.246) is from another group
+  mix_d44_9: nearest library gemfibrozil_d30_3 (0.196) is from another group
+  mix_day_unresolved_5: nearest library ctl_d30_3 (0.244) is from another group
+  ramipril_d30_1: nearest library venlafaxine_d30_4 (0.198) is from another group
+  ramipril_d30_2: nearest library metformin_d44_8 (0.255) is from another group
+  ramipril_d30_3: nearest library metformin_d44_8 (0.213) is from another group
+  ramipril_d30_4: nearest library venlafaxine_d44_9 (0.180) is from another group
+  ramipril_d44_6: nearest library venlafaxine_d30_4 (0.229) is from another group
+  ramipril_d44_8: nearest library venlafaxine_d44_7 (0.217) is from another group
+  ramipril_day_unresolved_5: nearest library venlafaxine_d30_3 (0.297) is from another group
+  venlafaxine_d30_1: nearest library venlafaxine_d44_6 (0.268) is from another group
+  venlafaxine_d30_2: nearest library ramipril_d30_3 (0.255) is from another group
+  venlafaxine_d30_3: nearest library ramipril_d44_8 (0.234) is from another group
+  venlafaxine_d30_4: nearest library venlafaxine_d44_8 (0.196) is from another group
+  venlafaxine_d44_10: nearest library mix_d44_9 (0.217) is from another group
+  venlafaxine_d44_6: nearest library mix_day_unresolved_5 (0.266) is from another group
+  venlafaxine_d44_8: nearest library venlafaxine_d30_4 (0.196) is from another group
+  venlafaxine_d44_9: nearest library ramipril_d30_4 (0.180) is from another group
+  venlafaxine_day_unresolved_5: nearest library ramipril_d30_1 (0.205) is from another group
+nearest 2 libraries (distance, shared sites):
+  ctl_d30_1: 
+  ctl_d30_2: mix_d30_2 0.260 (43) venlafaxine_d44_9 0.262 (26)
+  ctl_d30_3: gemfibrozil_d44_9 0.216 (87) mix_day_unresolved_5 0.244 (84)
+  ctl_d30_4: ctl_day_unresolved_5 0.098 (81) venlafaxine_d44_9 0.248 (34)
+  ctl_d44_10: venlafaxine_d44_9 0.209 (32) metformin_d44_8 0.223 (38)
+  ctl_d44_6: ramipril_d30_3 0.217 (56) ramipril_d44_8 0.229 (51)
+  ctl_d44_7: gemfibrozil_d30_2 0.269 (58) venlafaxine_d30_3 0.280 (66)
+  ctl_d44_8: ctl_d44_6 0.238 (65) ramipril_d30_3 0.257 (61)
+  ctl_d44_9: venlafaxine_d44_9 0.230 (35) metformin_d44_9 0.250 (54)
+  ctl_day_unresolved_5: ctl_d30_4 0.098 (81) ramipril_d30_3 0.240 (61)
+  gemfibrozil_d30_1: ctl_d44_10 0.252 (60) venlafaxine_d30_4 0.257 (25)
+  gemfibrozil_d30_2: ramipril_d30_1 0.228 (47) venlafaxine_d44_10 0.230 (52)
+  gemfibrozil_d30_3: mix_d44_9 0.196 (64) ramipril_d30_3 0.226 (67)
+  gemfibrozil_d30_4: gemfibrozil_d30_3 0.241 (74) metformin_day_unresolved_5 0.246 (74)
+  gemfibrozil_d44_10: metformin_d44_8 0.224 (32) mix_d44_6 0.248 (78)
+  gemfibrozil_d44_6: metformin_d30_1 0.241 (59) gemfibrozil_d30_2 0.252 (49)
+  gemfibrozil_d44_7: ramipril_d44_8 0.243 (60) metformin_d30_1 0.262 (64)
+  gemfibrozil_d44_8: venlafaxine_day_unresolved_5 0.216 (38) mix_d30_2 0.220 (77)
+  gemfibrozil_d44_9: ctl_d30_3 0.216 (87) venlafaxine_d44_9 0.234 (31)
+  gemfibrozil_day_unresolved_5: ramipril_d30_1 0.228 (57) gemfibrozil_d44_8 0.232 (69)
+  metformin_d30_1: metformin_d44_8 0.240 (31) gemfibrozil_d44_6 0.241 (59)
+  metformin_d30_2: metformin_d44_8 0.166 (37) metformin_d44_9 0.206 (50)
+  metformin_d30_3: venlafaxine_d44_9 0.205 (33) ctl_d30_3 0.286 (85)
+  metformin_d30_4: mix_d30_1 0.235 (68) metformin_d44_9 0.255 (48)
+  metformin_d44_10: ramipril_d30_4 0.195 (42) venlafaxine_d44_9 0.214 (27)
+  metformin_d44_6: metformin_day_unresolved_5 0.212 (63) venlafaxine_d30_3 0.261 (51)
+  metformin_d44_7: venlafaxine_d30_4 0.228 (27) mix_d30_2 0.236 (75)
+  metformin_d44_8: metformin_d44_9 0.052 (38) metformin_d30_2 0.166 (37)
+  metformin_d44_9: metformin_d44_8 0.052 (38) metformin_d30_2 0.206 (50)
+  metformin_day_unresolved_5: metformin_d44_6 0.212 (63) gemfibrozil_d30_4 0.246 (74)
+  mix_d30_1: mix_d30_4 0.203 (66) metformin_d44_10 0.224 (66)
+  mix_d30_2: gemfibrozil_d44_8 0.220 (77) ramipril_d44_10 0.223 (60)
+  mix_d30_3: ramipril_d44_9 0.240 (68) mix_day_unresolved_5 0.248 (90)
+  mix_d30_4: mix_d30_1 0.203 (66) metformin_d44_10 0.236 (68)
+  mix_d44_10: mix_d44_7 0.066 (81) venlafaxine_day_unresolved_5 0.237 (38)
+  mix_d44_6: gemfibrozil_d44_10 0.248 (78) metformin_day_unresolved_5 0.277 (81)
+  mix_d44_7: mix_d44_10 0.066 (81) ramipril_d30_3 0.245 (63)
+  mix_d44_8: metformin_d44_9 0.246 (47) venlafaxine_d30_3 0.246 (67)
+  mix_d44_9: gemfibrozil_d30_3 0.196 (64) venlafaxine_d44_10 0.217 (51)
+  mix_day_unresolved_5: ctl_d30_3 0.244 (84) mix_d30_3 0.248 (90)
+  ramipril_d30_1: venlafaxine_d30_4 0.198 (23) venlafaxine_day_unresolved_5 0.205 (36)
+  ramipril_d30_2: metformin_d44_8 0.255 (30) metformin_d44_9 0.272 (40)
+  ramipril_d30_3: metformin_d44_8 0.213 (32) ctl_d44_6 0.217 (56)
+  ramipril_d30_4: venlafaxine_d44_9 0.180 (25) metformin_d44_10 0.195 (42)
+  ramipril_d44_10: ramipril_d44_9 0.219 (60) mix_d30_2 0.223 (60)
+  ramipril_d44_6: venlafaxine_d30_4 0.229 (22) ctl_d30_3 0.262 (84)
+  ramipril_d44_7: ramipril_d44_9 0.065 (63) venlafaxine_d30_4 0.218 (24)
+  ramipril_d44_8: venlafaxine_d44_7 0.217 (43) ctl_d44_6 0.229 (51)
+  ramipril_d44_9: ramipril_d44_7 0.065 (63) ramipril_d44_10 0.219 (60)
+  ramipril_day_unresolved_5: venlafaxine_d30_3 0.297 (64) metformin_day_unresolved_5 0.298 (89)
+  venlafaxine_d30_1: venlafaxine_d44_6 0.268 (51) venlafaxine_day_unresolved_5 0.285 (49)
+  venlafaxine_d30_2: ramipril_d30_3 0.255 (70) gemfibrozil_d30_2 0.261 (57)
+  venlafaxine_d30_3: ramipril_d44_8 0.234 (50) mix_d44_8 0.246 (67)
+  venlafaxine_d30_4: venlafaxine_d44_8 0.196 (26) ramipril_d30_1 0.198 (23)
+  venlafaxine_d44_10: mix_d44_9 0.217 (51) ramipril_d30_1 0.218 (57)
+  venlafaxine_d44_6: mix_day_unresolved_5 0.266 (46) venlafaxine_d30_1 0.268 (51)
+  venlafaxine_d44_7: venlafaxine_d44_9 0.209 (23) ramipril_d44_8 0.217 (43)
+  venlafaxine_d44_8: venlafaxine_d30_4 0.196 (26) ramipril_d44_9 0.225 (49)
+  venlafaxine_d44_9: ramipril_d30_4 0.180 (25) metformin_d30_3 0.205 (33)
+  venlafaxine_day_unresolved_5: ramipril_d30_1 0.205 (36) gemfibrozil_d44_8 0.216 (38)

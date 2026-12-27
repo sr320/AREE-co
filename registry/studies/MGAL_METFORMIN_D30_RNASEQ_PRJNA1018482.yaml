@@ -1,0 +1,48 @@
+study_id: MGAL_METFORMIN_D30_RNASEQ_PRJNA1018482
+doi: 10.1016/j.aquatox.2025.107255
+accessions:
+  bioproject: PRJNA1018482
+  sra: SRP461930
+  pmid: '39904231'
+citation: Bernardini I, Mezzelani M, Panni M, Dalla Rovere G, Nardi A, El Idrissi O, Peruzza L, Gorbi S, Ferraresso S, Bargelloni L, Patarnello T, Regoli F, Milan M. Transcriptional modulation in Mediterranean Mussel Mytilus galloprovincialis following exposure to four pharmaceuticals widely distributed in coastal areas. Aquat Toxicol. 2025;279:107255.
+species: Mytilus galloprovincialis
+strain_population_family: Adults of 5.5 +- 1.0 cm shell length from a shellfish farm in Senigallia (Ancona, Adriatic Sea), acclimated 7 days in artificial seawater at 18 +- 1 C, salinity 33 and pH 8.20 (Ancona)
+genome_assembly: GCF_965363235.1
+annotation_version: RS_2025_08
+assay_type: rnaseq
+tissue: digestive_gland
+life_stage: adult
+experimental_treatment: 1 ug/L metformin in seawater for 30 days in one 17 L tank of 60 mussels; digestive gland pools sampled at the end of exposure
+control_condition: Mussels in seawater with the 0.0029% DMSO carrier alone in one tank for 30 days, sampled at the same time
+stressor_class: pollutant_exposure
+exposure:
+  intensity: 1 ug/L metformin; the other treatments of the experiment are MGAL_GEMFIBROZIL_D30_RNASEQ_PRJNA1018482, MGAL_RAMIPRIL_D30_RNASEQ_PRJNA1018482, MGAL_VENLAFAXINE_D30_RNASEQ_PRJNA1018482, MGAL_FOUR_PHARMA_MIX_D30_RNASEQ_PRJNA1018482
+  duration: 30 days of exposure; the same experiment sampled every group again after 14 days of depuration (fits kept in the analysis directory, not recorded)
+  timing: Continuous waterborne exposure at 18 +- 1 C, salinity 33 and pH 8.20 in aerated artificial seawater
+phenotype: metabolic_resilience
+phenotype_direction: No organismal phenotype was measured on the sequenced mussels; the paper reports bioaccumulation, biomarker or microbiota responses in the same groups. AREE records the transcriptional response, not a resilience outcome
+phenotype_units: null
+resilience_classification: stress_response
+sample_size: 8
+biological_replication: 8 single-end QuantSeq libraries, 4 per group, each RNA from a pool of 3 mussel digestive glands. The paper sampled 5 pools per group and day, but the fifth pool of each group carries a sampling date that does not resolve its day and is left out. Each treatment ran in a single tank.
+platform: Illumina NovaSeq 6000, single-end 75 bp; Lexogen QuantSeq 3' mRNA-Seq FWD libraries (sense-strand reads near the 3' end, SF)
+data_availability:
+  raw: true
+  processed: true
+  status: public_raw_aree_reanalysis_complete
+quality_control_status: 'The 8 libraries (4.6-7.6 M reads each) were fetched one at a time as NCBI .sra archives that match NCBI''s size and MD5 and quantified with Salmon 2.3.4 --noLengthCorrection against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_mgal_toxicant_salmon.sh); 0.3-2.6 M reads map per library. Expressed-SNP allele frequencies (1M reads per library, compared pairwise on shared sites because tag-seq depth leaves no site covered in every library; scripts/run_mgal_toxicant_genotype.sh and check_replicate_genotypes.py compare --pairwise) show no repeated pool among the day-30 libraries used here (nearest pairs 0.166 or more, against 0.04-0.10 for one animal sequenced twice), except that ctl_d30_4 matches the left-out control pool of unresolved day (0.098); ctl_d30_1 is too shallow to compare. Three day-44 pairs, not used here, are one pool each (metformin_d44_8 and 9, mix_d44_7 and 10, ramipril_d44_7 and 9). ~ condition (DESeq2 1.50.2 via tximport 1.38.2 without a transcript-length offset, --tag-seq=yes; scripts/run_mgal_toxicant_deseq2.sh, a design sheet holding only these two groups): 86 genes reach FDR < 0.05 (53 higher with the treatment, 33 lower). AREE''s outlier rule (median VST correlation below the median minus 3 MAD) flags metformin_d30_1 within metformin_d30 (0.756 against 0.835); no library is left out, and the leave-one-out refits below cover them. Sensitivity (scripts/check_mgal_toxicant_sensitivity.R): mapping rate 5.7-38.7% (mean 31.1% treated against 19.6% control; r = 0.55 with the treatment label); with mapping rate as a covariate 86 genes are significant, 50.0% of the 86 stay significant and 100.0% keep their direction; leave-one-out refits give 47-231 genes (fewest without metformin_d30_4) and every gene significant in both keeps its direction; 20 label shuffles that swap about half of each group give 20-0 genes (median 33) against 12 with the true labels. 6,649 of the 11,321 genes tested (35 significant) translate to M. gigas through the OrthoFinder v9 unique-target map.'
+analysis_status: raw_reanalysis_harmonized
+provenance:
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1018482
+  - https://www.ncbi.nlm.nih.gov/sra?term=SRP461930
+  - https://doi.org/10.1016/j.aquatox.2025.107255
+  - https://pubmed.ncbi.nlm.nih.gov/39904231/
+  curator: AREE contributors
+  curation_date: '2026-12-26'
+limitations:
+- The true labels give more significant genes (86) than any of 20 balanced label shuffles (0-33).
+- 'Each treatment ran in a single tank, so treatment and tank are confounded: any tank difference is read as a treatment effect.'
+- 'Only 4 of the paper''s 5 day-30 pools per group are used: the BioSample date of the fifth pool of each group does not say whether it was sampled at day 30 or 44.'
+- Shares its control libraries with the other records of PRJNA1018482 (dependence group PRJNA1018482_ancona_four_pharmaceuticals); they must not be pooled as independent.
+- 3' tag-seq counts reads near transcript 3' ends; genes whose RefSeq 3' end is misplaced or that share a 3' end with a neighbour are undercounted, and only 0.2-4.5 M reads per library map, so low-expressed genes are poorly measured.

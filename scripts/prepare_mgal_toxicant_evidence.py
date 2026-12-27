@@ -1,4 +1,4 @@
-"""Build processed evidence for the 13 Mytilus galloprovincialis toxicant records (digestive gland).
+"""Build processed evidence for the 24 Mytilus galloprovincialis toxicant records (digestive gland).
 
 One record per treatment, each against the controls sampled with it, from the fits of
 scripts/run_mgal_toxicant_deseq2.sh (design sheets with only the two groups):
@@ -11,6 +11,23 @@ scripts/run_mgal_toxicant_deseq2.sh (design sheets with only the two groups):
   against low-pH fit stays in the analysis directory.
 - PRJNA1013380 (Limonta et al. 2024): seven microparticle groups (0.1 mg/L for 21 days) against controls; 5 v 5
   RNA pools of 3 mussels, one pool per tank.
+
+Three of the five QuantSeq 3' tag-seq projects give 11 more records, each treatment against the controls sampled with it
+at the end of exposure (the recovery-phase fits stay in the analysis directories). Salmon ran with
+--noLengthCorrection and DESeq2 without a transcript-length offset (--tag-seq=yes):
+
+- PRJNA1018856 (Mezzelani et al. 2025): ibuprofen, paroxetine and both (1 ug/L each) for 30 days; 5 v 5 pools of
+  3 mussels, one tank per treatment.
+- PRJNA1018482 (Bernardini et al. 2025): gemfibrozil, metformin, ramipril, venlafaxine and all four (1 ug/L each)
+  for 30 days; 4 v 4 pools of 3 mussels, one tank per treatment.
+- PRJNA851736 (Mezzelani et al. 2023): carbamazepine, valsartan and both (0.5 ug/L each) for 14 days; 5 v 5 pools
+  of 3 mussels from duplicate tanks.
+
+Two tag-seq projects are fitted but held because expressed SNPs show libraries that are not the animals their
+labels say: PRJNA1018444 (Nardi et al. 2026, microplastic mixtures in digestive gland and gill of the same mussels;
+two VPM digestive gland libraries from one mussel and two gill-gland pairs that cross treatment labels) and
+PRJNA1018470 (Monticelli et al. 2025, cocaine and caffeine; two day-28 cocaine libraries are the same RNA as two
+controls). See reports/analysis/<BioProject>/README.md.
 
 Positive effects are genes higher in the treated group. Libraries are quantified with Salmon 2.3.4 against
 GCF_965363235.1 (RS_2025_08, catalog code mgall). The processed tables keep M. galloprovincialis GeneIDs;
@@ -26,6 +43,7 @@ from aree.raw.deseq2_evidence import export_deseq2_evidence
 
 
 ANALYSIS_METHOD = "Salmon_2.3.4_tximport_1.38.2_DESeq2_1.50.2_unshrunk_effect"
+TAG_SEQ_METHOD = "QuantSeq_3prime_Salmon_2.3.4_noLengthCorrection_tximport_1.38.2_DESeq2_1.50.2_unshrunk_effect"
 REFERENCE_RELEASE = "GCF_965363235.1-RS_2025_08"
 RAW = Path("data/raw")
 GLYPHOSATE = RAW / "MGAL_GLYPHOSATE_RNASEQ_PRJNA561723" / "deseq2"
@@ -72,6 +90,46 @@ for _code, _name in POLYMERS.items():
         MICROPLASTIC / _code / "{}_vs_ctrl_deseq2_all_genes.tsv".format(_code),
         "{}_microparticles_0.1mg_per_L_vs_control_day21_digestive_gland".format(_name), MICROPLASTIC_FLAGS)
 
+TAG_COMMON = ["raw_reanalysis", "orthology_mapped_to_mgigas", "tag_seq_3prime", "pollutant_exposure_response",
+              "shared_control_group", "end_of_exposure"]
+TAG_SEQ = {
+    # BioProject: (study directory, fit day or tissues, flags, {record code: (fit group, comparison)})
+    "PRJNA1018856": ("MGAL_IBU_PAROXETINE_RNASEQ_PRJNA1018856",
+                     ["tissue=digestive_gland", "pooled_individuals", "one_tank_per_treatment",
+                      "dependence_group=PRJNA1018856_ancona_ibuprofen_paroxetine"],
+                     {"IBUPROFEN_D30": ("ibuprofen_d30", "ibuprofen_1ug_per_L_vs_control_day30_digestive_gland"),
+                      "PAROXETINE_D30": ("paroxetine_d30", "paroxetine_1ug_per_L_vs_control_day30_digestive_gland"),
+                      "IBUPROFEN_PAROXETINE_D30": ("mix_d30",
+                                                   "ibuprofen_plus_paroxetine_vs_control_day30_digestive_gland")}),
+    "PRJNA1018482": ("MGAL_FOUR_PHARMA_RNASEQ_PRJNA1018482",
+                     ["tissue=digestive_gland", "pooled_individuals", "one_tank_per_treatment",
+                      "dependence_group=PRJNA1018482_ancona_four_pharmaceuticals"],
+                     {"GEMFIBROZIL_D30": ("gemfibrozil_d30", "gemfibrozil_1ug_per_L_vs_control_day30_digestive_gland"),
+                      "METFORMIN_D30": ("metformin_d30", "metformin_1ug_per_L_vs_control_day30_digestive_gland"),
+                      "RAMIPRIL_D30": ("ramipril_d30", "ramipril_1ug_per_L_vs_control_day30_digestive_gland"),
+                      "VENLAFAXINE_D30": ("venlafaxine_d30", "venlafaxine_1ug_per_L_vs_control_day30_digestive_gland"),
+                      "FOUR_PHARMA_MIX_D30": ("mix_d30",
+                                              "four_pharmaceuticals_mixture_vs_control_day30_digestive_gland")}),
+    "PRJNA851736": ("MGAL_CBZ_VALSARTAN_RNASEQ_PRJNA851736",
+                    ["tissue=digestive_gland", "pooled_individuals", "duplicate_tanks_unmodelled",
+                     "dependence_group=PRJNA851736_ancona_carbamazepine_valsartan"],
+                    {"CBZ_D14": ("carbamazepine_d14", "carbamazepine_0.5ug_per_L_vs_control_day14_digestive_gland"),
+                     "VALSARTAN_D14": ("valsartan_d14", "valsartan_0.5ug_per_L_vs_control_day14_digestive_gland"),
+                     "CBZ_VALSARTAN_D14": ("mix_d14", "carbamazepine_plus_valsartan_vs_control_day14_digestive_gland")}),
+}
+for _bioproject, (_study_dir, _flags, _records) in TAG_SEQ.items():
+    for _code, (_fit, _comparison) in _records.items():
+        _extra = []
+        if _fit.startswith("mix_"):
+            _extra.append("chemical_mixture")
+        CONTRASTS["MGAL_{}_RNASEQ_{}".format(_code, _bioproject)] = (
+            RAW / _study_dir / "deseq2" / _fit / "{}_vs_ctl_{}_deseq2_all_genes.tsv".format(_fit, _fit.split("_")[-1]),
+            _comparison, [*TAG_COMMON, *_flags, *_extra])
+
+
+def analysis_method(study_id):
+    return TAG_SEQ_METHOD if "tag_seq_3prime" in CONTRASTS[study_id][2] else ANALYSIS_METHOD
+
 
 def prepare(study_id, gff_path, mapping_path, annotation_path, results_path=None, processed_path=None):
     results, comparison, flags = CONTRASTS[study_id]
@@ -79,7 +137,7 @@ def prepare(study_id, gff_path, mapping_path, annotation_path, results_path=None
     return export_deseq2_evidence(
         Path(results_path or results), Path(gff_path), Path(processed), Path(mapping_path), Path(annotation_path),
         sample_comparison=comparison, quality_flags=flags,
-        reference_release=REFERENCE_RELEASE, analysis_method=ANALYSIS_METHOD,
+        reference_release=REFERENCE_RELEASE, analysis_method=analysis_method(study_id),
     )
 
 

@@ -154,12 +154,14 @@ def compare(paths, min_depth=30, min_pooled_minor=0.15, seed=1):
                   f"({rows[:, 0].min():.3f}-{rows[:, 0].max():.3f}) noise {rows[:, 1].mean():.3f} r {rows[:, 2].mean():.2f}")
 
 
-def compare_pairwise(paths, min_depth=10, min_sites=20, min_pooled_minor=0.15, min_libraries=10):
+def compare_pairwise(paths, min_depth=10, min_sites=20, min_pooled_minor=0.15, min_libraries=10, nearest_count=0):
     """Compare each pair of libraries on the variable sites both cover at min_depth.
 
     For low-coverage designs where no site reaches min_depth in every library. Sites need a pooled
     minor-allele frequency of min_pooled_minor and min_depth in at least min_libraries libraries;
-    pairs sharing fewer than min_sites such sites are not compared.
+    pairs sharing fewer than min_sites such sites are not compared. With nearest_count > 0, every library's
+    nearest libraries are listed with their distance and shared sites (to find one individual sequenced
+    in two libraries, such as two tissues of one animal).
     """
     names = [Path(p).name[:-len(".npz")] for p in paths]
     data = [np.load(p) for p in paths]
@@ -182,9 +184,11 @@ def compare_pairwise(paths, min_depth=10, min_sites=20, min_pooled_minor=0.15, m
         return name.rsplit("_", 1)[0]
 
     distance = np.full((len(names), len(names)), np.nan)
+    sites = np.zeros((len(names), len(names)), dtype=int)
     summary = {"within": [], "between": []}
     for i, j in itertools.combinations(range(len(names)), 2):
         shared = covered[i] & covered[j]
+        sites[i, j] = sites[j, i] = shared.sum()
         if shared.sum() >= min_sites:
             distance[i, j] = distance[j, i] = np.mean(np.abs(af[i, shared] - af[j, shared]))
             summary["within" if group(names[i]) == group(names[j]) else "between"].append(distance[i, j])
@@ -199,6 +203,12 @@ def compare_pairwise(paths, min_depth=10, min_sites=20, min_pooled_minor=0.15, m
         nearest = names[int(np.nanargmin(distance[i]))]
         if group(nearest) != group(name):
             print(f"  {name}: nearest library {nearest} ({np.nanmin(distance[i]):.3f}) is from another group")
+    if nearest_count:
+        print(f"nearest {nearest_count} libraries (distance, shared sites):")
+        for i, name in enumerate(names):
+            order = [j for j in np.argsort(np.nan_to_num(distance[i], nan=np.inf)) if not np.isnan(distance[i, j])]
+            print(f"  {name}: " + " ".join(
+                f"{names[j]} {distance[i, j]:.3f} ({sites[i, j]})" for j in order[:nearest_count]))
 
 
 if __name__ == "__main__":
@@ -218,12 +228,14 @@ if __name__ == "__main__":
                           help="compare pairs on shared covered sites (min depth 10, >= 20 sites)")
     compared.add_argument("--min-libraries", type=int, default=10,
                           help="with --pairwise, libraries a site must be covered in (default 10)")
+    compared.add_argument("--nearest", type=int, default=0,
+                          help="with --pairwise, list each library's N nearest libraries")
     args = parser.parse_args()
     if args.command == "targets":
         select_targets(args.quant_dir, args.tx2gene, args.output)
     elif args.command == "pileup":
         pileup(sys.stdin, args.targets, args.transcripts, args.output)
     elif args.pairwise:
-        compare_pairwise(args.npz, min_libraries=args.min_libraries)
+        compare_pairwise(args.npz, min_libraries=args.min_libraries, nearest_count=args.nearest)
     else:
         compare(args.npz)

@@ -1,0 +1,54 @@
+== ibuprofen_d30
+ibuprofen_d30 v ctl_d30: 10 libraries (5 v 5), design ~condition, 26 genes at FDR < 0.05 (15 up, 11 down)
+median VST correlation: min 0.767 (ctl_d30_3), cut-off 0.802, outliers: ctl_d30_3
+  within ibuprofen_d30: min 0.825 (ibuprofen_d30_5), cut-off 0.803, outliers: none
+  within ctl_d30: min 0.776 (ctl_d30_3), cut-off 0.762, outliers: none
+mapping rate: 10.7-43.6%, mean 22.4% (ibuprofen_d30) v 25.2% (ctl_d30); r with the ibuprofen_d30 label = -0.15
+with mapping rate as a covariate: 64 genes, 100.0% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 9-147 genes (fewest without ibuprofen_d30_3); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-436 genes (median 21) against 26 with the true labels
+== mix_d30
+mix_d30 v ctl_d30: 10 libraries (5 v 5), design ~condition, 755 genes at FDR < 0.05 (190 up, 565 down)
+median VST correlation: min 0.734 (ctl_d30_3), cut-off 0.767, outliers: ctl_d30_3,mix_d30_1,mix_d30_4
+  within mix_d30: min 0.751 (mix_d30_1), cut-off 0.745, outliers: none
+  within ctl_d30: min 0.776 (ctl_d30_3), cut-off 0.741, outliers: none
+mapping rate: 3.5-43.6%, mean 17.7% (mix_d30) v 25.2% (ctl_d30); r with the mix_d30 label = -0.35
+with mapping rate as a covariate: 1763 genes, 96.7% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 415-876 genes (fewest without ctl_d30_5); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-781 genes (median 8) against 755 with the true labels
+== paroxetine_d30
+paroxetine_d30 v ctl_d30: 10 libraries (5 v 5), design ~condition, 27 genes at FDR < 0.05 (14 up, 13 down)
+median VST correlation: min 0.748 (paroxetine_d30_5), cut-off 0.766, outliers: paroxetine_d30_5
+  within paroxetine_d30: min 0.734 (paroxetine_d30_5), cut-off 0.678, outliers: none
+  within ctl_d30: min 0.773 (ctl_d30_3), cut-off 0.756, outliers: none
+mapping rate: 6.1-43.6%, mean 18.7% (paroxetine_d30) v 25.2% (ctl_d30); r with the paroxetine_d30 label = -0.33
+with mapping rate as a covariate: 16 genes, 44.4% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 9-31 genes (fewest without paroxetine_d30_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-533 genes (median 11) against 27 with the true labels
+== ibuprofen_d44
+ibuprofen_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 70 genes at FDR < 0.05 (48 up, 22 down)
+median VST correlation: min 0.705 (ctl_d44_2), cut-off 0.767, outliers: ctl_d44_2
+  within ibuprofen_d44: min 0.794 (ibuprofen_d44_1), cut-off 0.737, outliers: none
+  within ctl_d44: min 0.740 (ctl_d44_2), cut-off 0.686, outliers: none
+mapping rate: 26.0-43.2%, mean 32.9% (ibuprofen_d44) v 30.5% (ctl_d44); r with the ibuprofen_d44 label = 0.23
+with mapping rate as a covariate: 93 genes, 88.6% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 37-216 genes (fewest without ctl_d44_2); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 6-159 genes (median 21) against 70 with the true labels
+== mix_d44
+mix_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 502 genes at FDR < 0.05 (126 up, 376 down)
+median VST correlation: min 0.684 (mix_d44_5), cut-off 0.622, outliers: none
+  within mix_d44: min 0.674 (mix_d44_5), cut-off 0.666, outliers: none
+  within ctl_d44: min 0.706 (ctl_d44_2), cut-off 0.666, outliers: none
+mapping rate: 21.0-36.2%, mean 24.9% (mix_d44) v 30.5% (ctl_d44); r with the mix_d44 label = -0.57
+with mapping rate as a covariate: 407 genes, 50.2% of the primary significant genes stay significant, 100.0% keep their direction 
+leave-one-out: 176-552 genes (fewest without ctl_d44_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 0-428 genes (median 18) against 502 with the true labels
+== paroxetine_d44
+paroxetine_d44 v ctl_d44: 10 libraries (5 v 5), design ~condition, 753 genes at FDR < 0.05 (254 up, 499 down)
+median VST correlation: min 0.638 (ctl_d44_2), cut-off 0.685, outliers: ctl_d44_2
+  within paroxetine_d44: min 0.754 (paroxetine_d44_1), cut-off 0.714, outliers: none
+  within ctl_d44: min 0.719 (ctl_d44_2), cut-off 0.667, outliers: none
+mapping rate: 9.2-36.2%, mean 18.6% (paroxetine_d44) v 30.5% (ctl_d44); r with the paroxetine_d44 label = -0.75
+with mapping rate as a covariate: 857 genes, 41.6% of the primary significant genes stay significant, 99.9% keep their direction 
+leave-one-out: 374-918 genes (fewest without ctl_d44_1); of genes significant in both, 100.00% keep their direction
+20 balanced label shuffles: 1-88 genes (median 12) against 753 with the true labels

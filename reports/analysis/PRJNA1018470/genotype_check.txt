@@ -1,0 +1,68 @@
+# scripts/check_replicate_genotypes.py compare --pairwise --min-libraries 8 --nearest 2 (min depth 10, >= 20 shared sites); no site reaches depth 30 in every library at tag-seq depth
+196 candidate sites; covered sites per library 73-143
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  48 0.072-0.391 median 0.328
+  between  pairs= 448 0.050-0.450 median 0.329
+  caffeine_d28_1: nearest library caffeine_d42_3 (0.234) is from another group
+  caffeine_d28_2: nearest library caffeine_d42_3 (0.221) is from another group
+  caffeine_d28_3: nearest library cocaine_d28_1 (0.243) is from another group
+  caffeine_d28_4: nearest library caffeine_d42_3 (0.239) is from another group
+  caffeine_d42_1: nearest library caffeine_d28_4 (0.248) is from another group
+  caffeine_d42_2: nearest library mix_d28_3 (0.292) is from another group
+  caffeine_d42_3: nearest library caffeine_d28_2 (0.221) is from another group
+  caffeine_d42_4: nearest library mix_d42_1 (0.094) is from another group
+  cocaine_d28_1: nearest library ctl_d28_2 (0.061) is from another group
+  cocaine_d28_2: nearest library caffeine_d28_4 (0.247) is from another group
+  cocaine_d28_3: nearest library ctl_d28_4 (0.050) is from another group
+  cocaine_d28_4: nearest library ctl_d28_3 (0.276) is from another group
+  cocaine_d42_1: nearest library ctl_d28_3 (0.266) is from another group
+  cocaine_d42_3: nearest library ctl_d42_2 (0.229) is from another group
+  ctl_d28_1: nearest library cocaine_d28_1 (0.259) is from another group
+  ctl_d28_2: nearest library cocaine_d28_1 (0.061) is from another group
+  ctl_d28_3: nearest library ctl_d42_2 (0.232) is from another group
+  ctl_d28_4: nearest library cocaine_d28_3 (0.050) is from another group
+  ctl_d42_1: nearest library ctl_d28_1 (0.266) is from another group
+  ctl_d42_2: nearest library cocaine_d42_3 (0.229) is from another group
+  ctl_d42_3: nearest library cocaine_d42_3 (0.241) is from another group
+  ctl_d42_4: nearest library cocaine_d42_3 (0.254) is from another group
+  mix_d28_1: nearest library mix_d42_1 (0.241) is from another group
+  mix_d28_2: nearest library caffeine_d28_1 (0.267) is from another group
+  mix_d28_3: nearest library caffeine_d42_3 (0.223) is from another group
+  mix_d28_4: nearest library ctl_d28_4 (0.260) is from another group
+  mix_d42_1: nearest library caffeine_d42_4 (0.094) is from another group
+  mix_d42_2: nearest library ctl_d28_4 (0.221) is from another group
+  mix_d42_3: nearest library caffeine_d28_4 (0.267) is from another group
+  mix_d42_4: nearest library caffeine_d42_3 (0.247) is from another group
+nearest 2 libraries (distance, shared sites):
+  caffeine_d28_1: caffeine_d42_3 0.234 (77) caffeine_d28_4 0.257 (82)
+  caffeine_d28_2: caffeine_d42_3 0.221 (74) ctl_d28_2 0.277 (64)
+  caffeine_d28_3: cocaine_d28_1 0.243 (49) ctl_d28_2 0.250 (58)
+  caffeine_d28_4: caffeine_d42_3 0.239 (81) cocaine_d28_2 0.247 (70)
+  caffeine_d42_1: caffeine_d28_4 0.248 (87) cocaine_d42_3 0.271 (81)
+  caffeine_d42_2: mix_d28_3 0.292 (70) mix_d42_3 0.307 (80)
+  caffeine_d42_3: caffeine_d28_2 0.221 (74) mix_d28_3 0.223 (81)
+  caffeine_d42_4: mix_d42_1 0.094 (81) mix_d28_1 0.241 (69)
+  cocaine_d28_1: ctl_d28_2 0.061 (70) caffeine_d28_3 0.243 (49)
+  cocaine_d28_2: caffeine_d28_4 0.247 (70) caffeine_d42_3 0.275 (73)
+  cocaine_d28_3: ctl_d28_4 0.050 (63) mix_d42_4 0.263 (46)
+  cocaine_d28_4: ctl_d28_3 0.276 (56) ctl_d28_2 0.301 (70)
+  cocaine_d42_1: ctl_d28_3 0.266 (53) caffeine_d28_3 0.270 (64)
+  cocaine_d42_2: cocaine_d42_4 0.072 (107) cocaine_d42_3 0.255 (87)
+  cocaine_d42_3: ctl_d42_2 0.229 (83) ctl_d42_3 0.241 (77)
+  cocaine_d42_4: cocaine_d42_2 0.072 (107) caffeine_d28_1 0.263 (80)
+  ctl_d28_1: cocaine_d28_1 0.259 (58) ctl_d42_1 0.266 (107)
+  ctl_d28_2: cocaine_d28_1 0.061 (70) mix_d28_3 0.228 (55)
+  ctl_d28_3: ctl_d42_2 0.232 (59) mix_d42_1 0.248 (51)
+  ctl_d28_4: cocaine_d28_3 0.050 (63) mix_d42_2 0.221 (74)
+  ctl_d42_1: ctl_d28_1 0.266 (107) mix_d42_2 0.295 (92)
+  ctl_d42_2: cocaine_d42_3 0.229 (83) ctl_d28_3 0.232 (59)
+  ctl_d42_3: cocaine_d42_3 0.241 (77) caffeine_d42_3 0.254 (87)
+  ctl_d42_4: cocaine_d42_3 0.254 (85) mix_d42_4 0.255 (69)
+  mix_d28_1: mix_d42_1 0.241 (64) caffeine_d42_4 0.241 (69)
+  mix_d28_2: caffeine_d28_1 0.267 (80) cocaine_d42_3 0.270 (79)
+  mix_d28_3: caffeine_d42_3 0.223 (81) ctl_d28_2 0.228 (55)
+  mix_d28_4: ctl_d28_4 0.260 (71) cocaine_d28_3 0.266 (53)
+  mix_d42_1: caffeine_d42_4 0.094 (81) mix_d28_1 0.241 (64)
+  mix_d42_2: ctl_d28_4 0.221 (74) caffeine_d28_1 0.260 (79)
+  mix_d42_3: caffeine_d28_4 0.267 (82) cocaine_d42_3 0.275 (85)
+  mix_d42_4: caffeine_d42_3 0.247 (67) ctl_d28_3 0.252 (42)

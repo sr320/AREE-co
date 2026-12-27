@@ -1,0 +1,80 @@
+# scripts/check_replicate_genotypes.py compare --pairwise --min-libraries 10 --nearest 2 (min depth 10, >= 20 shared sites); no site reaches depth 30 in every library at tag-seq depth
+158 candidate sites; covered sites per library 4-126
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  72 0.086-0.464 median 0.295
+  between  pairs= 617 0.057-0.509 median 0.303
+  ctl_d30_1: nearest library mix_d44_2 (0.196) is from another group
+  ctl_d30_2: nearest library ibuprofen_d44_2 (0.210) is from another group
+  ctl_d30_3: nearest library ibuprofen_d44_2 (0.165) is from another group
+  ctl_d30_4: nearest library ibuprofen_d30_2 (0.231) is from another group
+  ctl_d30_5: nearest library mix_d44_2 (0.248) is from another group
+  ctl_d44_3: nearest library ibuprofen_d30_4 (0.194) is from another group
+  ctl_d44_4: nearest library mix_d30_3 (0.223) is from another group
+  ctl_d44_5: nearest library paroxetine_d30_5 (0.250) is from another group
+  ibuprofen_d30_1: nearest library paroxetine_d44_5 (0.252) is from another group
+  ibuprofen_d30_4: nearest library mix_d44_3 (0.189) is from another group
+  ibuprofen_d44_1: nearest library ctl_d44_5 (0.251) is from another group
+  ibuprofen_d44_2: nearest library ctl_d30_3 (0.165) is from another group
+  ibuprofen_d44_3: nearest library ctl_d30_2 (0.214) is from another group
+  ibuprofen_d44_4: nearest library paroxetine_d44_3 (0.057) is from another group
+  ibuprofen_d44_5: nearest library mix_d44_2 (0.235) is from another group
+  mix_d30_1: no pair with >= 20 shared sites
+  mix_d30_2: nearest library ibuprofen_d30_4 (0.229) is from another group
+  mix_d30_3: nearest library paroxetine_d30_5 (0.209) is from another group
+  mix_d30_4: nearest library ibuprofen_d30_4 (0.255) is from another group
+  mix_d30_5: nearest library ibuprofen_d30_4 (0.199) is from another group
+  mix_d44_1: nearest library mix_d30_3 (0.261) is from another group
+  mix_d44_2: nearest library paroxetine_d30_4 (0.194) is from another group
+  mix_d44_3: nearest library ibuprofen_d30_4 (0.189) is from another group
+  mix_d44_5: nearest library paroxetine_d44_3 (0.240) is from another group
+  paroxetine_d30_1: no pair with >= 20 shared sites
+  paroxetine_d30_2: nearest library ibuprofen_d44_2 (0.202) is from another group
+  paroxetine_d30_3: nearest library paroxetine_d44_5 (0.223) is from another group
+  paroxetine_d30_4: nearest library mix_d44_2 (0.194) is from another group
+  paroxetine_d30_5: nearest library ctl_d44_3 (0.199) is from another group
+  paroxetine_d44_1: nearest library ctl_d30_1 (0.216) is from another group
+  paroxetine_d44_2: nearest library ibuprofen_d44_2 (0.218) is from another group
+  paroxetine_d44_3: nearest library ibuprofen_d44_4 (0.057) is from another group
+  paroxetine_d44_4: nearest library ctl_d30_3 (0.238) is from another group
+  paroxetine_d44_5: nearest library ibuprofen_d30_4 (0.213) is from another group
+nearest 2 libraries (distance, shared sites):
+  ctl_d30_1: mix_d44_2 0.196 (65) paroxetine_d44_1 0.216 (77)
+  ctl_d30_2: ibuprofen_d44_2 0.210 (50) ibuprofen_d44_3 0.214 (53)
+  ctl_d30_3: ibuprofen_d44_2 0.165 (24) mix_d30_5 0.212 (21)
+  ctl_d30_4: ibuprofen_d30_2 0.231 (75) mix_d30_5 0.241 (69)
+  ctl_d30_5: mix_d44_2 0.248 (57) paroxetine_d30_3 0.254 (58)
+  ctl_d44_1: ctl_d44_2 0.086 (79) ibuprofen_d30_5 0.248 (84)
+  ctl_d44_2: ctl_d44_1 0.086 (79) paroxetine_d30_5 0.219 (48)
+  ctl_d44_3: ibuprofen_d30_4 0.194 (32) paroxetine_d30_5 0.199 (68)
+  ctl_d44_4: mix_d30_3 0.223 (44) ctl_d30_3 0.229 (24)
+  ctl_d44_5: paroxetine_d30_5 0.250 (51) ibuprofen_d44_1 0.251 (57)
+  ibuprofen_d30_1: paroxetine_d44_5 0.252 (54) ctl_d30_2 0.256 (53)
+  ibuprofen_d30_2: ibuprofen_d30_3 0.184 (69) paroxetine_d30_2 0.224 (55)
+  ibuprofen_d30_3: ibuprofen_d30_2 0.184 (69) paroxetine_d30_5 0.233 (60)
+  ibuprofen_d30_4: mix_d44_3 0.189 (27) ctl_d44_3 0.194 (32)
+  ibuprofen_d30_5: ibuprofen_d30_4 0.202 (37) paroxetine_d44_5 0.232 (65)
+  ibuprofen_d44_1: ctl_d44_5 0.251 (57) ibuprofen_d30_2 0.257 (66)
+  ibuprofen_d44_2: ctl_d30_3 0.165 (24) paroxetine_d30_2 0.202 (53)
+  ibuprofen_d44_3: ctl_d30_2 0.214 (53) ctl_d44_2 0.229 (55)
+  ibuprofen_d44_4: paroxetine_d44_3 0.057 (69) paroxetine_d44_4 0.251 (65)
+  ibuprofen_d44_5: mix_d44_2 0.235 (71) ibuprofen_d30_2 0.236 (80)
+  mix_d30_1: 
+  mix_d30_2: ibuprofen_d30_4 0.229 (28) paroxetine_d30_3 0.244 (48)
+  mix_d30_3: paroxetine_d30_5 0.209 (44) ctl_d44_4 0.223 (44)
+  mix_d30_4: ibuprofen_d30_4 0.255 (26) paroxetine_d30_2 0.259 (47)
+  mix_d30_5: ibuprofen_d30_4 0.199 (27) ctl_d30_3 0.212 (21)
+  mix_d44_1: mix_d30_3 0.261 (44) ctl_d30_5 0.267 (56)
+  mix_d44_2: paroxetine_d30_4 0.194 (64) ctl_d30_1 0.196 (65)
+  mix_d44_3: ibuprofen_d30_4 0.189 (27) ctl_d30_2 0.230 (40)
+  mix_d44_4: mix_d44_2 0.236 (60) ctl_d30_4 0.263 (56)
+  mix_d44_5: paroxetine_d44_3 0.240 (67) ibuprofen_d44_2 0.257 (69)
+  paroxetine_d30_1: 
+  paroxetine_d30_2: ibuprofen_d44_2 0.202 (53) ibuprofen_d30_2 0.224 (55)
+  paroxetine_d30_3: paroxetine_d44_5 0.223 (53) ibuprofen_d44_2 0.235 (65)
+  paroxetine_d30_4: mix_d44_2 0.194 (64) ctl_d30_3 0.223 (26)
+  paroxetine_d30_5: ctl_d44_3 0.199 (68) mix_d30_3 0.209 (44)
+  paroxetine_d44_1: ctl_d30_1 0.216 (77) ibuprofen_d44_2 0.219 (63)
+  paroxetine_d44_2: ibuprofen_d44_2 0.218 (26) mix_d44_2 0.231 (24)
+  paroxetine_d44_3: ibuprofen_d44_4 0.057 (69) mix_d44_5 0.240 (67)
+  paroxetine_d44_4: ctl_d30_3 0.238 (22) ibuprofen_d44_4 0.251 (65)
+  paroxetine_d44_5: ibuprofen_d30_4 0.213 (29) paroxetine_d30_3 0.223 (53)
