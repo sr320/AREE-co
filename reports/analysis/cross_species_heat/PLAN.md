@@ -130,7 +130,8 @@ A shared gene is **robust** if it keeps its direction in every check and stays a
 
 ## Deviations
 
-Both were made after the first run. Neither changes a gene call or any test.
+All were made after the first run. None changes a gene call or any planned test.
 
 1. **Family labels corrected.** The text patterns for the named families missed the HSP90 orthogroup (annotated "heat shock protein 83" in oyster) and matched some unrelated genes (Cdc37, mu-crystallin, crystallin J1A). Only the labels in `family_calls.tsv` changed.
 2. **Sensitivity checks added for families.** The plan specified them only for genes. The version limited to genes tested in all five studies was not applied to families.
+3. **Exploratory follow-up added.** Section 5 of the README examines the harmful-algae result with checks chosen after seeing it. It changes no planned analysis or call.
