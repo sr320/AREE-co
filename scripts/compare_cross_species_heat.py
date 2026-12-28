@@ -9,7 +9,8 @@ shared-control covariance) and two for mussel.
                     and the permutation of Atlantic mussel temperature labels
   gene_calls.tsv    Analysis 2: every gene of the primary one-to-one set, with its shared/opposite call
   family_calls.tsv  Analysis 3: the same rules applied to orthogroups
-  sensitivity.tsv   number of shared genes under each sensitivity version
+  sensitivity.tsv   number of shared genes and families under each sensitivity version
+  sensitivity_shared_genes.tsv  the genes called shared in any version
 
 usage: compare_cross_species_heat.py --atlantic-counts T25_vs_T20_normalized_counts.tsv
 """
@@ -44,8 +45,8 @@ NON_HEAT = {
 ROCK_OYSTER = "SGLO_HEAT_RNASEQ_PRJNA289038"
 NAMED_FAMILIES = {
     "HSP70": r"heat shock (?:protein )?(?:cognate )?(?:70|68|71)|hsp70|heat shock 70",
-    "HSP90": r"heat shock protein (?:hsp )?90|hsp90|endoplasmin",
-    "small HSP/crystallin": r"crystallin|hsp-?1[26]|small heat shock|heat shock protein (?:beta|hsp-?16|27)",
+    "HSP90": r"heat shock protein (?:hsp )?(?:83|90)|endoplasmin",
+    "small HSP/crystallin": r"alpha-crystallin|hsp-?1[26]|small heat shock|heat shock protein (?:beta|hsp-?16|27)",
     "ER chaperones": r"\bbip\b|endoplasmic reticulum chaperone|calreticulin|protein disulfide|astrocyte-derived",
 }
 FDR = 0.05
@@ -337,10 +338,30 @@ def main():
              for project, record in mussel_records.items()}
     families = family_calls(oyster, m_all, o_family, m_family)
 
+    alternative_all = {name: harmonized(record).set_index("feature_id_original")[["effect_size", "standard_error"]]
+                       for name, record in ATLANTIC_ALTERNATIVES.items()}
+    family_versions = {"primary": families}
+    for project, studies in without.items():
+        family_versions["without " + project] = family_calls(studies, m_all, o_family, m_family)
+    for name, table in alternative_all.items():
+        family_versions[name] = family_calls(oyster, {ATLANTIC: table, NORWAY: m_all[NORWAY]}, o_family, m_family)
+    for r in (0.0, 0.8):
+        family_versions["rho {}".format(r)] = family_calls(load_oyster(args.harmonized, r), m_all, o_family, m_family)
+    shared_families = families.index[families.call.str.startswith("shared")]
+    sensitivity["shared_families"] = sensitivity.version.map(
+        {v: int(t.call.str.startswith("shared").sum()) for v, t in family_versions.items()}).astype("Int64")
+    for family in shared_families:
+        sensitivity["fdr_" + family] = sensitivity.version.map(
+            {v: t.shared_fdr.get(family) for v, t in family_versions.items()})
+
     # Annotation
     o_text = pd.concat([pd.read_csv(p, sep="\t", usecols=["feature_id_standardized", "description"]) for p in
                         sorted(Path("reports/analysis").glob("PRJ*/refseq_gene_annotations.tsv"))])
     text = o_text.dropna().drop_duplicates("feature_id_standardized").set_index("feature_id_standardized").description
+    everything = {"primary": genes, **{name: t for tables in versions.values() for name, t in tables.items()}}
+    listed = pd.concat([t[t.call.str.startswith("shared")].assign(version=v) for v, t in everything.items()])
+    listed = listed[["version", "call", "shared_fdr"]]
+    listed.insert(1, "description", text.reindex(listed.index))
     genes = genes.join(robust)
     genes.insert(0, "description", text.reindex(genes.index))
     for project in OYSTER:
@@ -370,7 +391,9 @@ def main():
     families.sort_values("shared_fdr").to_csv(args.output_dir / "family_calls.tsv", sep="\t", float_format="%.4g",
                                               index_label="orthogroup")
     concordance.to_csv(args.output_dir / "concordance.tsv", sep="\t", float_format="%.4g", index=False)
-    sensitivity.to_csv(args.output_dir / "sensitivity.tsv", sep="\t", index=False)
+    sensitivity.to_csv(args.output_dir / "sensitivity.tsv", sep="\t", float_format="%.4g", index=False)
+    listed.to_csv(args.output_dir / "sensitivity_shared_genes.tsv", sep="\t", float_format="%.4g",
+                  index_label="feature_id_standardized")
     print(concordance.to_string(), sensitivity.to_string(), sep="\n\n")
     print("\nrobust shared genes:", int((genes.robust == True).sum()))  # noqa: E712
     print(families.call.value_counts().to_string())

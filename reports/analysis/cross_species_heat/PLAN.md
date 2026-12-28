@@ -130,4 +130,7 @@ A shared gene is **robust** if it keeps its direction in every check and stays a
 
 ## Deviations
 
-None yet.
+Both were made after the first run. Neither changes a gene call or any test.
+
+1. **Family labels corrected.** The text patterns for the named families missed the HSP90 orthogroup (annotated "heat shock protein 83" in oyster) and matched some unrelated genes (Cdc37, mu-crystallin, crystallin J1A). Only the labels in `family_calls.tsv` changed.
+2. **Sensitivity checks added for families.** The plan specified them only for genes. The version limited to genes tested in all five studies was not applied to families.

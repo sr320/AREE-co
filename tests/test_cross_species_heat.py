@@ -117,3 +117,17 @@ def test_robust_needs_direction_and_three_checks():
     flipped = calls(["up", "up", "down"], [0.01] * 3)
     result = heat.robustness(primary, {"1": [good, weak], "2": [weak], "3": [flipped], "4": [good]})
     assert result.robust.tolist() == [True, False, False]
+
+
+def test_committed_results_match_the_readme():
+    out = ROOT / "reports" / "analysis" / "cross_species_heat"
+    genes = pd.read_csv(out / "gene_calls.tsv", sep="\t")
+    assert len(genes) == 8553 and set(genes.call) == {"unresolved"}
+    families = pd.read_csv(out / "family_calls.tsv", sep="\t", index_col=0)
+    assert set(families.index[families.call == "shared_up"]) == {"OG0000360", "OG0000035", "OG0009253"}
+    versions = pd.read_csv(out / "sensitivity.tsv", sep="\t").set_index("version")
+    assert (versions.fdr_OG0000360.dropna() < 0.05).all() and versions.shared_up["30C"] == 9
+    table = pd.read_csv(out / "concordance.tsv", sep="\t")
+    assert table.permutation_p[0] == pytest.approx(11 / 2001, rel=1e-3)
+    by_kind = table[table.analysis == 4].groupby(["mussel", "kind"]).spearman
+    assert (by_kind.mean().xs("heat", level="kind") < by_kind.max().xs("non-heat", level="kind")).all()
