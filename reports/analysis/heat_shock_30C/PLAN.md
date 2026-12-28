@@ -12,7 +12,7 @@ Do the classic heat-shock genes rise in both Pacific oyster (*Crassostrea gigas*
 
 This plan is not blind.
 
-- **Oyster, 35 °C:** three of the four families below rise strongly in both BioProjects. HSP90 does not reach p < 0.05 at 2 h (p = 0.07).
+- **Oyster, 35 °C:** three of the four families below rise strongly in both BioProjects. HSP90 does not reach p < 0.05 at 2 h (p = 0.15).
 - **Mussel, 30 °C, PRJNA1050756:** all four families rise.
 - **PRJEB48959:** its paper reports more HSP68, HSP70B2 and small HSP transcripts at 30 and 33 °C. That is part of why it was chosen, so a rise there is expected.
 - **PRJEB41447:** its paper reports no classic heat-shock response at 32 °C.
@@ -41,14 +41,14 @@ Fixed now, from orthogroups (OrthoFinder v9) and annotation, not from fold chang
 
 | Family | Orthogroups | Oyster | *M. edulis* | *M. galloprovincialis* |
 |---|---|---:|---:|---:|
-| Inducible HSP70 | OG0000360, only genes annotated HSP68, HSP70 B2 or HSP70 A1 | 6 | 5 | 7 |
-| BAG3 | OG0001015 | 1 | 1 | 4 |
-| Small HSP | OG0001513, OG0001523, OG0001764 | 7 | 4 | 5 |
-| HSP90, cytosolic | OG0001872 | 1 | 1 | 2 |
+| Inducible HSP70 | OG0000360, only genes annotated HSP68, HSP70 B2 or HSP70 A1 | 7 | 5 | 7 |
+| BAG3 | OG0001015 | 4 | 4 | 4 |
+| Small HSP | OG0001513, OG0001523, OG0001764 | 10 | 5 | 5 |
+| HSP90, cytosolic | OG0001872 | 2 | 2 | 2 |
 
 - BiP, mitochondrial stress-70 and the constitutive HSC70 genes are left out of the HSP70 family. Mixing them in is what made the earlier HSP70 call hard to interpret. They are reported separately.
 - Genes annotated only "heat shock 70 kDa protein-like" are ambiguous. They are left out and added back in a sensitivity check.
-- The four *M. galloprovincialis* BAG3 genes are "uncharacterized" and belong by orthology alone.
+- Some members, including all four *M. galloprovincialis* BAG3 genes, are "uncharacterized" and belong by orthology alone.
 - HSPA12 genes are reported but not tested. The family is greatly expanded in mussels and is not a classic heat-shock family.
 
 ## Primary test
@@ -136,4 +136,5 @@ If these stay unknown, run the analysis and list them as limits.
 
 ## Deviations
 
-None yet.
+1. **Family sizes corrected before any library was quantified.** The rule (whole orthogroups) is unchanged. The first table counted only oyster and *M. edulis* genes with a heat-shock name, giving 6/5, 1/1, 7/4 and 1/1. The full lists are in `family_genes.tsv`. The same three oyster families still rise at 35 °C in both BioProjects, and the HSP90 p-value at 2 h changes from 0.07 to 0.15.
+2. **Summed counts apply to mussel only** (sensitivity check 3). The oyster counts are no longer on disk, so the oyster side keeps its gene-level test.

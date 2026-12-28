@@ -1,0 +1,73 @@
+species	gene_id	orthogroup	family	description
+oyster	NCBI:GeneID:105322484	OG0000360	HSP70 inducible	heat shock protein 68-like
+oyster	NCBI:GeneID:105323261	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP
+oyster	NCBI:GeneID:105334234	OG0000360	HSP70 inducible	heat shock protein 70 B2
+oyster	NCBI:GeneID:105334510	OG0000360	HSP70 inducible	heat shock protein 68-like
+oyster	NCBI:GeneID:105347255	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	stress-70 protein, mitochondrial
+oyster	NCBI:GeneID:105348304	OG0000360	HSP70 inducible	heat shock protein 68
+oyster	NCBI:GeneID:105348305	OG0000360	HSP70 inducible	heat shock protein 68-like
+oyster	NCBI:GeneID:105348461	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP
+oyster	NCBI:GeneID:117680673	OG0000360	HSP70 inducible	heat shock protein 68
+oyster	NCBI:GeneID:117684541	OG0000360	HSP70 inducible	heat shock protein 68
+oyster	NCBI:GeneID:117686547	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	heat shock 70 kDa protein cognate 4
+medul	NCBI:GeneID:139485849	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+medul	NCBI:GeneID:139485962	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like
+medul	NCBI:GeneID:139485983	OG0000360	HSP70 inducible	heat shock protein 68-like
+medul	NCBI:GeneID:139486761	OG0000360	HSP70 inducible	heat shock protein 68-like
+medul	NCBI:GeneID:139486762	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+medul	NCBI:GeneID:139486763	OG0000360	HSP70 ambiguous	heat shock 70 kDa protein-like
+medul	NCBI:GeneID:139490698	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+medul	NCBI:GeneID:139510123	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	heat shock cognate 71 kDa protein
+medul	NCBI:GeneID:139518879	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	stress-70 protein, mitochondrial-like
+medul	NCBI:GeneID:139528543	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like
+mgall	NCBI:GeneID:143041859	OG0000360	HSP70 ambiguous	heat shock 70 kDa protein-like
+mgall	NCBI:GeneID:143041860	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+mgall	NCBI:GeneID:143041862	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+mgall	NCBI:GeneID:143041863	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+mgall	NCBI:GeneID:143042239	OG0000360	HSP70 inducible	heat shock protein 70 A1-like
+mgall	NCBI:GeneID:143042327	OG0000360	HSP70 inducible	heat shock protein 68-like
+mgall	NCBI:GeneID:143042328	OG0000360	HSP70 inducible	heat shock protein 68-like
+mgall	NCBI:GeneID:143042329	OG0000360	HSP70 inducible	heat shock protein 70 B2-like
+mgall	NCBI:GeneID:143042359	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like
+mgall	NCBI:GeneID:143042362	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like
+mgall	NCBI:GeneID:143063171	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	heat shock cognate 71 kDa protein
+mgall	NCBI:GeneID:143071287	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	stress-70 protein, mitochondrial-like
+mgall	NCBI:GeneID:143077010	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like
+oyster	NCBI:GeneID:105334580	OG0001015	BAG3	BAG family molecular chaperone regulator 3
+oyster	NCBI:GeneID:105340920	OG0001015	BAG3	uncharacterized LOC105340920
+oyster	NCBI:GeneID:105340921	OG0001015	BAG3	uncharacterized LOC105340921
+oyster	NCBI:GeneID:136270180	OG0001015	BAG3	uncharacterized LOC136270180
+medul	NCBI:GeneID:139499074	OG0001015	BAG3	BAG family molecular chaperone regulator 3-like
+medul	NCBI:GeneID:139508063	OG0001015	BAG3	uncharacterized LOC139508063
+medul	NCBI:GeneID:139511200	OG0001015	BAG3	uncharacterized LOC139511200
+medul	NCBI:GeneID:139525923	OG0001015	BAG3	nuclear pore complex protein Nup153-like
+mgall	NCBI:GeneID:143054807	OG0001015	BAG3	uncharacterized LOC143054807
+mgall	NCBI:GeneID:143063445	OG0001015	BAG3	uncharacterized LOC143063445
+mgall	NCBI:GeneID:143063447	OG0001015	BAG3	uncharacterized LOC143063447
+mgall	NCBI:GeneID:143067577	OG0001015	BAG3	uncharacterized LOC143067577
+oyster	NCBI:GeneID:105331471	OG0001513	small HSP	Heat shock protein beta-1
+oyster	NCBI:GeneID:105346578	OG0001513	small HSP	major egg antigen
+oyster	NCBI:GeneID:117691913	OG0001513	small HSP	alpha-crystallin A chain-like
+oyster	NCBI:GeneID:136273757	OG0001513	small HSP	heat shock protein beta-1-like
+oyster	NCBI:GeneID:136276358	OG0001513	small HSP	major egg antigen-like
+oyster	NCBI:GeneID:136276359	OG0001513	small HSP	uncharacterized LOC136276359
+medul	NCBI:GeneID:139511389	OG0001513	small HSP	protein lethal(2)essential for life-like
+medul	NCBI:GeneID:139511390	OG0001513	small HSP	alpha-crystallin B chain-like
+medul	NCBI:GeneID:139513142	OG0001513	small HSP	small heat shock protein p36-like
+mgall	NCBI:GeneID:143063237	OG0001513	small HSP	uncharacterized LOC143063237
+mgall	NCBI:GeneID:143063238	OG0001513	small HSP	alpha-crystallin B chain-like
+mgall	NCBI:GeneID:143064751	OG0001513	small HSP	small heat shock protein p36-like
+oyster	NCBI:GeneID:105328795	OG0001523	small HSP	heat shock protein hsp-16.2
+medul	NCBI:GeneID:139485968	OG0001523	small HSP	alpha-crystallin A chain-like
+mgall	NCBI:GeneID:143042381	OG0001523	small HSP	alpha-crystallin A chain-like
+oyster	NCBI:GeneID:105343215	OG0001764	small HSP	alpha-crystallin A chain
+oyster	NCBI:GeneID:105343216	OG0001764	small HSP	heat shock protein Hsp-16.48/Hsp-16.49
+oyster	NCBI:GeneID:136275540	OG0001764	small HSP	alpha-crystallin A chain-like
+medul	NCBI:GeneID:139480911	OG0001764	small HSP	alpha-crystallin B chain-like
+mgall	NCBI:GeneID:143082494	OG0001764	small HSP	alpha-crystallin B chain-like
+oyster	NCBI:GeneID:105340223	OG0001872	HSP90	uncharacterized LOC105340223
+oyster	NCBI:GeneID:105345989	OG0001872	HSP90	heat shock protein 83-like
+medul	NCBI:GeneID:139487318	OG0001872	HSP90	uncharacterized LOC139487318
+medul	NCBI:GeneID:139515618	OG0001872	HSP90	heat shock protein HSP 90-alpha-like
+mgall	NCBI:GeneID:143069504	OG0001872	HSP90	heat shock protein HSP 90-alpha-like
+mgall	NCBI:GeneID:143082640	OG0001872	HSP90	uncharacterized LOC143082640
