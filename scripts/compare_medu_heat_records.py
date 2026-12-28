@@ -81,7 +81,7 @@ def blocked_changes(log_counts, sources, labels):
 
 def ranks(values):
     ranked = pd.DataFrame(values).rank().to_numpy()
-    ranked -= ranked.mean(axis=0)
+    ranked = ranked - ranked.mean(axis=0)
     return ranked / np.sqrt((ranked ** 2).sum(axis=0))
 
 

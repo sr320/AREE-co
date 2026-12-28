@@ -1,0 +1,315 @@
+gene_id	species	description	orthogroup	lfc_oyster_35C_2h	fdr_oyster_35C_2h	lfc_oyster_35C_6h	fdr_oyster_35C_6h	lfc_oyster_35C_24h	fdr_oyster_35C_24h	lfc_oyster_30C	fdr_oyster_30C	lfc_oyster_algae	fdr_oyster_algae	lfc_oyster_salinity	fdr_oyster_salinity	lfc_mussel_atlantic_25C	fdr_mussel_atlantic_25C	lfc_mussel_norway_25C	fdr_mussel_norway_25C	lfc_mussel_atlantic_30C	fdr_mussel_atlantic_30C
+NCBI:GeneID:139481228	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.534	0.329	-0.46	0.232	-2.68	4.85e-09
+NCBI:GeneID:139484502	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.768	0.183	0.207	0.678	0.212	0.728
+NCBI:GeneID:139484676	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-1.32	0.392	-1.02	0.125	-1.93	0.0424
+NCBI:GeneID:139484679	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.28	0.319	-0.296	0.0445	-2.28	4.88e-19
+NCBI:GeneID:139484802	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.515	0.353	-0.659	0.00212	-3.43	3.23e-10
+NCBI:GeneID:139484809	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.56	0.446	-0.228	0.634	-3.1	1.17e-09
+NCBI:GeneID:139484810	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.213	0.311	-0.365	3.18e-06	-2.5	3.39e-21
+NCBI:GeneID:139484811	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.111	0.729	-0.156	0.366	-1.41	9.92e-10
+NCBI:GeneID:139484812	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.0895	0.741	-0.254	0.115	-0.302	0.268
+NCBI:GeneID:139484814	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.392	0.763	-0.131	0.916	-2.31	0.000248
+NCBI:GeneID:139484815	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.535	0.24	-0.682	0.00037	-1.9	4.47e-06
+NCBI:GeneID:139484816	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.331	0.23	-0.304	0.0332	-2.02	6.86e-09
+NCBI:GeneID:139485052	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-2.18	0.0256	-0.614	0.553	-3.17	0.000804
+NCBI:GeneID:139485128	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.276	0.474	0.207	0.178	0.983	0.00104
+NCBI:GeneID:139485148	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.442	0.341	-0.0417	0.946	-0.0494	0.95
+NCBI:GeneID:139485172	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.262	0.36	-0.0424	0.807	-0.378	0.165
+NCBI:GeneID:139485285	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.394	0.211	0.0392	0.927	-3.36	6.3e-13
+NCBI:GeneID:139485301	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.552	0.663	0.0638	0.939	0.0144	0.983
+NCBI:GeneID:139486228	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.191	0.644	-0.245	0.409	-0.853	0.0364
+NCBI:GeneID:139486548	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.141	0.882	0.263	0.596	-0.781	0.0809
+NCBI:GeneID:139486549	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.197	0.707	0.0409	0.912	-2.96	3.28e-11
+NCBI:GeneID:139486550	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.275	0.42	0.382	0.0291	-1.69	4.18e-07
+NCBI:GeneID:139486554	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.262	0.405	-0.315	0.0498	0.231	0.349
+NCBI:GeneID:139486555	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.966	0.46	-0.245	0.862	-3.44	8.97e-05
+NCBI:GeneID:139486577	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-1.75	0.418	-0.484	0.805	0.471	0.841
+NCBI:GeneID:139486580	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.407	0.732	-0.128	0.905	-0.896	0.0977
+NCBI:GeneID:139487704	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.0784	0.963	1.13	0.0909	-0.529	0.513
+NCBI:GeneID:139488506	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.346	0.762	0.0331	0.964	-1.47	0.00884
+NCBI:GeneID:139488507	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.14	0.875	0.642	0.0103	-0.617	0.0685
+NCBI:GeneID:139488508	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.357	0.895	0.314	0.729	-1.99	0.0867
+NCBI:GeneID:139493330	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.957	0.557	0.135	0.867	0.995	0.4
+NCBI:GeneID:139494785	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.416	0.749	-0.721	0.345	-2.9	1.07e-05
+NCBI:GeneID:139495349	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.0843	0.926	0.428	0.563	-0.16	0.821
+NCBI:GeneID:139495536	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.393	0.816	-0.0241	0.983	1.3	0.121
+NCBI:GeneID:139495543	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.102	0.888	-0.0034	0.994	-0.353	0.417
+NCBI:GeneID:139496059	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.138	0.947	-0.235	0.863	-2.34	0.0322
+NCBI:GeneID:139496062	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.116	0.952	0.277	0.839	-1.52	0.087
+NCBI:GeneID:139496063	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.161	0.921	0.232	0.73	-0.347	0.649
+NCBI:GeneID:139496064	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.0671	0.893	0.496	0.0341	-0.39	0.174
+NCBI:GeneID:139496065	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.666	0.657	0.497	0.682	-0.9	0.297
+NCBI:GeneID:139496172	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.458	0.41	-0.229	0.567	1.44	3.44e-05
+NCBI:GeneID:139496173	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.507	0.447	-0.0202	0.975	1.71	1.27e-08
+NCBI:GeneID:139497458	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.167	0.906	0.203	0.841	-0.944	0.209
+NCBI:GeneID:139497565	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.621	0.615	0.114	0.907	-2.57	0.0132
+NCBI:GeneID:139498232	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.0615	0.983	-0.588	0.503		
+NCBI:GeneID:139498315	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.507	0.918	-0.449	0.858	-3.41	0.122
+NCBI:GeneID:139498456	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.384	0.466	-0.365	0.273	0.869	0.0504
+NCBI:GeneID:139498919	mussel	heat shock 70 kDa protein 12A-like	OG0000011															-2.74	0.347		
+NCBI:GeneID:139499546	mussel	heat shock 70 kDa protein 12B-like	OG0000011															1.08	0.84		
+NCBI:GeneID:139499636	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.0437	0.979	0.95	0.064	-0.0727	0.947
+NCBI:GeneID:139499704	mussel	heat shock 70 kDa protein 12A-like	OG0000011															-0.521	0.776		
+NCBI:GeneID:139499746	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.755	0.0036	-0.697	0.000345	-3.62	4.03e-28
+NCBI:GeneID:139499762	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.527	0.125	-0.548	0.0051	-1.88	0.00028
+NCBI:GeneID:139500061	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.0474	0.991	-0.551	0.579	-2.13	0.0473
+NCBI:GeneID:139500373	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.198	0.874	0.321	0.468	0.432	0.618
+NCBI:GeneID:139501419	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.0225	0.98	0.241	0.719	-1.06	0.0128
+NCBI:GeneID:139501420	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.461	0.791	-0.339	0.629	-1.94	0.0246
+NCBI:GeneID:139501422	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.0736	0.965	0.691	0.464	-2.43	0.00879
+NCBI:GeneID:139501692	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.586	0.157	0.325	0.0396	0.114	0.753
+NCBI:GeneID:139502541	mussel	heat shock 70 kDa protein 12A-like	OG0000011													1.44	0.555	-1.33	0.4	-1.16	0.569
+NCBI:GeneID:139502644	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.423	0.605	-0.446	0.612	0.0753	0.861
+NCBI:GeneID:139502667	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.0441	0.974	-0.229	0.783	-0.504	0.422
+NCBI:GeneID:139504752	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.69	0.439	0.508	0.546	-2.05	0.00251
+NCBI:GeneID:139504919	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.0619	0.972	-1.66	0.208	-0.828	0.421
+NCBI:GeneID:139511152	mussel	heat shock 70 kDa protein 12A-like	OG0000011															-0.378	0.866	-4.03	0.000598
+NCBI:GeneID:139511451	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-1.33	0.843	-0.445	0.875	-1.44	0.481
+NCBI:GeneID:139513147	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.204	0.74	0.391	0.211	-0.348	0.397
+NCBI:GeneID:139513148	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.0877	0.868	0.355	0.109	-0.135	0.731
+NCBI:GeneID:139513826	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.0915	0.938	-0.199	0.711	-2.01	0.000381
+NCBI:GeneID:139514427	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.215	0.701	-0.358	0.34	-1.43	0.00536
+NCBI:GeneID:139514428	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.308	0.665	-0.305	0.455	-2.76	3.58e-09
+NCBI:GeneID:139519380	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.365	0.77	-0.0479	0.958	-1.27	0.0377
+NCBI:GeneID:139521515	mussel	heat shock 70 kDa protein 12A-like	OG0000011																	-3.96	0.0341
+NCBI:GeneID:139523042	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.0455	0.933	0.122	0.66	-1.74	0.000305
+NCBI:GeneID:139523070	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.111	0.88	0.291	0.411	-2.01	2.34e-07
+NCBI:GeneID:139523314	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.326	0.509	-0.192	0.541	0.179	0.616
+NCBI:GeneID:139523345	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.517	0.237	0.0945	0.755	0.113	0.853
+NCBI:GeneID:139523347	mussel	heat shock 70 kDa protein 12A-like	OG0000011													-0.209	0.466	-0.299	0.0444	0.955	2.71e-06
+NCBI:GeneID:139523654	mussel	heat shock 70 kDa protein 12A-like	OG0000011													0.951	0.55	0.0926	0.925	-0.752	0.449
+NCBI:GeneID:139527514	mussel	heat shock 70 kDa protein 12B-like	OG0000011													-0.554	0.86	-0.361	0.918	-5.19	0.00286
+NCBI:GeneID:139528432	mussel	heat shock 70 kDa protein 12B-like	OG0000011															-0.655	0.613	1.44	0.0391
+NCBI:GeneID:139528889	mussel	heat shock 70 kDa protein 12B-like	OG0000011													0.271	0.843	-0.434	0.614	-2.46	0.000962
+NCBI:GeneID:105321551	oyster	heat shock 70 kDa protein 12B	OG0000011	-0.0499	1	-0.0436	0.677	0.114	0.162	-0.0105	0.931	-0.185	0.000196	0.026	0.937						
+NCBI:GeneID:105321552	oyster	heat shock 70 kDa protein 12B	OG0000011	0.271	1	-0.103	0.465	-0.108	0.463	-0.302	0.159	-0.265	0.00306	0.552	0.189						
+NCBI:GeneID:105321553	oyster	heat shock 70 kDa protein 12A	OG0000011	0.765	0.663	-0.138	0.666	-0.315	0.184	-0.802	0.0551	-0.381	0.0847	1.25	0.126						
+NCBI:GeneID:105322248	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.0303	1	-0.0396	0.723	-0.0135	0.917	0.345	0.0102	-0.122	0.0378	0.00991	0.984						
+NCBI:GeneID:105323202	oyster	heat shock 70 kDa protein 12A	OG0000011	0.143	1	-0.0269	0.922	0.0164	0.934	-0.112	0.571	-0.31	0.000308	-0.561	0.219						
+NCBI:GeneID:105323907	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.0223	1	-0.00269	0.988	0.0465	0.71	-0.0592	0.713	0.0267	0.701	0.2	0.474						
+NCBI:GeneID:105325022	oyster	heat shock 70 kDa protein 12A	OG0000011	1.6	1									1.47	0.654						
+NCBI:GeneID:105327030	oyster	heat shock 70 kDa protein 12B	OG0000011	0.165	1	-0.135	0.519	0.169	0.421	0.179	0.479	-1.05	2.88e-17	0.457	0.401						
+NCBI:GeneID:105327934	oyster	heat shock 70 kDa protein 12B	OG0000011	-0.154	1	-0.175	0.213	-0.0598	0.756	-0.0783	0.702	-0.181	0.0054	0.203	0.723						
+NCBI:GeneID:105329710	oyster	heat shock 70 kDa protein 12A	OG0000011	0.0521	1	-0.0594	0.899	-0.0261	0.928	-0.0585	0.859	-0.288	0.0396	0.347	0.624						
+NCBI:GeneID:105330369	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.0859	1	-0.169	0.0166	-0.112	0.365	-0.381	0.0491	-0.157	0.00111	-0.745	0.0587						
+NCBI:GeneID:105331264	oyster	heat shock 70 kDa protein 12A	OG0000011	0.0065	1	-0.129	0.693	-0.0738	0.791	0.343	0.412	-0.114	0.445	-0.528	0.343						
+NCBI:GeneID:105331265	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.0248	1	-0.0247	0.946	-0.0758	0.584	-0.107	0.822	-0.157	0.181	-0.188	0.724						
+NCBI:GeneID:105331266	oyster	heat shock 70 kDa protein 12B	OG0000011	0.425	1	0.0216	0.975	0.0143	0.97	0.43	0.505	-0.146	0.411	-0.115	0.922						
+NCBI:GeneID:105331268	oyster	heat shock 70 kDa protein 12B	OG0000011	0.193	1	-0.127	0.249	-0.0538	0.686	0.707	0.0959	-0.334	0.000125	-0.496	0.0511						
+NCBI:GeneID:105331478	oyster	heat shock 70 kDa protein 12A	OG0000011	0.0594	1	-0.075	0.681	-0.116	0.514	0.0213	0.922	-0.262	0.00114	-0.212	0.848						
+NCBI:GeneID:105331696	oyster	heat shock 70 kDa protein 12A	OG0000011	0.0555	1	-0.421	0.0289	-0.242	0.542	-0.45	0.219	-0.728	6.67e-05	-1.38	0.105						
+NCBI:GeneID:105332357	oyster	heat shock 70 kDa protein 12A	OG0000011	0.421	1	-0.354	0.341	-0.224	0.465	0.248	0.554	-0.271	0.0775	-0.218	0.85						
+NCBI:GeneID:105333036	oyster	heat shock 70 kDa protein 12B	OG0000011	1.84	1	0.209	0.92					-0.977	0.349								
+NCBI:GeneID:105333037	oyster	heat shock 70 kDa protein 12B	OG0000011	0.137	1	-0.00708	0.985	-0.0157	0.956	0.0193	0.973	-0.217	0.193	-0.0389	0.957						
+NCBI:GeneID:105334140	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.626	0.668	-0.211	0.488	-0.00379	0.992	-0.063	0.87	-0.486	0.00149	-0.292	0.794						
+NCBI:GeneID:105334722	oyster	heat shock 70 kDa protein 12A	OG0000011	0.0835	1	0.0571	0.78	0.116	0.211	0.515	0.00533	-0.318	0.0116	-0.507	0.551						
+NCBI:GeneID:105334731	oyster	heat shock 70 kDa protein 12B	OG0000011	-0.156	1	-0.0551	0.432	-0.19	0.0352	-0.0686	0.671	-0.283	2.91e-07	-0.385	0.126						
+NCBI:GeneID:105334863	oyster	heat shock 70 kDa protein 12B	OG0000011	0.112	1	-0.26	0.00208	-0.267	3.35e-05	-0.0553	0.827	-0.181	0.0208	-0.504	0.0582						
+NCBI:GeneID:105335415	oyster	heat shock 70 kDa protein 12A	OG0000011	0.316	1	-0.037	0.927	-0.063	0.834	-0.458	0.505	-0.215	0.2	-0.38	0.676						
+NCBI:GeneID:105336318	oyster	heat shock 70 kDa protein 12A	OG0000011	0.265	1	-0.183	0.463	-0.102	0.592	0.11	0.663	-0.256	0.00951	0.754	0.0269						
+NCBI:GeneID:105336320	oyster	heat shock 70 kDa protein 12A	OG0000011	0.145	1	0.014	0.969	-0.014	0.937	0.0827	0.925	-0.324	7.84e-05	0.332	0.528						
+NCBI:GeneID:105338886	oyster	heat shock 70 kDa protein 12B	OG0000011	0.071	1	0.166	0.335	0.063	0.82	0.469	0.157	-0.318	0.00779	-0.614	0.2						
+NCBI:GeneID:105339137	oyster	heat shock 70 kDa protein 12B	OG0000011	-0.0961	1	0.0187	0.927	-0.00119	0.996	-0.719	0.00381	-0.493	6.72e-16	-0.0962	0.896						
+NCBI:GeneID:105340250	oyster	heat shock 70 kDa protein 12A	OG0000011	0.376	0.175	0.0294	0.87	0.0868	0.494	-0.595	1.57e-09	-0.247	0.00124	0.12	0.809						
+NCBI:GeneID:105341599	oyster	heat shock 70 kDa protein 12A-like	OG0000011	0.881	1					-1.1	0.236	-0.24	0.453								
+NCBI:GeneID:105342128	oyster	heat shock 70 kDa protein 12A	OG0000011									0.695	0.327								
+NCBI:GeneID:105342735	oyster	heat shock 70 kDa protein 12A-like	OG0000011	-0.904	0.957	-0.248	0.675	-0.144	0.837	-0.24	0.791	-0.648	0.0477	-1.71	0.0787						
+NCBI:GeneID:105343919	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.0241	1	-0.0895	0.262	-0.00136	0.994	-0.113	0.648	-0.199	3.59e-05	-0.415	0.205						
+NCBI:GeneID:105343922	oyster	heat shock 70 kDa protein 12B	OG0000011	0.139	1	-0.0654	0.701	-0.0987	0.301	-0.352	0.282	-0.352	1.1e-05	-0.282	0.462						
+NCBI:GeneID:105344160	oyster	heat shock 70 kDa protein 12A	OG0000011	0.131	1	-0.366	0.159	-0.583	0.000117	0.368	0.23	-0.406	0.00147	0.605	0.235						
+NCBI:GeneID:105344611	oyster	heat shock 70 kDa protein 12A	OG0000011	0.156	1	0.0224	0.948	-0.117	0.652	-0.176	0.625	-0.198	0.105	0.0505	0.958						
+NCBI:GeneID:105344612	oyster	heat shock 70 kDa protein 12B	OG0000011	0.875	1	-0.0497	0.971	0.288	0.677	-0.96	0.0581	-0.675	0.016	1.09	0.334						
+NCBI:GeneID:105344633	oyster	heat shock 70 kDa protein 12B	OG0000011	0.179	1	0.154	0.365	0.223	0.0483	-0.313	0.118	0.0726	0.716	0.502	0.275						
+NCBI:GeneID:105347385	oyster	heat shock 70 kDa protein 12B	OG0000011	-0.525	1	-0.212	0.534	-0.0156	0.97	1	0.0434	-0.57	0.000212	0.141	0.901						
+NCBI:GeneID:105348923	oyster	heat shock 70 kDa protein 12A	OG0000011	0.188	1	-0.0288	0.928	0.104	0.558	-0.108	0.786	-0.519	1.01e-10	-0.778	0.00836						
+NCBI:GeneID:109618433	oyster	heat shock 70 kDa protein 12B	OG0000011	0.474	1	-0.329	0.416	-0.675	0.0343	-0.604	0.286	-0.363	0.0874	0.00827	0.993						
+NCBI:GeneID:117681111	oyster	heat shock 70 kDa protein 12B	OG0000011	0.148	1	-0.0349	0.908	-0.0428	0.82	-0.0237	0.958	-0.368	0.0011	-1.3	0.000143						
+NCBI:GeneID:117681114	oyster	heat shock 70 kDa protein 12A-like	OG0000011	0.233	1	-0.242	0.774	-0.322	0.596	-0.188	0.807	-0.183	0.359	-1.44	0.249						
+NCBI:GeneID:117681400	oyster	heat shock 70 kDa protein 12A	OG0000011	0.242	1	-0.013	0.951	-0.0459	0.68	-0.375	0.175	-0.156	0.0209	0.0352	0.961						
+NCBI:GeneID:117682412	oyster	heat shock 70 kDa protein 12A-like	OG0000011	-0.0949	1	-0.202	0.498	0.00867	0.978	0.544	0.0102	-0.188	0.13	-0.652	0.216						
+NCBI:GeneID:117685730	oyster	heat shock 70 kDa protein 12B-like	OG0000011	-0.303	1	-0.0153	0.982	-0.093	0.821	0.142	0.842	-0.282	0.288	-0.326	0.706						
+NCBI:GeneID:117686670	oyster	heat shock 70 kDa protein 12B	OG0000011	0.24	1	-0.0754	0.893	-0.183	0.611	0.217	0.705	-0.372	0.02	0.976	0.253						
+NCBI:GeneID:117689834	oyster	heat shock 70 kDa protein 12A	OG0000011	-0.067	1	-0.065	0.813	-0.128	0.472	0.155	0.512	-0.222	0.145	-1.39	0.000635						
+NCBI:GeneID:136269573	oyster	heat shock 70 kDa protein 12A-like	OG0000011	0.538	1	-0.215	0.796	-0.0608	0.937			-0.494	0.0908	1.15	0.46						
+NCBI:GeneID:136269856	oyster	heat shock 70 kDa protein 12A-like	OG0000011	-0.239	1	-0.276	0.137	-0.368	0.0715	-0.187	0.745	-0.535	0.000384	0.794	0.27						
+NCBI:GeneID:136271526	oyster	heat shock 70 kDa protein 12A-like	OG0000011									0.288	0.821								
+NCBI:GeneID:136272704	oyster	heat shock 70 kDa protein 12A-like	OG0000011	-0.22	1	-0.18	0.678	0.0783	0.833	0.352	0.407	-0.469	0.107	-0.999	0.279						
+NCBI:GeneID:136272722	oyster	heat shock 70 kDa protein 12A-like	OG0000011	-0.142	1	0.0501	0.92	-0.0559	0.891	-0.438	0.662	0.026	0.908	-0.321	0.614						
+NCBI:GeneID:136272849	oyster	heat shock 70 kDa protein 12A-like	OG0000011	0.0412	1	-0.222	0.659	-0.0727	0.837	0.79	0.0933	-0.0243	0.891	-0.387	0.498						
+NCBI:GeneID:136272981	oyster	heat shock 70 kDa protein 12A-like	OG0000011	-0.787	1	-0.158	0.894	-0.977	0.115	0.101	0.783	-0.261	0.546	-0.414	0.834						
+NCBI:GeneID:136273016	oyster	heat shock 70 kDa protein 12A-like	OG0000011	0.0827	1	-0.372	0.733	-0.25	0.735			-0.313	0.36	-0.426	0.72						
+NCBI:GeneID:136274365	oyster	heat shock 70 kDa protein 12B-like	OG0000011	0.714	0.913	-0.233	0.776	-0.513	0.221	-1.21	0.0676	-0.55	0.000631	-0.314	0.754						
+NCBI:GeneID:139485849	mussel	heat shock protein 70 B2-like	OG0000360													0.882	0.302	1.94	1.09e-06	4.35	1.3e-23
+NCBI:GeneID:139485962	mussel	endoplasmic reticulum chaperone BiP-like	OG0000360													2.9	3.53e-06	2.83	1.7e-11	5.58	9.3e-26
+NCBI:GeneID:139485983	mussel	heat shock protein 68-like	OG0000360													0.912	0.558	3.98	1.14e-08	4.72	2.93e-17
+NCBI:GeneID:139486761	mussel	heat shock protein 68-like	OG0000360													1.3	0.382	4.67	8.19e-17	7.33	1.02e-29
+NCBI:GeneID:139486762	mussel	heat shock protein 70 B2-like	OG0000360													0.954	0.543	4.69	1.55e-15	7.52	4.24e-22
+NCBI:GeneID:139486763	mussel	heat shock 70 kDa protein-like	OG0000360													0.82	0.572	0.0885	0.925	4.18	4.83e-13
+NCBI:GeneID:139490698	mussel	heat shock protein 70 B2-like	OG0000360													1.42	0.313	4.98	3.86e-17	7.35	3.3e-29
+NCBI:GeneID:139510123	mussel	heat shock cognate 71 kDa protein	OG0000360													0.83	1.58e-06	0.596	6.02e-05	2.28	3.24e-21
+NCBI:GeneID:139518879	mussel	stress-70 protein, mitochondrial-like	OG0000360													0.87	0.00011	1.33	1.9e-13	2.65	1.02e-28
+NCBI:GeneID:139528543	mussel	endoplasmic reticulum chaperone BiP-like	OG0000360													-0.425	0.691	0.513	0.26	2.01	0.0107
+NCBI:GeneID:105322484	oyster	heat shock protein 68-like	OG0000360	5.33	1.89e-15	6.55	7.35e-27			0.0987	0.874	-1.04	0.0234	1.52	0.33						
+NCBI:GeneID:105323261	oyster	endoplasmic reticulum chaperone BiP	OG0000360	0.957	0.64	2.94	0.00157	4.68	4.41e-06	0.821	0.152	0.884	0.0281	4.15	7.46e-07						
+NCBI:GeneID:105334234	oyster	heat shock protein 70 B2	OG0000360	2.39	0.00544	5.61	7.89e-13			0.916	0.0763	-1.05	4.82e-05	3.72	0.000142						
+NCBI:GeneID:105334510	oyster	heat shock protein 68-like	OG0000360	4.9	3.55e-12	7.17	4.35e-47	7.57	5.58e-29	-1.26	0.00683	-0.27	0.505	3.04	0.00808						
+NCBI:GeneID:105347255	oyster	stress-70 protein, mitochondrial	OG0000360	0.0428	1	0.331	0.165	0.511	0.00582	0.405	0.00259	0.848	9.43e-21	0.347	0.362						
+NCBI:GeneID:105348304	oyster	heat shock protein 68	OG0000360	5.21	2.16e-09	7.42	6.05e-58			-0.629	0.316	-0.282	0.527	4.26	1.21e-05						
+NCBI:GeneID:105348305	oyster	heat shock protein 68-like	OG0000360	4.54	1.42e-10	7.45	9.03e-63	7.59	1.37e-33	-1.05	0.0123	-0.172	0.728	3.32	0.0174						
+NCBI:GeneID:105348461	oyster	endoplasmic reticulum chaperone BiP	OG0000360	0.25	1	0.0202	0.974	0.095	0.779	0.88	3.06e-06	-0.204	0.226	0.504	0.619						
+NCBI:GeneID:117680673	oyster	heat shock protein 68	OG0000360	4.53	5.34e-35	7.17	5.24e-52			-0.578	0.341	-0.242	0.598	2.82	0.129						
+NCBI:GeneID:117686547	oyster	heat shock 70 kDa protein cognate 4	OG0000360	0.265	0.416	0.585	0.00352	0.802	0.0043	0.964	1.32e-23	0.0675	0.299	0.869	0.219						
+NCBI:GeneID:139485306	mussel	heat shock 70 kDa protein 12A-like	OG0000786													-0.207	0.904	-0.472	0.605	-3.34	0.000168
+NCBI:GeneID:139502679	mussel	heat shock 70 kDa protein 12A-like	OG0000786													1.29	0.63	-0.0455	0.979	1.92	0.156
+NCBI:GeneID:139499074	mussel	BAG family molecular chaperone regulator 3-like	OG0001015													0.755	0.343	2.05	1.12e-08	3.55	4.02e-19
+NCBI:GeneID:105334580	oyster	BAG family molecular chaperone regulator 3	OG0001015	2.48	0.0045	5.37	9.79e-41	5.62	1.28e-27	-0.117	0.812	-0.0294	0.917	2.27	0.00697						
+NCBI:GeneID:105332831	oyster	heat shock 70 kDa protein 12A	OG0001237	0.354	1	-0.0392	0.948	0.13	0.663	-0.309	0.544	-0.224	0.128	-1.37	0.0302						
+NCBI:GeneID:139484208	mussel	heat shock 70 kDa protein 4-like	OG0001243													0.175	0.873	0.749	0.0317	3.82	1.38e-16
+NCBI:GeneID:139485942	mussel	heat shock 70 kDa protein 4-like	OG0001243													0.448	0.31	1.39	1.76e-13	5.45	5.44e-86
+NCBI:GeneID:139485944	mussel	heat shock 70 kDa protein 4-like	OG0001243													1.49	0.475	0.0346	0.979	4.59	2.09e-08
+NCBI:GeneID:139504619	mussel	heat shock 70 kDa protein 4-like	OG0001243													0.433	0.389	1.19	3.33e-10	6.29	3.1e-119
+NCBI:GeneID:105326385	oyster	heat shock 70 kDa protein 4	OG0001243	-0.0501	1	0.366	0.263	0.46	0.229	0.545	0.00283	0.361	0.0019	0.507	0.214						
+NCBI:GeneID:139484616	mussel	heat shock 70 kDa protein 12A-like	OG0001347															-1.09	0.672		
+NCBI:GeneID:139484875	mussel	heat shock 70 kDa protein 12A-like	OG0001347													1.28	0.347	-0.275	0.859	1.04	0.229
+NCBI:GeneID:139484876	mussel	heat shock 70 kDa protein 12A-like	OG0001347													-0.396	0.635	0.267	0.672	1.26	0.00581
+NCBI:GeneID:139484880	mussel	heat shock 70 kDa protein 12A-like	OG0001347													0.0301	0.965	-0.377	0.0737	0.544	0.125
+NCBI:GeneID:139484886	mussel	heat shock 70 kDa protein 12A-like	OG0001347													-0.0474	0.934	-0.689	0.00505	-0.501	0.449
+NCBI:GeneID:139484887	mussel	heat shock 70 kDa protein 12A-like	OG0001347													0.382	0.058	-0.175	0.338	0.648	0.00138
+NCBI:GeneID:139486060	mussel	heat shock 70 kDa protein 12A-like	OG0001347													0.0543	0.888	-0.0754	0.633	-0.644	0.00405
+NCBI:GeneID:109619202	oyster	heat shock 70 kDa protein 12A	OG0001347	-0.0615	1	-0.056	0.546	-0.179	0.00122	-0.00796	0.958	-0.0243	0.754	-0.173	0.644						
+NCBI:GeneID:139511390	mussel	alpha-crystallin B chain-like	OG0001513													-0.0303	0.986	1.4	0.0995	3.29	2.71e-08
+NCBI:GeneID:139513142	mussel	small heat shock protein p36-like	OG0001513													0.57	0.23	2.07	7.2e-08	2.37	1.35e-11
+NCBI:GeneID:105331471	oyster	Heat shock protein beta-1	OG0001513	0.507	0.348	1.1	6.88e-05	1.27	0.000397	0.547	0.000107	-0.896	4.38e-20	1.3	0.035						
+NCBI:GeneID:117691913	oyster	alpha-crystallin A chain-like	OG0001513	2.96	2.8e-07	5.28	3.58e-19	6.51	2.22e-16	2.9	6.93e-05	-1.19	4e-05	3.11	0.0243						
+NCBI:GeneID:136273757	oyster	heat shock protein beta-1-like	OG0001513	-0.542	1	1.37	0.0315	1.36	0.0619	3.44	7.43e-20	-0.569	3.27e-05	0.74	0.366						
+NCBI:GeneID:139485968	mussel	alpha-crystallin A chain-like	OG0001523													1.74	4.2e-05	3.16	1.06e-11	6.65	2.01e-65
+NCBI:GeneID:105328795	oyster	heat shock protein hsp-16.2	OG0001523	0.418	0.792	1.09	0.0111	1.4	0.0155	0.187	0.647	-1.09	9.22e-13	0.798	0.339						
+NCBI:GeneID:139480911	mussel	alpha-crystallin B chain-like	OG0001764													-0.57	0.177	-0.24	0.569	-0.322	0.504
+NCBI:GeneID:105343215	oyster	alpha-crystallin A chain	OG0001764	0.55	0.0273	1.84	0.000152	1.98	0.00129	0.821	0.000387	-0.491	0.000244	0.635	0.456						
+NCBI:GeneID:105343216	oyster	heat shock protein Hsp-16.48/Hsp-16.49	OG0001764	3.77	2.88e-09	4.99	3.23e-15	6.68	1.45e-14	2.52	3.97e-05	-0.875	0.000665								
+NCBI:GeneID:136275540	oyster	alpha-crystallin A chain-like	OG0001764	0.22	1	0.487	0.239	0.399	0.0508	-0.99	0.0315	-0.337	0.02	1.31	0.0111						
+NCBI:GeneID:139515618	mussel	heat shock protein HSP 90-alpha-like	OG0001872													0.39	0.218	0.646	4.68e-07	3.99	1.6e-55
+NCBI:GeneID:105345989	oyster	heat shock protein 83-like	OG0001872	0.156	1	0.672	0.0577	0.829	0.000864	1.76	8.85e-19	0.42	0.000488	0.851	0.101						
+NCBI:GeneID:105321737	oyster	heat shock 70 kDa protein 12A	OG0002873	-0.296	0.278	-0.0567	0.701	-0.029	0.843	-0.427	0.128	-0.44	8.28e-12	-0.148	0.777						
+NCBI:GeneID:105342318	oyster	heat shock 70 kDa protein 12A-like	OG0002873	-0.0971	1	-0.139	0.207	-0.178	0.102	0.363	0.109	-0.248	0.0038	-0.573	0.0528						
+NCBI:GeneID:139513409	mussel	10 kDa heat shock protein, mitochondrial-like	OG0003681													1.1	0.000232	1.91	2.91e-14	3.65	4.35e-28
+NCBI:GeneID:105348624	oyster	10 kDa heat shock protein, mitochondrial	OG0003681	0.0126	1	0.157	0.309	0.35	0.00179	0.723	3.08e-06	1.03	3.72e-18	-0.29	0.337						
+NCBI:GeneID:139486741	mussel	heat shock protein 75 kDa, mitochondrial-like	OG0003845													0.079	0.899	0.477	0.0144	-1.41	1.38e-05
+NCBI:GeneID:117681366	oyster	heat shock protein 75 kDa, mitochondrial	OG0003845	-0.0309	1	0.0584	0.781	0.166	0.156	0.346	0.0674	0.582	6.17e-09	-0.599	0.0329						
+NCBI:GeneID:139485051	mussel	heat shock 70 kDa protein 12B-like	OG0004093													-0.0362	0.961	-0.126	0.606	1.06	0.000101
+NCBI:GeneID:139485056	mussel	heat shock 70 kDa protein 12A-like	OG0004093													-0.781	0.359	0.255	0.652	-3.28	2.56e-07
+NCBI:GeneID:139485057	mussel	heat shock 70 kDa protein 12A-like	OG0004093													-0.447	0.421	0.115	0.775	-0.445	0.343
+NCBI:GeneID:105321815	oyster	heat shock 70 kDa protein 12A	OG0004093	0.0818	1	-0.214	0.0739	-0.147	0.171	-0.176	0.171	-0.373	3.46e-05	-0.177	0.619						
+NCBI:GeneID:139513054	mussel	endoplasmic reticulum chaperone BiP-like	OG0004126													2.07	2.02e-13	1.57	3.25e-19	3.82	2.4e-69
+NCBI:GeneID:139514283	mussel	activator of 90 kDa heat shock protein ATPase homolog 1-like	OG0004944													0.227	0.614	1.22	5.79e-21	2.94	3.2e-28
+NCBI:GeneID:105345220	oyster	activator of 90 kDa heat shock protein ATPase homolog 1	OG0004944	-0.187	1	0.503	0.226	0.593	0.168	1.27	9.57e-11	0.447	0.00128	0.238	0.584						
+NCBI:GeneID:139513408	mussel	heat shock protein 60A-like	OG0005118													1.08	5.77e-07	1.65	4.26e-14	2.39	6.45e-32
+NCBI:GeneID:105348623	oyster	heat shock protein 60A	OG0005118	-0.0296	1	0.227	0.069	0.473	0.000123	0.682	3.37e-05	1.23	3.05e-23	-0.396	0.0654						
+NCBI:GeneID:139487797	mussel	heat shock 70 kDa protein 12A-like	OG0005278													-0.155	0.901	-0.106	0.904	-2.36	0.000402
+NCBI:GeneID:139487798	mussel	heat shock 70 kDa protein 12A-like	OG0005278															-1.16	0.228	-2.14	0.00183
+NCBI:GeneID:139489866	mussel	heat shock 70 kDa protein 12A-like	OG0005278															-1.2	0.231	-1.36	0.232
+NCBI:GeneID:139489867	mussel	heat shock 70 kDa protein 12A-like	OG0005278															-1.06	0.0761		
+NCBI:GeneID:139489868	mussel	heat shock 70 kDa protein 12B-like	OG0005278															-0.298	0.858	-1.76	0.215
+NCBI:GeneID:139513829	mussel	heat shock 70 kDa protein 12B-like	OG0005278															-0.139	0.938	-3.84	0.0124
+NCBI:GeneID:105349016	oyster	heat shock 70 kDa protein 12B	OG0005278	-0.723	1	0.293	0.852	-0.822	0.276			-0.853	0.000104	-1.04	0.544						
+NCBI:GeneID:136274366	oyster	heat shock 70 kDa protein 12A-like	OG0005278	0.611	1	-0.636	0.0373	-0.295	0.469	-0.178	0.826	-0.3	0.273	0.594	0.739						
+NCBI:GeneID:139516318	mussel	heat shock 70 kDa protein 14-like	OG0006488													0.204	0.578	0.388	0.0148	2.45	1.52e-30
+NCBI:GeneID:105342539	oyster	heat shock 70 kDa protein 14	OG0006488	-0.132	1	0.0152	0.965	0.152	0.292	0.366	0.106	0.643	1.65e-10	-0.344	0.381						
+NCBI:GeneID:139523470	mussel	heat shock factor protein-like	OG0006579													0.0199	0.947	0.185	0.0526	0.416	0.00647
+NCBI:GeneID:105328117	oyster	heat shock factor protein-like	OG0006579	-0.0696	1	-0.0893	0.254	-0.164	0.00507	-0.0482	0.72	0.0382	0.574	0.398	0.0411						
+NCBI:GeneID:139521122	mussel	heat shock 70 kDa protein 13-like	OG0007459													1.08	0.000226	0.854	6.33e-07	1.19	0.000358
+NCBI:GeneID:105338643	oyster	heat shock 70 kDa protein 13	OG0007459	-0.214	1	0.019	0.943	-0.0231	0.92	0.131	0.596	0.154	0.232	1.17	0.000267						
+NCBI:GeneID:105324023	oyster	heat shock 70 kDa protein 12A	OG0011089	-1.1	1	-0.0418	0.983	0.105	0.91	-1.11	0.0469	-0.344	0.448	6.73	0.00136						
+NCBI:GeneID:105336614	oyster	heat shock 70 kDa protein 12A	OG0011089	0.88	0.657	-0.0731	0.898	-0.0228	0.954	0.396	0.542	-0.309	0.0614	-1.02	0.166						
+NCBI:GeneID:105336629	oyster	heat shock 70 kDa protein 12A	OG0011089	0.517	0.683	0.231	0.303	0.0557	0.82	0.16	0.745	-0.294	0.0873	-0.667	0.357						
+NCBI:GeneID:136272619	oyster	heat shock 70 kDa protein 12A-like	OG0011089	0.767	0.683	0.0942	0.933	-0.0192	0.982	-0.235	0.817	-0.561	0.00837	-0.235	0.931						
+NCBI:GeneID:136272620	oyster	heat shock 70 kDa protein 12A-like	OG0011089	1.2	0.32	0.153	0.847	0.0228	0.974	0.287	0.75	-0.373	0.168	-0.049	0.988						
+NCBI:GeneID:105340268	oyster	heat shock 70 kDa protein 12A-like	OG0011095	-0.289	1	-0.248	0.604	0.0812	0.854	-0.541	0.146	-0.32	0.13	0.0282	0.98						
+NCBI:GeneID:105345508	oyster	heat shock 70 kDa protein 12A	OG0011095	0.097	1	-0.147	0.699	-0.359	0.111	-0.383	0.57	-0.259	0.119	-0.276	0.678						
+NCBI:GeneID:136270655	oyster	heat shock 70 kDa protein 12A-like	OG0011095	-0.066	1	-0.26	0.78	-0.112	0.833	-0.163	0.895	-0.545	0.0103	0.7	0.495						
+NCBI:GeneID:105322654	oyster	heat shock 70 kDa protein 12A	OG0011725	-0.227	1	-0.253	0.457	-0.311	0.0837	0.0457	0.849	-0.44	0.0162	-0.273	0.713						
+NCBI:GeneID:105322656	oyster	heat shock 70 kDa protein 12A-like	OG0011725	0.597	1	0.069	0.878	0.263	0.336	-0.344	0.644	-0.364	0.0212	-0.115	0.919						
+NCBI:GeneID:136270630	oyster	heat shock 70 kDa protein 12A-like	OG0011725	-0.0382	1	-0.0707	0.965					-0.69	0.059	-0.268	0.867						
+NCBI:GeneID:136270865	oyster	heat shock 70 kDa protein 12A-like	OG0011725	-0.0536	1	-0.232	0.787	-0.522	0.216	0.677	0.648	-0.161	0.623	-0.337	0.862						
+NCBI:GeneID:136270912	oyster	heat shock 70 kDa protein 12A-like	OG0011725	0.0559	1	-0.0609	0.918	-0.0583	0.874	-0.0851	0.829	-0.527	1.99e-05	-1.12	0.0848						
+NCBI:GeneID:139524276	mussel	heat shock factor-binding protein 1-like	OG0011944													-0.408	0.0137	-0.491	6.96e-05	-1.52	5.15e-12
+NCBI:GeneID:105345817	oyster	heat shock factor-binding protein 1	OG0011944	0.000257	1	0.0372	0.757	0.165	0.13	0.0308	0.897	-0.0242	0.877	-0.345	0.643						
+NCBI:GeneID:105331147	oyster	heat shock 70 kDa protein 12A-like	OG0012102	0.542	1	-0.25	0.328	-0.105	0.682	-0.351	0.745	-0.32	0.152	-0.785	0.203						
+NCBI:GeneID:117681499	oyster	heat shock 70 kDa protein 12A	OG0012102	0.489	1	-0.217	0.641	-0.272	0.446	0.208	0.789	-0.222	0.494	-0.36	0.552						
+NCBI:GeneID:117681500	oyster	heat shock 70 kDa protein 12A-like	OG0012102	0.982	1	-0.529	0.299	-0.336	0.567			-0.301	0.403	-0.782	0.244						
+NCBI:GeneID:136272989	oyster	heat shock 70 kDa protein 12A-like	OG0012102	-0.167	1	0.216	0.845	-0.0661	0.934	0.447	0.48	0.0784	0.909	-1.21	0.208						
+NCBI:GeneID:105348302	oyster	heat shock factor 2-binding protein	OG0012430	0.859	1	0.26	0.864														
+NCBI:GeneID:105344161	oyster	heat shock 70 kDa protein 12A-like	OG0012617	-0.822	1	0.146	0.83	-0.074	0.874	0.0144	0.981	-0.281	0.122	1.44	0.0648						
+NCBI:GeneID:105349026	oyster	heat shock 70 kDa protein 12A	OG0012617	0.0864	1	0.0941	0.953	-0.173	0.846			-0.9	0.0126	-1.37	0.15						
+NCBI:GeneID:136269854	oyster	heat shock 70 kDa protein 12A-like	OG0012617	-0.352	1	-0.0377	0.959	-0.283	0.481	-0.181	0.802	-0.185	0.485	0.782	0.404						
+NCBI:GeneID:136269855	oyster	heat shock 70 kDa protein 12A-like	OG0012617	0.401	1	0.138	0.829	-0.376	0.289	-0.116	0.886	-0.432	0.0682	-1.53	0.236						
+NCBI:GeneID:136269857	oyster	heat shock 70 kDa protein 12A-like	OG0012617	0.943	0.359	-0.191	0.823	-0.391	0.529	-0.503	0.589	-0.491	0.122	-1.66	0.394						
+NCBI:GeneID:136270307	oyster	heat shock 70 kDa protein 12A-like	OG0012617			0.264	0.919							-0.149	0.922						
+NCBI:GeneID:105346841	oyster	heat shock 70 kDa protein 12A-like	OG0012913			-0.12	0.952	-0.434	0.756	-1.63	0.335	-0.616	0.401								
+NCBI:GeneID:136272625	oyster	heat shock 70 kDa protein 12A-like	OG0012913	-0.224	1	-0.58	0.155	-0.388	0.468	-0.194	0.808	-0.17	0.629	0.226	0.933						
+NCBI:GeneID:136272626	oyster	heat shock 70 kDa protein 12A-like	OG0012913	-0.607	1	-0.0319	0.984	0.315	0.693	1.1	0.37	-0.442	0.344	3.7	0.00202						
+NCBI:GeneID:105320601	oyster	heat shock 70 kDa protein 12B	OG0012937	-0.0848	1	-0.0301	0.955	0.117	0.664	-0.0373	0.899	-0.516	1.89e-05	-0.7	0.583						
+NCBI:GeneID:105340490	oyster	heat shock 70 kDa protein 12A-like	OG0013424	1.32	1	-0.403	0.477	0.0164	0.979	0.523	0.631	-0.298	0.34	-1.3	0.381						
+NCBI:GeneID:105340491	oyster	heat shock 70 kDa protein 12A-like	OG0013424	0.226	1	-0.0361	0.981	-0.391	0.632	0.698	0.716	-0.412	0.275	0.227	0.919						
+NCBI:GeneID:105331146	oyster	heat shock 70 kDa protein 12B	OG0013465	0.158	1	-0.061	0.697	-0.0529	0.63	0.167	0.506	-0.227	0.00299	-0.486	0.232						
+NCBI:GeneID:105331965	oyster	heat shock 70 kDa protein 12A	OG0013465	-0.606	1	-0.112	0.738	-0.198	0.347	0.598	0.0646	-0.251	0.125	-0.129	0.899						
+NCBI:GeneID:136272930	oyster	heat shock 70 kDa protein 12A-like	OG0013465	-0.287	1	0.0248	0.965	-0.0292	0.929	0.347	0.163	-0.297	0.0541	-0.92	0.221						
+NCBI:GeneID:105321037	oyster	heat shock 70 kDa protein 12A	OG0014074	0.229	1	-0.0236	0.943	-0.19	0.0971	-0.057	0.937	-0.0234	0.903	0.16	0.856						
+NCBI:GeneID:105324527	oyster	heat shock 70 kDa protein 12A	OG0014079	0.157	1	-0.173	0.304	-0.293	0.00515	-0.2	0.281	-0.242	0.0972	-0.538	0.31						
+NCBI:GeneID:105317916	oyster	heat shock 70 kDa protein 12A	OG0014129	-0.0129	1	-0.00573	0.98	-0.137	0.301	0.167	0.185	-0.222	5.72e-06	-0.185	0.564						
+NCBI:GeneID:105331964	oyster	heat shock 70 kDa protein 12A	OG0014129	-0.0272	1	-0.0208	0.952	-0.12	0.647	0.124	0.657	-0.0938	0.777	-0.911	0.316						
+NCBI:GeneID:105332212	oyster	heat shock 70 kDa protein 12A	OG0016943	0.126	1	-0.0383	0.895	-0.0421	0.843	-0.289	0.284	-0.13	0.342	0.434	0.165						
+NCBI:GeneID:105348866	oyster	heat shock 70 kDa protein 12A	OG0017121	0.401	1	-0.125	0.67	0.176	0.373			-0.449	0.0394	0.341	0.819						
+NCBI:GeneID:105334458	oyster	heat shock 70 kDa protein 12A	OG0017149	-0.211	1	-0.085	0.68	-0.0508	0.77	-0.186	0.6	0.0819	0.644	-1.15	0.0168						
+NCBI:GeneID:105331330	oyster	heat shock 70 kDa protein 12A	OG0018334	-0.327	1	-0.122	0.552	-0.208	0.143	-0.107	0.794	-0.336	0.000102	-0.609	0.104						
+NCBI:GeneID:139480977	mussel	heat shock 70 kDa protein 12A-like														-0.627	0.189	0.245	0.369	-0.311	0.507
+NCBI:GeneID:139483930	mussel	heat shock 70 kDa protein 12A-like														0.658	0.891				
+NCBI:GeneID:139484016	mussel	heat shock 70 kDa protein 12A-like																-2.02	0.66		
+NCBI:GeneID:139484489	mussel	heat shock 70 kDa protein 12A-like																-1.02	0.735		
+NCBI:GeneID:139484720	mussel	heat shock 70 kDa protein 12A-like														-0.8	0.759	-1.56	0.348	-3.02	0.04
+NCBI:GeneID:139484721	mussel	heat shock 70 kDa protein 12A-like														-2.17	0.208	-1.3	0.341	-2.82	0.0564
+NCBI:GeneID:139485539	mussel	heat shock 70 kDa protein 12A-like														-0.134	0.828	0.45	0.0462	-1.7	2.09e-06
+NCBI:GeneID:139485542	mussel	heat shock 70 kDa protein 12A-like														-0.237	0.733	-0.166	0.449	0.597	0.254
+NCBI:GeneID:139485961	mussel	heat shock 70 kDa protein 12A-like																0.768	0.894		
+NCBI:GeneID:139486063	mussel	heat shock 70 kDa protein 12A-like														-0.907	0.27	0.621	0.539	-0.664	0.289
+NCBI:GeneID:139486208	mussel	heat shock 70 kDa protein 12A-like														-0.0331	0.923	0.289	0.0144	0.252	0.422
+NCBI:GeneID:139486579	mussel	heat shock 70 kDa protein 12A-like														0.649	0.494	0.0209	0.971	-1.14	0.0786
+NCBI:GeneID:139487486	mussel	heat shock 70 kDa protein 12A-like														-0.0447	0.953	-0.136	0.622	1.86	7.36e-07
+NCBI:GeneID:139487487	mussel	heat shock 70 kDa protein 12B-like														0.00203	0.999	0.377	0.567	2.19	0.000123
+NCBI:GeneID:139487711	mussel	heat shock 70 kDa protein 12A-like														-0.0679	0.91	-0.2	0.372	-1.98	6.96e-07
+NCBI:GeneID:139493331	mussel	heat shock 70 kDa protein 12B-like														0.954	0.507	-0.488	0.712	0.375	0.679
+NCBI:GeneID:139494963	mussel	heat shock 70 kDa protein 12A-like														0.305	0.935	-0.427	0.896	-4.3	0.15
+NCBI:GeneID:139495903	mussel	heat shock 70 kDa protein 12A-like														-0.291	0.965			-3.4	0.108
+NCBI:GeneID:139497457	mussel	heat shock 70 kDa protein 12B-like														0.737	0.57	0.557	0.61	-0.29	0.805
+NCBI:GeneID:139498720	mussel	heat shock 70 kDa protein 12A-like														-0.523	0.302	-0.352	0.547	-2.32	1.45e-05
+NCBI:GeneID:139498730	mussel	heat shock 70 kDa protein 12A-like														0.217	0.751	0.0139	0.983	-0.78	0.183
+NCBI:GeneID:139499688	mussel	heat shock 70 kDa protein 12A-like														-0.578	0.0478	-0.635	0.00833	-3.34	1.41e-14
+NCBI:GeneID:139499720	mussel	heat shock 70 kDa protein 12A-like														-0.804	0.238	-0.25	0.673	-4.49	4.53e-08
+NCBI:GeneID:139499778	mussel	heat shock 70 kDa protein 12B-like														-0.495	0.00135	-0.528	0.000588	-2.53	7.06e-23
+NCBI:GeneID:139500212	mussel	heat shock 70 kDa protein 12A-like														-0.346	0.852	-1.16	0.125	-3.93	7.66e-08
+NCBI:GeneID:139500372	mussel	heat shock 70 kDa protein 12B-like														-0.111	0.963	0.446	0.736	0.988	0.42
+NCBI:GeneID:139502867	mussel	heat shock 70 kDa protein 12A-like														-0.117	0.863	-0.476	0.0692	-0.572	0.299
+NCBI:GeneID:139502869	mussel	heat shock 70 kDa protein 12A-like														-0.315	0.805	-0.799	0.163	-2.19	0.00129
+NCBI:GeneID:139502870	mussel	heat shock 70 kDa protein 12A-like														0.522	0.331	-0.355	0.609	0.164	0.813
+NCBI:GeneID:139504002	mussel	heat shock 70 kDa protein 12A-like														0.394	0.554	-0.467	0.0977	0.409	0.406
+NCBI:GeneID:139511219	mussel	heat shock 70 kDa protein 12A-like														-0.444	0.871	-0.886	0.4	-2.01	0.154
+NCBI:GeneID:139511728	mussel	alpha-crystallin A chain-like														-0.335	0.487	-0.121	0.711	-0.178	0.692
+NCBI:GeneID:139512400	mussel	heat shock 70 kDa protein 12A-like														-0.683	0.766	1.79	0.354	-1.41	0.324
+NCBI:GeneID:139512658	mussel	heat shock 70 kDa protein 12A-like														0.0189	0.985	-0.346	0.464	-0.502	0.229
+NCBI:GeneID:139512659	mussel	heat shock 70 kDa protein 12A-like														0.376	0.666	-0.289	0.581	0.507	0.416
+NCBI:GeneID:139513163	mussel	heat shock 70 kDa protein 12A-like														0.0184	0.966	-0.414	0.0446	-0.251	0.556
+NCBI:GeneID:139513465	mussel	heat shock 70 kDa protein 12A-like														-0.037	0.965	-0.331	0.231	-0.137	0.819
+NCBI:GeneID:139516423	mussel	heat shock 70 kDa protein 14-like														-0.592	0.699	0.136	0.889	1.57	0.187
+NCBI:GeneID:139519121	mussel	heat shock 70 kDa protein 12A-like														-0.637	0.42	-0.00112	0.999	-1.67	0.00683
+NCBI:GeneID:139522265	mussel	heat shock 70 kDa protein 12A-like														-0.296	0.947	0.972	0.525	0.942	0.63
+NCBI:GeneID:139522837	mussel	heat shock 70 kDa protein 12A-like														-0.0983	0.84	-0.108	0.728	0.179	0.718
+NCBI:GeneID:139523069	mussel	heat shock 70 kDa protein 12A-like														0.425	0.455	-0.0462	0.933	0.154	0.713
+NCBI:GeneID:139523346	mussel	heat shock 70 kDa protein 12A-like														-0.513	0.237	0.133	0.708	-0.457	0.426
+NCBI:GeneID:139526999	mussel	heat shock 70 kDa protein 12B-like														0.512	0.162	0.298	0.0205	0.628	0.0569
+NCBI:GeneID:139527891	mussel	heat shock 70 kDa protein 12A-like														0.884	0.524	1.57	0.00995	2.95	0.000589
+NCBI:GeneID:139528600	mussel	heat shock 70 kDa protein 12B-like														-0.176	0.726	-0.414	0.0207	-2.05	2.36e-06
+NCBI:GeneID:105348699	oyster	heat shock 70 kDa protein 12B-like		0.112	1	-0.17	0.883	-0.134	0.884			-0.735	0.308								
+NCBI:GeneID:117690123	oyster	heat shock 70 kDa protein 12B-like		0.133	1	-0.588	0.774	-0.459	0.743	-0.57	0.825	-0.0158	0.989								
+NCBI:GeneID:136272212	oyster	heat shock 70 kDa protein 12A-like				-0.256	0.887	-0.0516	0.981	0.483	0.866	-0.251	0.874								
+NCBI:GeneID:136272512	oyster	heat shock protein 60A-like		-0.128	1	0.188	0.45	0.417	0.0282	0.777	0.0471	1.21	6.89e-10	-0.169	0.783						
+NCBI:GeneID:136273015	oyster	heat shock 70 kDa protein 12B-like		0.443	1	-1.12	0.59	-1.89	0.081	-1.03	0.209	0.19	0.862	-1.87	0.124						

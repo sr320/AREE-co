@@ -1,0 +1,20 @@
+feature_id_standardized	version	description	call	shared_fdr
+NCBI:GeneID:105329061	without PRJNA516762	endoplasmic reticulum resident protein 29	shared_up	0.04625
+NCBI:GeneID:117686547	without PRJNA516762	heat shock 70 kDa protein cognate 4	shared_up	0.04668
+NCBI:GeneID:105324775	30C	RNA-binding protein 24-A	shared_down	0.0004653
+NCBI:GeneID:105324875	30C	calcyclin-binding protein	shared_up	0.003955
+NCBI:GeneID:105329061	30C	endoplasmic reticulum resident protein 29	shared_up	0.01715
+NCBI:GeneID:105331566	30C	transcription factor MafK	shared_up	0.0002382
+NCBI:GeneID:105331600	30C	translocation protein SEC62	shared_up	0.001804
+NCBI:GeneID:105332238	30C	eukaryotic translation initiation factor 3 subunit J-A	shared_up	0.03268
+NCBI:GeneID:105333358	30C	stress-induced-phosphoprotein 1	shared_up	0.01445
+NCBI:GeneID:105333779	30C	protein quaking-A	shared_down	0.02179
+NCBI:GeneID:105334580	30C	BAG family molecular chaperone regulator 3	shared_up	0.02288
+NCBI:GeneID:105345989	30C	heat shock protein 83-like	shared_up	0.03268
+NCBI:GeneID:117686547	30C	heat shock 70 kDa protein cognate 4	shared_up	0.02308
+NCBI:GeneID:105329061	rho 0.0	endoplasmic reticulum resident protein 29	shared_up	7.936e-05
+NCBI:GeneID:105340116	rho 0.0	sodium/calcium exchanger 1	shared_down	0.04593
+NCBI:GeneID:105340223	rho 0.0	uncharacterized LOC105340223	shared_up	0.006629
+NCBI:GeneID:105340370	rho 0.0	78 kDa glucose-regulated protein	shared_up	0.01758
+NCBI:GeneID:105342538	rho 0.0	mesencephalic astrocyte-derived neurotrophic factor homolog	shared_up	0.005226
+NCBI:GeneID:117686547	rho 0.0	heat shock 70 kDa protein cognate 4	shared_up	0.006954

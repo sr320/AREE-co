@@ -1,0 +1,10 @@
+check	version	genes_tested	shared_up	shared_down	opposite	primary_shared_testable	primary_shared_same_direction	primary_shared_still_shared	shared_families	fdr_OG0000035	fdr_OG0000360	fdr_OG0009253
+primary	primary	8553	0	0	0	0	0	0	3	0.02421	0.0006726	0.03637
+leave one oyster study out	without PRJNA407831	7698	0	0	0	0	0	0	2	0.02224	0.0006177	1
+leave one oyster study out	without PRJNA516762	7705	2	0	0	0	0	0	4	0.01671	0.0006181	0.01671
+leave one oyster study out	without PRJNA913164	8540	0	0	0	0	0	0	2	0.02417	0.0006714	1
+other Atlantic contrast	30C	8571	9	2	0	0	0	0	20	8.19e-05	6.473e-15	0.009132
+other Atlantic contrast	34d	8615	0	0	0	0	0	0	3	0.3516	7.473e-06	0.03668
+genes tested in all five studies	all five	7695	0	0	0	0	0	0				
+shared-control rho	rho 0.0	8553	5	1	0	0	0	0	10	0.006918	0.0003363	8.431e-05
+shared-control rho	rho 0.8	8553	0	0	0	0	0	0	2	0.02421	0.0006726	0.719

@@ -1,0 +1,17 @@
+analysis	mussel	oyster	kind	spearman	genes	permutation_genes	permutation_observed	permutation_relabelings	permutation_as_extreme	permutation_p	permutation_null_mean	permutation_null_max_abs	permutation_null_q95_abs
+1	PRJNA1050756	pooled heat	heat	0.2037	8553	8553	0.2081	2000	10	0.005497	-0.00327	0.2323	0.1677
+1	PRJNA1369971	pooled heat	heat	0.2736	8553								
+1	PRJNA1050756 30C	pooled heat	heat	0.2292	8480								
+1	PRJNA1050756 34d	pooled heat	heat	0.1132	8516								
+4	PRJNA1050756	PRJNA407831	heat	0.1196	8550								
+4	PRJNA1050756	PRJNA516762	heat	-0.04876	8543								
+4	PRJNA1050756	PRJNA913164	heat	0.2247	7708								
+4	PRJNA1050756	PRJNA756710 salinity	non-heat	0.04132	8481								
+4	PRJNA1050756	PRJEB18614 harmful algae	non-heat	0.2436	8526								
+4	PRJNA1050756	PRJNA856813 tire	non-heat	-0.02543	7538								
+4	PRJNA1369971	PRJNA407831	heat	0.1591	8550								
+4	PRJNA1369971	PRJNA516762	heat	-0.02489	8543								
+4	PRJNA1369971	PRJNA913164	heat	0.2934	7708								
+4	PRJNA1369971	PRJNA756710 salinity	non-heat	0.01047	8481								
+4	PRJNA1369971	PRJEB18614 harmful algae	non-heat	0.2835	8526								
+4	PRJNA1369971	PRJNA856813 tire	non-heat	-0.04732	7538								
