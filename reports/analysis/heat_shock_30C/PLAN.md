@@ -138,3 +138,8 @@ If these stay unknown, run the analysis and list them as limits.
 
 1. **Family sizes corrected before any library was quantified.** The rule (whole orthogroups) is unchanged. The first table counted only oyster and *M. edulis* genes with a heat-shock name, giving 6/5, 1/1, 7/4 and 1/1. The full lists are in `family_genes.tsv`. The same three oyster families still rise at 35 °C in both BioProjects, and the HSP90 p-value at 2 h changes from 0.07 to 0.15.
 2. **Summed counts apply to mussel only** (sensitivity check 3). The oyster counts are no longer on disk, so the oyster side keeps its gene-level test.
+3. **One library dropped under the quality rule, before any test.** `heat33_C4` (ERR7422738) has 4,895,026 mapped fragments, below 5 million. It is used only in the 33 °C sensitivity check, which becomes 4 v 5. Every library in the primary contrasts, the counterexample and the salinity contrast passes.
+4. **Known-species libraries added to the species check.** Small read samples of three *M. galloprovincialis* libraries from Vigo (PRJNA466718; one download failed) and one PRJEB48959 control give the scale for judging PRJNA954971. See `species_check.md`.
+5. **Two open questions were settled before testing.** The ArrayExpress protocols say PRJEB48959 sequenced individual mussels and PRJEB41447 used 2 h. The other unknowns remain and are listed as limits.
+6. **`config/synthesis_strata.yaml` did change.** Validation requires every harmonized record to be listed there, so the five new records were added as unpooled. No stratum changed.
+7. **Added outputs:** `similarity.tsv`, `gene_groups.tsv` and `family_counts.tsv`. The counts per library were not planned; they were added after the main result to check whether one animal drove a call.

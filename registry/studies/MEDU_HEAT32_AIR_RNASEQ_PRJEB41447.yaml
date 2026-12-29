@@ -1,0 +1,48 @@
+study_id: "MEDU_HEAT32_AIR_RNASEQ_PRJEB41447"
+doi: "10.1016/j.scitotenv.2020.144366"
+accessions:
+  bioproject: "PRJEB41447"
+  sra: "ERP125223"
+  arrayexpress: "E-MTAB-9786"
+  pmid: "33434840"
+citation: "Clark MS, Peck LS, Thyrring J. Resilience in Greenland intertidal Mytilus: the hidden stress defense. Sci Total Environ. 2021;767:144366."
+species: "Mytilus edulis"
+strain_population_family: "Subtidal mussels from the outer Godthåbsfjord near Nuuk, Greenland"
+genome_assembly: "GCF_963676685.1"
+annotation_version: "RS_2025_02"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "Subtidal mussels held in vials in a water bath at 32 C, exposed in air (Sample21-24)"
+control_condition: "Subtidal mussels sampled in the field, sea temperature about 3 C (Sample1-5)"
+stressor_class: "temperature"
+exposure:
+  intensity: "32 C air against about 3 C in the field"
+  duration: "2 h according to the ArrayExpress protocol"
+  timing: "Sampled directly after the heat shock"
+phenotype: "thermal_tolerance"
+phenotype_direction: "The authors report no enrichment of the classical cellular stress response. Survival was not measured on the sequenced mussels"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 9
+biological_replication: "9 individual mussels, one per library; 4 at 32 C and 5 field controls. Heated mussels were kept in separate vials"
+platform: "Illumina HiSeq 2500 per ENA, 2 x 150 bp, unstranded, Novogene"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "The 9 libraries (19.9-31.2 M read pairs) were fetched one at a time as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.8.0 against GCF_963676685.1 (RS_2025_02) with the genome as decoys (scripts/run_heat_shock_30c_salmon.sh). They map at 62.4-80.9% (control) and 57.5-71.4% (32 C). ~ condition (DESeq2 1.50.2 via tximport 1.38.2): 14,596 genes reach FDR < 0.05 (5,379 higher at 32 C, 9,217 lower)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+  - "https://www.ebi.ac.uk/ena/browser/view/PRJEB41447"
+  - "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-9786"
+  - "https://doi.org/10.1016/j.scitotenv.2020.144366"
+  - "https://pubmed.ncbi.nlm.nih.gov/33434840/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-28"
+limitations:
+- "Controls were sampled in the field and heated mussels in the laboratory, so collection, transport, handling and air exposure are confounded with heat."
+- "Most tested genes change (14,596 of 19,762), which that confounding may partly explain."
+- "The paper was read as an abstract; the exposure time comes from the archive protocol."
+- "The 22 C arm and the intertidal field groups were not used."

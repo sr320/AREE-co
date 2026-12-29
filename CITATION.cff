@@ -806,6 +806,47 @@ references:
     description: BioProject PRJNA1099139
 - type: article
   authors:
+  - family-names: Barrett
+    given-names: NJ
+  - family-names: Thyrring
+    given-names: J
+  - family-names: Harper
+    given-names: EM
+  - family-names: Sejr
+    given-names: MK
+  - family-names: Sørensen
+    given-names: JG
+  - family-names: Peck
+    given-names: LS
+  - family-names: Clark
+    given-names: MS
+  title: 'Molecular responses to thermal and osmotic stress in Arctic intertidal mussels
+    (Mytilus edulis): the limits of resilience'
+  journal: Genes
+  year: 2022
+  doi: 10.3390/genes13010155
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB48959
+    description: BioProject PRJEB48959
+- type: article
+  authors:
+  - family-names: Clark
+    given-names: MS
+  - family-names: Peck
+    given-names: LS
+  - family-names: Thyrring
+    given-names: J
+  title: 'Resilience in Greenland intertidal Mytilus: the hidden stress defense'
+  journal: Sci Total Environ
+  year: 2021
+  doi: 10.1016/j.scitotenv.2020.144366
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJEB41447
+    description: BioProject PRJEB41447
+- type: article
+  authors:
   - family-names: Clarke
     given-names: SB
   - family-names: Ignatz
@@ -997,6 +1038,18 @@ references:
   - type: url
     value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1018482
     description: BioProject PRJNA1018482
+- type: data
+  authors:
+  - name: Zhejiang Ocean University
+  title: RNA-seq of Mytilus galloprovincialis under the thermal stress
+  notes: Zhejiang Ocean University. RNA-seq of Mytilus galloprovincialis under the
+    thermal stress. NCBI BioProject PRJNA954971, 2023. No publication could be tied
+    to the accession.
+  url: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA954971
+  identifiers:
+  - type: url
+    value: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA954971
+    description: BioProject PRJNA954971
 - type: article
   authors:
   - family-names: Mezzelani

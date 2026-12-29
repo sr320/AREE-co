@@ -73,7 +73,7 @@ The plan required the heat mean to exceed every non-heat project for both mussel
 - **No technical cause was found.** Expression level, transcript length and mapping rate leave the correlations at 0.25 and 0.27. Shuffled Atlantic labels match the algae correlation in 8 of 2,000 relabelings (p = 0.0045).
 - **Not ruled out:** diet is partly confounded with sequencing pool in PRJEB18614, whose counts are no longer available to test it. Lower cilia expression could mean fewer ciliated cells. Gene groups come from annotation text, not a curated ontology.
 
-A sharper test would compare mussel at about 30 °C with oyster at 35 °C on the classic heat-shock genes. It needs a second mussel study near 30 °C.
+A sharper test would compare mussel at about 30 °C with oyster at 35 °C on the classic heat-shock genes. It needs a second mussel study near 30 °C. That test is now in [heat_shock_30C](../heat_shock_30C/README.md).
 
 ## Sensitivity (`sensitivity.tsv`)
 
