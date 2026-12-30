@@ -1,0 +1,49 @@
+study_id: "MEDU_HEAT33_AIR_RNASEQ_PRJEB48959"
+doi: "10.3390/genes13010155"
+accessions:
+  bioproject: "PRJEB48959"
+  sra: "ERP133402"
+  arrayexpress: "E-MTAB-11178"
+  pmid: "35052494"
+citation: "Barrett NJ, Thyrring J, Harper EM, Sejr MK, Sørensen JG, Peck LS, Clark MS. Molecular responses to thermal and osmotic stress in Arctic intertidal mussels (Mytilus edulis): the limits of resilience. Genes. 2022;13(1):155."
+species: "Mytilus edulis"
+strain_population_family: "Lower intertidal mussels from Kobbefjord near Nuuk, Greenland, collected in August 2019; sequenced mussels were chosen for shell length near 34.7 mm"
+genome_assembly: "GCF_963676685.1"
+annotation_version: "RS_2025_02"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "Mussels at 23 permille exposed to 33 C air for 1.5 h every 12 h over six days (group C)"
+control_condition: "Mussels at 23 permille exposed to 5 C air on the same schedule"
+stressor_class: "temperature"
+exposure:
+  intensity: "33 C against 5 C air, water at 5 C throughout"
+  duration: "1.5 h every 12 h for six days"
+  timing: "3 d at 5 C, transfer to Denmark, one week of acclimation to the air-exposure schedule at 5 C, then six days of treatment; gill dissected at the end of the experiment. The time from the last air exposure to dissection is not reported"
+phenotype: "thermal_tolerance"
+phenotype_direction: "Little or no mortality at 30 or 33 C at 23 permille in the parent experiment (Nielsen et al. 2021); all mussels died at 36 C. Survival was not measured on the sequenced mussels as an outcome"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 9
+biological_replication: "9 individual mussels, one per library. Each treatment had four replicate tanks with one bucket of 10 mussels each; at least one sequenced mussel came from each tank and the fifth from any of them. Tank labels per library are not published; 4 at 33 C and 5 controls. ERR7422738 (C4) was left out: 4.90 M mapped fragments, below the 5 M minimum set before testing"
+platform: "Illumina NovaSeq 6000, 2 x 150 bp, unstranded, Novogene"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "The 20 libraries of the control, 30 C, 33 C and 15 permille groups (20.0-33.1 M read pairs) were fetched one at a time as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.8.0 against GCF_963676685.1 (RS_2025_02) with the genome as decoys (scripts/run_heat_shock_30c_salmon.sh). Mapping rates are low, 22.8-47.2%: control 24.4-30.9%, 30 C 28.0-46.0%, 33 C 22.8-44.8%, 15 permille 25.0-47.2%. In a sample of one control library about half of the reads were mitochondrial. ~ condition (DESeq2 1.50.2 via tximport 1.38.2): 3,557 genes reach FDR < 0.05 (1,868 higher at 33 C, 1,689 lower)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+  - "https://www.ebi.ac.uk/ena/browser/view/PRJEB48959"
+  - "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-11178"
+  - "https://doi.org/10.3390/genes13010155"
+  - "https://pubmed.ncbi.nlm.nih.gov/35052494/"
+  curator: "AREE contributors"
+  curation_date: "2026-12-28"
+limitations:
+- "The three PRJEB48959 records share the same five controls and are in one dependence group."
+- "The time between the last air exposure and dissection is not reported, and heat-shock transcripts can fade within hours."
+- "Tanks are the units of treatment and their labels are not published, so tank cannot be modelled."
+- "Mapping rate is low and tends to be higher in the treated groups than in the control."
+- "The control air is 28 C cooler than the treatment, so the contrast is a large temperature step."

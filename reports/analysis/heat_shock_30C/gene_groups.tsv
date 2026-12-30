@@ -1,0 +1,6 @@
+group	genes	PRJEB48959 30 C	PRJNA954971 30 C	PRJEB48959 33 C	PRJEB41447 32 C	PRJNA1050756 30 C	PRJEB48959 low salinity
+ER folding and secretion	66	0.881	2.463	0.703	0.895	3.891	-0.300
+RNA processing and translation	474	-0.563	0.062	0.885	4.018	4.830	-0.090
+cilia and microtubules	267	-0.985	0.395	-1.309	3.199	-2.456	0.092
+mitochondrial and cytosolic chaperones	39	1.650	3.049	2.770	3.499	6.851	0.449
+other	7707	0.135	0.041	0.140	-0.245	0.209	0.088

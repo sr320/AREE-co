@@ -1,0 +1,65 @@
+23 sites with pooled minor-allele frequency >= 0.15 and depth >= 30 in all 20 libraries
+per-library allele-frequency histogram (0-1 in tenths); one diploid animal peaks at 0, 0.5 and 1:
+  control_A1           [9 1 0 2 1 5 1 1 0 3]
+  control_A2           [16  0  0  4  1  0  0  0  0  2]
+  control_A3           [9 0 1 3 2 2 1 0 0 5]
+  control_A4           [9 2 1 3 2 0 2 0 0 4]
+  control_A5           [8 0 0 1 4 4 3 1 0 2]
+  heat30_B1            [11  0  1  2  0  3  1  0  0  5]
+  heat30_B2            [12  0  3  2  1  2  1  0  0  2]
+  heat30_B3            [7 1 1 3 1 4 3 0 0 3]
+  heat30_B4            [12  0  0  1  4  2  1  0  0  3]
+  heat30_B5            [15  0  0  2  2  0  3  0  0  1]
+  heat33_C1            [16  1  1  1  0  1  0  0  0  3]
+  heat33_C2            [12  0  0  2  3  1  1  0  0  4]
+  heat33_C3            [15  0  1  0  2  1  0  1  0  3]
+  heat33_C4            [12  1  1  2  2  1  2  1  0  1]
+  heat33_C5            [13  0  1  1  1  0  3  0  0  4]
+  lowsal_D1            [14  0  0  4  2  1  2  0  0  0]
+  lowsal_D2            [10  1  1  1  5  1  2  0  0  2]
+  lowsal_D3            [11  0  0  2  1  3  1  0  0  5]
+  lowsal_D4            [11  0  3  0  3  2  0  1  0  3]
+  lowsal_D5            [9 0 2 2 2 1 2 1 0 4]
+mean |allele-frequency difference| (observed, same-RNA simulation, correlation):
+  within   pairs= 40 observed 0.363 (0.195-0.511) noise 0.034 r 0.02
+  between  pairs=150 observed 0.357 (0.183-0.511) noise 0.034 r 0.04
+
+97 candidate sites; covered sites per library 97-97
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  40 0.224-0.457 median 0.362
+  between  pairs= 150 0.247-0.454 median 0.355
+  control_A1: nearest library lowsal_D1 (0.290) is from another group
+  control_A2: nearest library heat33_C3 (0.310) is from another group
+  control_A3: nearest library heat30_B2 (0.345) is from another group
+  control_A4: nearest library heat33_C5 (0.294) is from another group
+  control_A5: nearest library heat33_C4 (0.306) is from another group
+  heat30_B1: nearest library heat33_C4 (0.247) is from another group
+  heat30_B2: nearest library heat33_C1 (0.303) is from another group
+  heat30_B5: nearest library heat33_C2 (0.280) is from another group
+  heat33_C1: nearest library lowsal_D1 (0.274) is from another group
+  heat33_C2: nearest library heat30_B5 (0.280) is from another group
+  heat33_C4: nearest library heat30_B1 (0.247) is from another group
+  heat33_C5: nearest library heat30_B1 (0.264) is from another group
+  lowsal_D3: nearest library heat33_C1 (0.280) is from another group
+  lowsal_D4: nearest library heat33_C4 (0.283) is from another group
+nearest 2 libraries (distance, shared sites):
+  control_A1: lowsal_D1 0.290 (97) heat30_B4 0.301 (97)
+  control_A2: heat33_C3 0.310 (97) lowsal_D1 0.310 (97)
+  control_A3: heat30_B2 0.345 (97) heat30_B5 0.367 (97)
+  control_A4: heat33_C5 0.294 (97) lowsal_D2 0.304 (97)
+  control_A5: heat33_C4 0.306 (97) lowsal_D1 0.307 (97)
+  heat30_B1: heat33_C4 0.247 (97) heat33_C5 0.264 (97)
+  heat30_B2: heat33_C1 0.303 (97) heat30_B1 0.307 (97)
+  heat30_B3: heat30_B4 0.283 (97) lowsal_D2 0.325 (97)
+  heat30_B4: heat30_B3 0.283 (97) lowsal_D1 0.293 (97)
+  heat30_B5: heat33_C2 0.280 (97) heat30_B2 0.308 (97)
+  heat33_C1: lowsal_D1 0.274 (97) lowsal_D3 0.280 (97)
+  heat33_C2: heat30_B5 0.280 (97) heat33_C1 0.298 (97)
+  heat33_C3: heat33_C4 0.250 (97) heat33_C2 0.303 (97)
+  heat33_C4: heat30_B1 0.247 (97) heat33_C3 0.250 (97)
+  heat33_C5: heat30_B1 0.264 (97) lowsal_D5 0.292 (97)
+  lowsal_D1: lowsal_D2 0.224 (97) lowsal_D5 0.234 (97)
+  lowsal_D2: lowsal_D1 0.224 (97) heat30_B4 0.295 (97)
+  lowsal_D3: heat33_C1 0.280 (97) lowsal_D1 0.314 (97)
+  lowsal_D4: heat33_C4 0.283 (97) heat30_B1 0.315 (97)
+  lowsal_D5: lowsal_D1 0.234 (97) heat33_C5 0.292 (97)

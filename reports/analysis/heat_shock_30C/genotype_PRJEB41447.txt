@@ -1,0 +1,34 @@
+62 sites with pooled minor-allele frequency >= 0.15 and depth >= 30 in all 9 libraries
+per-library allele-frequency histogram (0-1 in tenths); one diploid animal peaks at 0, 0.5 and 1:
+  control_Sample1      [28  2  1  6 11  3  5  1  1  4]
+  control_Sample2      [33  0  5  4  5  7  0  1  0  7]
+  control_Sample3      [27  0  2  3 10  7  2  0  0 11]
+  control_Sample4      [36  1  4  5  5  5  2  0  0  4]
+  control_Sample5      [30  0  1  6 10  6  1  1  0  7]
+  heat32_Sample21      [25  0  9  3  9 10  2  0  0  4]
+  heat32_Sample22      [25  0  3  3  7  8  5  1  0 10]
+  heat32_Sample23      [34  2  0  6  5  5  3  0  0  7]
+  heat32_Sample24      [28  2  3  4  6  7  2  0  0 10]
+mean |allele-frequency difference| (observed, same-RNA simulation, correlation):
+  within   pairs= 16 observed 0.349 (0.263-0.417) noise 0.033 r 0.02
+  between  pairs= 20 observed 0.372 (0.237-0.467) noise 0.035 r -0.03
+
+136 candidate sites; covered sites per library 136-136
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=  16 0.285-0.449 median 0.370
+  between  pairs=  20 0.270-0.493 median 0.389
+  control_Sample2: nearest library heat32_Sample21 (0.333) is from another group
+  control_Sample4: nearest library heat32_Sample23 (0.292) is from another group
+  control_Sample5: nearest library heat32_Sample21 (0.270) is from another group
+  heat32_Sample21: nearest library control_Sample5 (0.270) is from another group
+  heat32_Sample23: nearest library control_Sample4 (0.292) is from another group
+nearest 2 libraries (distance, shared sites):
+  control_Sample1: control_Sample5 0.285 (136) heat32_Sample21 0.292 (136)
+  control_Sample2: heat32_Sample21 0.333 (136) control_Sample1 0.357 (136)
+  control_Sample3: control_Sample4 0.348 (136) control_Sample1 0.372 (136)
+  control_Sample4: heat32_Sample23 0.292 (136) control_Sample5 0.319 (136)
+  control_Sample5: heat32_Sample21 0.270 (136) control_Sample1 0.285 (136)
+  heat32_Sample21: control_Sample5 0.270 (136) control_Sample1 0.292 (136)
+  heat32_Sample22: heat32_Sample24 0.304 (136) control_Sample1 0.353 (136)
+  heat32_Sample23: control_Sample4 0.292 (136) control_Sample5 0.353 (136)
+  heat32_Sample24: heat32_Sample22 0.304 (136) heat32_Sample21 0.369 (136)

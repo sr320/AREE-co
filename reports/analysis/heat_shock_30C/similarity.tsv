@@ -1,0 +1,7 @@
+contrast	spearman	genes	permutation_spearman	relabelings	as_extreme	permutation_p
+PRJEB48959 30 C	-0.08175	7212	-0.08002	252	42	0.1667
+PRJNA954971 30 C	0.03368	8573				
+PRJEB48959 33 C	0.1161	7781				
+PRJEB41447 32 C	0.1819	8513				
+PRJNA1050756 30 C	0.1272	8607				
+PRJEB48959 low salinity	-0.06581	6929				

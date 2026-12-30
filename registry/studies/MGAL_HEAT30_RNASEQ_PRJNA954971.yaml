@@ -1,0 +1,45 @@
+study_id: "MGAL_HEAT30_RNASEQ_PRJNA954971"
+doi: null
+accessions:
+  bioproject: "PRJNA954971"
+  sra: "SRP432368"
+citation: "Zhejiang Ocean University. RNA-seq of Mytilus galloprovincialis under the thermal stress. NCBI BioProject PRJNA954971, 2023. No publication could be tied to the accession."
+species: "Mytilus galloprovincialis"
+strain_population_family: "Zhoushan, China; collection date 2022-12-01, adult"
+genome_assembly: "GCF_965363235.1"
+annotation_version: "RS_2025_08"
+assay_type: "rnaseq"
+tissue: "gill"
+life_stage: "adult"
+experimental_treatment: "Gill of the heat stress group, 30 C (GH1-GH3)"
+control_condition: "Gill of the control group, 18 C (GC1-GC3)"
+stressor_class: "temperature"
+exposure:
+  intensity: "30 C against 18 C (BioSample records)"
+  duration: "Not stated in the archive. A search summary of a paper with the same species, tissues and temperatures says 24 h, but it could not be read or tied to this accession"
+  timing: "Whether exposure was in air or water is not stated"
+phenotype: "thermal_tolerance"
+phenotype_direction: "Not reported in the archive"
+phenotype_units: null
+resilience_classification: "stress_response"
+sample_size: 6
+biological_replication: "6 gill libraries, 3 at 30 C and 3 at 18 C. Whether each is one mussel or a pool, and how tanks were arranged, is not stated"
+platform: "BGISEQ-500, 2 x 150 bp, stranded reverse"
+data_availability:
+  raw: true
+  processed: true
+  status: "public_raw_aree_reanalysis_complete"
+quality_control_status: "The 6 libraries (21.1-21.7 M read pairs) were fetched one at a time as NCBI .sra archives that match NCBI's size and MD5 and quantified with Salmon 2.8.0 against GCF_965363235.1 (RS_2025_08) with the genome as decoys (scripts/run_heat_shock_30c_salmon.sh). They map at 51.6-59.1% (18 C) and 61.4-63.9% (30 C). A species check against libraries of known M. galloprovincialis and M. edulis, made before testing, finds all six mainly M. galloprovincialis (reports/analysis/heat_shock_30C/species_check.md). ~ condition (DESeq2 1.50.2 via tximport 1.38.2): 2,373 genes reach FDR < 0.05 (1,495 higher at 30 C, 878 lower)."
+analysis_status: "raw_reanalysis_harmonized"
+provenance:
+  source_links:
+  - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA954971"
+  - "https://www.ncbi.nlm.nih.gov/sra?term=SRP432368"
+  curator: "AREE contributors"
+  curation_date: "2026-12-28"
+limitations:
+- "Three libraries per group: only large changes can be detected, and tank effects cannot be separated from temperature."
+- "Exposure time, air or water, pooling and tank arrangement are not in the archive, and no publication could be confirmed."
+- "Mapping rate is higher in every heated library than in every control."
+- "Every heated library is slightly further from the M. galloprovincialis reference than every control, and the groups are not matched for mitochondrial type; minor differences in ancestry are possible."
+- "The BioProject's mantle libraries were not used."

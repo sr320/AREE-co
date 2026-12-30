@@ -1,0 +1,10 @@
+study_id	condition	replicate	temperature_c	salinity_permille	run_accession	experiment_accession	biosample	library_name	layout	read_count	base_count	assignment_evidence
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	control	Sample1			ERR4859139	ERX4728561	SAMEA7590522	Sample1	paired	22735867	6820760100	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord (control); stimulus none
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	control	Sample2			ERR4859140	ERX4728562	SAMEA7590523	Sample2	paired	22384825	6715447500	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord (control); stimulus none
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	control	Sample3			ERR4859141	ERX4728563	SAMEA7590524	Sample3	paired	31204617	9361385100	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord (control); stimulus none
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	control	Sample4			ERR4859142	ERX4728564	SAMEA7590525	Sample4	paired	23545663	7063698900	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord (control); stimulus none
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	control	Sample5			ERR4859143	ERX4728565	SAMEA7590526	Sample5	paired	24762554	7428766200	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord (control); stimulus none
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	heat32	Sample21	32		ERR4859159	ERX4728581	SAMEA7590542	Sample21	paired	20822809	6246842700	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord; stimulus warmed to 32 degrees
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	heat32	Sample22	32		ERR4859160	ERX4728582	SAMEA7590543	Sample22	paired	28817085	8645125500	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord; stimulus warmed to 32 degrees
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	heat32	Sample23	32		ERR4859161	ERX4728583	SAMEA7590544	Sample23	paired	19851885	5955565500	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord; stimulus warmed to 32 degrees
+MEDU_HEAT32_AIR_RNASEQ_PRJEB41447	heat32	Sample24	32		ERR4859162	ERX4728584	SAMEA7590545	Sample24	paired	20907034	6272110200	ArrayExpress E-MTAB-9786 sample table: collected from outer fjord; stimulus warmed to 32 degrees

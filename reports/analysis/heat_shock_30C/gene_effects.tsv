@@ -1,0 +1,73 @@
+gene_id	species	orthogroup	family	description	lfc PRJNA407831 35 C	se PRJNA407831 35 C	lfc PRJNA516762 35 C	se PRJNA516762 35 C	lfc PRJEB48959 30 C	se PRJEB48959 30 C	lfc PRJNA954971 30 C	se PRJNA954971 30 C	lfc PRJEB41447 32 C (counterexample)	se PRJEB41447 32 C (counterexample)	lfc PRJEB48959 33 C	se PRJEB48959 33 C	lfc PRJNA1050756 30 C (seen before)	se PRJNA1050756 30 C (seen before)	lfc PRJEB48959 low salinity	se PRJEB48959 low salinity	lfc PRJNA756710 oyster low salinity + Vibrio	se PRJNA756710 oyster low salinity + Vibrio
+NCBI:GeneID:139499074	medul	OG0001015	BAG3	BAG family molecular chaperone regulator 3-like					3.314	0.4336			0.2978	0.6098	6.313	0.6852	3.55	0.3857				
+NCBI:GeneID:139508063	medul	OG0001015	BAG3	uncharacterized LOC139508063					0.6377	1.199			0.1807	0.6993	0.2732	1.363	-2.354	0.4276	0.9723	1.207		
+NCBI:GeneID:139511200	medul	OG0001015	BAG3	uncharacterized LOC139511200					-0.695	0.6739			0.5922	0.6764	-0.7896	0.5726	-3.193	0.2845	-0.3771	0.7166		
+NCBI:GeneID:139525923	medul	OG0001015	BAG3	nuclear pore complex protein Nup153-like					0.2918	0.181			2.121	0.3558	1.004	0.2284	0.6363	0.1476	-0.1461	0.2442		
+NCBI:GeneID:143054807	mgall	OG0001015	BAG3	uncharacterized LOC143054807							10.2	0.3812										
+NCBI:GeneID:143063445	mgall	OG0001015	BAG3	uncharacterized LOC143063445							-0.5076	0.4684										
+NCBI:GeneID:143063447	mgall	OG0001015	BAG3	uncharacterized LOC143063447							-0.3804	0.7884										
+NCBI:GeneID:143067577	mgall	OG0001015	BAG3	uncharacterized LOC143067577							-0.08145	0.3654										
+NCBI:GeneID:105334580	oyster	OG0001015	BAG3	BAG family molecular chaperone regulator 3	5.444	0.3646	2.479	0.5629													2.27	0.6524
+NCBI:GeneID:105340920	oyster	OG0001015	BAG3	uncharacterized LOC105340920	0.01686	0.0447	0.105	0.1144													0.3687	0.1739
+NCBI:GeneID:105340921	oyster	OG0001015	BAG3	uncharacterized LOC105340921	-0.116	0.09727	-0.04989	0.2353													-0.7323	0.3252
+NCBI:GeneID:136270180	oyster	OG0001015	BAG3	uncharacterized LOC136270180	-0.008911	0.07106	-0.09437	0.2171													-1.03	0.334
+NCBI:GeneID:139486763	medul	OG0000360	HSP70 ambiguous	heat shock 70 kDa protein-like					1.223	0.8774					4.102	0.7887	4.176	0.5574				
+NCBI:GeneID:143041859	mgall	OG0000360	HSP70 ambiguous	heat shock 70 kDa protein-like							4.524	1.025										
+NCBI:GeneID:139485849	medul	OG0000360	HSP70 inducible	heat shock protein 70 B2-like					2.975	0.7349			-4.672	0.822	4.512	0.7942	4.35	0.4229	-0.3034	0.9338		
+NCBI:GeneID:139485983	medul	OG0000360	HSP70 inducible	heat shock protein 68-like					8.644	0.5702			4.094	0.54	11.21	0.7506	4.718	0.5414				
+NCBI:GeneID:139486761	medul	OG0000360	HSP70 inducible	heat shock protein 68-like					8.868	0.5776			4.549	0.8244	11.51	0.7255	7.332	0.6324				
+NCBI:GeneID:139486762	medul	OG0000360	HSP70 inducible	heat shock protein 70 B2-like					8.104	0.6398			3.408	0.6488	11.26	1.211	7.517	0.7567				
+NCBI:GeneID:139490698	medul	OG0000360	HSP70 inducible	heat shock protein 70 B2-like					8.007	0.7776			2.756	0.536	10.52	1.136	7.354	0.64				
+NCBI:GeneID:143041860	mgall	OG0000360	HSP70 inducible	heat shock protein 70 B2-like																		
+NCBI:GeneID:143041862	mgall	OG0000360	HSP70 inducible	heat shock protein 70 B2-like							13.83	0.6429										
+NCBI:GeneID:143041863	mgall	OG0000360	HSP70 inducible	heat shock protein 70 B2-like							14.08	0.5903										
+NCBI:GeneID:143042239	mgall	OG0000360	HSP70 inducible	heat shock protein 70 A1-like							9.975	0.585										
+NCBI:GeneID:143042327	mgall	OG0000360	HSP70 inducible	heat shock protein 68-like							15.38	0.5703										
+NCBI:GeneID:143042328	mgall	OG0000360	HSP70 inducible	heat shock protein 68-like							16.17	0.6999										
+NCBI:GeneID:143042329	mgall	OG0000360	HSP70 inducible	heat shock protein 70 B2-like							8.723	0.9007										
+NCBI:GeneID:105322484	oyster	OG0000360	HSP70 inducible	heat shock protein 68-like	6.549	0.5744	5.327	0.5979													1.519	0.987
+NCBI:GeneID:105334234	oyster	OG0000360	HSP70 inducible	heat shock protein 70 B2	5.608	0.6976	2.391	0.5502													3.721	0.8023
+NCBI:GeneID:105334510	oyster	OG0000360	HSP70 inducible	heat shock protein 68-like	7.26	0.4597	4.9	0.6138													3.039	0.8867
+NCBI:GeneID:105348304	oyster	OG0000360	HSP70 inducible	heat shock protein 68	7.416	0.4469	5.213	0.7364													4.259	0.8195
+NCBI:GeneID:105348305	oyster	OG0000360	HSP70 inducible	heat shock protein 68-like	7.476	0.4165	4.544	0.6078													3.317	1.057
+NCBI:GeneID:117680673	oyster	OG0000360	HSP70 inducible	heat shock protein 68	7.167	0.4555	4.534	0.3459													2.821	1.286
+NCBI:GeneID:117684541	oyster	OG0000360	HSP70 inducible	heat shock protein 68																		
+NCBI:GeneID:139485962	medul	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like					4.951	0.7672			-0.8521	0.8761	7	0.647	5.582	0.5186	1.286	0.8419		
+NCBI:GeneID:139510123	medul	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	heat shock cognate 71 kDa protein					1.266	0.1912			1.929	0.3432	0.6363	0.2481	2.282	0.2347	-0.08988	0.2574		
+NCBI:GeneID:139518879	medul	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	stress-70 protein, mitochondrial-like					0.9841	0.2455			1.332	0.2503	1.487	0.266	2.649	0.2325	0.3523	0.2464		
+NCBI:GeneID:139528543	medul	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like									-5.046	1.173			2.01	0.7247				
+NCBI:GeneID:143042359	mgall	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like							7.61	0.805										
+NCBI:GeneID:143042362	mgall	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like							8.113	0.6386										
+NCBI:GeneID:143063171	mgall	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	heat shock cognate 71 kDa protein							2.903	0.2686										
+NCBI:GeneID:143071287	mgall	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	stress-70 protein, mitochondrial-like							3.298	0.5562										
+NCBI:GeneID:143077010	mgall	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP-like							0.6709	1.097										
+NCBI:GeneID:105323261	oyster	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP	3.418	0.6396	0.9567	0.3944													4.153	0.7205
+NCBI:GeneID:105347255	oyster	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	stress-70 protein, mitochondrial	0.4123	0.1197	0.04281	0.08671													0.3472	0.2381
+NCBI:GeneID:105348461	oyster	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	endoplasmic reticulum chaperone BiP	0.04866	0.1342	0.2501	0.3047													0.5039	0.5646
+NCBI:GeneID:117686547	oyster	OG0000360	HSP70 other (BiP, mitochondrial, constitutive)	heat shock 70 kDa protein cognate 4	0.6145	0.1404	0.2647	0.09711													0.8691	0.4679
+NCBI:GeneID:139487318	medul	OG0001872	HSP90	uncharacterized LOC139487318					0.8103	0.275			0.09877	0.3821	-0.6475	0.2916	2.844	0.2161	-0.4199	0.2811		
+NCBI:GeneID:139515618	medul	OG0001872	HSP90	heat shock protein HSP 90-alpha-like					0.6587	0.1737			1.602	0.2814	0.8709	0.28	3.988	0.2494	-0.2618	0.3569		
+NCBI:GeneID:143069504	mgall	OG0001872	HSP90	heat shock protein HSP 90-alpha-like							2.916	0.3799										
+NCBI:GeneID:143082640	mgall	OG0001872	HSP90	uncharacterized LOC143082640							2.58	0.5364										
+NCBI:GeneID:105340223	oyster	OG0001872	HSP90	uncharacterized LOC105340223	0.2558	0.06619	-0.1317	0.1516													-0.351	0.3508
+NCBI:GeneID:105345989	oyster	OG0001872	HSP90	heat shock protein 83-like	0.7689	0.1799	0.1559	0.1077													0.8509	0.3647
+NCBI:GeneID:139511389	medul	OG0001513	small HSP	protein lethal(2)essential for life-like					10.67	0.9353			0.5625	1.431	11.32	1.086	4.25	0.4794	2.049	0.9606		
+NCBI:GeneID:139511390	medul	OG0001513	small HSP	alpha-crystallin B chain-like					11.13	0.4544			1.664	0.9077	11.67	0.5773	3.289	0.5655	2.005	0.7211		
+NCBI:GeneID:139513142	medul	OG0001513	small HSP	small heat shock protein p36-like					5.605	0.9508			2.307	0.7031	3.588	0.7279	2.374	0.3379	1.452	0.7683		
+NCBI:GeneID:139485968	medul	OG0001523	small HSP	alpha-crystallin A chain-like					6.817	0.5689					7.488	0.5684	6.652	0.3827	1.999	0.5879		
+NCBI:GeneID:139480911	medul	OG0001764	small HSP	alpha-crystallin B chain-like					0.6741	0.7396			-5.929	1.189	-0.2168	0.7552	-0.3222	0.4037	0.8458	0.6854		
+NCBI:GeneID:143063237	mgall	OG0001513	small HSP	uncharacterized LOC143063237							14.2	0.3735										
+NCBI:GeneID:143063238	mgall	OG0001513	small HSP	alpha-crystallin B chain-like							10.09	0.4223										
+NCBI:GeneID:143064751	mgall	OG0001513	small HSP	small heat shock protein p36-like							5.736	0.3994										
+NCBI:GeneID:143042381	mgall	OG0001523	small HSP	alpha-crystallin A chain-like							8.798	0.5467										
+NCBI:GeneID:143082494	mgall	OG0001764	small HSP	alpha-crystallin B chain-like							1.108	0.6098										
+NCBI:GeneID:105331471	oyster	OG0001513	small HSP	Heat shock protein beta-1	1.14	0.2058	0.5072	0.1782													1.301	0.4563
+NCBI:GeneID:105346578	oyster	OG0001513	small HSP	major egg antigen	5.899	0.4873	4.158	0.3274													4.748	1.035
+NCBI:GeneID:117691913	oyster	OG0001513	small HSP	alpha-crystallin A chain-like	5.57	0.5228	2.96	0.4667													3.114	1.035
+NCBI:GeneID:136273757	oyster	OG0001513	small HSP	heat shock protein beta-1-like	1.365	0.391	-0.5416	0.5918													0.7401	0.5109
+NCBI:GeneID:136276358	oyster	OG0001513	small HSP	major egg antigen-like																	0.7782	0.8846
+NCBI:GeneID:136276359	oyster	OG0001513	small HSP	uncharacterized LOC136276359	0.3242	0.4974	-0.1345	1.467														
+NCBI:GeneID:105328795	oyster	OG0001523	small HSP	heat shock protein hsp-16.2	1.136	0.2876	0.4182	0.1909													0.7981	0.526
+NCBI:GeneID:105343215	oyster	OG0001764	small HSP	alpha-crystallin A chain	1.879	0.3555	0.5501	0.1413													0.6354	0.5107
+NCBI:GeneID:105343216	oyster	OG0001764	small HSP	heat shock protein Hsp-16.48/Hsp-16.49	5.343	0.554	3.771	0.5365														
+NCBI:GeneID:136275540	oyster	OG0001764	small HSP	alpha-crystallin A chain-like	0.4109	0.1439	0.2196	0.2881													1.308	0.3952

@@ -1,0 +1,24 @@
+94 sites with pooled minor-allele frequency >= 0.15 and depth >= 30 in all 6 libraries
+per-library allele-frequency histogram (0-1 in tenths); one diploid animal peaks at 0, 0.5 and 1:
+  control_GC1          [43  1  2 12  4  5  1  3  1 22]
+  control_GC2          [40  0  4 11  6 10  8  2  0 13]
+  control_GC3          [53  3  6 10  6  4  0  0  1 11]
+  heat30_GH1           [48  1  9  7  9  7  5  0  0  8]
+  heat30_GH2           [41  6  6  6  6  6  3  1  3 16]
+  heat30_GH3           [46  4  7  8  8  6  5  2  0  8]
+mean |allele-frequency difference| (observed, same-RNA simulation, correlation):
+  within   pairs=  6 observed 0.375 (0.309-0.497) noise 0.040 r -0.04
+  between  pairs=  9 observed 0.397 (0.358-0.461) noise 0.042 r -0.08
+
+267 candidate sites; covered sites per library 267-267
+mean |allele-frequency difference| on shared sites (pairs with >= 20 sites):
+  within   pairs=   6 0.319-0.390 median 0.360
+  between  pairs=   9 0.358-0.401 median 0.382
+  control_GC1: nearest library heat30_GH2 (0.358) is from another group
+nearest 2 libraries (distance, shared sites):
+  control_GC1: heat30_GH2 0.358 (267) control_GC2 0.359 (267)
+  control_GC2: control_GC1 0.359 (267) heat30_GH1 0.360 (267)
+  control_GC3: control_GC2 0.360 (267) heat30_GH1 0.379 (267)
+  heat30_GH1: heat30_GH2 0.357 (267) control_GC2 0.360 (267)
+  heat30_GH2: heat30_GH3 0.319 (267) heat30_GH1 0.357 (267)
+  heat30_GH3: heat30_GH2 0.319 (267) heat30_GH1 0.377 (267)
